@@ -257,7 +257,7 @@ details.plus > h3:first-of-type { margin-top: 12px; }
 /* ---------- page d'un chapitre ---------- */
 .fil { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; font-size: 15px; margin-bottom: 26px; }
 .fil > a { color: var(--ink-2); }
-.chap-switch { display: inline-flex; gap: 6px; }
+.chap-switch { display: inline-flex; flex-wrap: wrap; gap: 6px; }
 .chap-switch a, .chap-switch span { display: inline-grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 50%; font-size: 14.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .chap-switch a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 .chap-switch [aria-current] { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }

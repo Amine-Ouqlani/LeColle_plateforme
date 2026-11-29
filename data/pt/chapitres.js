@@ -10,7 +10,7 @@ window.LC = window.LC || {};
 LC.chapitres = [
   {
     "id": "suites",
-    "num": 0,
+    "num": "0.2",
     "bilan": {
       "doc": "bilan-suites",
       "corrige": 2,
@@ -216,6 +216,217 @@ LC.chapitres = [
       {
         "q": "Si $u_{n+1}=f(u_n)$ converge vers $\\ell$, que vaut $f(\\ell)$ ?",
         "r": "$f(\\ell)=\\ell$ si $f$ est continue en $\\ell$ : la limite est un point fixe."
+      }
+    ]
+  },
+  {
+    "id": "dl",
+    "num": "0.6",
+    "bilan": {
+      "doc": "bilan-dl",
+      "corrige": 2,
+      "duree": 20
+    },
+    "titre": "Relations de comparaison et développements limités",
+    "accroche": "Rappels de première année : petits o, équivalents, développements limités. Savoir à quelle vitesse une fonction tend vers sa limite : l'outil des limites, des séries, des séries entières et des intégrales généralisées.",
+    "statut": "complet",
+    "td": {
+      "doc": "td-dl",
+      "corrections": "td-dl-corrections"
+    },
+    "prerequis": [
+      "Limites usuelles, croissances comparées.",
+      "Dérivées, formule de Taylor, primitives des fonctions usuelles.",
+      "Nombres réels et suites (chapitre 0.2) : limites, forme exponentielle."
+    ],
+    "cours": {
+      "doc": "livre-dl",
+      "debut": 4,
+      "fin": 13,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Petits o et grands O",
+          "page": 4
+        },
+        {
+          "num": "1.2",
+          "titre": "Équivalents",
+          "page": 5
+        },
+        {
+          "num": "1.3",
+          "titre": "Développements limités : définition",
+          "page": 7
+        },
+        {
+          "num": "1.4",
+          "titre": "Opérations et formule de Taylor-Young",
+          "page": 8
+        },
+        {
+          "num": "1.5",
+          "titre": "Développements limités usuels",
+          "page": 10
+        },
+        {
+          "num": "1.6",
+          "titre": "Applications",
+          "page": 10
+        },
+        {
+          "num": "1.7",
+          "titre": "Quelle méthode ? Synthèse",
+          "page": 12
+        }
+      ],
+      "corriges": {
+        "debut": 14,
+        "fin": 15
+      }
+    },
+    "fiche": {
+      "doc": "fiche-dl",
+      "debut": 1,
+      "fin": 2,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Petits o et grands O",
+          "page": 1
+        },
+        {
+          "num": "1.2",
+          "titre": "Équivalents",
+          "page": 1
+        },
+        {
+          "num": "1.3",
+          "titre": "Développements limités : définition",
+          "page": 1
+        },
+        {
+          "num": "1.4",
+          "titre": "Opérations, Taylor-Young",
+          "page": 1
+        },
+        {
+          "num": "1.5",
+          "titre": "DL usuels",
+          "page": 1
+        },
+        {
+          "num": "1.6",
+          "titre": "Applications",
+          "page": 2
+        },
+        {
+          "num": "1.7",
+          "titre": "Quelle méthode ? Synthèse",
+          "page": 2
+        }
+      ]
+    },
+    "presentation": {
+      "doc": "presentation-dl",
+      "debut": 1,
+      "fin": 65,
+      "statique": {
+        "doc": "presentation-dl-statique",
+        "debut": 1,
+        "fin": 30
+      },
+      "exercices": 5,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Petits o et grands O",
+          "page": 6,
+          "pageStatique": 4
+        },
+        {
+          "num": "1.2",
+          "titre": "Équivalents",
+          "page": 17,
+          "pageStatique": 9
+        },
+        {
+          "num": "1.3",
+          "titre": "DL : définition",
+          "page": 28,
+          "pageStatique": 14
+        },
+        {
+          "num": "1.4",
+          "titre": "Opérations et Taylor-Young",
+          "page": 33,
+          "pageStatique": 16
+        },
+        {
+          "num": "1.5",
+          "titre": "DL usuels",
+          "page": 46,
+          "pageStatique": 21
+        },
+        {
+          "num": "1.6",
+          "titre": "Applications",
+          "page": 49,
+          "pageStatique": 23
+        },
+        {
+          "num": "1.7",
+          "titre": "Synthèse",
+          "page": 63,
+          "pageStatique": 29
+        }
+      ]
+    },
+    "erreurs": [
+      "Ajouter ou soustraire des équivalents : $\\sh x-\\sin x\\sim x-x=0$ est faux ; quand les termes se compensent, on passe au DL.",
+      "Écrire « $f\\sim0$ » : un équivalent n'est jamais $0$.",
+      "Composer des équivalents : $x+1\\sim x$ mais $e^{x+1}\\not\\sim e^x$.",
+      "Oublier le $o(x^n)$, ou ne pas tronquer un produit à l'ordre voulu.",
+      "Utiliser un équivalent usuel en $0$ pour une quantité qui ne tend pas vers $0$ : $\\sin u\\sim u$ exige $u\\to0$.",
+      "Traiter $1^\\infty$ comme $1$ : écrire $u^v=e^{v\\ln u}$.",
+      "Croire qu'un $\\mathrm{DL}_2$ donne une dérivée seconde : seul le $\\mathrm{DL}_1$ équivaut à la dérivabilité."
+    ],
+    "flash": [
+      {
+        "q": "Définition de $f=o(g)$ en $a$ ?",
+        "r": "$\\frac fg\\to0$ en $a$ (pour $g$ non nulle près de $a$)."
+      },
+      {
+        "q": "Équivalent de $1-\\cos x$ en $0$ ?",
+        "r": "$\\frac{x^2}2$."
+      },
+      {
+        "q": "Équivalent de $(1+x)^\\alpha-1$ en $0$ ?",
+        "r": "$\\alpha x$."
+      },
+      {
+        "q": "DL de $\\ln(1+x)$ à l'ordre $3$ ?",
+        "r": "$x-\\frac{x^2}2+\\frac{x^3}3+o(x^3)$."
+      },
+      {
+        "q": "DL de $\\sqrt{1+x}$ à l'ordre $2$ ?",
+        "r": "$1+\\frac x2-\\frac{x^2}8+o(x^2)$."
+      },
+      {
+        "q": "DL de $\\tan x$ à l'ordre $5$ ?",
+        "r": "$x+\\frac{x^3}3+\\frac{2x^5}{15}+o(x^5)$."
+      },
+      {
+        "q": "Comment obtenir le DL de $\\arctan$ ?",
+        "r": "Primitiver $\\frac1{1+x^2}=1-x^2+x^4+o(x^4)$ et ajouter $\\arctan0=0$."
+      },
+      {
+        "q": "Que dit le $\\mathrm{DL}_1$ en $0$ ?",
+        "r": "$f$ dérivable en $0$, $a_0=f(0)$, $a_1=f'(0)$ ; tangente $y=a_0+a_1x$."
+      },
+      {
+        "q": "Position par rapport à la tangente ?",
+        "r": "Signe du premier terme non nul de degré $p\\geq2$ : $p$ pair, la courbe reste d'un côté ; $p$ impair, elle traverse."
       }
     ]
   },

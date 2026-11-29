@@ -1,0 +1,367 @@
+% =====================================================================
+%  TD Relations de comparaison et développements limités (chapitre 0.6, rappels de PTSI)
+%  Exercices du TD 14 de la classe (énoncés repris, corrigés Le Collé).
+%  Identifiants dlt-1 à dlt-21 : numéro de l'exercice dans le TD de la classe.
+%  Tous les DL, équivalents et limites ont été vérifiés par calcul formel (sympy).
+% =====================================================================
+
+\begin{exo}{dlt-1}{1}{négligeabilité}
+Pour chacun des couples de fonctions suivants, déterminer laquelle est négligeable devant l'autre et le démontrer.
+\begin{multicols}{2}
+\begin{enumerate}
+\item $x^2$ et $x^3$ en $+\infty$
+\item $x^2$ et $x^3$ en $0$
+\item $\frac1{x^2}$ et $\frac1{x^3}$ en $+\infty$
+\item $\frac1{x^2}$ et $\frac1{x^3}$ en $0$
+\item $x^2$ et $e^x$ en $+\infty$
+\item $x^2$ et $\ln x$ en $+\infty$
+\item $e^x$ et $\ln x$ en $+\infty$
+\item $\ch x$ et $e^{2x}$ en $+\infty$
+\item $\ln x$ et $(\ln x)^2$ en $+\infty$
+\item $\arctan x$ et $x$ en $+\infty$
+\end{enumerate}
+\end{multicols}
+\end{exo}
+
+\begin{corrige}{dlt-1}
+On calcule à chaque fois la limite du quotient « petit / grand ».
+\q{1.} $\frac{x^2}{x^3}=\frac1x\to0$ : $x^2=o(x^3)$.\quad
+\q{2.} $\frac{x^3}{x^2}=x\to0$ : $x^3=o(x^2)$ en $0$.\quad
+\q{3.} $\frac{1/x^3}{1/x^2}=\frac1x\to0$ : $\frac1{x^3}=o\left(\frac1{x^2}\right)$.\quad
+\q{4.} $\frac{1/x^2}{1/x^3}=x\to0$ : $\frac1{x^2}=o\left(\frac1{x^3}\right)$ en $0$.
+\q{5.} $\frac{x^2}{e^x}\to0$ : $x^2=o(e^x)$.\quad
+\q{6.} $\frac{\ln x}{x^2}\to0$ : $\ln x=o(x^2)$.\quad
+\q{7.} $\frac{\ln x}{e^x}=\frac{\ln x}x\cdot\frac x{e^x}\to0$ : $\ln x=o(e^x)$.
+\q{8.} $\frac{\ch x}{e^{2x}}=\frac{e^{-x}+e^{-3x}}2\to0$ : $\ch x=o(e^{2x})$.\quad
+\q{9.} $\frac{\ln x}{(\ln x)^2}=\frac1{\ln x}\to0$ : $\ln x=o((\ln x)^2)$.\quad
+\q{10.} $|\arctan x|\leq\frac\pi2$ donc $\frac{\arctan x}x\to0$ : $\arctan x=o(x)$.
+\retenir{deux puissances : en $+\infty$ la plus petite est négligeable, en $0$ c'est la plus grande.}
+\end{corrige}
+
+\begin{exo}{dlt-2}{1}{domination}
+Démontrer les relations suivantes.
+\begin{multicols}{2}
+\begin{enumerate}
+\item $\sin x\underset{+\infty}{=}O(1)$
+\item $x^2\underset{0}{=}O(1)$
+\item $x^2\underset{+\infty}{=}O(x^2)$
+\item $3x^5-x^4+2x\underset{+\infty}{=}O(x^5)$
+\item $3x^5-x^4+2x\underset{0}{=}O(x)$
+\item $4x^3+1000x^2\underset{+\infty}{=}O(x^3)$
+\item $x^3\underset{+\infty}{=}O(4x^3+1000x^2)$
+\item $2x^2\sin x\underset{0}{=}O(x^3)$
+\item $2x^2\sin x\underset{+\infty}{=}O(x^2)$
+\item $\lfloor x\rfloor\underset{+\infty}{=}O(x)$
+\end{enumerate}
+\end{multicols}
+\end{exo}
+
+\begin{corrige}{dlt-2}
+Il suffit que le quotient soit borné au voisinage du point, par exemple qu'il ait une limite finie.
+\q{1.} $|\sin x|\leq1$.\quad \q{2.} $x^2\to0$, donc $x^2$ est bornée près de $0$.\quad \q{3.} Le quotient vaut $1$.
+\q{4.} $\frac{3x^5-x^4+2x}{x^5}=3-\frac1x+\frac2{x^4}\to3$.\quad \q{5.} $\frac{3x^5-x^4+2x}x=3x^4-x^3+2\to2$.
+\q{6.} $\frac{4x^3+1000x^2}{x^3}\to4$.\quad \q{7.} $\frac{x^3}{4x^3+1000x^2}\to\frac14$.\quad
+\q{8.} $\frac{2x^2\sin x}{x^3}=2\frac{\sin x}x\to2$.\quad \q{9.} $|2\sin x|\leq2$.
+\q{10.} Pour $x\geq1$ : $x-1<\lfloor x\rfloor\leq x$, donc $0<\frac{\lfloor x\rfloor}x\leq1$.
+\end{corrige}
+
+\begin{exo}{dlt-3}{1}{équivalents de fonctions (1)}
+Déterminer des équivalents simples en $0$ et en $+\infty$ de :
+\[\text{1)}\ 3t^2+2t-1\qquad\text{2)}\ t+\sqrt t\qquad\text{3)}\ \ln t+(\ln t)^2\qquad\text{4)}\ t+1-\ln t\qquad\text{5)}\ t+\sqrt{t+1}\qquad\text{6)}\ \frac{3t^2+1}{2t-1}.\]
+\end{exo}
+
+\begin{corrige}{dlt-3}
+On factorise par le terme dominant au point considéré.
+\q{1)} En $0$ : $\to-1$, donc $\sim-1$ ; en $+\infty$ : $\sim3t^2$.\quad
+\q{2)} En $0$ : $\sqrt t\,(1+\sqrt t)\sim\sqrt t$ ; en $+\infty$ : $t\left(1+\frac1{\sqrt t}\right)\sim t$.
+\q{3)} $(\ln t)^2\left(1+\frac1{\ln t}\right)$ et $|\ln t|\to+\infty$ aux deux bornes : $\sim(\ln t)^2$ en $0$ et en $+\infty$.
+\q{4)} En $0$ : $-\ln t\to+\infty$ domine, $\sim-\ln t$ ; en $+\infty$ : $\sim t$ ($\ln t=o(t)$).
+\q{5)} En $0$ : $\to1$, $\sim1$ ; en $+\infty$ : $\sqrt{t+1}=o(t)$, $\sim t$.\quad
+\q{6)} En $0$ : $\to-1$, $\sim-1$ ; en $+\infty$ : $\sim\frac{3t^2}{2t}=\frac{3t}2$.
+\end{corrige}
+
+\begin{exo}{dlt-4}{2}{équivalents de fonctions (2)}
+Déterminer des équivalents simples en $0$ de :
+\begin{gather*}\text{1)}\ \cos(\sin x)\qquad\text{2)}\ \ln(1+\sin x)\qquad\text{3)}\ \frac{(e^{\sin x}-1)(x^3+1)}{1-\cos x}\\
+\text{4)}\ a^x-b^x\ (a,b>0,\ a\neq b)\qquad\text{5)}\ \frac1{\sqrt{2+3x}}-\frac1{\sqrt{2-3x}}\qquad\text{6)}\ \tan\left(\frac\pi{2x+1}\right).\end{gather*}
+\end{exo}
+
+\begin{corrige}{dlt-4}
+\q{1)} $\cos(\sin x)\to\cos0=1$ : $\sim1$.\quad
+\q{2)} $\sin x\to0$, $\ln(1+u)\sim u$ : $\ln(1+\sin x)\sim\sin x\sim x$.
+\q{3)} $e^{\sin x}-1\sim\sin x\sim x$, $x^3+1\sim1$, $1-\cos x\sim\frac{x^2}2$ : le quotient est équivalent à $\frac{x}{x^2/2}=\frac2x$.
+\q{4)} $a^x-b^x=b^x\left(e^{x\ln(a/b)}-1\right)$, avec $b^x\to1$ et $e^u-1\sim u$ : $a^x-b^x\sim x\ln\frac ab$ (non nul car $a\neq b$).
+\q{5)} Au même dénominateur, avec la quantité conjuguée :
+$\frac{\sqrt{2-3x}-\sqrt{2+3x}}{\sqrt{(2+3x)(2-3x)}}=\frac{-6x}{\sqrt{4-9x^2}\left(\sqrt{2-3x}+\sqrt{2+3x}\right)}\sim\frac{-6x}{2\cdot2\sqrt2}=-\frac{3\sqrt2}4x$.
+\q{6)} $\frac\pi{2x+1}=\pi-\frac{2\pi x}{2x+1}$ et $\tan$ est $\pi$-périodique : $\tan\left(\frac\pi{2x+1}\right)=-\tan\left(\frac{2\pi x}{2x+1}\right)\sim-\frac{2\pi x}{2x+1}\sim-2\pi x$.
+\end{corrige}
+
+\begin{exo}{dlt-5}{2}{équivalents de suites}
+Déterminer un équivalent le plus simple possible de :
+\begin{multicols}{2}
+\begin{enumerate}
+\item $u_n=n^3-n^2$
+\item $u_n=e^{1/n}-1$
+\item $u_n=n\sin(1/n^2)$
+\item $u_n=\sin\frac{n+2}{n^3}$
+\item $u_n=\ln(n+1)-\ln n$
+\item $u_n=\sqrt{n+1}-\sqrt{n-1}$
+\item $u_n=n^{1/n}$
+\item $u_n=\tan\left(\frac\pi2-\frac1n\right)$
+\end{enumerate}
+\end{multicols}
+\end{exo}
+
+\begin{corrige}{dlt-5}
+\q{1.} $\sim n^3$.\quad \q{2.} $\frac1n\to0$ : $\sim\frac1n$.\quad \q{3.} $\sin\frac1{n^2}\sim\frac1{n^2}$, donc $u_n\sim\frac1n$.\quad
+\q{4.} $\frac{n+2}{n^3}\to0$ et $\sim\frac1{n^2}$ : $u_n\sim\frac1{n^2}$.
+\q{5.} $\ln\left(1+\frac1n\right)\sim\frac1n$.\quad
+\q{6.} Conjugué : $\frac2{\sqrt{n+1}+\sqrt{n-1}}\sim\frac2{2\sqrt n}=\frac1{\sqrt n}$.
+\q{7.} $n^{1/n}=e^{\ln n/n}\to1$ : $u_n\sim1$.\quad
+\q{8.} $\tan\left(\frac\pi2-t\right)=\frac1{\tan t}$ : $u_n=\frac1{\tan(1/n)}\sim n$.
+\end{corrige}
+
+\begin{exo}{dlt-6}{2}{équivalents puis limites (1)}
+Donner un équivalent simple et en déduire la limite : 1) $x^3+x^2+1$ en $+\infty$ ;\ 2) $x^3+x^2+1$ en $0$ ;\ 3) $x^2+\ln x+e^{-x}$ en $+\infty$ ;\
+4) $\frac1x+e^{-x}$ en $+\infty$ ;\ 5) $\ln(-x)+x^3$ en $-\infty$ ;\ 6) $e^x+x^2$ en $+\infty$.
+\end{exo}
+
+\begin{corrige}{dlt-6}
+\q{1)} $\sim x^3\to+\infty$.\quad \q{2)} $\to1$, $\sim1$.\quad \q{3)} $\sim x^2\to+\infty$.\quad
+\q{4)} $e^{-x}=o\left(\frac1x\right)$ ($xe^{-x}\to0$) : $\sim\frac1x\to0$.\quad
+\q{5)} Avec $X=-x\to+\infty$ : $\ln X-X^3\sim-X^3=x^3\to-\infty$.\quad \q{6)} $\sim e^x\to+\infty$.
+\end{corrige}
+
+\begin{exo}{dlt-7}{2}{équivalents puis limites (2)}
+Donner un équivalent simple en $0$ et en $+\infty$, puis la limite :
+\begin{gather*}\text{1)}\ \frac{-2x^6+x^4+1}{x^3-x^2}\qquad\text{2)}\ \frac{\ln x+4x+1}{2\sqrt x+3\ln x}\qquad\text{3)}\ \frac{\sqrt{x^3+1}}{\sqrt{x^2+1}}\\
+\text{4)}\ \frac{1+2x^2}{(1+2x^2)^3}\qquad\text{5)}\ \frac4{(2x-3)(2x+6)}\qquad\text{6)}\ \frac{x^2}{\sqrt{1+x^8}}.\end{gather*}
+\end{exo}
+
+\begin{corrige}{dlt-7}
+\q{1)} En $0$ : $\sim\frac1{-x^2}\to-\infty$ ; en $+\infty$ : $\sim\frac{-2x^6}{x^3}=-2x^3\to-\infty$.
+\q{2)} En $0$ : $\ln x$ domine en haut et en bas, $\sim\frac{\ln x}{3\ln x}=\frac13$ ; en $+\infty$ : $\sim\frac{4x}{2\sqrt x}=2\sqrt x\to+\infty$.
+\q{3)} En $0$ : $\to1$ ; en $+\infty$ : $\sim\frac{x^{3/2}}x=\sqrt x\to+\infty$.
+\q{4)} En $0$ : $\to1$ ; en $+\infty$ : $\sim\frac{2x^2}{8x^6}=\frac1{4x^4}\to0$.
+\q{5)} En $0$ : $\to\frac4{(-3)\times6}=-\frac29$ ; en $+\infty$ : $\sim\frac1{x^2}\to0$.
+\q{6)} En $0$ : $\sim x^2\to0$ ; en $+\infty$ : $\sim\frac{x^2}{x^4}=\frac1{x^2}\to0$.
+\end{corrige}
+
+\begin{exo}{dlt-8}{3}{équivalents puis limites (3)}
+Donner un équivalent simple et en déduire la limite :
+\begin{enumerate}
+\item $x(x+1)\cdots(x+p)$ ($p\in\N^*$) en $0$ et en $+\infty$ ;\quad
+$\sqrt{2+x}\,\ln\left(1+\frac1{x^2}\right)\ln\left(1+\frac2x\right)$ en $+\infty$ ;\quad $\left(e^{\frac{\ln x}x}-1\right)\sin\frac4{x^2}$ en $+\infty$ ;\quad $xe^{1/x}-x$ en $+\infty$ ;
+\item en $0$ : $\frac{\cos(4x)\ln(1+x^2)}{\sin(x^2)\cos x}$ ;\quad $\frac{\ln(x)\sqrt{1+x}}{\sqrt x\ln(1+x)\sin(3x)}$ ;\quad $\frac{\sin(4x)}{\sin(2x)}\cos x$ ;\quad $\frac{e^{2x}\sin x}x$.
+\end{enumerate}
+\end{exo}
+
+\begin{corrige}{dlt-8}
+\q{1.} En $0$ : $x(x+1)\cdots(x+p)\sim x\cdot1\cdot2\cdots p=p!\,x\to0$ ; en $+\infty$ : $\sim x^{p+1}\to+\infty$.\par
+$\sqrt{2+x}\sim\sqrt x$, $\ln\left(1+\frac1{x^2}\right)\sim\frac1{x^2}$, $\ln\left(1+\frac2x\right)\sim\frac2x$ : produit $\sim\frac2{x^{5/2}}\to0$.\par
+$\frac{\ln x}x\to0$ donc $e^{\ln x/x}-1\sim\frac{\ln x}x$, et $\sin\frac4{x^2}\sim\frac4{x^2}$ : produit $\sim\frac{4\ln x}{x^3}\to0$.\par
+$x\left(e^{1/x}-1\right)\sim x\cdot\frac1x=1$ : limite $1$.
+\q{2.} $\frac{\cos(4x)\ln(1+x^2)}{\sin(x^2)\cos x}\sim\frac{1\cdot x^2}{x^2\cdot1}=1$ : limite $1$.\par
+$\frac{\ln(x)\sqrt{1+x}}{\sqrt x\ln(1+x)\sin(3x)}\sim\frac{\ln x}{\sqrt x\cdot x\cdot3x}=\frac{\ln x}{3x^{5/2}}\to-\infty$.\par
+$\frac{\sin(4x)}{\sin(2x)}\cos x\sim\frac{4x}{2x}=2$ : limite $2$.\quad $\frac{e^{2x}\sin x}x\sim\frac x x=1$ : limite $1$.
+\end{corrige}
+
+\begin{exo}{dlt-9}{3}{négligeabilité devant une puissance}
+\begin{enumerate}
+\item Déterminer un réel $\alpha>1$ tel que $\frac{\ln x}{1+x^2}\underset{+\infty}{=}o\left(\frac1{x^\alpha}\right)$.
+\item Déterminer un réel $\beta>1$ tel que $e^{-x^2}\underset{+\infty}{=}o\left(\frac1{x^\beta}\right)$.
+\end{enumerate}
+\end{exo}
+
+\begin{corrige}{dlt-9}
+\choix{$f=o\left(\frac1{x^\alpha}\right)\iff x^\alpha f(x)\to0$ : on multiplie par $x^\alpha$ et on cherche les $\alpha$ qui conviennent.}
+\q{1.} $x^\alpha\frac{\ln x}{1+x^2}\sim\frac{\ln x}{x^{2-\alpha}}$, qui tend vers $0$ dès que $2-\alpha>0$. Tout $\alpha\in\,]1,2[$ convient, par exemple $\alpha=\frac32$.
+\q{2.} Avec $X=x^2$ : $x^\beta e^{-x^2}=X^{\beta/2}e^{-X}\to0$ pour tout $\beta$ ; par exemple $\beta=2$.
+\retenir{c'est exactement ce qu'on fait pour prouver qu'une intégrale $\int^{+\infty}$ ou une série converge par comparaison à Riemann.}
+\end{corrige}
+
+\begin{exo}{dlt-10}{3}{un logarithme itéré}
+Montrer que $\ln(\ln x)\underset{+\infty}{=}o(\ln x)$. En déduire l'existence et la valeur de $\lim\limits_{x\to+\infty}\left(\frac{\ln x}x\right)^{1/x}$.
+\end{exo}
+
+\begin{corrige}{dlt-10}
+Avec $X=\ln x\to+\infty$ : $\frac{\ln(\ln x)}{\ln x}=\frac{\ln X}X\to0$. Ensuite $\left(\frac{\ln x}x\right)^{1/x}=\exp\left(\frac{\ln(\ln x)-\ln x}x\right)$, et
+$\ln(\ln x)-\ln x=-\ln x+o(\ln x)\sim-\ln x$, donc l'exposant est équivalent à $-\frac{\ln x}x\to0$. La limite vaut $e^0=1$.
+\end{corrige}
+
+\begin{exo}{dlt-11}{3}{calcul de limites}
+Déterminer : 1) $\lim\limits_{n\to+\infty}(3n^2+1)\sin\left(\frac2n\right)\left(e^{1/n}-1\right)$ ;\quad 2) $\lim\limits_{x\to0^+}(1+2x^2)^{1/x}$.
+\end{exo}
+
+\begin{corrige}{dlt-11}
+\q{1)} $(3n^2+1)\sin\frac2n\left(e^{1/n}-1\right)\sim3n^2\cdot\frac2n\cdot\frac1n=6$ : la limite vaut $6$.
+\q{2)} $(1+2x^2)^{1/x}=\exp\left(\frac{\ln(1+2x^2)}x\right)$ et $\frac{\ln(1+2x^2)}x\sim\frac{2x^2}x=2x\to0$ : la limite vaut $1$.
+\end{corrige}
+
+\begin{exo}{dlt-12}{3}{limites de suites}
+Soient $a,b>0$. Donner la limite de :
+\begin{gather*}\text{1)}\ \sqrt n\sin\frac1{\ln n}\qquad\text{2)}\ \left(\frac{n^2+5n+2}{n^2-7n+4}\right)^n\qquad\text{3)}\ \frac{n^2+\sin n}{\sqrt n+\cos n}\\
+\text{4)}\ \frac{n+(-1)^n}{n-\ln(n^3)}\qquad\text{5)}\ \frac{\ln(a/n)}{\ln(b/n)}\qquad\text{6)}\ \frac{\sin(1/n)}{\ln\left(1+\frac1n+\frac1{n^2}\right)}.\end{gather*}
+\end{exo}
+
+\begin{corrige}{dlt-12}
+\q{1)} $\frac1{\ln n}\to0$ : $u_n\sim\frac{\sqrt n}{\ln n}\to+\infty$.
+\q{2)} $\frac{n^2+5n+2}{n^2-7n+4}=1+\frac{12n-2}{n^2-7n+4}$, et $\frac{12n-2}{n^2-7n+4}\sim\frac{12}n\to0$, donc
+$n\ln\left(1+\frac{12n-2}{n^2-7n+4}\right)\sim n\cdot\frac{12}n=12$ : $u_n\to e^{12}$.
+\q{3)} $\sim\frac{n^2}{\sqrt n}=n^{3/2}\to+\infty$ ($\sin n$ et $\cos n$ sont bornés).\quad
+\q{4)} $\sim\frac nn=1$ ($\ln(n^3)=3\ln n=o(n)$) : limite $1$.
+\q{5)} $\frac{\ln a-\ln n}{\ln b-\ln n}=\frac{1-\frac{\ln a}{\ln n}}{1-\frac{\ln b}{\ln n}}\to1$.\quad
+\q{6)} $\sin\frac1n\sim\frac1n$ et $\ln\left(1+\frac1n+\frac1{n^2}\right)\sim\frac1n+\frac1{n^2}\sim\frac1n$ : limite $1$.
+\piege{pour $u_n^{\,n}$ avec $u_n\to1$, passer \emph{toujours} par la forme exponentielle.}
+\end{corrige}
+
+\begin{exo}{dlt-13}{4}{développement asymptotique d'une suite implicite}
+Pour $n\in\N^*$, on pose $f_n(x)=1+x+x^2+\cdots+x^n$.
+\begin{enumerate}
+\item (a) Montrer que l'équation $f_n(x)=2$ admet une seule solution $x_n$ dans $[0,+\infty[$. Calculer $x_1$ et $x_2$.\\
+(b) Montrer que si $n\geq2$, alors $x_n\in\,]0,1[$.\\
+(c) En comparant $f_{n+1}(x_{n+1})$, $f_n(x_{n+1})$ et $f_n(x_n)$, montrer que $(x_n)$ est décroissante, puis convergente. On pose $\ell=\lim x_n$.
+\item (a) Montrer que $x_n^{n+1}\to0$.\quad (b) Donner une formule pour $f_n(x)$, $x\neq1$.\quad (c) En déduire $\ell=\frac12$.
+\item On pose $h_n=x_n-\frac12$.\\
+(a) Montrer que $\left(\frac12+h_n\right)^{n+1}=2h_n$ et en déduire que $h_n=o\left(\left(\frac23\right)^n\right)$.\\
+(b) Conclure que $x_n=\frac12+\frac1{2^{n+2}}+o\left(\frac1{2^n}\right)$.
+\end{enumerate}
+\end{exo}
+
+\begin{corrige}{dlt-13}
+\q{1.(a)} $f_n$ est continue et strictement croissante sur $[0,+\infty[$ (dérivée $1+2x+\cdots>0$), avec $f_n(0)=1<2$ et $f_n(x)\to+\infty$ : par
+le théorème de la bijection, $f_n(x)=2$ a une unique solution $x_n\geq0$. $x_1$ : $1+x=2$, $x_1=1$. $x_2$ : $x^2+x-1=0$, $x_2=\frac{\sqrt5-1}2$.
+\q{1.(b)} Pour $n\geq2$ : $f_n(0)=1<2=f_n(x_n)<n+1=f_n(1)$, et $f_n$ est strictement croissante : $0<x_n<1$.
+\q{1.(c)} $f_n(x_{n+1})=f_{n+1}(x_{n+1})-x_{n+1}^{n+1}=2-x_{n+1}^{n+1}<2=f_n(x_n)$ ; par stricte croissance de $f_n$, $x_{n+1}<x_n$. Décroissante et
+minorée par $0$, la suite converge.
+\q{2.(a)} Pour $n\geq2$, $0<x_n\leq x_2<1$, donc $0<x_n^{n+1}\leq x_2^{n+1}\to0$.
+\q{2.(b)} $f_n(x)=\frac{1-x^{n+1}}{1-x}$.
+\q{2.(c)} Pour $n\geq2$, $x_n\neq1$ et $\frac{1-x_n^{n+1}}{1-x_n}=2$, soit $2x_n-1=x_n^{n+1}\to0$. Donc $\ell=\frac12$ (et $\ell\leq x_2<1$, cohérent).
+\q{3.(a)} La relation $2x_n-1=x_n^{n+1}$ s'écrit $2h_n=\left(\frac12+h_n\right)^{n+1}$. Elle montre aussi $h_n>0$. Comme $x_n\to\frac12$, on a $x_n\leq0{,}6$
+à partir d'un rang, donc $0<h_n\leq\frac12(0{,}6)^{n+1}$, et $\frac{h_n}{(2/3)^n}\leq0{,}3\left(\frac{0{,}6}{2/3}\right)^n=0{,}3\cdot(0{,}9)^n\to0$.
+\q{3.(b)} $h_n=\frac12\left(\frac12\right)^{n+1}(1+2h_n)^{n+1}=\frac{(1+2h_n)^{n+1}}{2^{n+2}}$. Or $(n+1)\ln(1+2h_n)\sim2(n+1)h_n\to0$ (car $h_n=o\left((\frac23)^n\right)$
+et $n(\frac23)^n\to0$), donc $(1+2h_n)^{n+1}\to1$ et $h_n=\frac1{2^{n+2}}(1+o(1))$. D'où $x_n=\frac12+\frac1{2^{n+2}}+o\left(\frac1{2^n}\right)$.
+\end{corrige}
+
+\begin{exo}{dlt-14}{2}{sommes et produits}
+Déterminer les développements limités en $0$ :
+\begin{multicols}{2}
+\begin{enumerate}
+\item $\mathrm{DL}_4$ de $\sin x+\cos x$
+\item $\mathrm{DL}_3$ de $\sin\left(x+\frac\pi4\right)$
+\item $\mathrm{DL}_4$ de $\ln(1+x)-(1+x)^2$
+\item $\mathrm{DL}_4$ de $\ln\frac{x^2+1}{x+1}$
+\item $\mathrm{DL}_6$ de $\frac{\ln(1+x)}x$
+\item $\mathrm{DL}_7$ de $(1-\cos x)(1-\ch x)$
+\item $\mathrm{DL}_3$ de $\frac{e^x}{\sqrt{1+x}}$
+\item $\mathrm{DL}_4$ de $(\ln(1+x))^2$
+\item $\mathrm{DL}_5$ de $\left(\frac x{1-x}\right)^3$
+\item $\mathrm{DL}_{10}$ de $\big((\ch x-\cos x)(\sh x-\sin x)\big)^2$
+\end{enumerate}
+\end{multicols}
+\end{exo}
+
+\begin{corrige}{dlt-14}
+\q{1.} $1+x-\frac{x^2}2-\frac{x^3}6+\frac{x^4}{24}+o(x^4)$.\quad
+\q{2.} $\sin\left(x+\frac\pi4\right)=\frac{\sqrt2}2(\sin x+\cos x)=\frac{\sqrt2}2\left(1+x-\frac{x^2}2-\frac{x^3}6\right)+o(x^3)$.
+\q{3.} $x-\frac{x^2}2+\frac{x^3}3-\frac{x^4}4-(1+2x+x^2)=-1-x-\frac32x^2+\frac{x^3}3-\frac{x^4}4+o(x^4)$.
+\q{4.} $\ln(1+x^2)-\ln(1+x)=\left(x^2-\frac{x^4}2\right)-\left(x-\frac{x^2}2+\frac{x^3}3-\frac{x^4}4\right)=-x+\frac32x^2-\frac{x^3}3-\frac{x^4}4+o(x^4)$.
+\q{5.} On divise le $\mathrm{DL}_7$ de $\ln(1+x)$ par $x$ : $1-\frac x2+\frac{x^2}3-\frac{x^3}4+\frac{x^4}5-\frac{x^5}6+\frac{x^6}7+o(x^6)$.
+\q{6.} $1-\cos x=\frac{x^2}2-\frac{x^4}{24}+o(x^5)$ et $1-\ch x=-\frac{x^2}2-\frac{x^4}{24}+o(x^5)$ ; chaque facteur commence en $x^2$, il suffit de chacun à
+l'ordre $5$ : produit $=-\frac{x^4}4+\left(\frac1{48}-\frac1{48}\right)x^6+o(x^7)=-\frac{x^4}4+o(x^7)$.
+\q{7.} $\left(1+x+\frac{x^2}2+\frac{x^3}6\right)\left(1-\frac x2+\frac38x^2-\frac5{16}x^3\right)=1+\frac x2+\frac38x^2-\frac1{48}x^3+o(x^3)$.
+\q{8.} $\left(x-\frac{x^2}2+\frac{x^3}3\right)^2+o(x^4)=x^2-x^3+\left(\frac14+\frac23\right)x^4+o(x^4)=x^2-x^3+\frac{11}{12}x^4+o(x^4)$.
+\q{9.} $x^3(1-x)^{-3}$ et $(1-x)^{-3}=1+3x+6x^2+o(x^2)$ : $x^3+3x^4+6x^5+o(x^5)$.
+\q{10.} $\ch x-\cos x=x^2+o(x^5)$ et $\sh x-\sin x=\frac{x^3}3+o(x^6)$ (les termes suivants sont en $x^6$ et $x^7$) : le produit vaut $\frac{x^5}3+o(x^8)$ et son
+carré $\frac{x^{10}}9+o(x^{10})$.
+\end{corrige}
+
+\begin{exo}{dlt-15}{2}{position relative par rapport à une tangente}
+Déterminer la tangente en $0$ et la position de la courbe par rapport à elle : 1) $f(x)=\ln(1+x+x^2)$ ;\quad 2) $g(x)=\frac1{1+e^x}$.
+\end{exo}
+
+\begin{corrige}{dlt-15}
+\q{1)} $u=x+x^2$ : $\ln(1+u)=u-\frac{u^2}2+o(u^2)=x+\frac{x^2}2+o(x^2)$. Tangente $y=x$ ; $f(x)-x\sim\frac{x^2}2>0$ : courbe au-dessus.
+\q{2)} $1+e^x=2\left(1+\frac x2+\frac{x^2}4+\frac{x^3}{12}\right)+o(x^3)$, et avec $\frac1{1+u}=1-u+u^2-u^3$ : $g(x)=\frac12-\frac x4+\frac{x^3}{48}+o(x^3)$.
+Tangente $y=\frac12-\frac x4$ ; $g(x)-\left(\frac12-\frac x4\right)\sim\frac{x^3}{48}$ change de signe : la courbe traverse sa tangente (au-dessus pour
+$x>0$, au-dessous pour $x<0$), point d'inflexion.
+\end{corrige}
+
+\begin{exo}{dlt-16}{3}{développement limité de la tangente}
+\begin{enumerate}
+\item Retrouver le $\mathrm{DL}_1(0)$ de $\tan$.\quad 2. Rappeler le lien entre $\tan'$ et $\tan^2$.
+\setcounter{enumi}{2}
+\item En déduire le $\mathrm{DL}_3(0)$ de $\tan$.\quad 4. De même, déterminer le $\mathrm{DL}_5(0)$ de $\tan$.
+\end{enumerate}
+\end{exo}
+
+\begin{corrige}{dlt-16}
+\q{1.} $\tan0=0$ et $\tan'(0)=1$ : $\tan x=x+o(x)$.\quad \q{2.} $\tan'=1+\tan^2$.
+\q{3.} $\tan^2x=x^2+o(x^2)$, donc $\tan'x=1+x^2+o(x^2)$, et par primitivation ($\tan0=0$) : $\tan x=x+\frac{x^3}3+o(x^3)$.
+\q{4.} $\tan^2x=\left(x+\frac{x^3}3\right)^2+o(x^4)=x^2+\frac23x^4+o(x^4)$, donc $\tan'x=1+x^2+\frac23x^4+o(x^4)$ et
+$\tan x=x+\frac{x^3}3+\frac2{15}x^5+o(x^5)$.
+\end{corrige}
+
+\begin{exo}{dlt-17}{3}{équivalents et limites en 0}
+Calculer un équivalent puis la limite en $0$ de :
+\[\text{1)}\ \frac{\ln(1+x)-\sin x}{x^2}\quad\text{2)}\ \frac{x^4}{\cos(2x)-e^{-2x^2}}\quad\text{3)}\ \frac{\sin(x-\sin x)}{\sqrt{1+x^3}-1}\quad\text{4)}\ \frac{x(e^x+1)-2(e^x-1)}{x^3}\]
+\[\text{5)}\ \frac1{\sin x}-\frac1{\ln(1+x)}\quad\text{6)}\ \frac{e^x-x-\cos x}{x^2}\quad\text{7)}\ \frac{e^{\cos x-1}-1}{x^2}\quad\text{8)}\ \frac{e^{\sin(3x)}-e^{\sin x}}x.\]
+\end{exo}
+
+\begin{corrige}{dlt-17}
+\choix{les équivalents ne permettent pas les différences : on développe jusqu'au premier terme non nul.}
+\q{1)} $\ln(1+x)-\sin x=\left(x-\frac{x^2}2\right)-x+o(x^2)\sim-\frac{x^2}2$ : limite $-\frac12$.
+\q{2)} $\cos2x=1-2x^2+\frac23x^4+o(x^4)$ et $e^{-2x^2}=1-2x^2+2x^4+o(x^4)$ : le dénominateur $\sim-\frac43x^4$, limite $-\frac34$.
+\q{3)} $x-\sin x\sim\frac{x^3}6\to0$ donc $\sin(x-\sin x)\sim\frac{x^3}6$ ; $\sqrt{1+x^3}-1\sim\frac{x^3}2$ : limite $\frac13$.
+\q{4)} Avec $e^x=1+x+\frac{x^2}2+\frac{x^3}6+o(x^3)$ : $x(2+x+\frac{x^2}2)-2(x+\frac{x^2}2+\frac{x^3}6)=\frac{x^3}6+o(x^3)$ : limite $\frac16$.
+\q{5)} $\frac{\ln(1+x)-\sin x}{\sin x\ln(1+x)}\sim\frac{-x^2/2}{x^2}$ : limite $-\frac12$.
+\q{6)} $\left(1+x+\frac{x^2}2\right)-x-\left(1-\frac{x^2}2\right)+o(x^2)=x^2+o(x^2)$ : limite $1$.
+\q{7)} $u=\cos x-1\to0$ : $e^u-1\sim u\sim-\frac{x^2}2$ : limite $-\frac12$.
+\q{8)} $e^{\sin3x}=1+3x+o(x)$ et $e^{\sin x}=1+x+o(x)$ : numérateur $=2x+o(x)$, limite $2$.
+\end{corrige}
+
+\begin{exo}{dlt-18}{3}{calculs de limites diverses}
+\begin{gather*}\text{1)}\ \lim_{x\to+\infty}\left(x-x^2\ln\left(1+\frac1x\right)\right)\qquad\text{2)}\ \lim_{x\to1}\frac{1-x+\ln x}{1-\sqrt{2x-x^2}}\\
+\text{3)}\ \lim_{x\to+\infty}\left(\sqrt{x^2+3x+2}-x\right)\qquad\text{4)}\ \lim_{x\to\pi/4}\frac{\sin x-\cos x}{x-\frac\pi4}.\end{gather*}
+\end{exo}
+
+\begin{corrige}{dlt-18}
+\q{1)} $u=\frac1x$ : $x-x^2\left(\frac1x-\frac1{2x^2}+o\left(\frac1{x^2}\right)\right)=\frac12+o(1)$ : limite $\frac12$.
+\q{2)} $x=1+h$, $h\to0$ : $1-x+\ln x=-h+h-\frac{h^2}2+o(h^2)\sim-\frac{h^2}2$ ; $2x-x^2=1-h^2$, $1-\sqrt{1-h^2}\sim\frac{h^2}2$ : limite $-1$.
+\q{3)} $x\left(\sqrt{1+\frac3x+\frac2{x^2}}-1\right)=x\left(\frac3{2x}+o\left(\frac1x\right)\right)\to\frac32$.
+\q{4)} C'est le taux d'accroissement de $\varphi=\sin-\cos$ en $\frac\pi4$, avec $\varphi(\frac\pi4)=0$ : limite $\varphi'(\frac\pi4)=\cos\frac\pi4+\sin\frac\pi4=\sqrt2$.
+\end{corrige}
+
+\begin{exo}{dlt-19}{3}{asymptote oblique}
+Soit $f(x)=\sqrt{x^2+x+1}$. 1) Déterminer un équivalent de $f$ en $+\infty$. 2) Montrer que $f$ a une asymptote oblique en $+\infty$ et
+préciser la position de la courbe.
+\end{exo}
+
+\begin{corrige}{dlt-19}
+\q{1)} $f(x)=|x|\sqrt{1+\frac1x+\frac1{x^2}}\sim x$ en $+\infty$.
+\q{2)} Avec $u=\frac1x+\frac1{x^2}$ et $\sqrt{1+u}=1+\frac u2-\frac{u^2}8+o(u^2)$ : $f(x)=x+\frac12+\frac3{8x}+o\left(\frac1x\right)$. Asymptote $y=x+\frac12$, et
+$f(x)-\left(x+\frac12\right)\sim\frac3{8x}>0$ : courbe au-dessus.
+\end{corrige}
+
+\begin{exo}{dlt-20}{4}{développement limité de l'arc sinus}
+Déterminer le $\mathrm{DL}_5(0)$ de $\arcsin$.
+\end{exo}
+
+\begin{corrige}{dlt-20}
+$\arcsin'(x)=(1-x^2)^{-1/2}$. Avec $(1+u)^{-1/2}=1-\frac u2+\frac38u^2+o(u^2)$ et $u=-x^2$ : $\arcsin'(x)=1+\frac{x^2}2+\frac38x^4+o(x^4)$. On primitive
+($\arcsin0=0$) : $\arcsin x=x+\frac{x^3}6+\frac3{40}x^5+o(x^5)$.
+\end{corrige}
+
+\begin{exo}{dlt-21}{4}{limites de suites et développements limités}
+Déterminer les limites des suites :
+\[\text{1)}\ u_n=n^2\left(e^{1/n}-\sqrt2\sin\left(\frac\pi4+\frac1n\right)\right)\qquad\text{2)}\ v_n=\left[\cos\left(\frac{n\pi}{3n+1}\right)+\sin\left(\frac{n\pi}{6n+1}\right)\right]^n.\]
+\end{exo}
+
+\begin{corrige}{dlt-21}
+\q{1)} $h=\frac1n$ : $\sqrt2\sin\left(\frac\pi4+h\right)=\cos h+\sin h=1+h-\frac{h^2}2+o(h^2)$ et $e^h=1+h+\frac{h^2}2+o(h^2)$ : la différence vaut
+$h^2+o(h^2)$, donc $u_n\to1$.
+\q{2)} $\frac{n\pi}{3n+1}=\frac\pi3-\frac\pi{3(3n+1)}$ et $\frac{n\pi}{6n+1}=\frac\pi6-\frac\pi{6(6n+1)}$, avec $\frac\pi{3(3n+1)}\sim\frac\pi{9n}$ et
+$\frac\pi{6(6n+1)}\sim\frac\pi{36n}$. Au premier ordre ($\cos(a-\varepsilon)=\cos a+\varepsilon\sin a+o(\varepsilon)$) :
+\[\cos\left(\tfrac{n\pi}{3n+1}\right)+\sin\left(\tfrac{n\pi}{6n+1}\right)=\frac12+\frac{\sqrt3}2\cdot\frac\pi{9n}+\frac12-\frac{\sqrt3}2\cdot\frac\pi{36n}+o\left(\frac1n\right)=1+\frac{\sqrt3\,\pi}{24n}+o\left(\frac1n\right).\]
+Donc $n\ln(\cdots)\to\frac{\sqrt3\,\pi}{24}$ et $v_n\to e^{\sqrt3\pi/24}\approx1{,}254$.
+\end{corrige}

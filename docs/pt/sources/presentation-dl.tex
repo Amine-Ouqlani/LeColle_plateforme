@@ -1,0 +1,521 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+% =====================================================================
+%  Le Collé — thème de présentation (même palette et mêmes notations que la fiche)
+% =====================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=0.92]{helvet}
+\usefonttheme{professionalfonts}
+\usepackage{amsmath,amssymb,mathrsfs,stmaryrd}
+\usepackage{microtype}
+\usepackage{booktabs,array,multicol}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,shapes.misc}
+\pgfplotsset{compat=1.17,trig format plots=rad}
+\usepackage{tkz-tab}
+
+% ---------- palette (identique à la fiche) ----------
+\definecolor{Ink}{HTML}{1C2533}\definecolor{Bleu}{HTML}{1F3A5F}\definecolor{BleuMoyen}{HTML}{4A6A8F}
+\definecolor{BleuClair}{HTML}{9DB2C9}\definecolor{Fond}{HTML}{F2F4F7}\definecolor{Ocre}{HTML}{B07A26}
+\definecolor{Brique}{HTML}{A23B2A}\definecolor{Gris}{HTML}{5E6672}\definecolor{Filet}{HTML}{C5CCD6}
+\definecolor{Vert}{HTML}{2E6B4F}
+
+% ---------- notations (identiques à la fiche) ----------
+\newcommand{\K}{\mathbb{K}}\newcommand{\R}{\mathbb{R}}\newcommand{\C}{\mathbb{C}}\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Mn}[1]{\mathcal{M}_{n}(#1)}\newcommand{\rg}{\operatorname{rg}}\newcommand{\vect}{\operatorname{Vect}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\Id}{\operatorname{Id}}\newcommand{\com}{\operatorname{com}}
+\newcommand{\vv}[1]{\overrightarrow{#1}}\newcommand{\ve}[1]{\vec{#1}}
+\newcommand{\dt}[1]{\left|\begin{matrix}#1\end{matrix}\right|}
+\DeclareRobustCommand{\HP}{{\sffamily\bfseries\scriptsize\textcolor{Brique}{[HP]}}}
+
+% ---------- réglages beamer ----------
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0.85cm,text margin right=0.85cm}
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{structure}{fg=Bleu}
+\setbeamercolor{alerted text}{fg=Brique}
+\setbeamerfont{alerted text}{series=\bfseries}
+\setbeamertemplate{itemize item}{\raisebox{0.15em}{\textcolor{Ocre}{\rule{0.38em}{0.38em}}}}
+\setbeamertemplate{itemize subitem}{\textcolor{BleuMoyen}{\scriptsize\textbullet}}
+\setbeamertemplate{enumerate item}{\textcolor{Bleu}{\sffamily\bfseries\insertenumlabel.}}
+\setlength{\leftmargini}{1.2em}
+\setbeamertemplate{blocks}[default]
+
+% numéro de la partie courante, rappelé dans le titre et le pied de page (renvoi à la fiche)
+\def\fichesec{}\def\chapnom{}
+\newcommand{\chapitre}[1]{\def\chapnom{#1}}
+
+\setbeamertemplate{frametitle}{%
+  \vskip0.28cm
+  \ifx\fichesec\empty\else
+    \tikz[baseline=(b.base)]\node[fill=Ocre,text=white,font=\sffamily\bfseries\scriptsize,inner sep=2.5pt,rounded corners=1pt](b){\fichesec};\hspace{0.45em}%
+  \fi
+  {\color{Bleu}\sffamily\bfseries\Large\insertframetitle}\par
+  \vskip0.06cm{\color{Filet}\rule{\linewidth}{0.5pt}}\vskip-0.2cm}
+
+\setbeamertemplate{footline}{%
+  \hbox to\paperwidth{%
+    \hspace*{0.85cm}{\scriptsize\sffamily\color{Gris}Le Collé\ \ \textcolor{Filet}{|}\ \ \chapnom}\hfill
+    {\scriptsize\sffamily\color{Gris}\ifx\fichesec\empty\else fiche \textbf{\color{Ocre}§\fichesec}\quad\fi\insertframenumber}\hspace*{0.85cm}}%
+  \vskip0.18cm
+  \hbox{\begin{tikzpicture}
+    \fill[Fond] (0,0) rectangle (\paperwidth,2.2pt);
+    \pgfmathsetmacro\prog{min(\insertframenumber/max(\inserttotalframenumber,1),1)}
+    \fill[Ocre] (0,0) rectangle ({\prog*\paperwidth},2.2pt);
+  \end{tikzpicture}}}
+
+% ---------- encadrés : même code couleur que la fiche ----------
+\tcbset{sb/.style={enhanced,arc=1pt,boxrule=0pt,left=6pt,right=6pt,top=3pt,bottom=3pt,before skip=0.14cm,after skip=0.14cm,
+  fontupper=\normalsize\raggedright}}
+\newcommand{\etiq}[2]{{\sffamily\bfseries\scriptsize\color{#1}\MakeUppercase{#2}}\par\vspace{2pt}}
+\newtcolorbox{DEF}[1][Définition]{sb,colback=white,borderline west={2pt}{0pt}{Bleu},before upper={\etiq{Bleu}{#1}}}
+\newtcolorbox{PROP}[1][Propriété]{sb,colback=Fond,borderline west={3pt}{0pt}{Bleu},before upper={\etiq{Bleu}{#1}}}
+\newtcolorbox{FORM}[1][Formule]{sb,colback=white,colframe=BleuMoyen,boxrule=0.6pt,before upper={\etiq{BleuMoyen}{#1}}}
+\newtcolorbox{METH}[1]{sb,colback=white,borderline north={1pt}{0pt}{Bleu},borderline south={1pt}{0pt}{Bleu},
+  before upper={{\sffamily\bfseries\scriptsize\colorbox{Bleu}{\color{white}MÉTHODE}\ \color{Bleu}#1}\par\vspace{3pt}}}
+\newtcolorbox{PIEGE}[1][Piège]{sb,colback=Brique!6,borderline west={2pt}{0pt}{Brique},before upper={\etiq{Brique}{#1}}}
+\newtcolorbox{ASTU}[1][Astuce]{sb,colback=Ocre!8,borderline west={2pt}{0pt}{Ocre},before upper={\etiq{Ocre}{#1}}}
+\newtcolorbox{HPBOX}{sb,colback=white,borderline west={2pt}{0pt}{Brique},before upper={\etiq{Brique}{Hors programme}}}
+\newtcolorbox{ATOI}[1][À toi]{sb,colback=Vert!6,borderline west={2pt}{0pt}{Vert},before upper={\etiq{Vert}{#1}}}
+\newtcolorbox{RETENIR}{sb,colback=Bleu!5,colframe=Bleu,boxrule=0.8pt,left=8pt,
+  before upper={\etiq{Bleu}{À retenir}}}
+\newtcolorbox{EX}[1][Exemple]{sb,colback=white,colframe=Filet,boxrule=0.5pt,before upper={\etiq{Gris}{#1}}}
+
+% complément pédagogique absent du livre : étiquette pointillée
+\DeclareRobustCommand{\ajout}{\tikz[baseline=(a.base)]\node[draw=Gris,dashed,text=Gris,font=\sffamily\scriptsize,inner sep=2pt,rounded corners=1pt](a){complément hors livre};}
+\DeclareRobustCommand{\livre}[1]{{\sffamily\scriptsize\color{Gris}[livre #1]}}
+\newcommand{\rep}[1]{\textcolor{Vert}{#1}}% réponse attendue de l'élève
+
+% ---------- styles de figures (identiques au livre) ----------
+\pgfplotsset{courbe/.style={axis lines=middle,axis equal image,
+  axis line style={Gris,-{Stealth[length=4pt]}},
+  xlabel={$x$},ylabel={$y$},ticklabel style={font=\scriptsize\sffamily,color=Gris},
+  every axis x label/.style={at={(ticklabel* cs:1)},anchor=west,font=\small},
+  every axis y label/.style={at={(ticklabel* cs:1)},anchor=south,font=\small},
+  samples=200,smooth}}
+\pgfplotsset{mini/.style={axis lines=middle,axis line style={Filet},xtick=\empty,ytick=\empty,width=3.9cm,height=3.9cm,
+  xmin=-1.15,xmax=1.15,ymin=-1.15,ymax=1.15,title style={font=\footnotesize\sffamily,yshift=-0.1cm},samples=100}}
+\tikzset{arcetude/.style={Bleu,line width=1.25pt},
+         reste/.style={BleuClair,line width=1pt},
+         tgte/.style={Ocre,line width=1pt},
+         asy/.style={Gris,dashed,line width=0.7pt},
+         pt/.style={circle,fill=Ink,inner sep=1.3pt},
+         >={Stealth[length=5pt]}}
+
+% ---------- diapositives de partie ----------
+% \partie{num}{titre}{question guide}{liste des parties du chapitre via \rm}
+\newcommand{\rmitem}[2]{\def\tmp{#1}%
+  \ifx\tmp\fichesec{\color{Bleu}\bfseries #1\quad #2}\else{\color{Gris!70}#1\quad #2}\fi\par\vspace{2pt}}
+\newcommand{\partie}[4]{%
+  \def\fichesec{#1}\section{#2}%
+  \begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[Bleu] (current page.north west) rectangle ([xshift=6.3cm]current page.south west);
+    \node[anchor=north west,text=white,font=\sffamily\bfseries\fontsize{40}{40}\selectfont] at ([xshift=0.8cm,yshift=-1.2cm]current page.north west) {#1};
+    \node[anchor=north west,text width=4.8cm,align=left,text=white,font=\sffamily\bfseries\Large] at ([xshift=0.8cm,yshift=-2.9cm]current page.north west) {\hyphenpenalty=10000\exhyphenpenalty=10000 #2\par};
+    \node[anchor=south west,text width=4.8cm,text=white!75!Bleu,font=\sffamily\scriptsize] at ([xshift=0.8cm,yshift=0.6cm]current page.south west) {\chapnom\\fiche \textbf{§#1}};
+  \end{tikzpicture}
+  \hspace*{5.5cm}\begin{minipage}{8.4cm}
+  {\sffamily\scriptsize\color{Ocre}\bfseries LA QUESTION}\par\vspace{2pt}
+  {\large #3}\par\vspace{0.7cm}
+  {\sffamily\scriptsize\color{Gris}\bfseries DANS CE CHAPITRE}\par\vspace{4pt}
+  {\sffamily\small #4}
+  \end{minipage}
+  \end{frame}}
+
+
+
+% ---------- exercices en séance : énoncé sur une diapositive, correction sur la suivante ----------
+\newcommand{\badgeexo}[1]{\tikz[baseline=(e.base)]\node[fill=Vert,text=white,font=\sffamily\bfseries\scriptsize,inner sep=2.5pt,rounded corners=1pt](e){EXERCICE #1};\hspace{0.4em}}
+\newcommand{\badgecor}[1]{\tikz[baseline=(e.base)]\node[draw=Vert,line width=0.8pt,text=Vert,font=\sffamily\bfseries\scriptsize,inner sep=2.2pt,rounded corners=1pt](e){CORRECTION #1};\hspace{0.4em}}
+\newtcolorbox{ENONCE}[1][]{sb,colback=Vert!6,borderline west={3pt}{0pt}{Vert},left=9pt,top=5pt,bottom=5pt,
+  before upper={{\sffamily\bfseries\scriptsize\color{Vert}À TOI\ifx\relax#1\relax\else\ \ ·\ \ \MakeUppercase{#1}\fi}\par\vspace{4pt}}}
+\newtcolorbox{INDICE}{sb,colback=white,colframe=Vert!60,boxrule=0.5pt,borderline={0.5pt}{0pt}{Vert!60,dashed},
+  before upper={\etiq{Vert}{Indice (si besoin)}}}
+\newtcolorbox{RAIS}[1][Le raisonnement]{sb,colback=Vert!5,borderline west={2pt}{0pt}{Vert},before upper={\etiq{Vert}{#1}}}
+\newtcolorbox{OUTIL}{sb,colback=Fond,borderline west={2pt}{0pt}{Bleu},before upper={\etiq{Bleu}{Propriété ou méthode utilisée}}}
+\newcommand{\etape}[1]{{\sffamily\bfseries\footnotesize\color{Vert}#1}\ }
+\newcommand{\objectif}[1]{\par\vspace{2pt}{\footnotesize\sffamily\color{Gris}Objectif : #1}}
+\newcommand{\Ker}{\operatorname{Ker}}\renewcommand{\Im}{\operatorname{Im}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GLn}[1]{\mathrm{GL}_n(#1)}
+\providecommand{\N}{\mathbb{N}}\providecommand{\ch}{\operatorname{ch}}\providecommand{\sh}{\operatorname{sh}}
+\providecommand{\ient}[2]{\llbracket #1,#2\rrbracket}
+\title{Le Collé --- Relations de comparaison et développements limités}
+\begin{document}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Bleu] (current page.north west) rectangle (current page.south east);
+  \node[anchor=north west,text=white!70!Bleu,font=\sffamily\scriptsize] at ([xshift=1cm,yshift=-1.2cm]current page.north west)
+    {LE COLLÉ\ \ ·\ \ MATHÉMATIQUES PT\ \ ·\ \ CHAPITRE 0.6\ \ ·\ \ RAPPELS DE PREMIÈRE ANNÉE};
+  \node[anchor=north west,text=white,font=\sffamily\bfseries\fontsize{26}{30}\selectfont,text width=13cm] at ([xshift=1cm,yshift=-2.1cm]current page.north west)
+    {Relations de comparaison et développements limités};
+  \fill[Ocre] ([xshift=1cm,yshift=-4.6cm]current page.north west) rectangle ([xshift=4cm,yshift=-4.65cm]current page.north west);
+  \node[anchor=north west,text=white!80!Bleu,font=\normalsize,text width=12.5cm] at ([xshift=1cm,yshift=-5cm]current page.north west)
+    {Présentation pour expliquer, avec cinq exercices à chercher en séance ;\\ le \textbf{livret} pour relire, la \textbf{fiche} pour réviser.
+     Mêmes parties (§1.1 à §1.7), mêmes notations.};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Plan : deux séances de 2 h}
+\begin{columns}[T]
+\column{0.58\textwidth}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l l r@{}}
+\multicolumn{3}{@{}l}{\sffamily\bfseries\color{Ocre}Séance 1 --- comparer}\\
+\textbf{\color{Bleu}1.1} & Petits $o$, grands $O$ & \color{Vert}Ex.~1\\
+\textbf{\color{Bleu}1.2} & Équivalents & \color{Vert}Ex.~2\\
+\textbf{\color{Bleu}1.3} & DL : définition & \\[2pt]
+\multicolumn{3}{@{}l}{\sffamily\bfseries\color{Ocre}Séance 2 --- développer}\\
+\textbf{\color{Bleu}1.4} & Opérations, Taylor-Young & \color{Vert}Ex.~3\\
+\textbf{\color{Bleu}1.5} & DL usuels & \\
+\textbf{\color{Bleu}1.6} & Applications & \color{Vert}Ex.~4, 5\\
+\textbf{\color{Bleu}1.7} & Synthèse &
+\end{tabular}
+\column{0.38\textwidth}
+\begin{ASTU}[Le fil du chapitre]
+\small Savoir \textbf{à quelle vitesse} une fonction tend vers sa limite.\\[3pt]
+$\sin x-x$ tend vers $0$\dots\ comme $-\frac{x^3}6$.
+\end{ASTU}
+{\small\color{Gris}Sert partout en PT : séries, séries entières, intégrales généralisées.}
+\end{columns}
+\end{frame}
+
+\chapitre{Chapitre 0.6 · Comparaisons et DL}
+\newcommand{\rmI}{\rmitem{1.1}{Petits $o$, grands $O$}\rmitem{1.2}{Équivalents}\rmitem{1.3}{DL : définition}
+  \rmitem{1.4}{Opérations}\rmitem{1.5}{DL usuels}\rmitem{1.6}{Applications}\rmitem{1.7}{Synthèse}}
+
+\begin{frame}{Le problème : une limite $\frac00$}
+\begin{columns}[T]
+\column{0.52\textwidth}
+$\displaystyle\lim_{x\to0}\frac{\sin x-x}{x^3}$ : le quotient des limites donne $\frac00$.\\[6pt]
+\pause
+Il faut savoir \textbf{à quelle vitesse} $\sin x-x$ tend vers $0$ :\\[4pt]
+$\sin x=x-\dfrac{x^3}6+o(x^3)$, donc $\dfrac{\sin x-x}{x^3}\to-\dfrac16$.
+\column{0.44\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=6cm,height=4.6cm,axis lines=middle,xmin=-2.2,xmax=2.2,ymin=-1.4,ymax=1.4,
+  ticklabel style={font=\scriptsize\sffamily,color=Gris},xtick=\empty,ytick=\empty,samples=120]
+\addplot[Bleu,line width=1.2pt,domain=-2.2:2.2] {sin(x)};
+\addplot[Ocre,domain=-1.4:1.4] {x};
+\addplot[Vert,domain=-2.2:2.2] {x-x^3/6};
+\node[font=\scriptsize\sffamily,Bleu] at (axis cs:1.9,1.15) {$\sin$};
+\node[font=\scriptsize\sffamily,Vert] at (axis cs:-1.4,-1.2) {$x-\frac{x^3}6$};
+\end{axis}
+\end{tikzpicture}
+\end{columns}
+\pause
+\begin{RETENIR}
+Comparer ($o$, $\sim$), puis remplacer une fonction par un \textbf{polynôme} plus un reste négligeable : le développement limité.
+\end{RETENIR}
+\end{frame}
+
+% =====================================================================
+\partie{1.1}{Petits $o$ et grands $O$}{Comment dire qu'une fonction est « beaucoup plus petite » qu'une autre ?}{\rmI}
+
+\begin{frame}{Définitions}
+\begin{DEF}[\livre{déf.~1.1}]
+$f\underset{a}{=}o(g)$ : $\dfrac fg\to0$ en $a$\qquad $f\underset{a}{=}O(g)$ : $\dfrac fg$ bornée près de $a$.
+\end{DEF}
+\pause
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{EX}
+$x^2=o(x)$ en $0$, mais $x=o(x^2)$ en $+\infty$.\\
+$\frac{\sin x}x=O\left(\frac1x\right)$ en $+\infty$.
+\end{EX}
+\column{0.46\textwidth}
+\begin{PIEGE}
+Notion \textbf{locale} : préciser le point.\\
+$x^2=o(x)$ et $x^3=o(x)$ $\not\Rightarrow$ $x^2=x^3$.
+\end{PIEGE}
+\end{columns}
+\pause
+\begin{FORM}[Croissances comparées \livre{prop.~1.3}]
+En $+\infty$ : $(\ln x)^\beta\ll x^\alpha\ll e^{\gamma x}$\quad;\quad en $0$ : $x^\alpha|\ln x|^\beta\to0$\quad;\quad suites : $\ln n\ll n^\alpha\ll q^n\ll n!\ll n^n$.
+\end{FORM}
+\end{frame}
+
+\begin{frame}{Règles de calcul}
+\begin{PROP}[\livre{prop.~1.4}]
+$o(g)+o(g)=o(g)$\quad;\quad$\lambda\,o(g)=o(g)$\quad;\quad$O(f)\,o(g)=o(fg)$\quad;\quad$x^p\,o(x^q)=o(x^{p+q})$.
+\end{PROP}
+\pause
+\begin{METH}{Comparer à une puissance \livre{méth.~1.1}}
+$f=o\left(\frac1{x^\alpha}\right)$ en $+\infty$ $\iff$ $x^\alpha f(x)\to0$. C'est le réflexe des séries et des intégrales.
+\end{METH}
+\pause
+\begin{EX}
+$x^2e^{-x}=o\left(\frac1{x^2}\right)$ car $x^4e^{-x}\to0$ ;\quad $\frac{\ln x}{1+x^2}=o\left(\frac1{x^{3/2}}\right)$ car $x^{3/2}\frac{\ln x}{1+x^2}\sim\frac{\ln x}{\sqrt x}\to0$.
+\end{EX}
+\end{frame}
+
+\begin{frame}{\badgeexo{1}Ranger des fonctions}
+\begin{ENONCE}[6 min]
+Ranger, de la plus petite à la plus grande en $+\infty$ (chacune négligeable devant la suivante) :
+\[x,\qquad\frac x{\ln x},\qquad(\ln x)^3,\qquad e^{\sqrt x},\qquad\sqrt x\,\ln x,\qquad x^2.\]
+\objectif{faire les quotients et reconnaître les croissances comparées.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+Pour $x^2$ et $e^{\sqrt x}$, poser $t=\sqrt x$.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{1}Ranger des fonctions}
+$(\ln x)^3\ \ll\ \sqrt x\ln x\ \ll\ \dfrac x{\ln x}\ \ll\ x\ \ll\ x^2\ \ll\ e^{\sqrt x}$\\[6pt]
+\pause
+\etape{Quotients.} $\frac{(\ln x)^3}{\sqrt x\ln x}=\frac{(\ln x)^2}{\sqrt x}\to0$ ;\ $\frac{\sqrt x\ln x}{x/\ln x}=\frac{(\ln x)^2}{\sqrt x}\to0$ ;\ $\frac{x/\ln x}x=\frac1{\ln x}\to0$ ;\
+$\frac{x^2}{e^{\sqrt x}}=\frac{t^4}{e^t}\to0$.
+\begin{RAIS}[À retenir]
+On compare toujours par le \textbf{quotient}, jamais « à l'œil ».
+\end{RAIS}
+\end{frame}
+
+% =====================================================================
+\partie{1.2}{Équivalents}{Quelle est la fonction la plus simple qui se comporte comme $f$ ?}{\rmI}
+
+\begin{frame}{Définition et équivalents usuels}
+\begin{DEF}[\livre{déf.~1.5, prop.~1.6}]
+$f\underset{a}{\sim}g$ : $\dfrac fg\to1$\quad$\iff$\quad$f=g+o(g)$.\qquad\alert{Jamais « $\sim0$ ».}
+\end{DEF}
+\pause
+\begin{FORM}[En $0$ \livre{prop.~1.7}]
+$\sin x$, $\tan x$, $\sh x$, $\arcsin x$, $\arctan x$, $\ln(1+x)$, $e^x-1$\ $\sim x$\quad;\quad$1-\cos x\sim\frac{x^2}2$\quad;\quad$(1+x)^\alpha-1\sim\alpha x$.\\
+Polynôme : plus haut degré en $\infty$, plus bas degré non nul en $0$.\quad $f(a)\neq0$, $f$ continue : $f\sim f(a)$.
+\end{FORM}
+\pause
+{\small\color{Gris}Ce sont des taux d'accroissement : $\frac{\sin x}x=\frac{\sin x-\sin0}{x-0}\to\sin'(0)=1$.}
+\end{frame}
+
+\begin{frame}{Permis et interdit}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{PROP}[Permis \livre{prop.~1.8}]
+Produit, quotient, puissance fixe.\\
+\textbf{Substitution} : $\varphi(x)\to0$, $\sin\varphi(x)\sim\varphi(x)$.\\
+Même limite, même signe.
+\end{PROP}
+\column{0.46\textwidth}
+\begin{PIEGE}[Interdit]
+\textbf{Somme} : $x\sim x$, $-x\sim-x+x^2$, mais $0\not\sim x^2$.\\
+\textbf{Composition} : $x^2+x\sim x^2$, mais $e^{x^2+x}\not\sim e^{x^2}$.
+\end{PIEGE}
+\end{columns}
+\pause
+\begin{METH}{Trouver un équivalent \livre{méth.~1.2}}
+Produit/quotient : chaque facteur.\quad Somme : factoriser par le dominant.\quad Compensation : conjugué ou \textbf{DL}.
+\end{METH}
+\pause
+\begin{EX}
+$\ln(\cos x)\sim\cos x-1\sim-\frac{x^2}2$ ;\quad $\frac{\ln(1+x)\arcsin x}{2\tan^2x}\sim\frac{x^2}{2x^2}\to\frac12$ ;\quad $\sin5x-\sh2x\sim3x$.
+\end{EX}
+\end{frame}
+
+\begin{frame}{\badgeexo{2}Équivalents simples}
+\begin{ENONCE}[8 min]
+Équivalent simple de :\quad (a) $\sqrt{1+x}-1$ en $0$\quad (b) $x^{1/x}-1$ en $+\infty$\quad (c) $\ln(1+e^x)$ en $+\infty$\\[3pt]
+(d) $\dfrac{\sqrt{n^3+n}}{n^2-\ln n}$\quad (e) $a^x-b^x$ en $0$ ($a\neq b$).
+\objectif{substitution, facteur dominant, forme exponentielle.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+(b) $x^{1/x}=e^{\ln x/x}$.\quad (c) $\ln(1+e^x)=x+\ln(1+e^{-x})$.\quad (e) Factoriser par $b^x$.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{2}Équivalents simples}
+\etape{(a)} $\frac x2$.\qquad \etape{(b)} $\frac{\ln x}x\to0$ et $e^u-1\sim u$ : $\sim\frac{\ln x}x$.\qquad \etape{(c)} $x+o(x)\sim x$.\\[4pt]
+\pause
+\etape{(d)} $\sim\frac{n^{3/2}}{n^2}=\frac1{\sqrt n}$.\qquad \etape{(e)} $b^x\left(e^{x\ln(a/b)}-1\right)\sim x\ln\frac ab$.
+\begin{RAIS}[À retenir]
+On remplace un équivalent usuel en $0$ par une quantité \textbf{qui tend vers $0$} : c'est la substitution.
+\end{RAIS}
+\end{frame}
+
+% =====================================================================
+\partie{1.3}{Développements limités : définition}{Peut-on approcher $f$ par un polynôme, avec une erreur contrôlée ?}{\rmI}
+
+\begin{frame}{Développement limité}
+\begin{DEF}[\livre{déf.~1.11}]
+$f(x)\underset{0}{=}a_0+a_1x+\cdots+a_nx^n+o(x^n)$. En $a$ : poser $x=a+h$.
+\end{DEF}
+\pause
+\begin{EX}[$\frac1{1-x}$]
+$\frac1{1-x}=1+x+\cdots+x^n+\frac{x^{n+1}}{1-x}$ et $\frac{x^{n+1}}{1-x}=o(x^n)$ : $\frac1{1-x}=1+x+\cdots+x^n+o(x^n)$.
+\end{EX}
+\pause
+\begin{PROP}[\livre{prop.~1.13 à 1.16}]
+Unique ; se tronque.\quad $\mathrm{DL}_0\iff$ continuité ;\ $\mathrm{DL}_1\iff$ dérivabilité ($a_1=f'(0)$ : tangente).\\
+$f$ paire : puissances paires.\quad Premier terme non nul : $f\sim a_px^p$.
+\end{PROP}
+\pause
+\begin{PIEGE}
+Un $\mathrm{DL}_2$ ne donne pas de dérivée seconde : $x^3\sin\frac1x=o(x^2)$, mais $f'$ n'est pas dérivable en $0$.
+\end{PIEGE}
+\end{frame}
+
+% =====================================================================
+\partie{1.4}{Opérations et Taylor-Young}{Comment calculer un DL sans dériver dix fois ?}{\rmI}
+
+\begin{frame}{Opérations}
+\begin{METH}{\livre{méth.~1.3}}
+\textbf{Produit} : tronquer ; facteur en $x^k$ $\Rightarrow$ l'autre à l'ordre $n-k$.\quad
+\textbf{Composée} $f(u)$, $u\to0$ : remplacer, tronquer.\quad
+\textbf{Quotient} : $\frac1{1+u}=1-u+u^2-\cdots$.
+\end{METH}
+\pause
+\begin{EX}[Produit]
+$e^x\cos x=\left(1+x+\frac{x^2}2+\frac{x^3}6\right)\left(1-\frac{x^2}2\right)+o(x^3)=1+x-\frac{x^3}3+o(x^3)$.
+\end{EX}
+\pause
+\begin{EX}[Composée]
+$e^{\sin x}$ : $u=x-\frac{x^3}6$, $e^u=1+u+\frac{u^2}2+\frac{u^3}6$, $u^2=x^2+o(x^3)$, $u^3=x^3+o(x^3)$ : $e^{\sin x}=1+x+\frac{x^2}2+o(x^3)$.
+\end{EX}
+\end{frame}
+
+\begin{frame}{Primitivation, Taylor-Young}
+\begin{PROP}[\livre{prop.~1.19}]
+$f'=\sum a_kx^k+o(x^n)$ $\Rightarrow$ $f=${\color{Brique}$f(0)$}$+\sum\frac{a_k}{k+1}x^{k+1}+o(x^{n+1})$. (On ne dérive pas un DL.)
+\end{PROP}
+\pause
+\begin{EX}
+$\arctan'=\frac1{1+x^2}=1-x^2+x^4+o(x^4)$ : $\arctan x=x-\frac{x^3}3+\frac{x^5}5+o(x^5)$.
+\end{EX}
+\pause
+\begin{PROP}[Taylor-Young \livre{th.~1.21}]
+$f$ de classe $\mathcal C^n$ : $f(x)=\displaystyle\sum_{k=0}^n\frac{f^{(k)}(0)}{k!}x^k+o(x^n)$. Sert à établir les DL usuels.
+\end{PROP}
+\end{frame}
+
+\begin{frame}{\badgeexo{3}Calculer des DL}
+\begin{ENONCE}[10 min]
+DL en $0$ :\quad (a) $\frac1{1+x+x^2}$ à l'ordre $3$\quad (b) $\ln(\cos x)$ à l'ordre $4$\quad (c) $\frac{e^x}{1+x}$ à l'ordre $3$\quad (d) $\tan x$ à l'ordre $5$.
+\objectif{produit, composée, quotient, primitivation.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+(a) $\frac{1-x}{1-x^3}$.\quad (b) $u=\cos x-1$.\quad (d) $\tan'=1+\tan^2$, deux fois.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{3}Calculer des DL}
+\etape{(a)} $(1-x)(1+x^3)=1-x+x^3+o(x^3)$.\\[3pt]
+\pause
+\etape{(b)} $u=-\frac{x^2}2+\frac{x^4}{24}$, $\ln(1+u)=u-\frac{u^2}2=-\frac{x^2}2-\frac{x^4}{12}+o(x^4)$.\\[3pt]
+\pause
+\etape{(c)} $\left(1+x+\frac{x^2}2+\frac{x^3}6\right)(1-x+x^2-x^3)=1+\frac{x^2}2-\frac{x^3}3+o(x^3)$.\\[3pt]
+\pause
+\etape{(d)} $\tan=x+o(x)$ $\Rightarrow$ $\tan'=1+x^2+o(x^2)$ $\Rightarrow$ $\tan=x+\frac{x^3}3$ $\Rightarrow$ $\tan'=1+x^2+\frac23x^4$ $\Rightarrow$ $\tan x=x+\frac{x^3}3+\frac{2x^5}{15}+o(x^5)$.
+\end{frame}
+
+% =====================================================================
+\partie{1.5}{DL usuels}{Quels développements faut-il savoir par cœur ?}{\rmI}
+
+\begin{frame}{DL usuels en $0$ \livre{th.~1.22}}
+\small
+\begin{FORM}[À connaître par cœur]
+$e^x=1+x+\frac{x^2}2+\frac{x^3}6+\cdots+\frac{x^n}{n!}+o(x^n)$\qquad $\frac1{1-x}=1+x+\cdots+x^n+o(x^n)$\\[2pt]
+$\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\cdots+(-1)^{n+1}\frac{x^n}n+o(x^n)$\qquad $(1+x)^\alpha=1+\alpha x+\frac{\alpha(\alpha-1)}2x^2+o(x^2)$\\[2pt]
+$\cos x=1-\frac{x^2}2+\frac{x^4}{24}+o(x^5)$\qquad $\sin x=x-\frac{x^3}6+\frac{x^5}{120}+o(x^6)$\\[2pt]
+$\ch x=1+\frac{x^2}2+\frac{x^4}{24}+o(x^5)$\qquad $\sh x=x+\frac{x^3}6+\frac{x^5}{120}+o(x^6)$\\[2pt]
+$\arctan x=x-\frac{x^3}3+\frac{x^5}5+o(x^6)$\qquad $\tan x=x+\frac{x^3}3+\frac{2x^5}{15}+o(x^6)$\qquad $\sqrt{1+x}=1+\frac x2-\frac{x^2}8+o(x^2)$
+\end{FORM}
+\pause
+\begin{ASTU}[Mémo]
+Parité : $\cos$, $\ch$ paires ; $\sin$, $\sh$, $\tan$, $\arctan$ impaires. Tout vient de $e^x$, $\frac1{1-x}$, $(1+x)^\alpha$.
+\end{ASTU}
+\end{frame}
+
+% =====================================================================
+\partie{1.6}{Applications}{À quoi servent les DL ?}{\rmI}
+
+\begin{frame}{Limites, tangente, asymptotes}\small
+\begin{METH}{Limites \livre{méth.~1.4}}\small
+DL du numérateur et du dénominateur \textbf{jusqu'au premier terme non nul}. $1^\infty$ : $e^{v\ln u}$.
+\end{METH}
+\pause
+\begin{PROP}[Tangente, extremum \livre{prop.~1.24, 1.25}]
+$f=a_0+a_1x+a_px^p+o(x^p)$ : tangente $y=a_0+a_1x$ ; $p$ pair : au-dessus si $a_p>0$ ; $p$ impair : traverse.
+\end{PROP}
+\pause
+\begin{METH}{Asymptote, suites \livre{méth.~1.5, 1.6}}
+$u=\frac1x$ : $f=ax+b+\frac cx+o(\frac1x)$ ; suites : $h=\frac1n$, $e^{v\ln u}$.
+\end{METH}
+\pause
+\begin{EX}
+$\sqrt{x^2+x+1}=x+\frac12+\frac3{8x}+o\left(\frac1x\right)$ : asymptote $y=x+\frac12$, courbe au-dessus.\quad $\left(1+\frac1n\right)^n=e-\frac e{2n}+o\left(\frac1n\right)$.
+\end{EX}
+\end{frame}
+
+\begin{frame}{\badgeexo{4}Limites par DL}
+\begin{ENONCE}[10 min]
+(a) $\displaystyle\lim_{x\to0}\frac{\ln(1+x)-\sin x}{x^2}$\qquad (b) $\displaystyle\lim_{x\to0}\left(\frac1{x^2}-\frac1{\sin^2x}\right)$\qquad (c) $\displaystyle\lim_{x\to+\infty}\left(1+\frac1x\right)^{x^2}e^{-x}$.
+\objectif{développer jusqu'au premier terme non nul.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+(b) Réduire au même dénominateur.\quad (c) Passer au logarithme.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{4}Limites par DL}
+\etape{(a)} $\left(x-\frac{x^2}2\right)-x+o(x^2)\sim-\frac{x^2}2$ : limite $-\frac12$.\\[3pt]
+\pause
+\etape{(b)} $\frac{\sin^2x-x^2}{x^2\sin^2x}$, $\sin^2x=x^2-\frac{x^4}3+o(x^4)$ : $\frac{-x^4/3}{x^4}\to-\frac13$.\\[3pt]
+\pause
+\etape{(c)} $x^2\ln\left(1+\frac1x\right)-x=x^2\left(\frac1x-\frac1{2x^2}+o\left(\frac1{x^2}\right)\right)-x\to-\frac12$ : limite $e^{-1/2}$.
+\begin{RAIS}[À retenir]
+Les équivalents ne suffisent pas quand les termes se compensent : on pousse le DL.
+\end{RAIS}
+\end{frame}
+
+\begin{frame}{\badgeexo{5}Tangente et position}
+\begin{ENONCE}[8 min]
+1. Tangente en $0$ à $g(x)=\frac1{1+e^x}$ et position.\quad 2. Montrer que $0$ est un minimum local de $\cos x+\frac{x^2}2$.
+\objectif{lire la géométrie locale sur un DL.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+1. $1+e^x=2\left(1+\frac x2+\frac{x^2}4+\frac{x^3}{12}\right)$, puis $\frac1{1+u}$.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{5}Tangente et position}
+\etape{1.} $g(x)=\frac12-\frac x4+\frac{x^3}{48}+o(x^3)$ : tangente $y=\frac12-\frac x4$, $g-$tangente $\sim\frac{x^3}{48}$ change de signe : inflexion.\\[4pt]
+\pause
+\etape{2.} $\cos x+\frac{x^2}2=1+\frac{x^4}{24}+o(x^5)$ : $f(x)-f(0)\sim\frac{x^4}{24}>0$, minimum local strict.
+\begin{RAIS}[À retenir]
+Le premier terme non nul de degré $\geq2$ décide : pair, la courbe reste d'un côté ; impair, elle traverse.
+\end{RAIS}
+\end{frame}
+
+% =====================================================================
+\partie{1.7}{Synthèse}{Face à une limite ou un équivalent, par quoi commencer ?}{\rmI}
+
+\begin{frame}{Quelle méthode ?}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.42\textwidth}p{0.52\textwidth}@{}}
+\toprule
+\textbf{Situation} & \textbf{Outil}\\\midrule
+$\frac00$ fait de produits & équivalents usuels, produit et quotient\\
+somme de termes & factoriser par le dominant\\
+termes qui se compensent & DL jusqu'au premier terme non nul\\
+$u^v$ & $e^{v\ln u}$\\
+DL d'un produit, d'une composée, d'un quotient & tronquer ; $\frac1{1+u}$\\
+DL de $f$ connaissant $f'$ & primitiver, $+f(0)$\\
+tangente, extremum, asymptote & premier terme utile du DL ; $u=\frac1x$\\
+\bottomrule
+\end{tabular}
+\pause
+\begin{RETENIR}
+Pas de somme d'équivalents, pas de composition, jamais $\sim0$. Toujours le $o(x^n)$.
+\end{RETENIR}
+\end{frame}
+
+\end{document}

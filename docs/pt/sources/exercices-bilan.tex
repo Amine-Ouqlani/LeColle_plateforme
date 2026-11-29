@@ -34,6 +34,7 @@
 \renewcommand{\arraystretch}{1.25}
 
 \newcommand{\R}{\mathbb{R}}\newcommand{\C}{\mathbb{C}}\newcommand{\K}{\mathbb{K}}\providecommand{\N}{\mathbb{N}}
+\providecommand{\sh}{\operatorname{sh}}\providecommand{\ch}{\operatorname{ch}}
 \newcommand{\rg}{\operatorname{rg}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\vect}{\operatorname{Vect}}
 \newcommand{\Sp}{\operatorname{Sp}}\newcommand{\Ker}{\operatorname{Ker}}
 \newcommand{\vv}[1]{\overrightarrow{#1}}\newcommand{\ve}[1]{\vec{#1}}
@@ -102,7 +103,8 @@ qui est acquis et ce qu'il faut revoir. Justifier chaque réponse en citant la p
 \begin{tabular}{@{}l l l@{}}
 \toprule
 \textbf{Chapitre} & \textbf{Exercice bilan} & \textbf{Durée}\\\midrule
-0 & Nombres réels et suites numériques & 20 min\\
+0.2 & Nombres réels et suites numériques & 20 min\\
+0.6 & Relations de comparaison et DL & 20 min\\
 1 & Algèbre linéaire & 13 min\\
 2 & Déterminants & 13 min\\
 3 & Réduction & 15 min\\
@@ -117,9 +119,9 @@ qui est acquis et ce qu'il faut revoir. Justifier chaque réponse en citant la p
 \fi
 \ifnum\numexpr\CHAP*(\CHAP-9)\relax=0
 % ======================================================================
-%  CHAPITRE 0 — NOMBRES RÉELS ET SUITES (rappels de première année ; \CHAP = 9)
+%  CHAPITRE 0.2 — NOMBRES RÉELS ET SUITES (rappels de première année ; \CHAP = 9)
 % ======================================================================
-\bilan{0}{Nombres réels et suites numériques}{20 min}
+\bilan{0.2}{Nombres réels et suites numériques}{20 min}
 
 \partie{Partie A --- Cours}
 \begin{enumerate}
@@ -209,6 +211,109 @@ formes indéterminées) et le §1.4 (limite monotone, suites extraites), puis le
 Question 2 & Bornes : §1.1, méthode~1.1 et exemple~1.5.\\
 Question 3 & Limites : §1.3, méthode~1.7, croissances comparées (théorème~1.31) et exemple~1.32 ; puis le TD, exercices 6 à 8.\\
 Partie C & Suites récurrentes : méthode~1.3 (arithmético-géométrique) et méthode~1.10 (plan d'étude) ; TD, exercices 16 à 18.\\
+\end{tabularx}
+\fi
+\fi
+\ifnum\numexpr\CHAP*(\CHAP-10)\relax=0
+% ======================================================================
+%  CHAPITRE 0.6 — COMPARAISONS ET DL (rappels de première année ; \CHAP = 10)
+% ======================================================================
+\bilan{0.6}{Relations de comparaison et développements limités}{20 min}
+
+\partie{Partie A --- Cours}
+\begin{enumerate}
+\item \emph{Vrai ou faux ?} Justifier par une preuve courte ou un contre-exemple.
+  \begin{enumerate}
+  \item $x^2\underset{+\infty}{=}o(x)$.
+  \item Si $u_n\sim v_n$, alors $u_n-v_n\to0$.
+  \item Si $f\underset{+\infty}{\sim}g$, alors $e^f\underset{+\infty}{\sim}e^g$.
+  \item $\ln(1+x)-x\underset{0}{\sim}-\dfrac{x^2}2$.
+  \item Si $f$ admet un $\mathrm{DL}_2(0)$, alors $f$ est deux fois dérivable en $0$.
+  \item Si $f\underset{a}{\sim}g$ et $g>0$ au voisinage de $a$, alors $f>0$ au voisinage de $a$.
+  \end{enumerate}
+\end{enumerate}
+
+\partie{Partie B --- Équivalents et limites}
+\begin{enumerate}\setcounter{enumi}{1}
+\item Donner un équivalent simple de :\quad (a) $\sqrt{n^2+1}-n$\qquad (b) $\ln(\cos x)$ en $0$\qquad (c) $\sh x-\sin x$ en $0$.
+\item Déterminer :\quad (a) $\displaystyle\lim_{x\to0}\frac{e^x-1-x}{1-\cos x}$\qquad (b) $\displaystyle\lim_{x\to0}\left(\frac1x-\frac1{\ln(1+x)}\right)$\qquad
+(c) $\displaystyle\lim_{n\to+\infty}\left(1+\sin\frac1n\right)^n$.
+\end{enumerate}
+
+\partie{Partie C --- Développements limités}
+\begin{enumerate}\setcounter{enumi}{3}
+\item Donner le DL à l'ordre $3$ en $0$ de $e^x\sqrt{1+x}$.
+\item Soit $f(x)=\dfrac x{e^x-1}$ pour $x\neq0$.
+  \begin{enumerate}
+  \item Donner le DL de $f$ à l'ordre $2$ en $0$.
+  \item En déduire que $f$ se prolonge par continuité en $0$, que ce prolongement est dérivable en $0$, et donner $f'(0)$.
+  \item Donner la tangente en $0$ et la position de la courbe par rapport à elle.
+  \end{enumerate}
+\end{enumerate}
+
+\ifprof
+\corrige
+\q{1.a)} \emph{Faux.} $\frac{x^2}x=x\to+\infty$ ; c'est $x=o(x^2)$ en $+\infty$. La négligeabilité dépend du point \prop{déf.~1.1}.
+
+\q{1.b)} \emph{Faux.} $n^2+n\sim n^2$ mais la différence vaut $n\to+\infty$. $u_n\sim v_n$ signifie $\frac{u_n}{v_n}\to1$, pas $u_n-v_n\to0$ \prop{déf.~1.5}.
+
+\q{1.c)} \emph{Faux.} $x+1\sim x$ mais $\frac{e^{x+1}}{e^x}=e\neq1$ : on ne compose pas les équivalents \prop{prop.~1.8}.
+
+\q{1.d)} \emph{Vrai.} $\ln(1+x)=x-\frac{x^2}2+o(x^2)$, donc $\ln(1+x)-x=-\frac{x^2}2+o(x^2)$ \prop{th.~1.22 et prop.~1.16}.
+
+\q{1.e)} \emph{Faux.} $x^3\sin\frac1x$ (prolongée par $0$) est $o(x^2)$, mais sa dérivée n'est pas dérivable en $0$ \prop{attention après prop.~1.14, exercice~1.4}.
+
+\q{1.f)} \emph{Vrai.} $\frac fg\to1$, donc $\frac fg>\frac12>0$ près de $a$ : deux fonctions équivalentes ont le même signe au voisinage \prop{prop.~1.8}.
+
+\q{2.a)} Conjugué : $\frac1{\sqrt{n^2+1}+n}\sim\frac1{2n}$.
+
+\q{2.b)} $\cos x-1\to0$, donc $\ln(\cos x)=\ln(1+(\cos x-1))\sim\cos x-1\sim-\frac{x^2}2$ (substitution) \prop{prop.~1.7 et 1.8}.
+
+\q{2.c)} Les termes en $x$ se compensent : DL à l'ordre $3$, $\left(x+\frac{x^3}6\right)-\left(x-\frac{x^3}6\right)+o(x^3)=\frac{x^3}3+o(x^3)$, donc $\sim\frac{x^3}3$
+\prop{méth.~1.2}.
+
+\q{3.a)} $e^x-1-x\sim\frac{x^2}2$ et $1-\cos x\sim\frac{x^2}2$ : la limite est $1$.
+
+\q{3.b)} $\frac{\ln(1+x)-x}{x\ln(1+x)}$ ; numérateur $\sim-\frac{x^2}2$, dénominateur $\sim x^2$ : limite $-\frac12$ \prop{méth.~1.4}.
+
+\q{3.c)} Forme $1^\infty$ : $\exp\left(n\ln\left(1+\sin\frac1n\right)\right)$ et $n\ln\left(1+\sin\frac1n\right)\sim n\sin\frac1n\sim1$ : la limite est $e$.
+
+\q{4.} $\left(1+x+\frac{x^2}2+\frac{x^3}6\right)\left(1+\frac x2-\frac{x^2}8+\frac{x^3}{16}\right)$ tronqué à l'ordre $3$ :
+$e^x\sqrt{1+x}=1+\frac32x+\frac78x^2+\frac{17}{48}x^3+o(x^3)$ \prop{prop.~1.17, th.~1.22}.
+
+\q{5.a)} $e^x-1=x\left(1+\frac x2+\frac{x^2}6+o(x^2)\right)$, donc $f(x)=\frac1{1+u}$ avec $u=\frac x2+\frac{x^2}6+o(x^2)$ :
+$f(x)=1-u+u^2=1-\frac x2-\frac{x^2}6+\frac{x^2}4+o(x^2)=1-\frac x2+\frac{x^2}{12}+o(x^2)$ \prop{méth.~1.3}.
+
+\q{5.b)} DL à l'ordre $0$ : $f\to1$, on pose $f(0)=1$. DL à l'ordre $1$ : le prolongement est dérivable en $0$ et $f'(0)=-\frac12$ \prop{prop.~1.14}.
+
+\q{5.c)} Tangente $y=1-\frac x2$ ; $f(x)-\left(1-\frac x2\right)\sim\frac{x^2}{12}>0$ : la courbe est au-dessus de sa tangente près de $0$ \prop{prop.~1.25}.
+
+\begin{GRILLE}
+\begin{tabularx}{\linewidth}{QNN}
+\entete
+1.a & Négligeabilité : notion locale. & « Vrai » : le point n'est pas regardé.\\
+1.b & Définition d'un équivalent. & « Vrai » : $\sim$ lu comme « proche ».\\
+1.c & Composition interdite. & « Vrai » : on applique $\exp$ aux deux membres.\\
+1.d & DL usuels, premier terme non nul. & DL de $\ln(1+x)$ non su ; signe ou facteur $\frac12$ faux.\\
+1.e & $\mathrm{DL}_2$ et dérivée seconde. & « Vrai » : confusion avec $\mathrm{DL}_1\iff$ dérivable.\\
+1.f & Signe d'un équivalent. & Pas de justification par le quotient.\\\midrule
+2.a, 2.b & Conjugué, substitution. & « $\sim0$ » ou différence d'équivalents ; $\ln(\cos x)\sim\ln1$.\\
+2.c & Compensation : passer au DL. & « $\sh x-\sin x\sim x-x=0$ » : somme d'équivalents.\\
+3.a, 3.b & Équivalents usuels, réduction au même dénominateur. & Un seul terme développé ; dénominateur non simplifié.\\
+3.c & Forme exponentielle. & Réponse $1$ : réflexe « $1^n=1$ ».\\\midrule
+4 & Produit de DL. & Troncature oubliée ; DL de $\sqrt{1+x}$ faux.\\
+5 & Quotient de DL, tangente, position. & $\frac1{1+u}$ non utilisé ; signe du terme en $x^2$ mal interprété.\\
+\bottomrule
+\end{tabularx}
+\end{GRILLE}
+
+\partie{Lecture du diagnostic : quoi reprendre}
+\begin{tabularx}{\linewidth}{>{\leavevmode\sffamily\bfseries\footnotesize\color{Bleu}}p{2.2cm}>{\raggedright\arraybackslash\footnotesize}X}
+Partie A & Erreurs sur les V/F : les règles sur $o$ et $\sim$ ne sont pas sues. Relire les §1.1 et 1.2 (surtout la proposition~1.8 : ce qui est permis
+et ce qui est interdit), puis l'attention du §1.3.\\
+Question 2 & Équivalents : méthode~1.2 et exemple~1.9 ; TD, exercices 1 à 9.\\
+Question 3 & Limites : méthode~1.4, exemple~1.23 ; TD, exercices 10 à 18.\\
+Partie C & DL : §1.4 (méthode~1.3), DL usuels (théorème~1.22) à réciter, puis §1.6 (proposition~1.25) ; livret, exercices~1.5 et~1.7.\\
 \end{tabularx}
 \fi
 \fi

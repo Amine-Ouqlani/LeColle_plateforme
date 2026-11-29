@@ -11,7 +11,7 @@
 window.LC = window.LC || {};
 
 LC.themes = [
-  ["suites", "Nombres réels et suites"], ["al", "Algèbre linéaire"], ["determinants", "Déterminants"], ["red", "Réduction"],
+  ["suites", "Nombres réels et suites"], ["dl", "Comparaisons et développements limités"], ["al", "Algèbre linéaire"], ["determinants", "Déterminants"], ["red", "Réduction"],
   ["ed", "Équations différentielles"], ["courbes", "Courbes paramétrées"], ["metrique", "Propriétés métriques, enveloppes"],
   ["euclidien", "Espaces euclidiens"], ["proba", "Probabilités"], ["series", "Séries numériques"], ["se", "Séries entières"],
   ["integrales", "Intégrales généralisées et à paramètre"], ["analyse", "Fonctions, suites, développements limités"],
@@ -48,7 +48,7 @@ LC.epreuves = {
       ["Exercice 2, parties A à C", ["coniques", "geometrie"], "Conique définie par foyer, directrice et excentricité, étudiée avec les nombres complexes ; équation réduite, éléments caractéristiques, tangente, tracé."],
       ["Exercice 2, partie D", ["surfaces"], "Le cône $-3x^2+y^2+3z^2=0$ : points réguliers, plan tangent, sections planes, surface de révolution."]]),
     S(2026, "C", true, [], [
-      ["Préambule", ["analyse"], "Dérivées successives et primitives de $t/(t_0-t)$, formule de Taylor-Young, développements limités de $1/(1-t)$ et $\\ln(1-t)$."],
+      ["Préambule", ["analyse", "dl"], "Dérivées successives et primitives de $t/(t_0-t)$, formule de Taylor-Young, développements limités de $1/(1-t)$ et $\\ln(1-t)$."],
       ["Partie I", ["series"], "Primitive de $1/(t+t^2)$ ; convergence et somme d'une série liée à $\\ln\\big(1+\\frac{(-1)^n}{n}\\big)$."],
       ["Partie II", ["integrales", "series"], "Intégrales à paramètre $G_n(x)$ : convergence, continuité, dérivabilité, relation de récurrence, expression explicite, série associée."],
       ["Partie III", ["fvar"], "La fonction $\\varphi(x,y)=x^2+y^2-\\ln|x-y|$ : hessienne, points critiques, minimum local."]]),
@@ -89,7 +89,7 @@ LC.epreuves = {
       ["Première partie", ["red", "euclidien"], "Diagonaliser deux matrices sans polynôme caractéristique, à l'aide d'une rotation."],
       ["Deuxième partie", ["ed", "al"], "Un espace de fonctions de dimension finie, le système différentiel $f'=Bf$ et les courbes associées."],
       ["Troisième partie", ["metrique", "surfaces"], "Tangente et longueur d'une courbe ; une quadrique, ses sections planes, surface de révolution et méridiennes."],
-      ["Quatrième partie", ["courbes", "series"], "Étude complète d'une courbe plane : variations, tangentes, asymptote oblique, position, aire ; convergence de deux séries."]]),
+      ["Quatrième partie", ["courbes", "dl", "series"], "Étude complète d'une courbe plane : variations, tangentes, asymptote oblique, position, aire ; convergence de deux séries."]]),
     S(2023, "C", true, ["e1903d9a1a2593bbdcaf"], [
       ["Préambule", ["analyse"], "Décomposition en éléments simples d'une fraction à trois pôles réels simples."],
       ["Partie I", ["series", "se"], "Développements en série entière de logarithmes, rayon de convergence, série numérique étudiée avec les sommes harmoniques."],
@@ -108,7 +108,7 @@ LC.epreuves = {
       ["Préambule", ["analyse"], "Tangente et arctangente : domaine, parité, dérivée, bijection réciproque."],
       ["Partie I", ["integrales", "series"], "Intégrale à paramètre $\\int\\frac{\\mathrm dt}{1+x^2+t^2}$ et étude d'une série par des intégrales."],
       ["Partie II", ["series", "se", "ed"], "Développement en série entière de la tangente par le produit de Cauchy et l'équation $f'=1+f^2$."],
-      ["Partie III", ["integrales"], "Intégrales liées à la tangente : changement de variable, équivalent."],
+      ["Partie III", ["integrales", "dl"], "Intégrales liées à la tangente : changement de variable, équivalent."],
       ["Partie IV", ["series", "se"], "Développement en série entière de $\\frac{x}{e^x-1}$ et nombres de Bernoulli."]]),
     /* ------------------------------ 2021 ------------------------------ */
     S(2021, "A", true, [], [
@@ -135,7 +135,7 @@ LC.epreuves = {
       ["Troisième partie", ["surfaces", "courbes"], "Surfaces dont la normale est orthogonale à un vecteur fixé : plan tangent, surface réglée, sections, étude et tracé d'une courbe."],
       ["Quatrième partie", ["fvar", "surfaces"], "L'équation aux dérivées partielles $2\\frac{\\partial g}{\\partial x}+\\frac{\\partial g}{\\partial y}=0$ par changement de variables."]]),
     S(2020, "C", true, ["d4706b972dec5d206f50", "b8dec611b83c8049996d"], [
-      ["Préambule et partie I", ["analyse", "series", "se"], "Taylor-Young ; étude d'une fraction rationnelle paire, son développement en série entière, comparaison au cosinus."],
+      ["Préambule et partie I", ["analyse", "dl", "series", "se"], "Taylor-Young ; étude d'une fraction rationnelle paire, son développement en série entière, comparaison au cosinus."],
       ["Partie II", ["analyse"], "Les fonctions vérifiant $h(2x)=h(x)\\cos(\\pi x)$ : produit de cosinus et passage à la limite."],
       ["Partie III", ["series", "integrales"], "Séries de logarithmes de cosinus, sommes harmoniques, constante d'Euler, fonction Gamma et produits infinis."]]),
     /* ------------------------------ 2019 ------------------------------ */

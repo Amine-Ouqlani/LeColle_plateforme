@@ -9,20 +9,20 @@ LC.documents = {
   /* ---- Documents complets ---- */
   "livret-pt": {
     "titre": "Livret complet PT",
-    "sousTitre": "Tous les cours, dans l'ordre des chapitres 0 à 8",
+    "sousTitre": "Tous les cours : rappels de première année (chapitres 0.x), puis chapitres 1 à 8",
     "type": "complet",
     "fichier": "docs/pt/livres/livret-complet-PT.pdf",
-    "pages": 184,
+    "pages": 199,
     "version": "v1",
     "maj": "2026-11-29",
-    "description": "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : nombres réels et suites (rappels de première année), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py)."
+    "description": "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (nombres réels et suites ; relations de comparaison et développements limités), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py)."
   },
   "presentations-pt": {
     "titre": "Présentations complètes PT",
-    "sousTitre": "Toutes les présentations (chapitres 0 à 5, 7 et 8)",
+    "sousTitre": "Toutes les présentations (rappels de première année, chapitres 1 à 5, 7 et 8)",
     "type": "complet",
     "fichier": "docs/pt/presentations/presentations-completes-PT.pdf",
-    "pages": 704,
+    "pages": 769,
     "version": "v1",
     "maj": "2026-11-29",
     "description": "Les présentations de tous les chapitres réunies en un seul PDF, avec un sommaire et des signets. En séance, on utilise la présentation du chapitre."
@@ -32,15 +32,15 @@ LC.documents = {
     "sousTitre": "Une page par diapositive, pour réviser ou imprimer",
     "type": "complet",
     "fichier": "docs/pt/presentations/presentations-completes-PT-sans-animations.pdf",
-    "pages": 330,
+    "pages": 360,
     "version": "v1",
     "maj": "2026-11-29",
     "description": "La même présentation complète, chaque diapositive dans son état final."
   },
-  /* ---- Chapitre 0 — Nombres réels et suites numériques ---- */
+  /* ---- Chapitre 0.2 — Nombres réels et suites numériques ---- */
   "livre-suites": {
     "titre": "Nombres réels et suites numériques",
-    "sousTitre": "Chapitre 0 · rappels de première année · livret : cours, méthodes, exercices corrigés",
+    "sousTitre": "Chapitre 0.2 · rappels de première année · livret : cours, méthodes, exercices corrigés",
     "type": "cours",
     "fichier": "docs/pt/livres/livre-suites.pdf",
     "source": "docs/pt/sources/livre-suites.tex",
@@ -51,7 +51,7 @@ LC.documents = {
   },
   "presentation-suites": {
     "titre": "Présentation — Nombres réels et suites numériques",
-    "sousTitre": "Chapitre 0 · Support de deux séances · 6 exercices intégrés",
+    "sousTitre": "Chapitre 0.2 · Support de deux séances · 6 exercices intégrés",
     "type": "presentation",
     "fichier": "docs/pt/presentations/presentation-suites.pdf",
     "source": "docs/pt/sources/presentation-suites.tex",
@@ -73,7 +73,7 @@ LC.documents = {
   },
   "fiche-suites": {
     "titre": "Fiche de référence — Nombres réels et suites numériques",
-    "sousTitre": "Chapitre 0 · imprimable",
+    "sousTitre": "Chapitre 0.2 · imprimable",
     "type": "fiche",
     "fichier": "docs/pt/fiches/fiche-suites.pdf",
     "source": "docs/pt/sources/fiche-suites.tex",
@@ -84,7 +84,7 @@ LC.documents = {
   },
   "bilan-suites": {
     "titre": "Exercice bilan — Nombres réels et suites numériques",
-    "sousTitre": "Chapitre 0 · 20 min · énoncé, corrigé détaillé, notions évaluées",
+    "sousTitre": "Chapitre 0.2 · 20 min · énoncé, corrigé détaillé, notions évaluées",
     "type": "bilan",
     "fichier": "docs/pt/bilans/bilan-suites.pdf",
     "source": "docs/pt/sources/exercices-bilan.tex",
@@ -92,6 +92,62 @@ LC.documents = {
     "version": "v1",
     "maj": "2026-11-29",
     "description": "Vrai ou faux sur les pièges du chapitre (limite monotone, inégalités, $1^\\infty$, suites récurrentes), une borne supérieure, quatre limites, deux suites récurrentes ; corrigé et grille de diagnostic."
+  },
+  /* ---- Chapitre 0.6 — Relations de comparaison et développements limités ---- */
+  "livre-dl": {
+    "titre": "Relations de comparaison et développements limités",
+    "sousTitre": "Chapitre 0.6 · rappels de première année · livret : cours, méthodes, exercices corrigés",
+    "type": "cours",
+    "fichier": "docs/pt/livres/livre-dl.pdf",
+    "source": "docs/pt/sources/livre-dl.tex",
+    "pages": 15,
+    "version": "v1",
+    "maj": "2026-11-29",
+    "description": "Rappels de PTSI : petits o et grands O, croissances comparées, équivalents (usuels, ce qui est permis, ce qui est interdit), développements limités (définition, opérations, primitivation, Taylor-Young, DL usuels), applications aux limites, à la tangente, aux extremums, aux asymptotes et aux suites. Exercices corrigés à la fin."
+  },
+  "presentation-dl": {
+    "titre": "Présentation — Relations de comparaison et développements limités",
+    "sousTitre": "Chapitre 0.6 · Support de deux séances · 5 exercices intégrés",
+    "type": "presentation",
+    "fichier": "docs/pt/presentations/presentation-dl.pdf",
+    "source": "docs/pt/sources/presentation-dl.tex",
+    "pages": 65,
+    "version": "v1",
+    "maj": "2026-11-29",
+    "description": "Les sept parties du livret (§1.1 à §1.7) avec animations, et cinq exercices à chercher en séance : ranger des fonctions, équivalents simples, calculs de DL, limites par DL, tangente et position."
+  },
+  "presentation-dl-statique": {
+    "titre": "Présentation — Relations de comparaison et développements limités (sans animations)",
+    "sousTitre": "Une page par diapositive",
+    "type": "presentation",
+    "fichier": "docs/pt/presentations/presentation-dl-sans-animations.pdf",
+    "source": "docs/pt/sources/presentation-dl.tex",
+    "pages": 30,
+    "version": "v1",
+    "maj": "2026-11-29",
+    "description": "La même présentation, une page par diapositive : pour relire ou imprimer."
+  },
+  "fiche-dl": {
+    "titre": "Fiche de référence — Relations de comparaison et DL",
+    "sousTitre": "Chapitre 0.6 · imprimable",
+    "type": "fiche",
+    "fichier": "docs/pt/fiches/fiche-dl.pdf",
+    "source": "docs/pt/sources/fiche-dl.tex",
+    "pages": 2,
+    "version": "v1",
+    "maj": "2026-11-29",
+    "description": "Petits o, croissances comparées, équivalents usuels, ce qui est permis et interdit, DL (définition, opérations, DL usuels), applications, choix de la méthode, pièges."
+  },
+  "bilan-dl": {
+    "titre": "Exercice bilan — Relations de comparaison et DL",
+    "sousTitre": "Chapitre 0.6 · 20 min · énoncé, corrigé détaillé, notions évaluées",
+    "type": "bilan",
+    "fichier": "docs/pt/bilans/bilan-dl.pdf",
+    "source": "docs/pt/sources/exercices-bilan.tex",
+    "pages": 3,
+    "version": "v1",
+    "maj": "2026-11-29",
+    "description": "Vrai ou faux sur les pièges du chapitre (o local, somme et composition d'équivalents, DL et dérivabilité), trois équivalents, trois limites, un produit de DL, une étude locale complète ; corrigé et grille de diagnostic."
   },
   /* ---- Chapitre 1 — Algèbre linéaire ---- */
   "livre-al": {
@@ -675,6 +731,17 @@ LC.documents = {
     "maj": "2026-11-29",
     "description": "Les cinq problèmes à travailler en séance après le cours, de la mise en application au niveau DS et concours, avec indications et corrections détaillées."
   },
+  "selection-dl": {
+    "titre": "Sélection — Relations de comparaison et DL",
+    "sousTitre": "5 problèmes après le cours : énoncés, indications, corrections",
+    "type": "selection",
+    "fichier": "docs/pt/selection/Selection_dl.pdf",
+    "source": "docs/pt/sources/selection/Selection_dl.tex",
+    "pages": 9,
+    "version": "v1",
+    "maj": "2026-11-06",
+    "description": "Les cinq problèmes à travailler en séance après le cours, de la mise en application au niveau DS et concours, avec indications et corrections détaillées."
+  },
   "selection-al": {
     "titre": "Sélection — Algèbre linéaire",
     "sousTitre": "5 problèmes après le cours : énoncés, indications, corrections",
@@ -766,7 +833,7 @@ LC.documents = {
   /* ---- TD (générés par td/build_td.py) ---- */
   "td-suites": {
     "titre": "TD — Nombres réels et suites numériques",
-    "sousTitre": "Chapitre 0 · 31 exercices · énoncés",
+    "sousTitre": "Chapitre 0.2 · 31 exercices · énoncés",
     "type": "td",
     "fichier": "docs/pt/td/TD_suites.pdf",
     "source": "docs/pt/sources/td/TD_suites.tex",
@@ -777,7 +844,7 @@ LC.documents = {
   },
   "td-suites-corrections": {
     "titre": "TD — Nombres réels et suites numériques : corrections",
-    "sousTitre": "Chapitre 0 · corrections détaillées",
+    "sousTitre": "Chapitre 0.2 · corrections détaillées",
     "type": "td",
     "fichier": "docs/pt/td/TD_suites_corrections.pdf",
     "source": "docs/pt/sources/td/TD_suites_corrections.tex",
@@ -785,6 +852,28 @@ LC.documents = {
     "version": "v1",
     "maj": "2026-11-29",
     "description": "Les corrections détaillées des 31 exercices du TD, dans le même ordre et avec les mêmes numéros."
+  },
+  "td-dl": {
+    "titre": "TD — Relations de comparaison et DL",
+    "sousTitre": "Chapitre 0.6 · 28 exercices · énoncés",
+    "type": "td",
+    "fichier": "docs/pt/td/TD_dl.pdf",
+    "source": "docs/pt/sources/td/TD_dl.tex",
+    "pages": 10,
+    "version": "v1",
+    "maj": "2026-11-07",
+    "description": "Tous les exercices du livret (fin de chaque partie du cours) et tous les exercices du TD de la classe, en quatre parties de difficulté croissante. Sans les corrections."
+  },
+  "td-dl-corrections": {
+    "titre": "TD — Relations de comparaison et DL : corrections",
+    "sousTitre": "Chapitre 0.6 · corrections détaillées",
+    "type": "td",
+    "fichier": "docs/pt/td/TD_dl_corrections.pdf",
+    "source": "docs/pt/sources/td/TD_dl_corrections.tex",
+    "pages": 10,
+    "version": "v1",
+    "maj": "2026-11-07",
+    "description": "Les corrections détaillées des 28 exercices du TD, dans le même ordre et avec les mêmes numéros."
   },
   "td-al": {
     "titre": "TD — Algèbre linéaire",

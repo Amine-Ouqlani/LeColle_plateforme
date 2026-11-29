@@ -149,6 +149,154 @@ LC.selection = {
    }
   ]
  },
+ "dl": {
+  "doc": "selection-dl",
+  "problemes": [
+   {
+    "id": "dlt-17",
+    "num": 1,
+    "etape": "Mise en application",
+    "titre": "Huit limites en $0$",
+    "difficulte": 3,
+    "duree": 30,
+    "origine": "TD de la classe, exercice 17 · TD complet, exercice 15",
+    "notions": [
+     "équivalents usuels",
+     "DL jusqu'au premier terme non nul",
+     "substitution",
+     "compensation"
+    ],
+    "objectifs": "Choisir entre équivalent et DL selon la forme de l'expression, et développer juste à l'ordre utile.",
+    "prerequis": [
+     "DL usuels en $0$",
+     "Équivalents usuels",
+     "Ce qui est permis avec les équivalents"
+    ],
+    "indications": [
+     "1., 4., 6. Les termes se compensent : DL à l'ordre $2$ ou $3$.",
+     "2. Développer $\\cos2x$ et $e^{-2x^2}$ à l'ordre $4$.",
+     "3., 7. Substitution : $x-\\sin x\\to0$, $\\cos x-1\\to0$.",
+     "5. Réduire au même dénominateur."
+    ],
+    "page": 2,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "dlt-12",
+    "num": 2,
+    "etape": "Méthodes classiques",
+    "titre": "Limites de suites par équivalents",
+    "difficulte": 3,
+    "duree": 25,
+    "origine": "TD de la classe, exercice 12 · TD complet, exercice 22",
+    "notions": [
+     "facteur dominant",
+     "forme exponentielle",
+     "$1^\\infty$",
+     "termes bornés"
+    ],
+    "objectifs": "Calculer des limites de suites en remplaçant chaque facteur par un équivalent simple, et traiter $u_n^{ n}$ par la forme exponentielle.",
+    "prerequis": [
+     "Équivalents usuels",
+     "Croissances comparées",
+     "Forme exponentielle"
+    ],
+    "indications": [
+     "2. Écrire la fraction sous la forme $1+\\varepsilon_n$ avec $\\varepsilon_n\\sim\\frac{12}n$.",
+     "3., 4. Les termes bornés et $\\ln n$ sont négligeables devant les puissances de $n$.",
+     "5. Factoriser par $-\\ln n$ en haut et en bas."
+    ],
+    "page": 3,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "dlt-19",
+    "num": 3,
+    "etape": "Approfondissement",
+    "titre": "Asymptote oblique et position",
+    "difficulte": 3,
+    "duree": 20,
+    "origine": "TD de la classe, exercice 19 · TD complet, exercice 18",
+    "notions": [
+     "DL en $+\\infty$",
+     "changement de variable $u=\\frac1x$",
+     "asymptote",
+     "position"
+    ],
+    "objectifs": "Obtenir un développement asymptotique de la forme $ax+b+\\frac cx$ et en déduire asymptote et position.",
+    "prerequis": [
+     "DL de $\\sqrt{1+u}$",
+     "Méthode de l'asymptote oblique"
+    ],
+    "indications": [
+     "1. Factoriser par $x^2$ sous la racine.",
+     "2. $u=\\frac1x+\\frac1{x^2}$ ; garder $u^2$ à l'ordre $\\frac1{x^2}$."
+    ],
+    "page": 4,
+    "pageIndication": 7,
+    "pageCorrige": 9
+   },
+   {
+    "id": "dlt-21",
+    "num": 4,
+    "etape": "Problème de synthèse",
+    "titre": "Deux limites de suites par DL",
+    "difficulte": 4,
+    "duree": 35,
+    "origine": "TD de la classe, exercice 21 · TD complet, exercice 28",
+    "notions": [
+     "DL à l'ordre 2",
+     "formules d'addition",
+     "forme exponentielle",
+     "DL au premier ordre"
+    ],
+    "objectifs": "Développer des expressions trigonométriques en $h=\\frac1n$ pour lever une compensation, puis une forme $1^\\infty$.",
+    "prerequis": [
+     "DL usuels",
+     "Formules d'addition",
+     "Forme exponentielle"
+    ],
+    "indications": [
+     "1. $\\sqrt2\\sin\\left(\\frac\\pi4+h\\right)=\\cos h+\\sin h$.",
+     "2. Écrire $\\frac{n\\pi}{3n+1}=\\frac\\pi3-\\varepsilon_n$, puis $\\cos\\left(\\frac\\pi3-\\varepsilon\\right)=\\frac12+\\frac{\\sqrt3}2\\varepsilon+o(\\varepsilon)$."
+    ],
+    "page": 5,
+    "pageIndication": 7,
+    "pageCorrige": 9
+   },
+   {
+    "id": "dlt-13",
+    "num": 5,
+    "etape": "Niveau DS / concours",
+    "titre": "Développement asymptotique d'une suite implicite",
+    "difficulte": 4,
+    "duree": 50,
+    "origine": "TD de la classe, exercice 13 · TD complet, exercice 26",
+    "notions": [
+     "théorème de la bijection",
+     "monotonie",
+     "somme géométrique",
+     "développement asymptotique"
+    ],
+    "objectifs": "Étudier une suite définie par une équation, trouver sa limite, puis le terme suivant de son développement : un classique des écrits.",
+    "prerequis": [
+     "Théorème de la bijection",
+     "Somme géométrique",
+     "Petits $o$ et croissances comparées"
+    ],
+    "indications": [
+     "1.(c) $f_{n+1}(x_{n+1})=2$ et $f_n(x_{n+1})<f_{n+1}(x_{n+1})$.",
+     "2. $0<x_n\\leq x_2<1$ donc $x_n^{n+1}\\leq x_2^{n+1}\\to0$.",
+     "3.(a) Pour $n$ assez grand, $\\frac12+h_n\\leq0{,}6<\\frac23$."
+    ],
+    "page": 6,
+    "pageIndication": 7,
+    "pageCorrige": 9
+   }
+  ]
+ },
  "al": {
   "doc": "selection-al",
   "problemes": [

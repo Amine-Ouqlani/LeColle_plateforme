@@ -39,7 +39,7 @@ ED_PT = [
 
 CHAPITRES = {
   'suites': {
-    'num': 0, 'titre': 'Nombres réels et suites numériques', 'court': 'Suites', 'livre': 'suites', 'nouveau': True,
+    'num': '0.2', 'titre': 'Nombres réels et suites numériques', 'court': 'Suites', 'livre': 'suites', 'nouveau': True,
     'parties': [
       ('I', "Applications directes du cours",
        "Bornes supérieures, suites usuelles, monotonie, calculs de limites, limites avec la définition.",
@@ -53,6 +53,22 @@ CHAPITRES = {
       ('IV', "Exercices difficiles et type concours",
        "Lemme de Cesàro, irrationalité de $e$, méthode de Héron, une suite implicite plus fine.",
        ['su-cesaro', 'sut-12', 'sut-16', 'sut-18']),
+    ]},
+  'dl': {
+    'num': '0.6', 'titre': 'Relations de comparaison et DL', 'court': 'Comparaisons et DL', 'livre': 'dl', 'nouveau': True,
+    'parties': [
+      ('I', "Applications directes du cours",
+       "Négligeabilité, domination, équivalents simples, DL par sommes et produits.",
+       ['dlt-1', 'dlt-2', 'dl-classe', 'dlt-3', 'dlt-5', 'dlt-6', 'dl-eq', 'dlt-14', 'dl-ops']),
+      ('II', "Exercices classiques et méthodes incontournables",
+       "Équivalents de composées, limites par équivalents et par DL, tangente et position, DL de la tangente, asymptote.",
+       ['dlt-4', 'dlt-7', 'dlt-11', 'dlt-15', 'dlt-16', 'dlt-17', 'dl-lim', 'dl-tan', 'dlt-19']),
+      ('III', "Exercices de synthèse et approfondissement",
+       "Équivalents de produits, comparaison à une puissance, logarithme itéré, limites de suites, limites diverses, pièges.",
+       ['dlt-8', 'dlt-9', 'dlt-10', 'dlt-12', 'dlt-18', 'dl-ln', 'dl-c2']),
+      ('IV', "Exercices difficiles et type concours",
+       "Développement asymptotique d'une suite implicite, DL de l'arc sinus, limites de suites par DL.",
+       ['dlt-13', 'dlt-20', 'dlt-21']),
     ]},
   'al': {
     'num': 1, 'titre': 'Algèbre linéaire', 'court': 'Algèbre linéaire', 'livre': 'al', 'nouveau': True,
@@ -182,6 +198,35 @@ EXEMPLES = {
 
 # titre, notions, objectif, indication — pour les exercices absents de data/exercices.js
 META = {
+  # ---- Relations de comparaison et DL (livret, et TD 14 de la classe : dlt-k)
+  'dl-classe': ("Ranger des fonctions en $+\\infty$", ["négligeabilité", "croissances comparées"], "Comparer des fonctions par le quotient.", "Faire chaque quotient ; poser $t=\\sqrt x$."),
+  'dl-eq': ("Équivalents simples", ["équivalents usuels", "substitution", "facteur dominant"], "Trouver un équivalent par substitution ou factorisation.", "$x^{1/x}=e^{\\ln x/x}$ ; $\\ln(1+e^x)=x+\\ln(1+e^{-x})$."),
+  'dl-ln': ("Équivalents et logarithme", ["équivalents", "logarithme", "contre-exemple"], "Savoir quand on peut prendre le logarithme d'un équivalent.", "$\\ln f=\\ln g+\\ln\\frac fg$."),
+  'dl-c2': ("Un DL à l'ordre 2 sans dérivée seconde", ["développement limité", "dérivabilité", "contre-exemple"], "Voir qu'un $\\mathrm{DL}_2$ ne donne pas $f''(0)$.", "$|x\\sin\\frac1x|\\leq|x|$."),
+  'dl-ops': ("Opérations sur les DL", ["produit", "composée", "quotient"], "Calculer des DL en tronquant.", "$\\frac1{1+x+x^2}=\\frac{1-x}{1-x^3}$."),
+  'dl-lim': ("Limites par développements limités", ["DL", "forme $1^\\infty$"], "Lever une indétermination par DL.", "Développer jusqu'au premier terme non nul."),
+  'dl-tan': ("Tangente, extremum, asymptote", ["position", "extremum", "asymptote"], "Lire la géométrie locale sur un DL.", "$\\cos x+\\frac{x^2}2=1+\\frac{x^4}{24}+o(x^5)$."),
+  'dlt-1': ("Négligeabilité", ["petit $o$", "croissances comparées"], "Montrer $f=o(g)$ par le quotient.", "Limite du quotient « petit / grand »."),
+  'dlt-2': ("Domination", ["grand $O$", "fonctions bornées"], "Montrer $f=O(g)$ par un quotient borné.", "Le quotient a une limite finie, ou est majoré."),
+  'dlt-3': ("Équivalents de fonctions (1)", ["terme dominant", "en $0$ et en $+\\infty$"], "Factoriser par le terme dominant selon le point.", "En $0$ et en $+\\infty$, ce n'est pas le même terme."),
+  'dlt-4': ("Équivalents de fonctions (2)", ["équivalents usuels", "quantité conjuguée", "périodicité"], "Combiner équivalents usuels et transformations.", "$a^x-b^x=b^x(e^{x\\ln(a/b)}-1)$."),
+  'dlt-5': ("Équivalents de suites", ["équivalents usuels", "substitution $\\frac1n\\to0$"], "Transposer les équivalents aux suites.", "$\\tan(\\frac\\pi2-t)=\\frac1{\\tan t}$."),
+  'dlt-6': ("Équivalents puis limites (1)", ["terme dominant", "croissances comparées"], "Déduire une limite d'un équivalent.", "En $-\\infty$, poser $X=-x$."),
+  'dlt-7': ("Équivalents puis limites (2)", ["quotients", "en $0$ et en $+\\infty$"], "Traiter numérateur et dénominateur séparément.", "Termes prépondérants en haut et en bas."),
+  'dlt-8': ("Équivalents puis limites (3)", ["produits d'équivalents", "substitution"], "Remplacer chaque facteur par son équivalent.", "Ne jamais sommer d'équivalents."),
+  'dlt-9': ("Négligeabilité devant une puissance", ["comparaison à $\\frac1{x^\\alpha}$", "croissances comparées"], "Préparer la comparaison à Riemann.", "Multiplier par $x^\\alpha$."),
+  'dlt-10': ("Un logarithme itéré", ["petit $o$", "forme exponentielle"], "Comparer $\\ln\\ln x$ et $\\ln x$, puis lever une forme $\\infty^0$.", "Poser $X=\\ln x$."),
+  'dlt-11': ("Calcul de limites", ["équivalents", "forme $1^\\infty$"], "Calculer des limites par équivalents.", "$(1+2x^2)^{1/x}=e^{\\ln(1+2x^2)/x}$."),
+  'dlt-12': ("Limites de suites", ["équivalents", "forme exponentielle"], "Étudier des suites avec équivalents et forme exponentielle.", "$\\sin n$, $(-1)^n$ sont bornés."),
+  'dlt-13': ("Développement asymptotique d'une suite implicite", ["théorème de la bijection", "suite implicite", "développement asymptotique"], "Obtenir le développement d'une suite définie par une équation.", "$2x_n-1=x_n^{n+1}$."),
+  'dlt-14': ("DL : sommes et produits", ["DL usuels", "produit tronqué", "composée"], "Calculer des DL avec les opérations.", "Tronquer à chaque étape."),
+  'dlt-15': ("Position par rapport à une tangente", ["DL à l'ordre 2 ou 3", "tangente", "inflexion"], "Lire tangente et position sur un DL.", "Premier terme non nul de degré $\\geq2$."),
+  'dlt-16': ("DL de la tangente", ["$\\tan'=1+\\tan^2$", "primitivation"], "Obtenir un DL par primitivation itérée.", "Élever au carré, ajouter $1$, primitiver."),
+  'dlt-17': ("Équivalents et limites en 0", ["DL jusqu'au premier terme non nul"], "Lever les compensations par DL.", "On ne soustrait pas des équivalents."),
+  'dlt-18': ("Limites diverses", ["changement de variable", "taux d'accroissement"], "Se ramener en $0$, ou reconnaître un nombre dérivé.", "$x=1+h$ ; $u=\\frac1x$."),
+  'dlt-19': ("Asymptote oblique", ["$\\sqrt{1+u}$", "position"], "Trouver une asymptote par DL en $\\frac1x$.", "$f(x)=x+\\frac12+\\frac3{8x}+o(\\frac1x)$."),
+  'dlt-20': ("DL de l'arc sinus", ["$(1+u)^{-1/2}$", "primitivation"], "Primitiver le DL de la dérivée.", "$\\arcsin'=(1-x^2)^{-1/2}$."),
+  'dlt-21': ("Limites de suites par DL", ["DL à l'ordre 2", "forme exponentielle", "formules d'addition"], "Lever des compensations dans des suites.", "Poser $h=\\frac1n$ ; développer autour de $\\frac\\pi3$ et $\\frac\\pi6$."),
   # ---- Nombres réels et suites (livret, et TD de la classe : sut-k = exercice k du TD 8)
   'su-sup': ("Bornes supérieure et inférieure", ["borne supérieure", "maximum", "inégalité $x+\\frac1x\\geq2$"],
              "Distinguer borne supérieure et maximum, et justifier qu'une borne n'est pas atteinte.", "Lister les premiers éléments ; pour $C$, $x+\\frac1x-2=\\frac{(x-1)^2}x$."),

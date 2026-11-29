@@ -29,7 +29,7 @@ for cid, ch in CHAPITRES.items():
     for suffixe, cle, titre, sous, desc in [
         ('', f'td-{cid}', f"TD — {ch['titre']}", f"Chapitre {ch['num']} · {n} exercices · énoncés",
          ("Tous les exercices du livret (fin de chaque partie du cours) et tous les exercices du TD de la classe, en quatre parties de difficulté croissante. Sans les corrections."
-          if cid in ('se', 'suites') else
+          if cid in ('se', 'suites', 'dl') else
           "Tous les exercices du livret (fin de chaque partie du cours), complétés par des exercices complémentaires, en quatre parties de difficulté croissante. Sans les corrections."
           if ch.get('nouveau') else
           f"Tous les exercices du livret pour ce chapitre (TD de la classe, exercices d'entraînement, exemples du cours), complétés par des exercices complémentaires, en quatre parties de difficulté croissante. Sans les corrections.")),
@@ -82,10 +82,10 @@ for cid, ch in CHAPITRES.items():
             e.update(notions=o['notions'], prerequis=o.get('prerequis', []), objectifs=o['objectifs'], indication=o['indication'])
         else:
             t, n, ob, ind = META[i]
-            org = 'exemple' if i.startswith('ex-') else ('td' if i.startswith(('set-', 'sut-')) else ('cours' if x['origine'].startswith('Livret,') else 'complementaire'))
+            org = 'exemple' if i.startswith('ex-') else ('td' if re.match(r'^[a-z]+t-\d+$', i) else ('cours' if x['origine'].startswith('Livret,') else 'complementaire'))
             e = dict(id=i, chapitre=cid, num=x['num'], partie=x['partie'], titre=t, origine=org, provenance=x['origine'],
                      difficulte=x['diff'], niveau=NIV[x['partie']], notions=n, prerequis=[], objectifs=ob, indication=ind)
-            if i.startswith(('set-', 'sut-')): e['td'] = int(i[4:])
+            if re.match(r'^[a-z]+t-\d+$', i): e['td'] = int(i.split('-')[1])
         e['enonce'] = dict(doc=f'td-{cid}', page=x['page'])
         e['corrige'] = dict(doc=f'td-{cid}-corrections', page=x['pageCorrige'])
         lignes.append('  ' + json.dumps(e, ensure_ascii=False) + ',')
