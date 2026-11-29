@@ -9,22 +9,22 @@ LC.documents = {
   /* ---- Documents complets ---- */
   "livret-pt": {
     "titre": "Livret complet PT",
-    "sousTitre": "Tous les cours, dans l'ordre des chapitres 1 à 8",
+    "sousTitre": "Tous les cours, dans l'ordre des chapitres 0 à 8",
     "type": "complet",
     "fichier": "docs/pt/livres/livret-complet-PT.pdf",
-    "pages": 159,
+    "pages": 184,
     "version": "v1",
-    "maj": "2026-11-26",
-    "description": "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py)."
+    "maj": "2026-11-29",
+    "description": "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : nombres réels et suites (rappels de première année), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py)."
   },
   "presentations-pt": {
     "titre": "Présentations complètes PT",
-    "sousTitre": "Toutes les présentations (chapitres 1 à 5, 7 et 8)",
+    "sousTitre": "Toutes les présentations (chapitres 0 à 5, 7 et 8)",
     "type": "complet",
     "fichier": "docs/pt/presentations/presentations-completes-PT.pdf",
-    "pages": 605,
+    "pages": 704,
     "version": "v1",
-    "maj": "2026-11-26",
+    "maj": "2026-11-29",
     "description": "Les présentations de tous les chapitres réunies en un seul PDF, avec un sommaire et des signets. En séance, on utilise la présentation du chapitre."
   },
   "presentations-pt-statique": {
@@ -32,10 +32,66 @@ LC.documents = {
     "sousTitre": "Une page par diapositive, pour réviser ou imprimer",
     "type": "complet",
     "fichier": "docs/pt/presentations/presentations-completes-PT-sans-animations.pdf",
-    "pages": 289,
+    "pages": 330,
     "version": "v1",
-    "maj": "2026-11-26",
+    "maj": "2026-11-29",
     "description": "La même présentation complète, chaque diapositive dans son état final."
+  },
+  /* ---- Chapitre 0 — Nombres réels et suites numériques ---- */
+  "livre-suites": {
+    "titre": "Nombres réels et suites numériques",
+    "sousTitre": "Chapitre 0 · rappels de première année · livret : cours, méthodes, exercices corrigés",
+    "type": "cours",
+    "fichier": "docs/pt/livres/livre-suites.pdf",
+    "source": "docs/pt/sources/livre-suites.tex",
+    "pages": 25,
+    "version": "v1",
+    "maj": "2026-11-29",
+    "description": "Rappels de PTSI : bornes supérieure et inférieure, partie entière, suites usuelles (arithmético-géométriques, récurrentes linéaires d'ordre 2), limites et formes indéterminées, croissances comparées, encadrement, limite monotone, suites adjacentes et extraites, suites récurrentes et implicites, suites complexes. Exercices corrigés à la fin."
+  },
+  "presentation-suites": {
+    "titre": "Présentation — Nombres réels et suites numériques",
+    "sousTitre": "Chapitre 0 · Support de deux séances · 6 exercices intégrés",
+    "type": "presentation",
+    "fichier": "docs/pt/presentations/presentation-suites.pdf",
+    "source": "docs/pt/sources/presentation-suites.tex",
+    "pages": 99,
+    "version": "v1",
+    "maj": "2026-11-29",
+    "description": "Les diapositives des deux séances, avec 6 exercices à chercher en direct : énoncé seul, puis correction sur la diapositive suivante (raisonnement, méthode, étapes)."
+  },
+  "presentation-suites-statique": {
+    "titre": "Présentation — Nombres réels et suites numériques (sans animations)",
+    "sousTitre": "Une page par diapositive",
+    "type": "presentation",
+    "fichier": "docs/pt/presentations/presentation-suites-sans-animations.pdf",
+    "source": "docs/pt/sources/presentation-suites.tex",
+    "pages": 41,
+    "version": "v1",
+    "maj": "2026-11-29",
+    "description": "La même présentation, chaque diapositive dans son état final."
+  },
+  "fiche-suites": {
+    "titre": "Fiche de référence — Nombres réels et suites numériques",
+    "sousTitre": "Chapitre 0 · imprimable",
+    "type": "fiche",
+    "fichier": "docs/pt/fiches/fiche-suites.pdf",
+    "source": "docs/pt/sources/fiche-suites.tex",
+    "pages": 2,
+    "version": "v1",
+    "maj": "2026-11-29",
+    "description": "Bornes, partie entière, suites usuelles, limites et formes indéterminées, théorèmes d'existence, suites récurrentes et implicites, suites complexes, choix de la méthode, pièges."
+  },
+  "bilan-suites": {
+    "titre": "Exercice bilan — Nombres réels et suites numériques",
+    "sousTitre": "Chapitre 0 · 20 min · énoncé, corrigé détaillé, notions évaluées",
+    "type": "bilan",
+    "fichier": "docs/pt/bilans/bilan-suites.pdf",
+    "source": "docs/pt/sources/exercices-bilan.tex",
+    "pages": 3,
+    "version": "v1",
+    "maj": "2026-11-29",
+    "description": "Vrai ou faux sur les pièges du chapitre (limite monotone, inégalités, $1^\\infty$, suites récurrentes), une borne supérieure, quatre limites, deux suites récurrentes ; corrigé et grille de diagnostic."
   },
   /* ---- Chapitre 1 — Algèbre linéaire ---- */
   "livre-al": {
@@ -585,6 +641,17 @@ LC.documents = {
     "maj": "2026-11-26",
     "description": "Corrigé complet du DS blanc : exercice 1 page 1, exercice 2 page 2, exercice 3 page 4, exercice 4 page 5, exercice 5 page 6. Résultats vérifiés par calcul formel."
   },
+  "remed-1128": {
+    "titre": "Fiche de remédiation — séries, équivalents, croissances comparées",
+    "sousTitre": "Les points à reprendre après la séance du 28 novembre · 9 pages",
+    "type": "devoir",
+    "fichier": "docs/pt/examens/fiche-remediation-2026-11-28.pdf",
+    "source": "docs/pt/sources/fiche-remediation-2026-11-28.tex",
+    "pages": 9,
+    "version": "v2",
+    "maj": "2026-11-28",
+    "description": "Fiche Le Collé ciblée sur les difficultés de la séance du 28 novembre : croissances comparées (p. 1), petits o et équivalents (p. 2), convergence de l'intégrale de la question 3.(a) du DS 3 (p. 3), méthode pour la nature d'une série (p. 4), séries alternées et critère spécial (p. 5), limite de (1+1/n)^n (p. 5), changement d'indice, sommes géométriques et télescopage (p. 6), rayon de convergence et fonctions DSE (p. 7), équations différentielles : théorème de Cauchy linéaire et raccordement (p. 8). Exercices courts dans chaque partie, réponses page 9."
+  },
   "archive": {
     "titre": "Livre de la séance 1 (première version)",
     "sousTitre": "Archive — déroulé minuté de la première séance",
@@ -597,6 +664,17 @@ LC.documents = {
     "description": "Première forme du travail : séance de deux heures découpée en étapes minutées, galerie d'exemples, séries d'entraînement. Remplacée par le livre principal, conservée pour mémoire."
   },
   /* ---- Sélections de 5 problèmes (générées par td/integrer_selection.py) ---- */
+  "selection-suites": {
+    "titre": "Sélection — Nombres réels et suites numériques",
+    "sousTitre": "5 problèmes après le cours : énoncés, indications, corrections",
+    "type": "selection",
+    "fichier": "docs/pt/selection/Selection_suites.pdf",
+    "source": "docs/pt/sources/selection/Selection_suites.tex",
+    "pages": 9,
+    "version": "v1",
+    "maj": "2026-11-29",
+    "description": "Les cinq problèmes à travailler en séance après le cours, de la mise en application au niveau DS et concours, avec indications et corrections détaillées."
+  },
   "selection-al": {
     "titre": "Sélection — Algèbre linéaire",
     "sousTitre": "5 problèmes après le cours : énoncés, indications, corrections",
@@ -686,6 +764,28 @@ LC.documents = {
     "description": "Les cinq problèmes à travailler en séance après le cours, de la mise en application au niveau DS et concours, avec indications et corrections détaillées."
   },
   /* ---- TD (générés par td/build_td.py) ---- */
+  "td-suites": {
+    "titre": "TD — Nombres réels et suites numériques",
+    "sousTitre": "Chapitre 0 · 31 exercices · énoncés",
+    "type": "td",
+    "fichier": "docs/pt/td/TD_suites.pdf",
+    "source": "docs/pt/sources/td/TD_suites.tex",
+    "pages": 11,
+    "version": "v1",
+    "maj": "2026-11-29",
+    "description": "Tous les exercices du livret (fin de chaque partie du cours) et tous les exercices du TD de la classe, en quatre parties de difficulté croissante. Sans les corrections."
+  },
+  "td-suites-corrections": {
+    "titre": "TD — Nombres réels et suites numériques : corrections",
+    "sousTitre": "Chapitre 0 · corrections détaillées",
+    "type": "td",
+    "fichier": "docs/pt/td/TD_suites_corrections.pdf",
+    "source": "docs/pt/sources/td/TD_suites_corrections.tex",
+    "pages": 11,
+    "version": "v1",
+    "maj": "2026-11-29",
+    "description": "Les corrections détaillées des 31 exercices du TD, dans le même ordre et avec les mêmes numéros."
+  },
   "td-al": {
     "titre": "TD — Algèbre linéaire",
     "sousTitre": "Chapitre 1 · 22 exercices · énoncés",
@@ -861,16 +961,5 @@ LC.documents = {
     "version": "v1",
     "maj": "2026-11-26",
     "description": "Les corrections détaillées des 33 exercices du TD, dans le même ordre et avec les mêmes numéros."
-  },
-  "remed-1128": {
-    "titre": "Fiche de remédiation — séries, équivalents, croissances comparées",
-    "sousTitre": "Les points à reprendre après la séance du 28 novembre · 9 pages",
-    "type": "devoir",
-    "fichier": "docs/pt/examens/fiche-remediation-2026-11-28.pdf",
-    "source": "docs/pt/sources/fiche-remediation-2026-11-28.tex",
-    "pages": 9,
-    "version": "v2",
-    "maj": "2026-11-28",
-    "description": "Fiche Le Collé ciblée sur les difficultés de la séance du 28 novembre : croissances comparées (p. 1), petits o et équivalents (p. 2), convergence de l'intégrale de la question 3.(a) du DS 3 (p. 3), méthode pour la nature d'une série (p. 4), séries alternées et critère spécial (p. 5), limite de (1+1/n)^n (p. 5), changement d'indice, sommes géométriques et télescopage (p. 6), rayon de convergence et fonctions DSE (p. 7), équations différentielles : théorème de Cauchy linéaire et raccordement (p. 8). Exercices courts dans chaque partie, réponses page 9."
   }
 };

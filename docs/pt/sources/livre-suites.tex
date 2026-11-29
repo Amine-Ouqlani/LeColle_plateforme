@@ -1,0 +1,1352 @@
+\documentclass[a4paper,11pt]{article}
+
+% ============================================================
+%  Le Collé — Nombres réels et suites numériques
+%  © 2026 Ahmed Amine Ouqlani
+% ============================================================
+
+% ---------- Polices ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}          % texte et mathématiques : Palatino
+\usepackage[scaled=0.88]{helvet}   % titres et repères : linéale
+\linespread{1.07}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,stmaryrd}
+\usepackage{microtype}
+
+% ---------- Mise en page ----------
+\usepackage[a4paper,top=2.3cm,bottom=2.3cm,left=2.4cm,right=2.4cm,
+            headheight=14pt,headsep=0.8cm,footskip=1.1cm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em plus 0.15em minus 0.1em}
+\raggedbottom
+\emergencystretch=1.5em
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+
+% ---------- Couleurs : un bleu de nuit, un ocre, des gris ----------
+\usepackage{xcolor}
+\definecolor{Ink}{HTML}{1C2533}
+\definecolor{Bleu}{HTML}{1F3A5F}
+\definecolor{BleuMoyen}{HTML}{4A6A8F}
+\definecolor{BleuClair}{HTML}{9DB2C9}
+\definecolor{Fond}{HTML}{F2F4F7}
+\definecolor{Ocre}{HTML}{B07A26}
+\definecolor{Brique}{HTML}{A23B2A}
+\definecolor{Gris}{HTML}{5E6672}
+\definecolor{Filet}{HTML}{C5CCD6}
+
+% ---------- Packages ----------
+\usepackage{enumitem}
+\setlist{itemsep=0.25em,topsep=0.35em,parsep=0pt}
+\setlist[itemize]{label=\textcolor{BleuMoyen}{\small\textbullet},leftmargin=1.4em}
+\setlist[enumerate]{leftmargin=1.8em,label=\textsf{\small\color{Bleu}\arabic*.}}
+\usepackage{booktabs,array,multicol}
+\usepackage{needspace,float}
+\usepackage[font=small,labelfont={sf,color=Bleu},labelsep=period,skip=6pt]{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.markings}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{tkz-tab}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec,titletoc}
+\usepackage{fancyhdr,lastpage,etoolbox}
+\usepackage[colorlinks=true,linkcolor=Bleu,urlcolor=Bleu,citecolor=Bleu,
+            pdftitle={Le Collé — Nombres réels et suites numériques},pdfauthor={Ahmed Amine Ouqlani}]{hyperref}
+
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+% ---------- Titres ----------
+% numéro du chapitre dans le parcours PT (affiché), distinct de la numérotation interne
+\newcommand{\grandnum}{\thesection}\newcommand{\ongletcouleur}{Bleu}
+% Chapitres (sections) : grand numéro, titre en linéale, filet ocre
+\titleformat{\section}[display]
+  {\normalfont\sffamily\color{Ink}}
+  {{\small\color{Gris}\textls[200]{\MakeUppercase{Chapitre}}}\\[-0.2em]%
+   {\fontsize{64}{64}\selectfont\color{BleuClair}\grandnum}}
+  {0.4em}
+  {\fontsize{25}{30}\selectfont\bfseries}
+  [\vspace{0.5em}{\color{Ocre}\rule{3.2cm}{1.4pt}}]
+\titlespacing*{\section}{0pt}{0pt}{1.6em}
+\titleformat{name=\section,numberless}[display]
+  {\normalfont\sffamily\color{Ink}}{}{0pt}{\fontsize{25}{30}\selectfont\bfseries}
+  [\vspace{0.5em}{\color{Ocre}\rule{3.2cm}{1.4pt}}]
+\titlespacing*{name=\section,numberless}{0pt}{0pt}{1.6em}
+
+\titleformat{\subsection}
+  {\needspace{5\baselineskip}\normalfont\sffamily\Large\bfseries\color{Ink}}
+  {\color{Bleu}\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{1.8em}{0.5em}
+\titleformat{\subsubsection}
+  {\needspace{5\baselineskip}\normalfont\sffamily\large\bfseries\color{Ink}}
+  {\color{Bleu}\thesubsubsection}{0.7em}{}
+\titlespacing*{\subsubsection}{0pt}{1.6em}{0.4em}
+\titleformat{\paragraph}[runin]{\normalfont\sffamily\bfseries\color{Ink}}{}{0pt}{}[.]
+\titlespacing*{\paragraph}{0pt}{0.9em}{0.6em}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+% ---------- Table des matières ----------
+\titlecontents{section}[0pt]{\addvspace{0.7em}\sffamily\bfseries\color{Ink}}
+  {}{}{\hfill\contentspage}[\addvspace{0.2em}]
+\titlecontents{subsection}[2.2em]{\small\linespread{1}\selectfont}
+  {\makebox[2.6em][l]{\color{Gris}\thecontentslabel}}{}{\titlerule*[0.7pc]{.}\contentspage}
+
+% ---------- En-têtes et pieds de page ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyhead[L]{\footnotesize\sffamily\color{Gris}\leftmark}
+\fancyhead[R]{\footnotesize\sffamily\scshape\color{Gris}Le Collé}
+\fancyfoot[C]{\small\sffamily\color{Ink}\thepage}
+\fancyfoot[L]{\scriptsize\sffamily\hyperlink{toc}{\color{Filet}sommaire}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{Filet}\hrule height\headrulewidth width\headwidth}}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\sffamily\color{Ink}\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- Énoncés ----------
+\newtheoremstyle{enonce}{0pt}{0pt}{}{}{\sffamily\bfseries\color{Bleu}}{.}{0.5em}
+  {\thmname{#1}\thmnumber{~#2}\thmnote{\ \normalfont\sffamily\color{Ink}(#3)}}
+\newtheoremstyle{exemple}{0.9em}{0.9em}{}{}{\sffamily\bfseries\color{BleuMoyen}}{.}{0.5em}
+  {\thmname{#1}\thmnumber{~#2}\thmnote{\ \normalfont\sffamily\color{Ink}(#3)}}
+\newtheoremstyle{remarque}{0.7em}{0.7em}{}{}{\sffamily\itshape}{.}{0.5em}{\thmname{#1}\thmnote{\ (#3)}}
+\theoremstyle{enonce}
+\newtheorem{definition}{Définition}[section]
+\newtheorem{theoreme}[definition]{Théorème}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{corollaire}[definition]{Corollaire}
+\theoremstyle{exemple}
+\newtheorem{exemple}[definition]{Exemple}
+\theoremstyle{remarque}
+\newtheorem*{remarque}{Remarque}
+
+\tcbset{
+  defi/.style={enhanced,breakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+     borderline west={1.2pt}{0pt}{Bleu},left=11pt,right=4pt,top=3pt,bottom=3pt,
+     before skip=1.1em,after skip=1.1em},
+  thm/.style={enhanced,breakable,colback=Fond,colframe=Fond,boxrule=0pt,arc=0pt,
+     borderline west={2.4pt}{0pt}{Bleu},left=11pt,right=8pt,top=6pt,bottom=6pt,
+     before skip=1.2em,after skip=1.2em}}
+\tcolorboxenvironment{definition}{defi}
+\tcolorboxenvironment{theoreme}{thm}
+\tcolorboxenvironment{proposition}{thm}
+\tcolorboxenvironment{corollaire}{thm}
+
+\renewcommand{\proofname}{Démonstration}
+\renewcommand{\qedsymbol}{\textcolor{BleuClair}{$\blacksquare$}}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont
+  \topsep0.5em\relax\trivlist\item[\hskip\labelsep\sffamily\itshape\color{Gris}#1.]\ignorespaces}
+  {\popQED\endtrivlist\@endpefalse}
+\makeatother
+
+% ---------- Méthode : filets haut et bas, titre en bandeau ----------
+\makeatletter\newcommand{\methlabelfix}{\protected@edef\@currentlabel{\thetcbcounter}}\makeatother
+\newtcolorbox[auto counter,number within=section]{methode}[2][]{%
+  enhanced,unbreakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+  borderline north={0.9pt}{0pt}{Bleu},borderline south={0.9pt}{0pt}{Bleu},
+  left=4pt,right=4pt,top=8pt,bottom=8pt,before skip=1.4em,after skip=1.4em,
+  before upper={\methlabelfix\phantomsection\addcontentsline{met}{metentry}{\protect\makebox[2.6em][l]{\thetcbcounter}#2}%
+     {\sffamily\bfseries\small\color{white}\colorbox{Bleu}{\strut\ MÉTHODE~\thetcbcounter\ }}%
+     \ \ {\sffamily\bfseries\color{Bleu}#2}\par\smallskip},#1}
+
+% ---------- Repères pédagogiques : un filet de couleur, un mot-clé ----------
+\newcommand{\definirbloc}[3]{% nom, couleur, libellé
+  \newtcolorbox{#1}[1][]{enhanced,breakable,blanker,
+    borderline west={1.4pt}{0pt}{#2},left=10pt,right=2pt,top=1pt,bottom=1pt,
+    before skip=1em,after skip=1em,
+    before upper={{\sffamily\bfseries\footnotesize\color{#2}\textls[120]{\MakeUppercase{#3}}}\quad},##1}}
+\definirbloc{reflexe}{Bleu}{Réflexe}
+\definirbloc{astuce}{Ocre}{Astuce}
+\definirbloc{attention}{Brique}{Attention}
+\definirbloc{enpratique}{BleuMoyen}{En pratique}
+\definirbloc{plusloin}{Gris}{Pour aller plus loin}
+\definirbloc{strategie}{Bleu}{Stratégie}
+\definirbloc{lecture}{BleuMoyen}{Lire le schéma}
+% compatibilité avec les parties reprises
+\newenvironment{garde}{\begin{attention}}{\end{attention}}
+\newenvironment{complementHP}{\begin{plusloin}}{\end{plusloin}}
+\newenvironment{interpretation}{\begin{enpratique}}{\end{enpratique}}
+
+% ---------- Exercices, corrigés ----------
+\newcounter{exo}[section]
+\renewcommand{\theexo}{\thesection.\arabic{exo}}
+\newcommand{\niveau}[1]{{\color{Ocre}\footnotesize
+  \ifcase#1\or$\bullet\circ\circ\circ\circ$\or$\bullet\bullet\circ\circ\circ$\or$\bullet\bullet\bullet\circ\circ$%
+  \or$\bullet\bullet\bullet\bullet\circ$\or$\bullet\bullet\bullet\bullet\bullet$\fi}}
+\newcommand{\serie}[1]{\par\needspace{8\baselineskip}\vspace{1.5em}%
+  \noindent{\sffamily\bfseries\color{Bleu}#1}\par\nobreak\vspace{-0.4em}%
+  \noindent{\color{Filet}\rule{\linewidth}{0.4pt}}\par\nobreak\vspace{0.1em}}
+\newenvironment{exo}[3]{%
+  \par\needspace{5\baselineskip}\vspace{0.75em}\refstepcounter{exo}\label{e:#1}%
+  \def\exolab{#1}%
+  \noindent{\sffamily\bfseries\color{Bleu}Exercice~\theexo}\quad\niveau{#2}%
+  \hfill{\footnotesize\sffamily\color{Gris}#3}\par\nobreak\vspace{0.15em}}%
+  {\par\nopagebreak\noindent\hfill{\scriptsize\sffamily\hyperref[c:\exolab]{\color{Gris}corrigé p.~\pageref{c:\exolab}}}\par}
+\newenvironment{corrige}[1]{%
+  \par\needspace{6\baselineskip}\vspace{1em}\phantomsection\label{c:#1}%
+  \noindent{\sffamily\bfseries\color{Bleu}Exercice~\ref{e:#1}}\quad
+  {\scriptsize\sffamily\hyperref[e:#1]{\color{Gris}énoncé p.~\pageref{e:#1}}}\par\nobreak\vspace{0.2em}}%
+  {\hfill\textcolor{BleuClair}{$\square$}\par}
+\newcommand{\etape}[1]{\par\smallskip\noindent{\sffamily\bfseries\small\color{BleuMoyen}#1.}\ }
+\newenvironment{solution}{\par\noindent{\sffamily\bfseries\small\color{BleuMoyen}Solution.}\ }{\hfill\textcolor{BleuClair}{$\square$}\par}
+\newcommand{\chercher}{\par\smallskip\noindent{\color{Filet}\rule[0.5ex]{1.2cm}{0.4pt}}\
+  {\footnotesize\sffamily\itshape\color{Gris}laisser chercher l'étudiant avant de poursuivre}\par\smallskip}
+
+% ---------- Guide de séance ----------
+
+\newcommand{\marge}[1]{\leavevmode\marginpar{\raggedleft\scriptsize\sffamily\color{Gris}\textls[100]{\MakeUppercase{#1}}}\ignorespaces}
+\newcommand{\Etape}[4]{%
+  \subsection[Étape #1 --- #3 {\color{Gris}(#2)}]{#3}\label{etape:#1}%
+  \noindent{\small\sffamily\color{Gris}{\color{Ocre}\bfseries Étape #1}\quad·\quad #2\quad·\quad #4}\par\medskip}
+\newcommand{\question}[1]{\par\smallskip\noindent{\sffamily\bfseries\small\color{BleuMoyen}Question.}\ \textit{#1}\par\smallskip}
+\newcommand{\rappel}[1]{\par\smallskip\noindent\phantomsection\addcontentsline{rap}{rapentry}{#1}%
+  {\sffamily\bfseries\scriptsize\colorbox{Fond}{\color{Gris}\strut RAPPEL}}\ {\sffamily\small\color{Gris}#1.}\ }
+\newcommand{\pourquoi}{\par\noindent{\sffamily\bfseries\small\color{Ocre}Pourquoi ?}\ }
+
+% Ouverture de chapitre : \ouverture{objectifs}{prérequis}{durée}
+\newcommand{\ouverture}[3]{%
+  \begin{tcolorbox}[enhanced,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,left=12pt,right=12pt,top=10pt,bottom=10pt,
+     before skip=1.2em,after skip=1.6em]
+  \begin{minipage}[t]{0.56\linewidth}
+  {\sffamily\bfseries\small\color{Bleu}OBJECTIFS}\par\vspace{0.3em}\small #1
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}
+  {\sffamily\bfseries\small\color{Bleu}PRÉREQUIS}\par\vspace{0.3em}\small #2
+  \ifx\relax#3\relax\else\par\vspace{0.6em}{\sffamily\bfseries\small\color{Bleu}DURÉE}\par\vspace{0.2em}\small #3\fi
+  \end{minipage}
+  \end{tcolorbox}}
+% Fin de chapitre
+\newenvironment{essentiel}{\par\needspace{12\baselineskip}\vspace{1.5em}%
+  \begin{tcolorbox}[enhanced,unbreakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+   borderline north={1.4pt}{0pt}{Ocre},left=2pt,right=2pt,top=8pt,bottom=4pt]
+  {\sffamily\bfseries\color{Ocre}L'ESSENTIEL DU CHAPITRE}\par\medskip}{\end{tcolorbox}}
+
+% ---------- Notations ----------
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Mn}[1]{\mathcal{M}_{n}(#1)}
+\newcommand{\GLn}[1]{\mathrm{GL}_n(#1)}
+\newcommand{\LE}{\mathcal{L}(E)}
+\newcommand{\rg}{\operatorname{rg}}
+\newcommand{\vect}{\operatorname{Vect}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\sh}{\operatorname{sh}}
+\newcommand{\ch}{\operatorname{ch}}
+\renewcommand{\th}{\operatorname{th}}
+\DeclareMathOperator{\argsh}{argsh}
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+\newcommand{\ve}[1]{\vec{#1}}
+\newcommand{\ient}[2]{\llbracket #1,#2\rrbracket}
+\newcommand{\dt}[1]{\left|\begin{matrix}#1\end{matrix}\right|}
+\newcommand{\dis}{\displaystyle}
+
+% ---------- Figures ----------
+\pgfplotsset{trig format plots=rad}
+\pgfplotsset{courbe/.style={axis lines=middle,axis equal image,
+  axis line style={Gris,-{Stealth[length=5pt]}},
+  xlabel={$x$},ylabel={$y$},ticklabel style={font=\scriptsize\sffamily,color=Gris},
+  every axis x label/.style={at={(ticklabel* cs:1)},anchor=west,font=\small},
+  every axis y label/.style={at={(ticklabel* cs:1)},anchor=south,font=\small},
+  samples=300,smooth,width=0.6\linewidth}}
+\tikzset{arcetude/.style={Bleu,line width=1.25pt},
+         reste/.style={BleuClair,line width=1pt},
+         tgte/.style={Ocre,line width=0.9pt},
+         asy/.style={Gris,dashed,line width=0.6pt},
+         pt/.style={circle,fill=Ink,inner sep=1.2pt}}
+
+% ---------- Navigation ----------
+\makeatletter
+\newcommand*\l@rapentry{\@dottedtocline{1}{0em}{0em}}
+\newcommand*\l@metentry{\@dottedtocline{1}{0em}{0em}}
+\newcommand{\listemethodes}{\@starttoc{met}}
+\newcommand{\listerappels}{\@starttoc{rap}}
+\makeatother
+% onglets de chapitre sur le bord droit
+\usepackage{eso-pic}
+\newif\ifonglets \ongletsfalse
+\newcommand{\dessineronglet}{%
+  \edef\ongcol{\ongletcouleur}%
+  \edef\ongnum{\grandnum}%
+  \pgfmathsetmacro{\ongy}{3.2+2.3*(\ongnum-1)}%
+  \begin{tikzpicture}[remember picture,overlay]
+  \fill[\ongcol] ([xshift=-0.75cm,yshift=-\ongy cm]current page.north east)
+     rectangle ([yshift=-\ongy cm-1.9cm]current page.north east);
+  \node[text=white,font=\sffamily\bfseries\large] at ([xshift=-0.37cm,yshift=-\ongy cm-0.95cm]current page.north east)
+     {\ongnum};
+  \end{tikzpicture}}
+\AddToShipoutPictureBG{\ifonglets\ifnum\value{section}>0 \dessineronglet\fi\fi}
+% blocs de navigation et d'enseignement
+\definirbloc{commencer}{Gris}{Si vous commencez ici}
+\definirbloc{horsprogramme}{Brique}{Hors programme}
+\newcommand{\HP}{\,{\sffamily\bfseries\scriptsize\textcolor{Brique}{[HP]}}}
+\newcommand{\source}[1]{{\footnotesize\sffamily\color{Gris}\,(#1)}}
+\newcommand{\coupdepouce}[1]{\par\vspace{-0.2em}\noindent{\footnotesize\sffamily\color{Gris}%
+  \textbf{Coup de pouce} (à donner si l'étudiant bloque) : #1}\par}
+\newcommand{\pointarret}[1]{\par\vspace{1em}\noindent{\color{Filet}\rule[0.5ex]{\linewidth}{0.4pt}}\par\nobreak
+  \noindent{\footnotesize\sffamily\color{Ocre}\bfseries POINT D'ARRÊT POSSIBLE}\quad{\footnotesize\sffamily\color{Gris}#1}\par\vspace{0.6em}}
+\newcommand{\demarche}[1]{\noindent{\sffamily\bfseries\small\color{BleuMoyen}Démarche.}\ \textit{#1}\par\smallskip}
+
+% ---------- Corrigés : idées, astuces, pièges, à retenir ----------
+\newcommand{\choix}[1]{\par\noindent{\sffamily\bfseries\small\color{BleuMoyen}Choix de la méthode.}\ #1\par\smallskip}
+\newcommand{\gain}[1]{\par\noindent{\sffamily\bfseries\small\color{Ocre}Astuce.}\ #1\par}
+\newcommand{\piege}[1]{\par\noindent{\sffamily\bfseries\small\color{Brique}Piège.}\ #1\par}
+\newtcolorbox{retenirbox}{enhanced,breakable,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,
+  borderline west={2pt}{0pt}{Ocre},left=8pt,right=6pt,top=4pt,bottom=4pt,before skip=0.7em,after skip=0.5em}
+\newcommand{\retenir}[1]{\begin{retenirbox}{\sffamily\bfseries\footnotesize\color{Ocre}À RETENIR}\quad #1\end{retenirbox}}
+\newcommand{\TD}[1]{{\color{Ocre}\bfseries TD\,#1}\ ·\ }
+\newcommand{\q}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{Bleu}#1}\ }
+\providecommand{\iddots}{\mathinner{\mkern1mu\raise1pt\hbox{.}\mkern2mu\raise4pt\hbox{.}\mkern2mu\raise7pt\hbox{.}\mkern1mu}}
+
+
+
+\begin{document}
+\renewcommand{\grandnum}{0}
+\pagenumbering{roman}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Bleu] (current page.north west) rectangle ([yshift=-15.5cm]current page.north east);
+  \node[anchor=north west,text=white,font=\sffamily\small] at ([xshift=2.6cm,yshift=-3.2cm]current page.north west)
+     {\textls[250]{MATHÉMATIQUES\ \ ·\ \ CPGE PT\ \ ·\ \ RAPPELS DE PREMIÈRE ANNÉE}};
+  \node[anchor=north west,text=white] at ([xshift=2.5cm,yshift=-4.4cm]current page.north west)
+     {\fontsize{62}{66}\selectfont\scshape Le Collé};
+  \draw[Ocre,line width=1.6pt] ([xshift=2.6cm,yshift=-7.3cm]current page.north west) -- ++(4.2cm,0);
+  \node[anchor=north west,text=white,font=\sffamily\Large\bfseries,align=left]
+     at ([xshift=2.6cm,yshift=-8.0cm]current page.north west) {Nombres réels et suites numériques};
+  \node[anchor=north west,text=white!90!Bleu,font=\sffamily\large,align=left]
+     at ([xshift=2.6cm,yshift=-9.0cm]current page.north west) {Bornes supérieures, partie entière, limites\\[0.15cm]Théorèmes d'existence, suites récurrentes, suites complexes};
+  \node[anchor=north west,text=Ink,font=\sffamily\small,align=left,text width=12cm]
+     at ([xshift=2.6cm,yshift=-17.4cm]current page.north west)
+     {\textcolor{Bleu}{\bfseries Cours, méthodes et exercices corrigés}\\[0.3cm]\textcolor{Gris}{Tout ce qui sert, en deuxième année, à étudier une suite :
+     la reconnaître, la majorer, trouver sa limite, et surtout prouver qu'elle en a une.}};
+  \node[anchor=south west,text=Ink,font=\sffamily\large] at ([xshift=2.6cm,yshift=3.0cm]current page.south west) {Ahmed Amine Ouqlani};
+  \draw[Filet] ([xshift=2.6cm,yshift=2.6cm]current page.south west) -- ([xshift=-2.4cm,yshift=2.6cm]current page.south east);
+\end{tikzpicture}
+\end{titlepage}
+\thispagestyle{plain}
+\section*{Avant-propos}
+\markboth{Avant-propos}{}
+Ce livret est un chapitre de \emph{rappels de première année}, placé avant les chapitres de PT (d'où son numéro~$0$). Il reprend
+le chapitre « Nombres réels et suites numériques » du cours de PTSI, dans le même ordre : bornes supérieure et inférieure, suites
+usuelles, limites, théorèmes d'existence d'une limite, partie entière, suites définies par récurrence, suites complexes. Chaque
+résultat est énoncé avec ses hypothèses et, le plus souvent, démontré ; chaque méthode est illustrée par un exemple rédigé ;
+chaque partie se termine par quelques exercices, corrigés à la fin du livret.
+
+Tout le programme de deuxième année s'appuie sur ce chapitre : les séries numériques (chapitre~7) sont des suites de sommes
+partielles, le rayon d'une série entière (chapitre~8) se lit sur des suites, et les suites récurrentes reviennent dans presque
+tous les sujets de concours (réduction, intégrales, équations différentielles). Les difficultés les plus fréquentes sont
+signalées par des encadrés \textsf{\color{Brique}ATTENTION} : formes indéterminées, inégalités strictes qui deviennent larges,
+« croissante majorée par $M$ converge vers $M$ », monotonie d'une suite $u_{n+1}=f(u_n)$.
+
+Notations : $\N$, $\Z$, $\R$, $\C$ ; $\ient{p}{q}$ est l'ensemble des entiers de $p$ à $q$ ; une suite est notée $(u_n)_{n\in\N}$
+ou $(u_n)$ ; « à partir d'un certain rang » signifie « il existe $N$ tel que, pour tout $n\geq N$ ». Les exercices du TD et la fiche
+de référence suivent la même numérotation (§1.1 à §1.7).
+
+\vfill
+{\footnotesize\sffamily\color{Gris}\textcopyright~2026 Ahmed Amine Ouqlani. Tous droits réservés.\par}
+\clearpage
+\thispagestyle{plain}
+\hypertarget{toc}{}
+\renewcommand{\contentsname}{Sommaire}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\ongletstrue
+% =====================================================================
+%            CHAPITRE 0 — NOMBRES RÉELS ET SUITES NUMÉRIQUES
+% =====================================================================
+\section{Nombres réels et suites numériques}\label{sec:suites}
+
+Une suite, c'est une liste infinie de nombres $u_0,u_1,u_2,\dots$ Les questions qu'on se pose sont toujours les mêmes : la suite
+est-elle bornée ? monotone ? a-t-elle une limite, et laquelle ? Ce chapitre donne les outils pour y répondre. Le point délicat
+n'est pas de \emph{calculer} une limite, mais de \emph{prouver qu'elle existe} : c'est le rôle des théorèmes d'encadrement, de la
+limite monotone et des suites adjacentes, qui reposent tous sur une propriété de $\R$ : l'existence de la borne supérieure.
+
+\ouverture{%
+\begin{itemize}[leftmargin=1.1em,itemsep=1pt]
+\item Déterminer une borne supérieure ou inférieure ; manipuler la partie entière.
+\item Reconnaître et exprimer les suites usuelles (arithmétiques, géométriques, arithmético-géométriques, récurrentes linéaires d'ordre~2).
+\item Étudier les bornes et la monotonie d'une suite.
+\item Calculer une limite (opérations, formes indéterminées, croissances comparées) et la prouver avec la définition.
+\item Prouver l'existence d'une limite : encadrement, limite monotone, suites adjacentes, suites extraites.
+\item Étudier une suite $u_{n+1}=f(u_n)$ et une suite définie implicitement.
+\end{itemize}}{%
+Calcul algébrique (sommes, inégalités, valeur absolue) ; étude de fonctions ; raisonnement par récurrence ; nombres complexes
+(module, forme exponentielle).}{Deux séances}
+
+\begin{commencer}
+\textbf{Ce qui est utilisé.} L'étude d'une fonction (dérivée, tableau de variations), le théorème des valeurs intermédiaires et la
+stricte monotonie (pour les suites définies implicitement), le raisonnement par récurrence, les inégalités usuelles
+$\ln(1+x)\leq x$ et $e^x\geq1+x$.
+\end{commencer}
+
+% =====================================================================
+\subsection{Nombres réels : bornes, partie entière}\label{ss:bornes}
+
+\subsubsection*{Majorant, maximum, borne supérieure}
+
+\begin{definition}[majorant, maximum]\label{d:maj}
+Soit $A$ une partie non vide de $\R$. Un réel $M$ est un \emph{majorant} de $A$ si $a\leq M$ pour tout $a\in A$ ; $A$ est alors dite
+\emph{majorée}. Si un majorant de $A$ appartient à $A$, c'est le \emph{plus grand élément} (ou \emph{maximum}) de $A$, noté $\max A$.
+On définit de même minorant, partie minorée, plus petit élément $\min A$ ; $A$ est \emph{bornée} si elle est majorée et minorée.
+\end{definition}
+
+Une partie majorée n'a pas forcément de maximum : $]0,1[$ est majorée par $1$, mais aucun de ses éléments n'est plus grand que
+tous les autres. Le bon objet est le \emph{plus petit des majorants}.
+
+\begin{definition}[bornes supérieure et inférieure]\label{d:sup}
+Soit $A$ une partie non vide de $\R$. La \emph{borne supérieure} de $A$, quand elle existe, est le plus petit des majorants de $A$ ;
+on la note $\sup A$. La \emph{borne inférieure} de $A$, quand elle existe, est le plus grand des minorants ; on la note $\inf A$.
+\end{definition}
+
+\begin{theoreme}[propriété de la borne supérieure]\label{t:sup}
+Toute partie non vide et majorée de $\R$ admet une borne supérieure. Toute partie non vide et minorée de $\R$ admet une borne
+inférieure.
+\end{theoreme}
+
+C'est un axiome de construction de $\R$ (il est faux dans $\mathbb Q$ : $\{x\in\mathbb Q\mid x^2<2\}$ n'a pas de borne supérieure
+rationnelle). \emph{Convention} : si $A$ n'est pas majorée, on note $\sup A=+\infty$ ; si $A$ n'est pas minorée, $\inf A=-\infty$.
+
+\begin{proposition}[caractérisation de la borne supérieure]\label{p:carsup}
+Soit $A$ une partie non vide de $\R$ et $M\in\R$. Alors $M=\sup A$ si et seulement si
+\begin{enumerate}
+\item $M$ majore $A$ : pour tout $a\in A$, $a\leq M$ ;
+\item tout réel strictement plus petit que $M$ ne majore pas $A$ : pour tout $\varepsilon>0$, il existe $a\in A$ tel que $M-\varepsilon<a$.
+\end{enumerate}
+Si de plus $M\in A$, alors $M=\max A$. Réciproquement, si $A$ a un maximum, c'est sa borne supérieure.
+\end{proposition}
+
+\begin{proof}
+La condition 2 dit exactement qu'aucun $M-\varepsilon$ n'est un majorant, donc que $M$ est le plus petit des majorants.
+Si $M=\max A$, $M$ majore $A$ et tout majorant $M'$ vérifie $M\leq M'$ puisque $M\in A$.
+\end{proof}
+
+\begin{methode}{Déterminer une borne supérieure}\label{m:sup}
+\begin{enumerate}
+\item \emph{Deviner} la valeur $M$ (calculer quelques éléments, étudier une fonction).
+\item \emph{Montrer que $M$ majore $A$} (inégalité valable pour tout élément).
+\item \emph{Montrer que $M$ est le plus petit} : soit en trouvant $M$ dans $A$ (alors $M=\max A$), soit en exhibant une suite
+d'éléments $a_n\in A$ qui tend vers $M$ (pour $\varepsilon>0$, un $a_n$ dépasse $M-\varepsilon$).
+\end{enumerate}
+\end{methode}
+
+\begin{exemple}\label{x:sup}
+\begin{itemize}
+\item $A=[0,1]$ : $\inf A=\min A=0$ et $\sup A=\max A=1$.\quad $B=\,]0,1[$ : $\inf B=0$ et $\sup B=1$, sans minimum ni maximum.
+\item $C=\,]0,+\infty[$ : $\inf C=0$ et $\sup C=+\infty$.\quad $D=\,]-\infty,-1[\,\cup\,]1,+\infty[$ : $\inf D=-\infty$, $\sup D=+\infty$.
+\item $E=\left\{1-\frac1n\mid n\in\N^*\right\}$ : $\min E=0$ (pour $n=1$). Tous les éléments sont $<1$, donc $1$ majore $E$ ; et
+$1-\frac1n\to1$, donc pour tout $\varepsilon>0$ un élément dépasse $1-\varepsilon$ : $\sup E=1$, qui n'est pas atteint.
+\end{itemize}
+\end{exemple}
+
+\subsubsection*{Partie entière}
+
+\begin{proposition}[partie entière]\label{p:ent}
+Pour tout $x\in\R$, il existe un unique $n\in\Z$ tel que $n\leq x<n+1$. On l'appelle la \emph{partie entière} de $x$ et on le note
+$\lfloor x\rfloor$ : c'est le plus grand entier inférieur ou égal à $x$. On a donc
+\[\lfloor x\rfloor\leq x<\lfloor x\rfloor+1,\qquad\text{soit}\qquad x-1<\lfloor x\rfloor\leq x.\]
+\end{proposition}
+
+\begin{proof}
+L'ensemble $E=\{n\in\Z\mid n\leq x\}$ est non vide ($\R$ est archimédien : un entier est inférieur à $x$) et majoré par $x$ ;
+une partie non vide et majorée de $\Z$ a un plus grand élément $n_0$. Alors $n_0\leq x$, et $n_0+1\notin E$, donc $x<n_0+1$.
+Unicité : si $n\leq x<n+1$ avec $n\in\Z$, alors $n\in E$ donc $n\leq n_0$ ; et $n_0\leq x<n+1$ donne $n_0<n+1$, soit $n_0\leq n$.
+\end{proof}
+
+\begin{exemple}
+$\lfloor2{,}5\rfloor=2$, $\lfloor-1{,}3\rfloor=-2$ (et non $-1$ : $-2\leq-1{,}3<-1$), $\lfloor1\rfloor=1$, $\lfloor\pi\rfloor=3$.
+\end{exemple}
+
+\begin{proposition}\label{p:entprop}
+\begin{enumerate}
+\item La fonction $x\mapsto\lfloor x\rfloor$ est croissante sur $\R$ (mais pas strictement).
+\item Pour tout $x\in\R$ et tout $k\in\Z$ : $\lfloor x+k\rfloor=\lfloor x\rfloor+k$.
+\item Pour tout $x\in\R$, $\frac{\lfloor nx\rfloor}n\xrightarrow[n\to+\infty]{}x$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+1. Si $x\leq y$ : $\lfloor x\rfloor\leq x\leq y<\lfloor y\rfloor+1$, donc l'entier $\lfloor x\rfloor$ est $<\lfloor y\rfloor+1$, soit
+$\lfloor x\rfloor\leq\lfloor y\rfloor$. Mais $\lfloor1{,}2\rfloor=\lfloor1{,}7\rfloor$.
+2. $\lfloor x\rfloor+k\leq x+k<\lfloor x\rfloor+k+1$ avec $\lfloor x\rfloor+k\in\Z$ : c'est la définition de $\lfloor x+k\rfloor$.
+3. $nx-1<\lfloor nx\rfloor\leq nx$, donc $x-\frac1n<\frac{\lfloor nx\rfloor}n\leq x$ : on conclut par encadrement (théorème~\ref{t:encadrement}).
+\end{proof}
+
+\begin{methode}{Calculer avec la partie entière}\label{m:ent}
+Pour montrer que $\lfloor y\rfloor=m$, on montre que $m$ est un \emph{entier} et que $m\leq y<m+1$. Pour exploiter
+$\lfloor x\rfloor$, on écrit l'encadrement $\lfloor x\rfloor\leq x<\lfloor x\rfloor+1$ (ou $x-1<\lfloor x\rfloor\leq x$).
+\end{methode}
+
+\begin{definition}[approximations décimales]\label{d:dec}
+Pour $x\in\R$ et $n\in\N$, $p_n=\lfloor10^nx\rfloor$ est l'unique entier tel que $\frac{p_n}{10^n}\leq x<\frac{p_n}{10^n}+\frac1{10^n}$.
+Le décimal $\frac{p_n}{10^n}$ est l'\emph{approximation décimale par défaut} de $x$ à $10^{-n}$ près ; $\frac{p_n+1}{10^n}$ est une approximation par excès.
+\end{definition}
+
+Comme $0\leq x-\frac{p_n}{10^n}<10^{-n}$, la suite $\left(\frac{p_n}{10^n}\right)$ tend vers $x$ : \emph{tout réel est limite d'une suite de
+nombres décimaux}, donc de rationnels. Par exemple, pour $x=\pi$ : $p_0=3$, $p_1=31$, $p_2=314$, $p_3=3141$.
+
+\serie{Exercices}
+
+\begin{exo}{su-sup}{2}{bornes supérieure et inférieure}
+Déterminer, quand elles existent, les bornes supérieure et inférieure, le maximum et le minimum des parties suivantes :
+\[A=\left\{\frac{(-1)^n}{n}\ \middle|\ n\in\N^*\right\},\qquad B=\left\{\frac{n}{n+1}\ \middle|\ n\in\N\right\},\qquad C=\left\{x+\frac1x\ \middle|\ x>0\right\}.\]
+\end{exo}
+
+\begin{exo}{su-ent}{3}{une identité sur la partie entière}
+Montrer que, pour tout réel $x$ : $\lfloor2x\rfloor=\lfloor x\rfloor+\left\lfloor x+\frac12\right\rfloor$. (On pourra écrire $x=\lfloor x\rfloor+r$ avec
+$r\in[0,1[$ et distinguer $r<\frac12$ et $r\geq\frac12$.)
+\end{exo}
+
+% =====================================================================
+\subsection{Suites réelles : suites usuelles, bornes, variations}\label{ss:suites}
+
+\begin{definition}[suite]\label{d:suite}
+Une \emph{suite réelle} est une application $u:\N\to\R$ ; l'image de $n$ est notée $u_n$, et la suite $(u_n)_{n\in\N}$.
+Plus généralement, une suite peut n'être définie qu'à partir d'un rang $n_0$ : $(u_n)_{n\geq n_0}$.
+\end{definition}
+
+\begin{attention}
+$(u_n)$ est une suite (une liste infinie), alors que $u_n$ est un nombre. On écrit « la suite $(u_n)$ est croissante », pas
+« $u_n$ est croissante ».
+\end{attention}
+
+Une suite peut être définie de trois façons :
+\begin{itemize}
+\item \emph{explicitement}, $u_n=f(n)$ : par exemple $u_n=\sqrt{n+1}-\sqrt n$. Les propriétés de $f$ sur $[0,+\infty[$ se
+transmettent alors à la suite (si $f$ est croissante, $(u_n)$ l'est) ;
+\item \emph{par récurrence}, $u_0=a$ et $u_{n+1}=f(u_n)$ : pour calculer $u_{1000}$ il faut tous les termes précédents
+(§\ref{ss:recurrence}) ;
+\item \emph{implicitement} : $u_n$ est l'unique solution d'une équation qui dépend de $n$, par exemple l'unique réel de $[0,1]$ tel
+que $u_n^n+u_n-1=0$ (§\ref{ss:recurrence}).
+\end{itemize}
+
+\subsubsection*{Suites arithmétiques, géométriques, arithmético-géométriques}
+
+\begin{proposition}[suites arithmétiques et géométriques]\label{p:ag}
+\begin{itemize}
+\item $(u_n)$ est \emph{arithmétique} de raison $r$ si $u_{n+1}=u_n+r$ pour tout $n$ ; alors $u_n=u_0+nr$, et plus généralement
+$u_n=u_p+(n-p)r$.
+\item $(u_n)$ est \emph{géométrique} de raison $q$ si $u_{n+1}=qu_n$ pour tout $n$ ; alors $u_n=u_0q^n$, et plus généralement
+$u_n=u_pq^{n-p}$.
+\end{itemize}
+\end{proposition}
+
+\begin{proposition}[sommes usuelles]\label{p:sommes}
+Pour tout $n\in\N$ : $\displaystyle\sum_{k=0}^nk=\frac{n(n+1)}2$, $\displaystyle\sum_{k=0}^nk^2=\frac{n(n+1)(2n+1)}6$, et, pour $q\neq1$,
+\[\sum_{k=0}^nq^k=\frac{1-q^{n+1}}{1-q},\qquad\sum_{k=p}^nq^k=q^p\,\frac{1-q^{n-p+1}}{1-q}\quad(p\leq n).\]
+\end{proposition}
+
+\begin{definition}[suite arithmético-géométrique]\label{d:arigeo}
+Une suite vérifiant $u_{n+1}=qu_n+r$ pour tout $n$ ($q,r\in\R$) est dite \emph{arithmético-géométrique}. Si $q=1$, elle est
+arithmétique ; si $r=0$, géométrique.
+\end{definition}
+
+\begin{methode}{Étudier une suite arithmético-géométrique ($q\neq1$)}\label{m:arigeo}
+\begin{enumerate}
+\item Chercher le \emph{point fixe} $\ell$ : $\ell=q\ell+r$, soit $\ell=\frac r{1-q}$.
+\item Soustraire : $u_{n+1}-\ell=q(u_n-\ell)$. La suite $v_n=u_n-\ell$ est géométrique de raison $q$.
+\item Conclure : $u_n=\ell+(u_0-\ell)q^n$.
+\end{enumerate}
+\end{methode}
+
+\begin{exemple}\label{x:arigeo}
+$u_0=2$ et $u_{n+1}=\frac13u_n+2$. Point fixe : $\ell=\frac13\ell+2\iff\ell=3$. Alors $u_{n+1}-3=\frac13(u_n-3)$, donc
+$u_n-3=(u_0-3)\left(\frac13\right)^n=-\left(\frac13\right)^n$ et $u_n=3-\frac1{3^n}$.
+\end{exemple}
+
+\subsubsection*{Suites récurrentes linéaires d'ordre 2}
+
+\begin{theoreme}[suites $u_{n+2}=bu_{n+1}+cu_n$]\label{t:ordre2}
+Soient $b,c\in\R$ avec $c\neq0$, et $(u_n)$ une suite réelle telle que $u_{n+2}=bu_{n+1}+cu_n$ pour tout $n$. On note
+$r^2-br-c=0$ l'\emph{équation caractéristique}, de discriminant $\Delta=b^2+4c$.
+\begin{itemize}
+\item Si $\Delta>0$, de racines réelles $r_1\neq r_2$ : il existe $\lambda,\mu\in\R$ tels que $u_n=\lambda r_1^n+\mu r_2^n$ pour tout $n$.
+\item Si $\Delta=0$, de racine double $r$ : $u_n=(\lambda n+\mu)r^n$.
+\item Si $\Delta<0$, de racines $\rho e^{\pm i\theta}$ ($\rho>0$) : $u_n=\rho^n\big(\lambda\cos(n\theta)+\mu\sin(n\theta)\big)$.
+\end{itemize}
+Les constantes $\lambda$ et $\mu$ se déterminent avec $u_0$ et $u_1$.
+\end{theoreme}
+
+\begin{proof}[Idée de la démonstration]
+Les suites vérifiant la relation forment un espace vectoriel ; une telle suite est déterminée par $(u_0,u_1)$, donc cet espace est de
+dimension~$2$. Si $r$ est racine, $(r^n)$ vérifie la relation ($r^{n+2}=br^{n+1}+cr^n\iff r^2=br+c$) ; dans le cas $\Delta>0$, $(r_1^n)$ et
+$(r_2^n)$ sont deux solutions non proportionnelles, donc une base. Les deux autres cas se traitent de même (pour $\Delta<0$, on prend
+les parties réelle et imaginaire de $(\rho e^{i\theta})^n$).
+\end{proof}
+
+\begin{exemple}[suite de Fibonacci]\label{x:fibo}
+$u_0=0$, $u_1=1$, $u_{n+2}=u_{n+1}+u_n$. Équation $r^2-r-1=0$, $\Delta=5$, racines $\varphi=\frac{1+\sqrt5}2$ et $\psi=\frac{1-\sqrt5}2$.
+$u_n=\lambda\varphi^n+\mu\psi^n$ avec $\lambda+\mu=0$ et $\lambda\varphi+\mu\psi=1$, soit $\lambda(\varphi-\psi)=1$, $\lambda=\frac1{\sqrt5}$ :
+\[u_n=\frac1{\sqrt5}\left(\left(\frac{1+\sqrt5}2\right)^n-\left(\frac{1-\sqrt5}2\right)^n\right).\]
+\end{exemple}
+
+\subsubsection*{Bornes et variations}
+
+\begin{definition}[suite majorée, minorée, bornée]\label{d:bornee}
+$(u_n)$ est \emph{majorée} s'il existe $M\in\R$ tel que $u_n\leq M$ pour tout $n$ ; \emph{minorée} s'il existe $m$ tel que $m\leq u_n$
+pour tout $n$ ; \emph{bornée} si elle est majorée et minorée, ce qui équivaut à : il existe $M>0$ tel que $|u_n|\leq M$ pour tout $n$.
+\end{definition}
+
+\begin{attention}
+Un majorant est une \emph{constante} : écrire $u_n\leq n$ ne prouve pas que la suite est majorée. Et une suite majorée par $2$ l'est
+aussi par $3$ : il n'y a jamais un seul majorant.
+\end{attention}
+
+\begin{methode}{Majorer ou minorer une suite}\label{m:bornee}
+\begin{itemize}
+\item Si $u_n=f(n)$ : étudier les variations de $f$ sur $[n_0,+\infty[$.
+\item Si la suite est définie par récurrence : conjecturer une borne, puis la prouver \emph{par récurrence}.
+\item Majorer $|u_n|$ : inégalité triangulaire, $|\sin|\leq1$, $|\cos|\leq1$, majorations usuelles.
+\end{itemize}
+\end{methode}
+
+\begin{exemple}\label{x:bornee}
+$w_0=2$, $w_{n+1}=\frac13w_n+2$. Par récurrence, $|w_n|\leq3$ : vrai pour $n=0$ ; si $|w_n|\leq3$, alors
+$|w_{n+1}|\leq\frac13|w_n|+2\leq1+2=3$. La suite est bornée.
+\end{exemple}
+
+\begin{definition}[variations]\label{d:var}
+$(u_n)$ est \emph{croissante} si $u_n\leq u_{n+1}$ pour tout $n$, \emph{strictement croissante} si $u_n<u_{n+1}$, \emph{décroissante}
+si $u_{n+1}\leq u_n$, \emph{monotone} si elle est croissante ou décroissante. Elle est \emph{stationnaire} si elle est constante à
+partir d'un certain rang.
+\end{definition}
+
+Une suite croissante est minorée par son premier terme ; une suite décroissante est majorée par son premier terme.
+
+\begin{methode}{Étudier la monotonie d'une suite}\label{m:var}
+\begin{itemize}
+\item Étudier le \emph{signe de $u_{n+1}-u_n$} (le réflexe par défaut, en particulier pour une somme $u_n=\sum_{k=0}^na_k$ :
+$u_{n+1}-u_n=a_{n+1}$).
+\item Si $u_n>0$ pour tout $n$ : comparer $\frac{u_{n+1}}{u_n}$ à $1$ (adapté aux produits, puissances, factorielles).
+\item Si $u_n=f(n)$ : étudier les variations de $f$.
+\end{itemize}
+\end{methode}
+
+\begin{exemple}\label{x:var}
+$u_n=\frac{n!}{n^n}$ ($n\geq1$) : $u_n>0$ et $\frac{u_{n+1}}{u_n}=\frac{(n+1)!}{(n+1)^{n+1}}\cdot\frac{n^n}{n!}=\left(\frac n{n+1}\right)^n<1$ :
+la suite est strictement décroissante. \quad $v_n=n+\frac1n$ : $f(x)=x+\frac1x$ a pour dérivée $1-\frac1{x^2}\geq0$ sur $[1,+\infty[$ :
+$(v_n)_{n\geq1}$ est croissante.
+\end{exemple}
+
+\begin{definition}[suite extraite]\label{d:extraite}
+Une \emph{suite extraite} (ou sous-suite) de $(u_n)$ est une suite $(u_{\varphi(n)})_{n\in\N}$ où $\varphi:\N\to\N$ est strictement
+croissante. Les plus utilisées sont $(u_{2n})$ et $(u_{2n+1})$ (termes de rang pair et impair).
+\end{definition}
+
+\begin{exemple}
+$u_n=(-1)^n$ n'est pas monotone : $u_1=-1<u_0=1$ et $u_1=-1<u_2=1$. Elle est bornée ($|u_n|\leq1$), et ses suites extraites $(u_{2n})$ et
+$(u_{2n+1})$ sont constantes, égales à $1$ et $-1$.
+\end{exemple}
+
+\serie{Exercices}
+
+\begin{exo}{su-rec2}{2}{suites usuelles}
+\begin{enumerate}
+\item Exprimer $u_n$ en fonction de $n$ : $u_0=1$ et $u_{n+1}=2u_n-3$.
+\item Exprimer $v_n$ en fonction de $n$ : $v_0=1$, $v_1=4$ et $v_{n+2}=4v_{n+1}-4v_n$.
+\item Exprimer $w_n$ en fonction de $n$ : $w_0=1$, $w_1=1$ et $w_{n+2}=2w_{n+1}-2w_n$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{su-var}{2}{bornes et monotonie}
+Étudier la monotonie et les bornes des suites : $a_n=\dfrac{n}{2^n}$ ($n\in\N$) ;\quad $b_n=\displaystyle\sum_{k=1}^n\frac1{n+k}$ ($n\geq1$).
+\end{exo}
+% =====================================================================
+\subsection{Limite d'une suite}\label{ss:limites}
+
+\subsubsection*{Définitions}
+
+\begin{definition}[limite]\label{d:lim}
+Soit $(u_n)$ une suite réelle et $\ell\in\R$.
+\begin{itemize}
+\item $(u_n)$ \emph{tend vers $\ell$} si : $\forall\varepsilon>0,\ \exists N\in\N,\ \forall n\geq N,\ |u_n-\ell|\leq\varepsilon$.
+\item $(u_n)$ \emph{tend vers $+\infty$} si : $\forall A\in\R,\ \exists N\in\N,\ \forall n\geq N,\ u_n\geq A$.
+\item $(u_n)$ \emph{tend vers $-\infty$} si : $\forall A\in\R,\ \exists N\in\N,\ \forall n\geq N,\ u_n\leq A$.
+\end{itemize}
+\end{definition}
+
+En mots : $u_n\to\ell$ si, quelle que soit la précision $\varepsilon$ demandée, tous les termes à partir d'un certain rang sont à
+distance au plus $\varepsilon$ de $\ell$. Le rang $N$ dépend de $\varepsilon$.
+
+\begin{theoreme}[unicité de la limite]\label{t:unicite}
+Si $(u_n)$ a une limite, elle est unique ; on la note $\lim\limits_{n\to+\infty}u_n$, et on écrit $u_n\xrightarrow[n\to+\infty]{}\ell$.
+\end{theoreme}
+
+\begin{definition}[convergence]\label{d:cv}
+Une suite \emph{converge} si elle a une limite \emph{finie}. Sinon, elle \emph{diverge} : soit elle tend vers $\pm\infty$, soit elle
+n'a pas de limite du tout (comme $(-1)^n$).
+\end{definition}
+
+\begin{theoreme}\label{t:cvbornee}
+Toute suite convergente est bornée.
+\end{theoreme}
+
+\begin{proof}
+Avec $\varepsilon=1$ : il existe $N$ tel que $|u_n-\ell|\leq1$, donc $|u_n|\leq|\ell|+1$, pour $n\geq N$. Alors
+$|u_n|\leq\max\big(|u_0|,\dots,|u_{N-1}|,|\ell|+1\big)$ pour tout $n$.
+\end{proof}
+
+\begin{attention}
+La réciproque est fausse : $(-1)^n$ est bornée sans converger. Et une suite non bornée ne tend pas forcément vers $\pm\infty$ :
+$(-1)^nn$ n'a pas de limite.
+\end{attention}
+
+\begin{methode}{Prouver une limite avec la définition}\label{m:eps}
+Pour montrer $u_n\to\ell$ : fixer $\varepsilon>0$, \emph{majorer} $|u_n-\ell|$ par une expression simple qui tend vers $0$ (par exemple
+$\frac Cn$), puis choisir $N$ pour que cette expression soit $\leq\varepsilon$ dès que $n\geq N$. Pour $u_n\to+\infty$ : fixer $A$, minorer
+$u_n$ par une expression simple, et choisir $N$.
+\end{methode}
+
+\begin{exemple}\label{x:eps}
+$u_n=\frac{n-1}{n+1}\to1$ : $|u_n-1|=\frac2{n+1}$. Soit $\varepsilon>0$ ; on prend $N$ entier avec $N\geq\frac2\varepsilon$ (il existe,
+$\R$ est archimédien). Pour $n\geq N$ : $\frac2{n+1}\leq\frac2N\leq\varepsilon$.\par
+$v_n=\sqrt n-1\to+\infty$ : soit $A\geq0$ ; $\sqrt n-1\geq A\iff n\geq(A+1)^2$. On prend $N=\lfloor(A+1)^2\rfloor+1$.
+\end{exemple}
+
+\subsubsection*{Opérations sur les limites}
+
+\begin{proposition}[opérations]\label{p:operations}
+Si $u_n\to\ell$ et $v_n\to\ell'$ (limites finies ou infinies), alors, \emph{sauf dans les cas de forme indéterminée},
+$u_n+v_n\to\ell+\ell'$, $u_nv_n\to\ell\ell'$, $\frac1{u_n}\to\frac1\ell$ et $\frac{u_n}{v_n}\to\frac\ell{\ell'}$, avec les règles usuelles
+($\ell+\infty=+\infty$, $\ell\times\infty=\pm\infty$ selon le signe de $\ell\neq0$, $\frac1{\pm\infty}=0$, $\frac1{0^+}=+\infty$\dots).
+Les \emph{formes indéterminées} sont
+\[\infty-\infty,\qquad0\times\infty,\qquad\frac\infty\infty,\qquad\frac00,\qquad1^\infty,\qquad0^0,\qquad\infty^0.\]
+\end{proposition}
+
+\begin{proposition}[composition]\label{p:compo}
+Si $u_n\to\ell$ et si $f$ a pour limite $\alpha$ en $\ell$ (en particulier si $f$ est continue en $\ell\in\R$ et $\alpha=f(\ell)$),
+alors $f(u_n)\to\alpha$.
+\end{proposition}
+
+\begin{methode}{Lever une forme indéterminée}\label{m:fi}
+\begin{itemize}
+\item Fraction ou polynôme : \emph{factoriser par le terme dominant} en haut et en bas.
+\item Différence de racines : multiplier par la \emph{quantité conjuguée}.
+\item Puissance $a_n^{b_n}$ : \emph{passer à l'exponentielle}, $a_n^{b_n}=e^{b_n\ln a_n}$, et étudier l'exposant.
+\item Mélange de logarithmes, puissances, exponentielles : \emph{croissances comparées}.
+\item Terme qui oscille ($\sin n$, $(-1)^n$) : \emph{encadrer} (théorème~\ref{t:encadrement}).
+\end{itemize}
+\end{methode}
+
+\begin{exemple}\label{x:fi}
+$\frac{2n^2-3n+1}{5n^2+n}=\frac{2-\frac3n+\frac1{n^2}}{5+\frac1n}\to\frac25$ ;\quad
+$\sqrt{n+1}-\sqrt n=\frac{(n+1)-n}{\sqrt{n+1}+\sqrt n}=\frac1{\sqrt{n+1}+\sqrt n}\to0$ ;\quad
+$\sqrt{n^2+3}-n=\frac3{\sqrt{n^2+3}+n}\to0$.
+\end{exemple}
+
+\subsubsection*{Limites de référence et croissances comparées}
+
+\begin{theoreme}[croissances comparées]\label{t:cc}
+Pour tous $\alpha>0$, $\beta>0$ et $a>1$ :
+\[\frac{(\ln n)^\alpha}{n^\beta}\to0,\qquad\frac{n^\alpha}{a^n}\to0,\qquad\frac{a^n}{n!}\to0,\qquad\frac{n!}{n^n}\to0.\]
+Autrement dit $(\ln n)^\alpha\ll n^\beta\ll a^n\ll n!\ll n^n$ : l'exponentielle l'emporte sur la puissance, qui l'emporte sur le logarithme.
+\end{theoreme}
+
+\begin{proof}[Démonstration des deux dernières]
+Soit $p$ un entier tel que $p\geq2a$. Pour $n>p$, chaque facteur $\frac ak$ avec $k\geq p+1$ est $\leq\frac12$, donc
+$0<\frac{a^n}{n!}=\frac{a^p}{p!}\prod_{k=p+1}^n\frac ak\leq\frac{a^p}{p!}\left(\frac12\right)^{n-p}\to0$.
+Et $0<\frac{n!}{n^n}=\frac1n\cdot\frac2n\cdots\frac nn\leq\frac1n\to0$ (chaque facteur est $\leq1$). Les deux premières limites
+viennent des croissances comparées des fonctions, vues en première année.
+\end{proof}
+
+\begin{exemple}[à savoir redémontrer]\label{x:expo}
+Pour tout $x\in\R$ : $\left(1+\frac xn\right)^n\to e^x$. Pour $n>|x|$, $1+\frac xn>0$ et $\left(1+\frac xn\right)^n=\exp\left(n\ln\left(1+\frac xn\right)\right)$.
+Si $x\neq0$ : $n\ln\left(1+\frac xn\right)=x\cdot\dfrac{\ln\left(1+\frac xn\right)}{\frac xn}\to x\times1$, car
+$\frac{\ln(1+t)}t\to1$ quand $t\to0$ (taux d'accroissement de $\ln(1+t)$ en $0$) et $\frac xn\to0$. Par continuité de $\exp$,
+$\left(1+\frac xn\right)^n\to e^x$.
+\end{exemple}
+
+\begin{attention}
+$u_n\to1$ \emph{n'entraîne pas} $u_n^n\to1$ : $\left(1+\frac1n\right)^n\to e$. « $1^\infty$ » est une forme indéterminée ; on passe
+toujours par l'exponentielle.
+\end{attention}
+
+\subsubsection*{Limites et inégalités}
+
+\begin{theoreme}[inégalités strictes]\label{t:strict}
+Soit $(u_n)$ ayant une limite $\ell$ et $M\in\R$. Si $\ell<M$, alors $u_n<M$ à partir d'un certain rang ; si $\ell>m$, alors $u_n>m$ à
+partir d'un certain rang. En particulier, si $\ell\neq0$, $u_n$ a le signe de $\ell$ à partir d'un certain rang.
+\end{theoreme}
+
+\begin{proof}
+Si $\ell=-\infty$, c'est la définition. Si $\ell\in\R$, on applique la définition avec $\varepsilon=\frac{M-\ell}2>0$ : à partir d'un
+certain rang, $u_n\leq\ell+\varepsilon<M$.
+\end{proof}
+
+\begin{theoreme}[passage à la limite dans les inégalités larges]\label{t:large}
+Si $(u_n)$ et $(v_n)$ convergent et si $u_n\leq v_n$ à partir d'un certain rang, alors $\lim u_n\leq\lim v_n$.
+\end{theoreme}
+
+\begin{proof}
+Sinon $\lim(v_n-u_n)<0$, et par le théorème~\ref{t:strict}, $v_n-u_n<0$ à partir d'un certain rang : contradiction.
+\end{proof}
+
+\begin{attention}
+Les inégalités strictes \emph{deviennent larges} à la limite : $\frac1n>0$ pour tout $n\geq1$, mais $\lim\frac1n=0$. Et ce théorème
+suppose que les limites \emph{existent} : il ne prouve pas la convergence (c'est le rôle du §\ref{ss:existence}).
+\end{attention}
+
+\begin{exemple}\label{x:croissante}
+Si $(u_n)$ est croissante et converge vers $\ell$, alors $u_m\leq\ell$ pour tout $m$ : pour $n\geq m$, $u_m\leq u_n$, et on passe à la
+limite quand $n\to+\infty$ ($u_m$ est fixé).
+\end{exemple}
+
+\serie{Exercices}
+
+\begin{exo}{su-lim}{2}{calculs de limites}
+Déterminer la limite, si elle existe, de :
+\[\text{(a)}\ \frac{3^n-2^n}{3^n+2^n}\qquad\text{(b)}\ \sqrt{n^2+n}-n\qquad\text{(c)}\ n^{1/n}\qquad\text{(d)}\ \left(1-\frac2n\right)^{n}\qquad
+\text{(e)}\ \frac{n^3+\ln n}{e^n+n^2}\qquad\text{(f)}\ \frac{n\sin n}{n^2+1}.\]
+\end{exo}
+
+\begin{exo}{su-eps}{2}{limites avec la définition}
+\begin{enumerate}
+\item Montrer avec la définition que $u_n=\frac{2n+1}{n+3}\to2$ : pour $\varepsilon>0$, donner explicitement un rang $N$.
+\item Montrer avec la définition que $v_n=\frac{n^2}{n+1}\to+\infty$.
+\item Soit $(u_n)$ telle que $u_n\to\ell>0$. Montrer, avec $\varepsilon=\frac\ell2$, que $u_n\geq\frac\ell2$ à partir d'un certain rang.
+\end{enumerate}
+\end{exo}
+
+% =====================================================================
+\subsection{Théorèmes d'existence d'une limite}\label{ss:existence}
+
+L'existence d'une limite n'est jamais acquise : il faut la prouver \emph{avant} de la manipuler. Trois outils : l'encadrement, la
+limite monotone (avec sa variante, les suites adjacentes), et les suites extraites (surtout pour prouver qu'il n'y a \emph{pas} de limite).
+
+\subsubsection*{Encadrement}
+
+\begin{theoreme}[encadrement, minoration, majoration]\label{t:encadrement}
+Soient $(u_n)$, $(v_n)$, $(w_n)$ trois suites réelles.
+\begin{enumerate}
+\item \emph{Encadrement} (« gendarmes »). Si $v_n\leq u_n\leq w_n$ à partir d'un certain rang et si $v_n\to\ell$ et $w_n\to\ell$
+($\ell\in\R$), alors $(u_n)$ converge et $u_n\to\ell$.
+\item \emph{Minoration.} Si $u_n\geq v_n$ à partir d'un certain rang et $v_n\to+\infty$, alors $u_n\to+\infty$.
+\item \emph{Majoration.} Si $u_n\leq w_n$ à partir d'un certain rang et $w_n\to-\infty$, alors $u_n\to-\infty$.
+\end{enumerate}
+\end{theoreme}
+
+\begin{proof}
+1. Soit $\varepsilon>0$. À partir d'un certain rang, on a à la fois $v_n\leq u_n\leq w_n$, $v_n\geq\ell-\varepsilon$ et $w_n\leq\ell+\varepsilon$
+(on prend le plus grand des trois rangs) ; alors $\ell-\varepsilon\leq u_n\leq\ell+\varepsilon$.
+2. Soit $A\in\R$ : à partir d'un certain rang, $u_n\geq v_n\geq A$.
+\end{proof}
+
+\begin{enpratique}
+Contrairement au théorème~\ref{t:large}, l'encadrement \emph{prouve} l'existence de la limite en même temps qu'il la donne. La version
+la plus utilisée : si $|u_n-\ell|\leq\varepsilon_n$ avec $\varepsilon_n\to0$, alors $u_n\to\ell$. En particulier, (suite bornée)$\times$(suite
+qui tend vers $0$) tend vers $0$.
+\end{enpratique}
+
+\begin{exemple}\label{x:gendarmes}
+$u_n=\frac{2n+\sin n}{n+1}$ : $-1\leq\sin n\leq1$, donc $\frac{2n-1}{n+1}\leq u_n\leq\frac{2n+1}{n+1}$, et les deux bornes tendent vers $2$ : $u_n\to2$.
+\end{exemple}
+
+\begin{theoreme}[suites géométriques]\label{t:geom}
+\[\lim_{n\to+\infty}q^n=\begin{cases}+\infty&\text{si }q>1\\1&\text{si }q=1\\0&\text{si }|q|<1\\\text{n'existe pas}&\text{si }q\leq-1.\end{cases}\]
+\end{theoreme}
+
+\begin{proof}
+Si $q>1$ : par la formule du binôme, $q^n=(1+(q-1))^n\geq1+n(q-1)\to+\infty$ (minoration). Si $0<|q|<1$ : $\frac1{|q|}>1$, donc
+$\frac1{|q|^n}\to+\infty$ et $|q^n|\to0$. Si $q\leq-1$ : $q^{2n}=(q^2)^n\geq1$ et $q^{2n+1}\leq-1$, deux suites extraites qui ne peuvent
+avoir la même limite (proposition~\ref{p:extraites}).
+\end{proof}
+
+\subsubsection*{Limite monotone}
+
+\begin{theoreme}[théorème de la limite monotone]\label{t:monotone}
+Toute suite monotone a une limite. Plus précisément :
+\begin{enumerate}
+\item si $(u_n)$ est croissante et majorée, elle converge (vers $\sup\{u_n\mid n\in\N\}$) ;
+\item si $(u_n)$ est croissante et non majorée, $u_n\to+\infty$ ;
+\item si $(u_n)$ est décroissante et minorée, elle converge (vers $\inf\{u_n\}$) ; si elle n'est pas minorée, $u_n\to-\infty$.
+\end{enumerate}
+\end{theoreme}
+
+\begin{proof}
+1. $\{u_n\}$ est non vide et majoré : il a une borne supérieure $\ell$ (théorème~\ref{t:sup}). Soit $\varepsilon>0$ ; $\ell-\varepsilon$ ne
+majore pas $\{u_n\}$ : il existe $N$ avec $u_N>\ell-\varepsilon$. Pour $n\geq N$, par croissance, $\ell-\varepsilon<u_N\leq u_n\leq\ell$.
+2. Soit $A$ ; $A$ ne majore pas la suite : il existe $N$ avec $u_N>A$, et $u_n\geq u_N>A$ pour $n\geq N$. 3. On applique 1 et 2 à $(-u_n)$.
+\end{proof}
+
+\begin{attention}
+Une suite croissante majorée par $M$ converge\dots\ mais \emph{pas forcément vers $M$} : $M$ n'est qu'un majorant parmi d'autres.
+On sait seulement que la limite $\ell$ vérifie $\ell\leq M$.
+\end{attention}
+
+\begin{methode}{Prouver la convergence par la limite monotone}\label{m:monotone}
+\begin{enumerate}
+\item Montrer que la suite est monotone (signe de $u_{n+1}-u_n$, quotient, fonction).
+\item Montrer qu'elle est bornée du bon côté (majorée si croissante, minorée si décroissante).
+\item Conclure : la suite converge vers un réel $\ell$. Puis, si besoin, \emph{identifier} $\ell$ (passage à la limite dans une relation,
+point fixe).
+\end{enumerate}
+\end{methode}
+
+\begin{exemple}\label{x:monotone}
+$u_n=\sum_{k=0}^n\frac1{k!}$. Elle est croissante : $u_{n+1}-u_n=\frac1{(n+1)!}>0$. Elle est majorée : $k!\geq2^{k-1}$ pour $k\geq1$
+(produit de $k-1$ facteurs $\geq2$), donc $u_n\leq1+\sum_{k=1}^n\frac1{2^{k-1}}=1+\frac{1-\frac1{2^n}}{1-\frac12}\leq3$. Elle converge
+(sa limite est $e$, chapitre~8).
+\end{exemple}
+
+\subsubsection*{Suites adjacentes}
+
+\begin{definition}[suites adjacentes]\label{d:adj}
+Deux suites $(u_n)$ et $(v_n)$ sont \emph{adjacentes} si l'une est croissante, l'autre décroissante, et $v_n-u_n\to0$.
+\end{definition}
+
+\begin{theoreme}[suites adjacentes]\label{t:adj}
+Deux suites adjacentes convergent vers une même limite $\ell$. Si $(u_n)$ est croissante et $(v_n)$ décroissante, alors
+$u_m\leq\ell\leq v_n$ pour tous $m,n$ ; en particulier $u_n\leq\ell\leq v_n$ pour tout $n$.
+\end{theoreme}
+
+\begin{proof}
+$w_n=v_n-u_n$ est décroissante (différence d'une décroissante et d'une croissante) et tend vers $0$ : elle est donc positive
+($w_n\geq\lim w=0$, exemple~\ref{x:croissante} appliqué à $-w$). Ainsi $u_n\leq v_n\leq v_0$ : $(u_n)$ est croissante et majorée, elle
+converge vers $\ell_u$ ; de même $(v_n)$ est décroissante et minorée par $u_0$, elle converge vers $\ell_v$ ; et
+$\ell_v-\ell_u=\lim w_n=0$. Enfin une suite croissante est majorée par sa limite, une suite décroissante minorée par la sienne.
+\end{proof}
+
+\begin{exemple}\label{x:adj}
+$u_n=\sum_{k=0}^n\frac1{k!}$ et $v_n=u_n+\frac1{n!}$ ($n\geq1$). $(u_n)$ croît. $v_{n+1}-v_n=\frac1{(n+1)!}+\frac1{(n+1)!}-\frac1{n!}=\frac{2-(n+1)}{(n+1)!}=\frac{1-n}{(n+1)!}\leq0$ :
+$(v_n)$ décroît. $v_n-u_n=\frac1{n!}\to0$. Elles sont adjacentes et convergent vers la même limite $e$, avec $u_n\leq e\leq v_n$ : par exemple
+$u_5=2{,}7166\ldots\leq e\leq v_5=2{,}725$.
+\end{exemple}
+
+\subsubsection*{Suites extraites}
+
+\begin{proposition}[suites extraites]\label{p:extraites}
+Si $(u_n)$ a une limite $\ell$ (finie ou infinie), toute suite extraite de $(u_n)$ a la même limite $\ell$.
+\end{proposition}
+
+\begin{proposition}[rangs pairs et impairs]\label{p:pairimpair}
+Si $(u_{2n})$ et $(u_{2n+1})$ ont la même limite $\ell$, alors $u_n\to\ell$.
+\end{proposition}
+
+\begin{proof}
+Soit $\varepsilon>0$ : il existe $N_1$ et $N_2$ tels que $|u_{2n}-\ell|\leq\varepsilon$ pour $n\geq N_1$ et $|u_{2n+1}-\ell|\leq\varepsilon$ pour $n\geq N_2$.
+Pour $n\geq2\max(N_1,N_2)+1$, que $n$ soit pair ou impair, $|u_n-\ell|\leq\varepsilon$.
+\end{proof}
+
+\begin{methode}{Montrer qu'une suite n'a pas de limite}\label{m:paslim}
+Trouver deux suites extraites qui ont des limites différentes (le plus souvent $(u_{2n})$ et $(u_{2n+1})$). Par la
+proposition~\ref{p:extraites}, la suite n'a pas de limite.
+\end{methode}
+
+\begin{exemple}\label{x:paslim}
+$u_n=\frac{(-1)^nn}{n+1}$ : $u_{2n}=\frac{2n}{2n+1}\to1$ et $u_{2n+1}=-\frac{2n+1}{2n+2}\to-1$. La suite n'a pas de limite.
+\end{exemple}
+
+\serie{Exercices}
+
+\begin{exo}{su-adj}{2}{deux suites adjacentes}
+Pour $n\geq1$, on pose $u_n=\displaystyle\sum_{k=1}^n\frac1{k^2}$ et $v_n=u_n+\frac1n$.
+\begin{enumerate}
+\item Montrer que $(u_n)$ et $(v_n)$ sont adjacentes. On note $\ell$ leur limite commune.
+\item En déduire un encadrement de $\ell$ d'amplitude $\frac1{10}$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{su-cesaro}{4}{le lemme de Cesàro}
+Soit $(u_n)_{n\geq1}$ une suite qui converge vers $\ell\in\R$. On pose $m_n=\frac{u_1+\cdots+u_n}n$ (moyenne des $n$ premiers termes).
+\begin{enumerate}
+\item Soit $\varepsilon>0$ et $N$ tel que $|u_k-\ell|\leq\varepsilon$ pour $k\geq N$. Montrer que, pour $n\geq N$ :
+$|m_n-\ell|\leq\dfrac{1}{n}\displaystyle\sum_{k=1}^{N-1}|u_k-\ell|+\varepsilon$.
+\item En déduire que $m_n\to\ell$.
+\item Montrer que la réciproque est fausse, avec $u_n=(-1)^n$.
+\item Application : si $a_{n+1}-a_n\to\ell$, montrer que $\frac{a_n}n\to\ell$.
+\end{enumerate}
+\end{exo}
+% =====================================================================
+\subsection{Suites définies par récurrence ou implicitement}\label{ss:recurrence}
+
+Dans tout ce paragraphe, $f:I\to\R$ est une fonction définie sur une partie $I$ de $\R$, et on étudie la suite définie par
+$u_0\in I$ et $u_{n+1}=f(u_n)$.
+
+\subsubsection*{La suite est-elle bien définie ?}
+
+\begin{definition}[intervalle stable]\label{d:stable}
+$I$ est \emph{stable} par $f$ si $f(I)\subset I$, c'est-à-dire si $f(x)\in I$ pour tout $x\in I$.
+\end{definition}
+
+\begin{proposition}\label{p:stable}
+Si $I$ est stable par $f$ et $u_0\in I$, la relation $u_{n+1}=f(u_n)$ définit bien une suite, et $u_n\in I$ pour tout $n$
+(récurrence immédiate).
+\end{proposition}
+
+\begin{enpratique}
+Pour montrer que $I=[a,b]$ est stable par une fonction $f$ \emph{croissante} et continue, il suffit de vérifier $f(a)\geq a$ et
+$f(b)\leq b$ : alors $f(I)=[f(a),f(b)]\subset[a,b]$.
+\end{enpratique}
+
+\subsubsection*{Monotonie}
+
+\begin{proposition}[signe de $f(x)-x$]\label{p:signe}
+Soit $I$ un intervalle stable par $f$ et $u_0\in I$. Si $f(x)\geq x$ pour tout $x\in I$, la suite $(u_n)$ est croissante ; si
+$f(x)\leq x$ pour tout $x\in I$, elle est décroissante.
+\end{proposition}
+
+\begin{proof}
+$u_{n+1}-u_n=f(u_n)-u_n$, et $u_n\in I$.
+\end{proof}
+
+\begin{proposition}[cas d'une fonction croissante]\label{p:fcroissante}
+Si $f$ est croissante sur un intervalle $I$ stable, la suite $(u_n)$ est monotone : croissante si $u_1\geq u_0$, décroissante si $u_1\leq u_0$.
+\end{proposition}
+
+\begin{proof}
+Si $u_0\leq u_1$ : par récurrence, si $u_n\leq u_{n+1}$, alors $f(u_n)\leq f(u_{n+1})$ par croissance de $f$, soit $u_{n+1}\leq u_{n+2}$.
+\end{proof}
+
+\begin{attention}
+« $f$ croissante » \emph{ne veut pas dire} « $(u_n)$ croissante » : le sens dépend de la position de $u_0$ par rapport aux points
+fixes ($f(x)=\frac x2$ est croissante, mais $u_n=\frac{u_0}{2^n}$ décroît si $u_0>0$). Et si $f$ est \emph{décroissante}, la suite n'est en
+général pas monotone : on étudie alors $(u_{2n})$ et $(u_{2n+1})$, qui vérifient $u_{n+2}=f\circ f(u_n)$ avec $f\circ f$ croissante.
+\end{attention}
+
+\subsubsection*{Limite : un point fixe}
+
+\begin{proposition}[la limite est un point fixe]\label{p:pointfixe}
+Si $f$ est continue sur $I$, si $u_n\to\ell$ et si $\ell\in I$, alors $f(\ell)=\ell$.
+\end{proposition}
+
+\begin{proof}
+$u_{n+1}\to\ell$ (suite extraite) et $f(u_n)\to f(\ell)$ par continuité ; comme $u_{n+1}=f(u_n)$, l'unicité de la limite donne $\ell=f(\ell)$.
+\end{proof}
+
+\begin{attention}
+Cette proposition donne les limites \emph{possibles}, mais ne prouve pas que la suite converge : il faut d'abord établir la
+convergence (le plus souvent par la limite monotone). Et il faut s'assurer que $\ell\in I$ (si $I$ est un segment, c'est automatique
+par passage à la limite dans $a\leq u_n\leq b$).
+\end{attention}
+
+\begin{methode}{Étudier une suite $u_{n+1}=f(u_n)$}\label{m:recurrence}
+\begin{enumerate}
+\item \emph{Étudier $f$} : variations, \emph{points fixes} (résoudre $f(x)=x$), signe de $f(x)-x$ (étudier $g(x)=f(x)-x$).
+\item \emph{Trouver un intervalle stable} $I$ contenant $u_0$ (souvent délimité par les points fixes) : la suite est bien définie et reste dans $I$.
+\item \emph{Monotonie} : signe de $f(x)-x$ sur $I$ (proposition~\ref{p:signe}), ou croissance de $f$ (proposition~\ref{p:fcroissante}).
+\item \emph{Convergence} : monotone et bornée $\Rightarrow$ converge (théorème~\ref{t:monotone}).
+\item \emph{Limite} : c'est un point fixe de $f$ dans $\bar I$ ; s'il n'y en a qu'un, c'est lui. Si la suite est croissante et qu'il n'y a pas de
+point fixe au-delà de $u_0$, elle tend vers $+\infty$ (raisonnement par l'absurde).
+\end{enumerate}
+\end{methode}
+
+\begin{exemple}[$u_{n+1}=\sin u_n$]\label{x:sin}
+$u_0=1$, $f=\sin$. \emph{Intervalle stable} : $I=[0,1]$, car pour $x\in[0,1]\subset[0,\pi]$, $0\leq\sin x\leq1$. \emph{Monotonie} :
+$g(x)=\sin x-x$ a pour dérivée $\cos x-1\leq0$, donc $g$ décroît et $g(x)\leq g(0)=0$ : $\sin x\leq x$ sur $I$, la suite est
+décroissante. \emph{Convergence} : décroissante et minorée par $0$, elle converge vers $\ell\in[0,1]$. \emph{Limite} : $\sin$ est
+continue, donc $\sin\ell=\ell$ ; or $g$ est strictement décroissante sur $[0,1]$ ($g'<0$ sur $]0,1]$) et $g(0)=0$, donc $\ell=0$.
+\end{exemple}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[courbe,width=0.5\linewidth,xmin=-0.05,xmax=1.15,ymin=-0.05,ymax=1.05,xtick={1},ytick=\empty,
+  xlabel={},ylabel={}]
+\addplot[arcetude,domain=0:1.1] {sin(x)};
+\addplot[asy,domain=0:1.1] {x};
+\draw[Ocre,line width=0.8pt] (axis cs:1,0) -- (axis cs:1,0.8415) -- (axis cs:0.8415,0.8415) -- (axis cs:0.8415,0.7456)
+  -- (axis cs:0.7456,0.7456) -- (axis cs:0.7456,0.6784) -- (axis cs:0.6784,0.6784) -- (axis cs:0.6784,0.6275) -- (axis cs:0.6275,0.6275);
+\node[font=\scriptsize,Gris] at (axis cs:1,-0.04) {};
+\node[font=\scriptsize\sffamily,Bleu] at (axis cs:1.05,0.93) {$y=\sin x$};
+\node[font=\scriptsize\sffamily,Gris] at (axis cs:0.3,0.42) {$y=x$};
+\end{axis}
+\end{tikzpicture}
+\caption{La suite $u_{n+1}=\sin u_n$, $u_0=1$ : l'escalier descend vers le point fixe $0$.}
+\label{f:escalier}
+\end{figure}
+
+\subsubsection*{Suites définies implicitement}
+
+\begin{methode}{Étudier une suite définie implicitement}\label{m:implicite}
+$u_n$ est l'unique solution de $f_n(x)=0$ dans un intervalle $J$.
+\begin{enumerate}
+\item \emph{Existence et unicité} : $f_n$ est continue et strictement monotone sur $J$, et change de signe (théorème des valeurs
+intermédiaires, puis stricte monotonie).
+\item \emph{Encadrement} : la place de $u_n$ dans $J$ donne des bornes (et parfois directement la limite, par encadrement).
+\item \emph{Monotonie} : calculer le \emph{signe de $f_{n+1}(u_n)$} (en utilisant $f_n(u_n)=0$) et le comparer à $f_{n+1}(u_{n+1})=0$ ; la
+monotonie de $f_{n+1}$ donne l'ordre entre $u_n$ et $u_{n+1}$.
+\item \emph{Limite} : limite monotone, puis passage à la limite dans $f_n(u_n)=0$, souvent par l'absurde.
+\end{enumerate}
+\end{methode}
+
+\begin{exemple}\label{x:implicite}
+Pour $n\geq1$, $f_n(x)=x^n+x-1$ est continue et strictement croissante sur $[0,1]$, avec $f_n(0)=-1<0$ et $f_n(1)=1>0$ : elle s'annule
+en un unique $u_n\in\,]0,1[$. \emph{Monotonie} : $f_{n+1}(u_n)=u_n^{n+1}+u_n-1=u_n^{n+1}-u_n^n=u_n^n(u_n-1)<0=f_{n+1}(u_{n+1})$, et $f_{n+1}$
+est croissante, donc $u_n<u_{n+1}$. \emph{Limite} : croissante et majorée par $1$, $(u_n)$ converge vers $\ell\leq1$. Si $\ell<1$, alors
+$0<u_n\leq\ell$ donne $u_n^n\leq\ell^n\to0$, donc $u_n=1-u_n^n\to1$ : contradiction. Donc $u_n\to1$.
+\end{exemple}
+
+\serie{Exercices}
+
+\begin{exo}{su-rec}{2}{une suite récurrente avec racine}
+On définit $u_0=0$ et $u_{n+1}=\sqrt{2+u_n}$. Montrer que $[0,2]$ est stable, que $(u_n)$ est croissante, puis qu'elle converge et
+déterminer sa limite.
+\end{exo}
+
+\begin{exo}{su-carre}{3}{discussion selon le premier terme}
+Soit $a\in\R$ et la suite définie par $u_0=a$ et $u_{n+1}=u_n^2+\frac14$.
+\begin{enumerate}
+\item Montrer que $(u_n)$ est croissante, quel que soit $a$. Quels sont les points fixes de $f:x\mapsto x^2+\frac14$ ?
+\item On suppose $|a|\leq\frac12$. Montrer que $u_n\in\left[0,\frac12\right]$ pour $n\geq1$, puis que $(u_n)$ converge et donner sa limite.
+\item On suppose $|a|>\frac12$. Montrer que $u_n\to+\infty$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{su-impl}{2}{une suite définie implicitement}
+Pour $n\geq1$, montrer que l'équation $x^5+nx-1=0$ a une unique solution réelle $u_n$, que $0<u_n<\frac1n$, puis déterminer les
+limites de $(u_n)$ et de $(nu_n)$.
+\end{exo}
+
+% =====================================================================
+\subsection{Suites complexes}\label{ss:complexes}
+
+\begin{definition}[suite complexe]\label{d:complexe}
+Une \emph{suite complexe} est une application $\N\to\C$. On écrit $u_n=x_n+iy_n$ avec $x_n=\operatorname{Re}u_n$ et $y_n=\operatorname{Im}u_n$.
+\begin{itemize}
+\item $(u_n)$ est \emph{bornée} si $(|u_n|)$ est majorée : il existe $M$ tel que $|u_n|\leq M$ pour tout $n$.
+\item $(u_n)$ \emph{tend vers} $\ell\in\C$ si : $\forall\varepsilon>0,\ \exists N,\ \forall n\geq N,\ |u_n-\ell|\leq\varepsilon$ (module).
+\end{itemize}
+\end{definition}
+
+\begin{attention}
+Pour les suites complexes, il n'y a ni monotonie (pas d'ordre sur $\C$), ni majorant, ni limite infinie : une suite complexe converge
+ou diverge. Tout ce qui utilise $\leq$ (limite monotone, encadrement, adjacentes) ne s'applique qu'aux suites \emph{réelles}, par
+exemple aux modules ou aux parties réelle et imaginaire.
+\end{attention}
+
+\begin{theoreme}[parties réelle et imaginaire]\label{t:reim}
+$u_n\to\ell$ si et seulement si $\operatorname{Re}u_n\to\operatorname{Re}\ell$ et $\operatorname{Im}u_n\to\operatorname{Im}\ell$.
+\end{theoreme}
+
+\begin{proof}
+$|\operatorname{Re}(u_n-\ell)|\leq|u_n-\ell|$ et $|\operatorname{Im}(u_n-\ell)|\leq|u_n-\ell|\leq|\operatorname{Re}(u_n-\ell)|+|\operatorname{Im}(u_n-\ell)|$.
+\end{proof}
+
+\begin{proposition}\label{p:complexes}
+Restent vrais pour les suites complexes : l'unicité de la limite, « convergente $\Rightarrow$ bornée », les opérations sur les limites
+\emph{finies}, les suites extraites. En particulier, $u_n\to\ell$ si et seulement si $|u_n-\ell|\to0$ (suite réelle), et pour $q\in\C$ :
+$q^n\to0$ si $|q|<1$.
+\end{proposition}
+
+\begin{methode}{Étudier une suite complexe}\label{m:complexe}
+\begin{itemize}
+\item Pour montrer $u_n\to\ell$ : majorer le \emph{module} $|u_n-\ell|$ par une suite réelle qui tend vers $0$.
+\item Ou se ramener aux deux suites réelles $\operatorname{Re}u_n$ et $\operatorname{Im}u_n$.
+\item Les suites arithmético-géométriques $u_{n+1}=qu_n+r$ ($q\in\C\setminus\{1\}$) se traitent comme dans $\R$ (méthode~\ref{m:arigeo}), et
+les suites $u_{n+2}=bu_{n+1}+cu_n$ à coefficients complexes s'écrivent $\lambda r_1^n+\mu r_2^n$ (si $r_1\neq r_2$) ou $(\lambda n+\mu)r^n$.
+\end{itemize}
+\end{methode}
+
+\begin{exemple}\label{x:complexe}
+$u_n=e^{in\pi/3}$ : $u_{6n}=e^{2in\pi}=1$ et $u_{6n+1}=e^{i\pi/3}$. Deux suites extraites de limites différentes : $(u_n)$ diverge.
+Elle est pourtant bornée ($|u_n|=1$).
+\end{exemple}
+
+\serie{Exercices}
+
+\begin{exo}{su-cplx}{2}{suites complexes}
+\begin{enumerate}
+\item Soit $z_0=0$ et $z_{n+1}=\frac i2z_n+1$. Exprimer $z_n$ en fonction de $n$ et montrer que $(z_n)$ converge.
+\item Étudier la suite $w_n=\left(\frac{1+i}2\right)^n$.
+\item Montrer que la suite $(i^n)$ n'a pas de limite.
+\end{enumerate}
+\end{exo}
+
+% =====================================================================
+\subsection{Quelle méthode ? Synthèse}\label{ss:synthese}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+  q/.style={draw=Bleu,fill=Fond,rounded corners=3pt,font=\small\sffamily,align=center,inner sep=5pt,text width=3.9cm},
+  r/.style={draw=Ocre,fill=Ocre!8,rounded corners=3pt,font=\small\sffamily,align=center,inner sep=5pt,text width=4.6cm},
+  f/.style={-{Stealth[length=5pt]},Gris,line width=0.7pt},
+  l/.style={font=\scriptsize\sffamily,Gris}]
+\node[q] (a) at (0,0) {$u_n$ donné explicitement ?};
+\node[r] (a2) at (6,0) {opérations ; forme indéterminée : facteur dominant, conjugué, $e^{b_n\ln a_n}$, croissances comparées ; terme qui oscille : encadrement};
+\node[q] (b) at (0,-2.2) {la suite est monotone ?};
+\node[r] (b2) at (6,-2.2) {limite monotone (majorée / minorée ?), puis identifier la limite (point fixe, passage à la limite)};
+\node[q] (c) at (0,-4.2) {$u_{n+1}=f(u_n)$ ?};
+\node[r] (c2) at (6,-4.2) {étude de $f$, intervalle stable, signe de $f(x)-x$, point fixe (méthode~\ref{m:recurrence})};
+\node[q] (d) at (0,-6.2) {on pense qu'il n'y a pas de limite ?};
+\node[r] (d2) at (6,-6.2) {deux suites extraites de limites différentes (méthode~\ref{m:paslim})};
+\draw[f] (a) -- node[l,above]{oui} (a2); \draw[f] (a) -- node[l,right]{non} (b);
+\draw[f] (b) -- node[l,above]{oui} (b2); \draw[f] (b) -- node[l,right]{non} (c);
+\draw[f] (c) -- node[l,above]{oui} (c2); \draw[f] (c) -- node[l,right]{non} (d);
+\draw[f] (d) -- node[l,above]{oui} (d2);
+\end{tikzpicture}
+\caption{Étudier la limite d'une suite : l'ordre des questions.}
+\label{f:arbre}
+\end{figure}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\small
+\begin{tabular}{p{0.38\linewidth}p{0.55\linewidth}}
+\hline
+\textbf{On demande\dots} & \textbf{Outil}\\\hline
+$\sup A$, $\inf A$ & deviner, majorer, puis une suite d'éléments qui tend vers la borne (méthode~\ref{m:sup})\\
+$\lfloor y\rfloor=m$ & $m$ entier et $m\leq y<m+1$ (méthode~\ref{m:ent})\\
+$u_n$ en fonction de $n$ & arithmétique, géométrique, point fixe (arithmético-géométrique), équation caractéristique (ordre~2)\\
+montrer que $(u_n)$ est bornée & étude de fonction, récurrence, inégalité triangulaire\\
+la monotonie & signe de $u_{n+1}-u_n$, quotient $\frac{u_{n+1}}{u_n}$, variations de $f$\\
+une limite « avec des $\varepsilon$ » & majorer $|u_n-\ell|$ par $\frac Cn$, puis choisir $N$ (méthode~\ref{m:eps})\\
+l'existence de la limite & encadrement, limite monotone, suites adjacentes\\
+deux suites, l'une croît, l'autre décroît & suites adjacentes : même limite, $u_n\leq\ell\leq v_n$\\
+$u_n$ solution de $f_n(x)=0$ & valeurs intermédiaires, signe de $f_{n+1}(u_n)$ (méthode~\ref{m:implicite})\\
+une suite complexe & module $|u_n-\ell|$, ou parties réelle et imaginaire\\\hline
+\end{tabular}
+\end{center}
+
+\begin{attention}\textbf{Pièges fréquents.}
+\begin{itemize}[leftmargin=1.1em]
+\item Écrire $\lim u_n$ (ou passer à la limite dans une égalité) \emph{avant} d'avoir prouvé que la limite existe.
+\item Croire qu'une suite croissante majorée par $M$ tend vers $M$.
+\item Garder une inégalité stricte à la limite : $u_n<1$ pour tout $n$ donne seulement $\lim u_n\leq1$.
+\item « $1^\infty=1$ » : $\left(1+\frac1n\right)^n\to e$. Toujours écrire $a_n^{b_n}=e^{b_n\ln a_n}$.
+\item Déduire la monotonie de $(u_n)$ de celle de $f$ pour $u_{n+1}=f(u_n)$.
+\item Majorer par une expression qui dépend de $n$ et conclure que la suite est majorée.
+\item Parler de suite complexe croissante, majorée ou tendant vers $+\infty$.
+\end{itemize}
+\end{attention}
+
+\begin{essentiel}
+\begin{itemize}[leftmargin=1.1em,itemsep=2pt]
+\item Toute partie non vide majorée de $\R$ a une borne supérieure : le plus petit des majorants, caractérisé par « majore, et rien de plus petit ne majore ».
+\item $\lfloor x\rfloor$ est l'unique entier tel que $\lfloor x\rfloor\leq x<\lfloor x\rfloor+1$.
+\item Suites usuelles : $u_0+nr$, $u_0q^n$, $\ell+(u_0-\ell)q^n$, $\lambda r_1^n+\mu r_2^n$ (équation caractéristique).
+\item Convergente $\Rightarrow$ bornée ; formes indéterminées : $\infty-\infty$, $0\times\infty$, $\frac\infty\infty$, $\frac00$, $1^\infty$ ; croissances comparées.
+\item Existence d'une limite : encadrement, limite monotone, suites adjacentes ; absence de limite : deux suites extraites.
+\item $u_{n+1}=f(u_n)$ : intervalle stable, signe de $f(x)-x$, limite monotone, la limite est un point fixe si $f$ est continue.
+\end{itemize}
+\end{essentiel}
+
+% =====================================================================
+%                              CORRIGÉS
+% =====================================================================
+\clearpage
+\renewcommand{\ongletcouleur}{Ocre}
+\section{Corrigés}\label{sec:corriges-suites}
+
+\begin{corrige}{su-sup}
+\q{$A$.} Les éléments sont $-1,\frac12,-\frac13,\frac14,\dots$ Pour $n$ pair, $\frac{(-1)^n}n=\frac1n\leq\frac12$ ; pour $n$ impair, il est négatif.
+Donc $\frac12$ majore $A$ et appartient à $A$ ($n=2$) : $\max A=\sup A=\frac12$. Pour $n$ impair, $-\frac1n\geq-1$, et les termes pairs
+sont positifs : $-1$ minore $A$ et appartient à $A$ ($n=1$) : $\min A=\inf A=-1$.
+\q{$B$.} $\frac n{n+1}=1-\frac1{n+1}$ croît avec $n$ : $\min B=\inf B=0$ ($n=0$). Tous les éléments sont $<1$ et $1-\frac1{n+1}\to1$ :
+$\sup B=1$, non atteint, donc $B$ n'a pas de maximum.
+\q{$C$.} Pour $x>0$, $x+\frac1x-2=\frac{(x-1)^2}x\geq0$, avec égalité pour $x=1$ : $\min C=\inf C=2$. $C$ n'est pas majorée
+($x+\frac1x\geq x$, et $x$ est arbitrairement grand) : $\sup C=+\infty$, pas de maximum.
+\end{corrige}
+
+\begin{corrige}{su-ent}
+Notons $m=\lfloor x\rfloor\in\Z$ et $r=x-m\in[0,1[$.
+\q{Si $r<\frac12$.} $2x=2m+2r$ avec $2r\in[0,1[$, donc $\lfloor2x\rfloor=2m$ ; et $x+\frac12=m+\left(r+\frac12\right)$ avec
+$r+\frac12\in\left[\frac12,1\right[$, donc $\left\lfloor x+\frac12\right\rfloor=m$. La somme vaut $2m$ : l'égalité est vraie.
+\q{Si $r\geq\frac12$.} $2r\in[1,2[$, donc $\lfloor2x\rfloor=2m+1$ ; et $r+\frac12\in\left[1,\frac32\right[$, donc
+$\left\lfloor x+\frac12\right\rfloor=m+1$. On a bien $2m+1=m+(m+1)$.
+\retenir{pour calculer avec $\lfloor x\rfloor$, écrire $x=\lfloor x\rfloor+r$ avec $r\in[0,1[$, et découper $[0,1[$ selon les valeurs de $r$.}
+\end{corrige}
+
+\begin{corrige}{su-rec2}
+\q{1.} Point fixe : $\ell=2\ell-3\iff\ell=3$. Alors $u_{n+1}-3=2(u_n-3)$, donc $u_n-3=(u_0-3)2^n=-2^{n+1}$ : $u_n=3-2^{n+1}$
+(contrôle : $u_1=-1$).
+\q{2.} $r^2-4r+4=(r-2)^2$ : racine double $2$. Donc $v_n=(\lambda n+\mu)2^n$ ; $v_0=\mu=1$ et $v_1=2(\lambda+1)=4$, d'où $\lambda=1$ :
+$v_n=(n+1)2^n$ (contrôle : $v_2=4\times4-4=12=3\times4$).
+\q{3.} $r^2-2r+2=0$ : $\Delta=-4$, racines $1\pm i=\sqrt2\,e^{\pm i\pi/4}$. Donc $w_n=2^{n/2}\left(\lambda\cos\frac{n\pi}4+\mu\sin\frac{n\pi}4\right)$ ;
+$w_0=\lambda=1$ et $w_1=\sqrt2\left(\frac{\sqrt2}2+\mu\frac{\sqrt2}2\right)=1+\mu=1$, d'où $\mu=0$ : $w_n=2^{n/2}\cos\frac{n\pi}4$ (contrôle :
+$w_2=0$, $w_3=-2$).
+\end{corrige}
+
+\begin{corrige}{su-var}
+\q{$(a_n)$.} $a_{n+1}-a_n=\frac{n+1}{2^{n+1}}-\frac{2n}{2^{n+1}}=\frac{1-n}{2^{n+1}}$ : positif pour $n=0$, nul pour $n=1$, strictement négatif
+pour $n\geq2$. Donc $a_0=0<a_1=a_2=\frac12$, puis $(a_n)$ décroît strictement à partir du rang $2$. Ainsi $0\leq a_n\leq\frac12$ :
+la suite est bornée, de maximum $\frac12$ ; elle tend vers $0$ (croissances comparées).
+\q{$(b_n)$.} $b_n=\frac1{n+1}+\cdots+\frac1{2n}$ et $b_{n+1}=\frac1{n+2}+\cdots+\frac1{2n+2}$. Les termes communs se simplifient :
+\[b_{n+1}-b_n=\frac1{2n+1}+\frac1{2n+2}-\frac1{n+1}=\frac1{2n+1}-\frac1{2n+2}>0 :\]
+$(b_n)$ est strictement croissante. Les $n$ termes sont compris entre $\frac1{2n}$ et $\frac1{n+1}$, donc $\frac12\leq b_n\leq\frac n{n+1}<1$.
+Croissante et majorée, elle converge (vers $\ln2$, voir le chapitre~7).
+\piege{$b_n$ n'est pas « une somme de termes qui tendent vers $0$, donc tend vers $0$ » : le nombre de termes augmente avec $n$.}
+\end{corrige}
+
+\begin{corrige}{su-lim}
+\q{(a)} On factorise par $3^n$ : $\frac{1-(2/3)^n}{1+(2/3)^n}\to1$, car $\left(\frac23\right)^n\to0$.
+\q{(b)} Quantité conjuguée : $\sqrt{n^2+n}-n=\frac n{\sqrt{n^2+n}+n}=\frac1{\sqrt{1+\frac1n}+1}\to\frac12$.
+\q{(c)} $n^{1/n}=e^{\frac{\ln n}n}$ et $\frac{\ln n}n\to0$ : la limite est $e^0=1$.
+\q{(d)} Exemple~\ref{x:expo} avec $x=-2$ : $\left(1-\frac2n\right)^n\to e^{-2}$.
+\q{(e)} $\frac{n^3+\ln n}{e^n+n^2}=\frac{n^3}{e^n}\cdot\frac{1+\frac{\ln n}{n^3}}{1+\frac{n^2}{e^n}}$ ; par croissances comparées, $\frac{n^3}{e^n}\to0$,
+$\frac{\ln n}{n^3}\to0$ et $\frac{n^2}{e^n}\to0$ : la limite est $0$.
+\q{(f)} $\left|\frac{n\sin n}{n^2+1}\right|\leq\frac n{n^2+1}\leq\frac1n\to0$ : la limite est $0$ (encadrement).
+\end{corrige}
+
+\begin{corrige}{su-eps}
+\q{1.} $|u_n-2|=\left|\frac{2n+1-2n-6}{n+3}\right|=\frac5{n+3}\leq\frac5n$. Soit $\varepsilon>0$ et $N=\left\lfloor\frac5\varepsilon\right\rfloor+1$, de sorte que
+$N>\frac5\varepsilon$. Pour $n\geq N$ : $|u_n-2|\leq\frac5n\leq\frac5N<\varepsilon$. Donc $u_n\to2$.
+\q{2.} Pour $n\geq1$, $n+1\leq2n$, donc $v_n\geq\frac{n^2}{2n}=\frac n2$. Soit $A\geq0$ et $N=\lfloor2A\rfloor+1>2A$ : pour $n\geq N$,
+$v_n\geq\frac n2>A$. Donc $v_n\to+\infty$.
+\q{3.} $\varepsilon=\frac\ell2>0$ : il existe $N$ tel que $|u_n-\ell|\leq\frac\ell2$ pour $n\geq N$, d'où $u_n\geq\ell-\frac\ell2=\frac\ell2$.
+\retenir{une suite qui tend vers $\ell>0$ est minorée par $\frac\ell2>0$ à partir d'un certain rang (c'est le théorème~\ref{t:strict}).}
+\end{corrige}
+
+\begin{corrige}{su-adj}
+\q{1.} $u_{n+1}-u_n=\frac1{(n+1)^2}>0$ : $(u_n)$ croît.
+$v_{n+1}-v_n=\frac1{(n+1)^2}+\frac1{n+1}-\frac1n=\frac1{(n+1)^2}-\frac1{n(n+1)}=\frac{n-(n+1)}{n(n+1)^2}=-\frac1{n(n+1)^2}<0$ : $(v_n)$ décroît.
+$v_n-u_n=\frac1n\to0$. Les suites sont adjacentes.
+\q{2.} Par le théorème~\ref{t:adj}, $u_n\leq\ell\leq v_n=u_n+\frac1n$. Avec $n=10$ : $u_{10}=1{,}5497\ldots$, donc
+$1{,}549\leq\ell\leq1{,}650$. (En fait $\ell=\frac{\pi^2}6\approx1{,}645$.)
+\end{corrige}
+
+\begin{corrige}{su-cesaro}
+\q{1.} $m_n-\ell=\frac1n\sum_{k=1}^n(u_k-\ell)$. On coupe la somme en $k<N$ et $k\geq N$ ; par l'inégalité triangulaire :
+\[|m_n-\ell|\leq\frac1n\sum_{k=1}^{N-1}|u_k-\ell|+\frac1n\sum_{k=N}^n\varepsilon\leq\frac Cn+\frac{n-N+1}n\varepsilon\leq\frac Cn+\varepsilon,
+\qquad C=\sum_{k=1}^{N-1}|u_k-\ell|.\]
+\q{2.} $C$ ne dépend pas de $n$ : $\frac Cn\to0$, donc il existe $N'$ tel que $\frac Cn\leq\varepsilon$ pour $n\geq N'$. Pour
+$n\geq\max(N,N')$ : $|m_n-\ell|\leq2\varepsilon$. Comme $\varepsilon$ est arbitraire, $m_n\to\ell$.
+\q{3.} Avec $u_n=(-1)^n$ : $u_1+\cdots+u_n$ vaut $-1$ ou $0$, donc $|m_n|\leq\frac1n\to0$. Mais $(u_n)$ n'a pas de limite.
+\q{4.} On pose $u_k=a_k-a_{k-1}$ pour $k\geq1$ : $u_k\to\ell$, et par télescopage $m_n=\frac{a_n-a_0}n$. Donc $\frac{a_n-a_0}n\to\ell$, et
+comme $\frac{a_0}n\to0$, $\frac{a_n}n\to\ell$.
+\retenir{le « $\varepsilon$ en deux morceaux » : les premiers termes sont en nombre fixé (leur contribution, divisée par $n$, tend vers $0$),
+les suivants sont tous proches de $\ell$.}
+\end{corrige}
+
+\begin{corrige}{su-rec}
+\q{Stabilité.} $f(x)=\sqrt{2+x}$ est croissante et continue sur $[0,2]$, $f(0)=\sqrt2\in[0,2]$ et $f(2)=2$ : $f([0,2])=[\sqrt2,2]\subset[0,2]$.
+Comme $u_0=0\in[0,2]$, la suite est bien définie et $u_n\in[0,2]$ pour tout $n$.
+\q{Monotonie.} Pour $x\in[0,2]$, les deux membres étant positifs, $\sqrt{2+x}\geq x\iff2+x\geq x^2\iff(x-2)(x+1)\leq0$, ce qui est vrai.
+Donc $f(x)\geq x$ sur $[0,2]$ et $(u_n)$ est croissante.
+\q{Limite.} Croissante et majorée par $2$, elle converge vers $\ell\in[0,2]$. $f$ est continue sur $[0,2]$, donc $\ell=\sqrt{2+\ell}$, soit
+$\ell^2-\ell-2=0$ et $\ell\geq0$ : $\ell=2$.
+\end{corrige}
+
+\begin{corrige}{su-carre}
+\q{1.} $u_{n+1}-u_n=u_n^2-u_n+\frac14=\left(u_n-\frac12\right)^2\geq0$ : la suite est croissante quel que soit $a$. Les points fixes vérifient
+$\left(x-\frac12\right)^2=0$ : le seul est $\frac12$.
+\q{2.} $u_1=a^2+\frac14\in\left[\frac14,\frac12\right]\subset\left[0,\frac12\right]$. L'intervalle $\left[0,\frac12\right]$ est stable : $f$ est croissante sur
+$[0,+\infty[$, $f(0)=\frac14$ et $f\left(\frac12\right)=\frac12$. Donc $u_n\in\left[0,\frac12\right]$ pour $n\geq1$. Croissante et majorée, $(u_n)$
+converge vers $\ell\in\left[0,\frac12\right]$, et par continuité de $f$, $\ell=f(\ell)$ : $\ell=\frac12$.
+\q{3.} $u_1=a^2+\frac14>\frac12$. Si $(u_n)$ convergeait, sa limite serait un point fixe, donc $\frac12$ ; mais, la suite étant croissante,
+$\ell\geq u_1>\frac12$ : contradiction. Croissante et non convergente, elle n'est pas majorée et tend vers $+\infty$ (théorème~\ref{t:monotone}).
+\end{corrige}
+
+\begin{corrige}{su-impl}
+\q{Existence et unicité.} $f(x)=x^5+nx-1$ est dérivable et $f'(x)=5x^4+n>0$ : $f$ est strictement croissante sur $\R$. $f(0)=-1<0$ et
+$f\left(\frac1n\right)=\frac1{n^5}>0$ : par le théorème des valeurs intermédiaires, $f$ s'annule sur $\left]0,\frac1n\right[$, et par stricte
+monotonie, une seule fois sur $\R$. Donc $0<u_n<\frac1n$.
+\q{Limites.} Par encadrement, $u_n\to0$. Et $nu_n=1-u_n^5\to1$.
+\end{corrige}
+
+\begin{corrige}{su-cplx}
+\q{1.} Point fixe : $\ell=\frac i2\ell+1\iff\ell=\frac1{1-\frac i2}=\frac2{2-i}=\frac{2(2+i)}5=\frac{4+2i}5$. Alors $z_{n+1}-\ell=\frac i2(z_n-\ell)$, donc
+$z_n=\ell+(z_0-\ell)\left(\frac i2\right)^n=\frac{4+2i}5\left(1-\left(\frac i2\right)^n\right)$. Comme $\left|\left(\frac i2\right)^n\right|=\frac1{2^n}\to0$, $z_n\to\frac{4+2i}5$.
+\q{2.} $\left|\frac{1+i}2\right|=\frac{\sqrt2}2<1$, donc $|w_n|=\left(\frac{\sqrt2}2\right)^n\to0$ : $w_n\to0$.
+\q{3.} $i^{4n}=1$ et $i^{4n+1}=i$ : deux suites extraites de limites différentes, donc $(i^n)$ n'a pas de limite.
+\end{corrige}
+
+\end{document}

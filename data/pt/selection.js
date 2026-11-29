@@ -1,6 +1,154 @@
 /* Le Collé PT — sélection de 5 problèmes par chapitre (généré par outils/td/integrer_selection.py) */
 window.LC = window.LC || {};
 LC.selection = {
+ "suites": {
+  "doc": "selection-suites",
+  "problemes": [
+   {
+    "id": "sut-13",
+    "num": 1,
+    "etape": "Mise en application",
+    "titre": "Suite récurrente avec logarithme",
+    "difficulte": 2,
+    "duree": 25,
+    "origine": "TD de la classe, exercice 13 · TD complet, exercice 16",
+    "notions": [
+     "intervalle stable",
+     "signe de $f(x)-x$",
+     "point fixe",
+     "limite monotone"
+    ],
+    "objectifs": "Dérouler, guidé, le plan d'étude d'une suite $u_{n+1}=f(u_n)$ : stabilité, monotonie, convergence, limite.",
+    "prerequis": [
+     "Théorème de la limite monotone",
+     "Étude de fonction",
+     "La limite est un point fixe si $f$ est continue"
+    ],
+    "indications": [
+     "1. $f$ est croissante et $f(1)=1$.",
+     "2. Étudier $g(x)=1+\\ln x-x$ : dérivée, valeur en $1$.",
+     "3. Décroissante et minorée par $1$.",
+     "4. Passer à la limite dans $u_{n+1}=1+\\ln u_n$ ($f$ continue)."
+    ],
+    "page": 2,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "sut-14",
+    "num": 2,
+    "etape": "Méthodes classiques",
+    "titre": "Suite récurrente avec racine",
+    "difficulte": 3,
+    "duree": 35,
+    "origine": "TD de la classe, exercice 14 · TD complet, exercice 18",
+    "notions": [
+     "points fixes",
+     "intervalles stables",
+     "discussion selon $u_0$",
+     "limite monotone"
+    ],
+    "objectifs": "Mener seul l'étude d'une suite récurrente, en distinguant deux cas selon la position de $u_0$ par rapport au point fixe.",
+    "prerequis": [
+     "Plan d'étude d'une suite $u_{n+1}=f(u_n)$",
+     "Signe d'un trinôme"
+    ],
+    "indications": [
+     "Résoudre $\\sqrt{1+x}=x$ pour $x\\geq0$ : on trouve le nombre d'or $\\alpha$.",
+     "$f(x)\\geq x\\iff x^2-x-1\\leq0$ pour $x\\geq0$.",
+     "Vérifier que $[0,\\alpha]$ et $[\\alpha,+\\infty[$ sont stables, puis traiter chaque cas."
+    ],
+    "page": 3,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "sut-17",
+    "num": 3,
+    "etape": "Approfondissement",
+    "titre": "Une suite définie implicitement",
+    "difficulte": 3,
+    "duree": 35,
+    "origine": "TD de la classe, exercice 17 · TD complet, exercice 26",
+    "notions": [
+     "valeurs intermédiaires",
+     "stricte monotonie",
+     "signe de $P_{n+1}(u_n)$",
+     "somme géométrique"
+    ],
+    "objectifs": "Étudier une suite définie par une équation : existence, monotonie, convergence et valeur de la limite.",
+    "prerequis": [
+     "Théorème des valeurs intermédiaires",
+     "Somme géométrique",
+     "Limite monotone"
+    ],
+    "indications": [
+     "1. $P_n(0)=-1$ et $P_n(1)=n-1$ ; $P_n$ est strictement croissante.",
+     "2. $P_{n+1}(x)=x^{n+1}+P_n(x)$.",
+     "4. Écrire $P_n(u_n)=0$ avec la somme géométrique : $2u_n-1=u_n^{n+1}$, puis majorer $u_n$ par $u_2<1$."
+    ],
+    "page": 4,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "sut-12",
+    "num": 4,
+    "etape": "Problème de synthèse",
+    "titre": "Irrationalité de $e$",
+    "difficulte": 4,
+    "duree": 40,
+    "origine": "TD de la classe, exercice 12 · TD complet, exercice 29",
+    "notions": [
+     "suites adjacentes",
+     "stricte monotonie",
+     "raisonnement par l'absurde"
+    ],
+    "objectifs": "Utiliser deux suites adjacentes pour obtenir un encadrement strict, puis en tirer l'irrationalité de $e$, comme dans le sujet Maths C 2014.",
+    "prerequis": [
+     "Théorème des suites adjacentes",
+     "Calcul sur les factorielles"
+    ],
+    "indications": [
+     "1. Réduire $v_{n+1}-v_n$ au dénominateur $n(n+1)(n+1)!$.",
+     "3. Stricte monotonie : $u_n<u_{n+1}\\leq e\\leq v_{n+1}<v_n$.",
+     "4. $q! u_q$ est un entier ; un entier ne peut pas être strictement entre $N$ et $N+\\frac1q$."
+    ],
+    "page": 5,
+    "pageIndication": 7,
+    "pageCorrige": 9
+   },
+   {
+    "id": "sut-16",
+    "num": 5,
+    "etape": "Niveau DS / concours",
+    "titre": "Méthode de Héron",
+    "difficulte": 4,
+    "duree": 45,
+    "origine": "TD de la classe, exercice 16 · TD complet, exercice 30",
+    "notions": [
+     "suite récurrente",
+     "point fixe",
+     "vitesse de convergence",
+     "approximation numérique"
+    ],
+    "objectifs": "Étudier un algorithme d'approximation de $\\sqrt a$, majorer l'erreur et l'appliquer numériquement : le type de question des épreuves écrites.",
+    "prerequis": [
+     "Plan d'étude d'une suite récurrente",
+     "Suites géométriques",
+     "Calcul numérique simple"
+    ],
+    "indications": [
+     "1. $f(x)-\\sqrt a=\\frac{(x-\\sqrt a)^2}{2x}$ : $u_n\\geq\\sqrt a$ dès le rang $1$.",
+     "2. Calculer de même $u_{n+1}+\\sqrt a$, puis diviser : $v_{n+1}=v_n^2$.",
+     "3. $v_0=3-2\\sqrt2<0{,}18$ ; tester $n=3$ et $n=4$."
+    ],
+    "page": 6,
+    "pageIndication": 7,
+    "pageCorrige": 9
+   }
+  ]
+ },
  "al": {
   "doc": "selection-al",
   "problemes": [

@@ -33,7 +33,7 @@
 \setlist[enumerate,2]{label=\textsf{\color{BleuMoyen}\alph*)},leftmargin=1.5em}
 \renewcommand{\arraystretch}{1.25}
 
-\newcommand{\R}{\mathbb{R}}\newcommand{\C}{\mathbb{C}}\newcommand{\K}{\mathbb{K}}
+\newcommand{\R}{\mathbb{R}}\newcommand{\C}{\mathbb{C}}\newcommand{\K}{\mathbb{K}}\providecommand{\N}{\mathbb{N}}
 \newcommand{\rg}{\operatorname{rg}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\vect}{\operatorname{Vect}}
 \newcommand{\Sp}{\operatorname{Sp}}\newcommand{\Ker}{\operatorname{Ker}}
 \newcommand{\vv}[1]{\overrightarrow{#1}}\newcommand{\ve}[1]{\vec{#1}}
@@ -102,6 +102,7 @@ qui est acquis et ce qu'il faut revoir. Justifier chaque réponse en citant la p
 \begin{tabular}{@{}l l l@{}}
 \toprule
 \textbf{Chapitre} & \textbf{Exercice bilan} & \textbf{Durée}\\\midrule
+0 & Nombres réels et suites numériques & 20 min\\
 1 & Algèbre linéaire & 13 min\\
 2 & Déterminants & 13 min\\
 3 & Réduction & 15 min\\
@@ -113,6 +114,103 @@ qui est acquis et ce qu'il faut revoir. Justifier chaque réponse en citant la p
 \bottomrule
 \end{tabular}}
 
+\fi
+\ifnum\numexpr\CHAP*(\CHAP-9)\relax=0
+% ======================================================================
+%  CHAPITRE 0 — NOMBRES RÉELS ET SUITES (rappels de première année ; \CHAP = 9)
+% ======================================================================
+\bilan{0}{Nombres réels et suites numériques}{20 min}
+
+\partie{Partie A --- Cours}
+\begin{enumerate}
+\item \emph{Vrai ou faux ?} Justifier par une preuve courte ou un contre-exemple.
+  \begin{enumerate}
+  \item Toute suite bornée converge.
+  \item Une suite croissante et majorée par $2$ converge vers $2$.
+  \item Si $u_n<1$ pour tout $n$ et si $(u_n)$ converge, alors $\lim u_n<1$.
+  \item Si $u_n\to1$, alors $u_n^n\to1$.
+  \item Si $(u_{2n})$ et $(u_{2n+1})$ convergent vers la même limite $\ell$, alors $(u_n)$ converge vers $\ell$.
+  \item Si $f$ est croissante, la suite définie par $u_{n+1}=f(u_n)$ est croissante.
+  \end{enumerate}
+\end{enumerate}
+
+\partie{Partie B --- Bornes et limites}
+\begin{enumerate}\setcounter{enumi}{1}
+\item Déterminer la borne supérieure et la borne inférieure de $A=\left\{\frac1n+(-1)^n\ \middle|\ n\in\N^*\right\}$. Sont-elles atteintes ?
+\item Déterminer la limite de :
+  \[\text{(a)}\ \frac{n^2+(-1)^nn}{2n^2+1}\qquad\text{(b)}\ \sqrt{n+\sqrt n}-\sqrt n\qquad\text{(c)}\ \left(1+\frac3n\right)^{2n}\qquad\text{(d)}\ \frac{n^{10}}{1{,}1^n}.\]
+\end{enumerate}
+
+\partie{Partie C --- Suites récurrentes}
+\begin{enumerate}\setcounter{enumi}{3}
+\item Soit $u_0=0$ et $u_{n+1}=\frac12u_n+1$. Exprimer $u_n$ en fonction de $n$ et donner sa limite.
+\item Soit $v_0=1$ et $v_{n+1}=\dfrac{v_n}{1+v_n}$. Montrer que $v_n>0$ pour tout $n$, que $(v_n)$ converge et déterminer sa limite.
+(Bonus : calculer $\frac1{v_{n+1}}-\frac1{v_n}$ et en déduire $v_n$.)
+\end{enumerate}
+
+\ifprof
+\corrige
+\q{1.a)} \emph{Faux.} $(-1)^n$ est bornée et n'a pas de limite \prop{th.~1.26 et attention qui suit}.
+
+\q{1.b)} \emph{Faux.} $u_n=1-\frac1n$ est croissante, majorée par $2$, et tend vers $1$. Le théorème de la limite monotone donne seulement
+une limite $\ell\leq2$ \prop{th.~1.39}.
+
+\q{1.c)} \emph{Faux.} $u_n=1-\frac1n<1$ et $\lim u_n=1$ : les inégalités strictes deviennent larges à la limite \prop{th.~1.34}.
+
+\q{1.d)} \emph{Faux.} $\left(1+\frac1n\right)^n=e^{n\ln(1+1/n)}\to e$ : $1^\infty$ est une forme indéterminée \prop{ex.~1.32}.
+
+\q{1.e)} \emph{Vrai} \prop{prop.~1.45} : pour $\varepsilon>0$, les termes pairs et impairs sont à moins de $\varepsilon$ de $\ell$ à partir de rangs
+$N_1$ et $N_2$ ; tous les termes le sont à partir de $2\max(N_1,N_2)+1$.
+
+\q{1.f)} \emph{Faux.} $f(x)=\frac x2$ est croissante, et pour $u_0=1$, $u_n=\frac1{2^n}$ décroît. $f$ croissante donne seulement une suite
+monotone, de sens celui de $u_1-u_0$ \prop{prop.~1.50}.
+
+\q{2.} Pour $n$ pair, $\frac1n+1\in\left]1,\frac32\right]$ ; pour $n$ impair, $\frac1n-1\in\,]-1,0]$. Donc $\frac32$ majore $A$ et appartient à $A$ ($n=2$) :
+$\sup A=\max A=\frac32$. $-1$ minore $A$, n'est pas atteint ($\frac1n-1>-1$), et $\frac1{2p+1}-1\to-1$ : $\inf A=-1$, sans minimum
+\prop{prop.~1.4}.
+
+\q{3.a)} $\frac{1+\frac{(-1)^n}n}{2+\frac1{n^2}}\to\frac12$ (facteur dominant ; $\frac{(-1)^n}n\to0$).
+
+\q{3.b)} Conjugué : $\frac{\sqrt n}{\sqrt{n+\sqrt n}+\sqrt n}=\frac1{\sqrt{1+\frac1{\sqrt n}}+1}\to\frac12$.
+
+\q{3.c)} $\exp\left(2n\ln\left(1+\frac3n\right)\right)$ et $2n\ln\left(1+\frac3n\right)\to6$ : la limite est $e^6$.
+
+\q{3.d)} Croissances comparées ($1{,}1>1$) : $0$ \prop{th.~1.31}.
+
+\q{4.} Point fixe : $\ell=\frac12\ell+1\iff\ell=2$. $u_{n+1}-2=\frac12(u_n-2)$, donc $u_n=2-\frac2{2^n}=2-2^{1-n}$, qui tend vers $2$ \prop{méth.~1.3}.
+
+\q{5.} Par récurrence, $v_n>0$ (si $v_n>0$, $\frac{v_n}{1+v_n}>0$). $v_{n+1}-v_n=-\frac{v_n^2}{1+v_n}<0$ : décroissante, minorée par $0$, elle converge vers
+$\ell\geq0$. $f(x)=\frac x{1+x}$ est continue sur $[0,+\infty[$, donc $\ell=\frac\ell{1+\ell}$, soit $\ell^2=0$ : $\ell=0$ \prop{méth.~1.10}.
+Bonus : $\frac1{v_{n+1}}=\frac{1+v_n}{v_n}=\frac1{v_n}+1$ : $\left(\frac1{v_n}\right)$ est arithmétique de raison $1$, donc $v_n=\frac1{n+1}$.
+
+\begin{GRILLE}
+\begin{tabularx}{\linewidth}{QNN}
+\entete
+1.a & Convergente $\Rightarrow$ bornée, réciproque fausse. & « Vrai » : confusion entre une implication et sa réciproque.\\
+1.b & Limite monotone. & « Vrai » : le majorant est pris pour la limite (erreur très fréquente).\\
+1.c & Passage à la limite dans les inégalités. & « Vrai » : inégalité stricte conservée à la limite.\\
+1.d & Forme indéterminée $1^\infty$. & « Vrai » : réflexe « $1^n=1$ » ; la forme exponentielle n'est pas acquise.\\
+1.e & Suites extraites de rangs pairs et impairs. & « Faux » : résultat inconnu ; ou « vrai » sans savoir le justifier.\\
+1.f & Suites $u_{n+1}=f(u_n)$, monotonie. & « Vrai » : monotonie de $f$ confondue avec celle de la suite.\\\midrule
+2 & Borne supérieure, maximum, borne non atteinte. & Confusion $\sup$/$\max$ ; pas de suite d'éléments qui tend vers $-1$.\\
+3.a, 3.b & Facteur dominant, quantité conjuguée. & Calcul bloqué : méthode des formes indéterminées non sue.\\
+3.c & Forme exponentielle. & Réponse $1$ ou $e^3$ : $1^\infty$ et facteur $2$ mal traités.\\
+3.d & Croissances comparées. & Réponse $+\infty$ : « $n^{10}$ est énorme » ; l'exponentielle l'emporte.\\\midrule
+4 & Suite arithmético-géométrique. & Pas de point fixe : méthode non sue ; erreur sur $u_0-\ell$.\\
+5 & Limite monotone, point fixe. & Limite calculée avant d'avoir prouvé la convergence ; positivité oubliée.\\
+\bottomrule
+\end{tabularx}
+\end{GRILLE}
+
+\partie{Lecture du diagnostic : quoi reprendre}
+\begin{tabularx}{\linewidth}{>{\leavevmode\sffamily\bfseries\footnotesize\color{Bleu}}p{2.2cm}>{\raggedright\arraybackslash\footnotesize}X}
+Partie A & Erreurs sur les V/F : les théorèmes sont connus comme des slogans, sans leurs hypothèses. Relire le §1.3 (inégalités,
+formes indéterminées) et le §1.4 (limite monotone, suites extraites), puis le bilan des pièges du §1.7.\\
+Question 2 & Bornes : §1.1, méthode~1.1 et exemple~1.5.\\
+Question 3 & Limites : §1.3, méthode~1.7, croissances comparées (théorème~1.31) et exemple~1.32 ; puis le TD, exercices 6 à 8.\\
+Partie C & Suites récurrentes : méthode~1.3 (arithmético-géométrique) et méthode~1.10 (plan d'étude) ; TD, exercices 16 à 18.\\
+\end{tabularx}
+\fi
 \fi
 \ifnum\numexpr\CHAP*(\CHAP-1)\relax=0
 % ======================================================================

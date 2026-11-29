@@ -11,6 +11,22 @@ const MAJ = '2026-11-11';
 
 // nouveaux documents (le nombre de pages est corrigé par construire.py)
 const nouveau = (id, o) => { if (!D[id]) { const { description, ...r } = o; D[id] = Object.assign(r, { pages: 1, version: 'v1', maj: MAJ, description }); } };
+nouveau('livre-suites', { titre: 'Nombres réels et suites numériques', sousTitre: 'Chapitre 0 · rappels de première année · livret : cours, méthodes, exercices corrigés', type: 'cours',
+  fichier: 'docs/pt/livres/livre-suites.pdf', source: 'docs/pt/sources/livre-suites.tex',
+  description: "Rappels de PTSI : bornes supérieure et inférieure, partie entière, suites usuelles (arithmético-géométriques, récurrentes linéaires d'ordre 2), limites et formes indéterminées, croissances comparées, encadrement, limite monotone, suites adjacentes et extraites, suites récurrentes et implicites, suites complexes. Exercices corrigés à la fin." });
+nouveau('presentation-suites', { titre: 'Présentation — Nombres réels et suites numériques', sousTitre: 'Chapitre 0 · Support de deux séances · 6 exercices intégrés', type: 'presentation',
+  fichier: 'docs/pt/presentations/presentation-suites.pdf', source: 'docs/pt/sources/presentation-suites.tex',
+  description: "Les diapositives des deux séances, avec 6 exercices à chercher en direct : énoncé seul, puis correction sur la diapositive suivante (raisonnement, méthode, étapes)." });
+nouveau('presentation-suites-statique', { titre: 'Présentation — Nombres réels et suites numériques (sans animations)', sousTitre: 'Une page par diapositive', type: 'presentation',
+  fichier: 'docs/pt/presentations/presentation-suites-sans-animations.pdf', source: 'docs/pt/sources/presentation-suites.tex',
+  description: "La même présentation, chaque diapositive dans son état final." });
+nouveau('fiche-suites', { titre: 'Fiche de référence — Nombres réels et suites numériques', sousTitre: 'Chapitre 0 · imprimable', type: 'fiche',
+  fichier: 'docs/pt/fiches/fiche-suites.pdf', source: 'docs/pt/sources/fiche-suites.tex',
+  description: "Bornes, partie entière, suites usuelles, limites et formes indéterminées, théorèmes d'existence, suites récurrentes et implicites, suites complexes, choix de la méthode, pièges." });
+nouveau('bilan-suites', { titre: 'Exercice bilan — Nombres réels et suites numériques', sousTitre: 'Chapitre 0 · 20 min · énoncé, corrigé détaillé, notions évaluées', type: 'bilan',
+  fichier: 'docs/pt/bilans/bilan-suites.pdf', source: 'docs/pt/sources/exercices-bilan.tex',
+  description: "Vrai ou faux sur les pièges du chapitre (limite monotone, inégalités, $1^\\infty$, suites récurrentes), une borne supérieure, quatre limites, deux suites récurrentes ; corrigé et grille de diagnostic." });
+['livre-suites', 'presentation-suites', 'presentation-suites-statique', 'fiche-suites', 'bilan-suites'].forEach(i => { D[i].maj = '2026-11-29'; });
 nouveau('livre-al', { titre: 'Algèbre linéaire', sousTitre: 'Chapitre 1 · livret : cours, méthodes, exercices corrigés', type: 'cours',
   fichier: 'docs/pt/livres/livre-algebre-lineaire.pdf', source: 'docs/pt/sources/livre-algebre-lineaire.tex',
   description: "Rappels de première année (rang, changement de base), produit et somme de sous-espaces, somme directe et base adaptée, projecteurs et symétries, hyperplans et systèmes linéaires, trace, sous-espaces stables et matrices par blocs. Exercices corrigés à la fin." });
@@ -81,6 +97,9 @@ nouveau('remed-1128', { titre: 'Fiche de remédiation — séries, équivalents,
   fichier: 'docs/pt/examens/fiche-remediation-2026-11-28.pdf', source: 'docs/pt/sources/fiche-remediation-2026-11-28.tex',
   description: "Fiche Le Collé ciblée sur les difficultés de la séance du 28 novembre : croissances comparées (p. 1), petits o et équivalents (p. 2), convergence de l'intégrale de la question 3.(a) du DS 3 (p. 3), méthode pour la nature d'une série (p. 4), séries alternées et critère spécial (p. 5), limite de (1+1/n)^n (p. 5), changement d'indice, sommes géométriques et télescopage (p. 6), rayon de convergence et fonctions DSE (p. 7), équations différentielles : théorème de Cauchy linéaire et raccordement (p. 8). Exercices courts dans chaque partie, réponses page 9." });
 D['remed-1128'].maj = '2026-11-28';
+D['remed-1128'].version = 'v2';
+['selection-se', 'td-se', 'td-se-corrections'].forEach(i => { D[i].maj = '2026-11-26'; });
+['selection-suites', 'td-suites', 'td-suites-corrections'].forEach(i => { D[i].maj = '2026-11-29'; });
 nouveau('ds3-2025-sujet', { titre: "Sujet de l'année dernière — DS 3 (1er décembre 2025)", sousTitre: 'Énoncé · sous-espaces stables, constante d\'Apéry', type: 'devoir',
   fichier: 'docs/pt/examens/ds3-2025-sujet.pdf', source: 'docs/pt/examens/ds3-2025-sujet.pdf',
   description: "Le devoir surveillé n° 3 de la classe, l'an dernier (lundi 1er décembre 2025). Exercice 1 : plans et droites stables d'un endomorphisme de R³. Exercice 2 : ζ(3), séries, intégrales généralisées, équation différentielle et séries entières." });
@@ -98,10 +117,10 @@ D['presentation-red'].description = D['presentation-red'].description.replace('9
 D['presentation-red-statique'].titre = 'Présentation — Réduction (sans animations)';
 D['fiche-red'].titre = 'Fiche de référence — Réduction';
 D['fiche-red'].description = "Éléments propres, polynôme caractéristique, critères de diagonalisation, applications, trigonalisation, pièges ; synthèse « quelle méthode ? ».";
-D['livret-pt'].sousTitre = "Tous les cours, dans l'ordre des chapitres 1 à 8";
-D['livret-pt'].description = "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py).";
-D['presentations-pt'].sousTitre = 'Toutes les présentations (chapitres 1 à 5, 7 et 8)';
-['livret-pt', 'presentations-pt', 'presentations-pt-statique'].forEach(i => { D[i].maj = '2026-11-26'; });
+D['livret-pt'].sousTitre = "Tous les cours, dans l'ordre des chapitres 0 à 8";
+D['livret-pt'].description = "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : nombres réels et suites (rappels de première année), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py).";
+D['presentations-pt'].sousTitre = 'Toutes les présentations (chapitres 0 à 5, 7 et 8)';
+['livret-pt', 'presentations-pt', 'presentations-pt-statique'].forEach(i => { D[i].maj = '2026-11-29'; });
 D['volume2'].sousTitre = D['volume2'].sousTitre.replace(/Chapitre \d/, 'Chapitre ' + num.metrique);
 const doc2chap = {};
 CH.forEach(c => {
@@ -110,7 +129,7 @@ CH.forEach(c => {
 });
 for (const [id, c] of Object.entries(doc2chap)) {
   const d = D[id];
-  if (/^Chapitre \d/.test(d.sousTitre)) d.sousTitre = d.sousTitre.replace(/^Chapitre \d/, 'Chapitre ' + c.num);
+  if (/^Chapitre \d/.test(d.sousTitre) && c.num > 0) d.sousTitre = d.sousTitre.replace(/^Chapitre \d/, 'Chapitre ' + c.num);
 }
 
 // ordre d'écriture
@@ -122,7 +141,7 @@ CH.forEach(c => {
   ids.forEach(i => vu.add(i));
   groupes.push([`Chapitre ${c.num} — ${c.titre}`, ids]);
 });
-const autres = ['revision', 'dl3', 'eb-al-det-sujet', 'eb-al-det-corrige', 'ent-red-corrige', 'ds3-2025-sujet', 'ds3-2025-corrige', 'ent-ser-sujet', 'ent-ser-corrige', 'dsb-sujet', 'dsb-corrige', 'archive']; autres.forEach(i => vu.add(i)); groupes.push(['Autres documents', autres]);
+const autres = ['revision', 'dl3', 'eb-al-det-sujet', 'eb-al-det-corrige', 'ent-red-corrige', 'ds3-2025-sujet', 'ds3-2025-corrige', 'ent-ser-sujet', 'ent-ser-corrige', 'dsb-sujet', 'dsb-corrige', 'remed-1128', 'archive']; autres.forEach(i => vu.add(i)); groupes.push(['Autres documents', autres]);
 const sel = Object.keys(D).filter(k => k.startsWith('selection-'));
 sel.forEach(i => vu.add(i)); groupes.push(['Sélections de 5 problèmes (générées par td/integrer_selection.py)', CH.map(c => 'selection-' + c.id).filter(k => D[k])]);
 const td = Object.keys(D).filter(k => !vu.has(k));

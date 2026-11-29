@@ -1,0 +1,340 @@
+% =====================================================================
+%  TD Nombres réels et suites numériques (chapitre 0, rappels de PTSI)
+%  Exercices du TD 8 de la classe (énoncés repris, corrigés Le Collé).
+%  Identifiants sut-1 à sut-19 : numéro de l'exercice dans le TD de la classe.
+%  Résultats numériques vérifiés (mpmath).
+% =====================================================================
+
+\begin{exo}{sut-1}{2}{bornes supérieure et inférieure}
+Soit $A=\left\{x\in\R^*\ \middle|\ \sin\left(\frac1x\right)=0\right\}$.
+\begin{enumerate}
+\item Montrer que $A$ est une partie non vide et bornée de $\R$.
+\item Étudier l'existence et la valeur de $\sup A$, $\inf A$, $\max A$ et $\min A$.
+\end{enumerate}
+\end{exo}
+
+\begin{corrige}{sut-1}
+\choix{décrire les éléments de $A$, puis appliquer la méthode « majorer, puis atteindre ».}
+\q{1.} $\sin\theta=0\iff\theta\in\pi\Z$. Donc $x\in A\iff\frac1x=k\pi$ avec $k\in\Z^*$ ($k=0$ est impossible), soit $A=\left\{\frac1{k\pi}\ \middle|\ k\in\Z^*\right\}$.
+$A$ est non vide ($\frac1\pi\in A$). Pour $k\in\Z^*$, $|k|\geq1$, donc $\left|\frac1{k\pi}\right|\leq\frac1\pi$ : $A$ est bornée.
+\q{2.} $\frac1\pi$ majore $A$ et appartient à $A$ ($k=1$) : $\max A=\sup A=\frac1\pi$. De même $-\frac1\pi$ minore $A$ et appartient à $A$
+($k=-1$) : $\min A=\inf A=-\frac1\pi$.
+\retenir{si un majorant appartient à l'ensemble, c'est le maximum, donc la borne supérieure.}
+\end{corrige}
+
+\begin{exo}{sut-2}{2}{distance à une partie}
+Soit $A$ une partie non vide de $\R$.
+\begin{enumerate}
+\item Soit $x\in\R$. Montrer que l'ensemble $\{|x-a|\mid a\in A\}$ admet une borne inférieure. On la note $d(x,A)$, distance de $x$ à $A$.
+\item Calculer $d(x,A)$ pour tout $x\in A$.
+\end{enumerate}
+\end{exo}
+
+\begin{corrige}{sut-2}
+\q{1.} L'ensemble $D_x=\{|x-a|\mid a\in A\}$ est non vide (car $A\neq\emptyset$) et minoré par $0$ (une valeur absolue est positive).
+Par la propriété de la borne inférieure, il admet une borne inférieure.
+\q{2.} Si $x\in A$, on peut prendre $a=x$ : $0=|x-x|\in D_x$. Comme $0$ minore $D_x$ et lui appartient, $d(x,A)=\min D_x=0$.
+\end{corrige}
+
+\begin{exo}{sut-3}{3}{autour des parties entières}
+\begin{enumerate}
+\item Soit $(x,y)\in\R^2$. Montrer que $x\leq y\Rightarrow\lfloor x\rfloor\leq\lfloor y\rfloor$.
+\item Soit $(x,y)\in\R^2$. Montrer que $\lfloor x+y\rfloor-\lfloor x\rfloor-\lfloor y\rfloor\in\{0,1\}$.
+\item Soient $n\in\N^*$ et $x\in\R$. Montrer que $\left\lfloor\dfrac{\lfloor nx\rfloor}n\right\rfloor=\lfloor x\rfloor$.
+\end{enumerate}
+\end{exo}
+
+\begin{corrige}{sut-3}
+\choix{revenir à l'encadrement $\lfloor x\rfloor\leq x<\lfloor x\rfloor+1$, et utiliser que $\lfloor y\rfloor$ est le \emph{plus grand} entier $\leq y$.}
+\q{1.} $\lfloor x\rfloor\leq x\leq y<\lfloor y\rfloor+1$ : l'entier $\lfloor x\rfloor$ est strictement inférieur à l'entier $\lfloor y\rfloor+1$, donc
+$\lfloor x\rfloor\leq\lfloor y\rfloor$.
+\q{2.} En sommant les deux encadrements : $\lfloor x\rfloor+\lfloor y\rfloor\leq x+y<\lfloor x\rfloor+\lfloor y\rfloor+2$. L'entier $\lfloor x\rfloor+\lfloor y\rfloor$ est
+$\leq x+y$, donc $\leq\lfloor x+y\rfloor$ (plus grand entier $\leq x+y$). Et $\lfloor x+y\rfloor\leq x+y<\lfloor x\rfloor+\lfloor y\rfloor+2$, donc l'entier
+$\lfloor x+y\rfloor$ est $\leq\lfloor x\rfloor+\lfloor y\rfloor+1$. La différence est un entier de $\{0,1\}$.
+\q{3.} \emph{Majoration.} $\lfloor nx\rfloor\leq nx$, donc $\frac{\lfloor nx\rfloor}n\leq x$, et par la question 1,
+$\left\lfloor\frac{\lfloor nx\rfloor}n\right\rfloor\leq\lfloor x\rfloor$. \emph{Minoration.} $\lfloor x\rfloor\leq x$ donne $n\lfloor x\rfloor\leq nx$ ; comme $n\lfloor x\rfloor$
+est un entier, $n\lfloor x\rfloor\leq\lfloor nx\rfloor$, soit $\lfloor x\rfloor\leq\frac{\lfloor nx\rfloor}n$. Par la question 1 :
+$\lfloor x\rfloor=\big\lfloor\lfloor x\rfloor\big\rfloor\leq\left\lfloor\frac{\lfloor nx\rfloor}n\right\rfloor$. D'où l'égalité.
+\retenir{un entier $m$ tel que $m\leq y$ vérifie $m\leq\lfloor y\rfloor$.}
+\end{corrige}
+
+\begin{exo}{sut-4}{1}{calculs de limites (1)}
+Déterminer la limite des suites définies pour $n\in\N^*$ par :
+\[\text{1)}\ u_n=\frac{2n^2-3n+1}{5n^2+n}\qquad\text{2)}\ u_n=\sqrt{n+1}-\sqrt n\qquad\text{3)}\ u_n=\frac{\sin n}n\qquad\text{4)}\ u_n=\frac{n^3+2}{e^n}.\]
+\end{exo}
+
+\begin{corrige}{sut-4}
+\q{1)} On factorise par $n^2$ : $u_n=\frac{2-\frac3n+\frac1{n^2}}{5+\frac1n}\to\frac25$.
+\q{2)} Quantité conjuguée : $u_n=\frac{(n+1)-n}{\sqrt{n+1}+\sqrt n}=\frac1{\sqrt{n+1}+\sqrt n}\to0$.
+\q{3)} $|u_n|\leq\frac1n\to0$ : par encadrement, $u_n\to0$.
+\q{4)} $u_n=\frac{n^3}{e^n}+\frac2{e^n}$ ; par croissances comparées $\frac{n^3}{e^n}\to0$, et $\frac2{e^n}\to0$ : $u_n\to0$.
+\end{corrige}
+
+\begin{exo}{sut-5}{2}{calculs de limites (2)}
+Déterminer la limite des suites définies pour $n\in\N^*$ par :
+\[\text{1)}\ u_n=\frac1{n^3}\sum_{k=0}^nk^2\qquad\text{2)}\ u_n=\sqrt{n^2+3}-n\qquad\text{3)}\ u_n=\frac{(-1)^n+\cos(n^2)}{n^2+1}\qquad\text{4)}\ u_n=\left(1+\frac1n\right)^n.\]
+\end{exo}
+
+\begin{corrige}{sut-5}
+\q{1)} $\sum_{k=0}^nk^2=\frac{n(n+1)(2n+1)}6$, donc $u_n=\frac16\cdot\frac{n+1}n\cdot\frac{2n+1}n\to\frac16\times1\times2=\frac13$.
+\q{2)} $u_n=\frac{(n^2+3)-n^2}{\sqrt{n^2+3}+n}=\frac3{\sqrt{n^2+3}+n}\to0$.
+\q{3)} $|(-1)^n+\cos(n^2)|\leq2$, donc $|u_n|\leq\frac2{n^2+1}\to0$ : $u_n\to0$.
+\q{4)} $u_n=\exp\left(n\ln\left(1+\frac1n\right)\right)$ et $n\ln\left(1+\frac1n\right)=\frac{\ln\left(1+\frac1n\right)}{\frac1n}\to1$ (taux d'accroissement de
+$t\mapsto\ln(1+t)$ en $0$, dont la dérivée vaut $1$). Par continuité de $\exp$, $u_n\to e$.
+\piege{« $1+\frac1n\to1$ donc $u_n\to1$ » : $1^\infty$ est une forme indéterminée.}
+\end{corrige}
+
+\begin{exo}{sut-6}{1}{monotonie de suites}
+Étudier la monotonie des suites suivantes :
+\begin{enumerate}
+\item $u_n=\dfrac{n!}{n^n}$ pour $n\in\N^*$ ;
+\item $v_n=-n^2+n+2$ pour $n\in\N$ ;
+\item $w_0\in\R$ et $w_{n+1}=w_n^2-w_n+1$ pour $n\in\N$.
+\end{enumerate}
+\end{exo}
+
+\begin{corrige}{sut-6}
+\q{1.} $u_n>0$ et $\frac{u_{n+1}}{u_n}=\frac{(n+1)!}{(n+1)^{n+1}}\cdot\frac{n^n}{n!}=\frac{(n+1)n^n}{(n+1)^{n+1}}=\left(\frac n{n+1}\right)^n<1$ : $(u_n)$ est strictement décroissante.
+\q{2.} $v_{n+1}-v_n=-(n+1)^2+(n+1)+n^2-n=-2n\leq0$ : $(v_n)$ est décroissante (strictement à partir du rang $1$ ; $v_0=v_1=2$).
+\q{3.} $w_{n+1}-w_n=w_n^2-2w_n+1=(w_n-1)^2\geq0$ : $(w_n)$ est croissante, quel que soit $w_0$.
+\end{corrige}
+
+\begin{exo}{sut-7}{2}{limites avec la définition}
+Déterminer les limites des suites suivantes, puis démontrer les résultats « avec des epsilons » :
+\[\text{1)}\ u_n=\frac{n-1}{n+1}\qquad\text{2)}\ v_n=\sqrt n-1\qquad\text{3)}\ w_n=\frac n{n^2+2}.\]
+\end{exo}
+
+\begin{corrige}{sut-7}
+\q{1)} $u_n\to1$ et $|u_n-1|=\frac2{n+1}$. Soit $\varepsilon>0$ et $N=\left\lfloor\frac2\varepsilon\right\rfloor+1>\frac2\varepsilon$ : pour $n\geq N$,
+$|u_n-1|\leq\frac2{n+1}<\frac2N<\varepsilon$.
+\q{2)} $v_n\to+\infty$. Soit $A\geq0$ (si $A<0$, tout $N$ convient pour $A=0$). $\sqrt n-1\geq A\iff n\geq(A+1)^2$. Avec $N=\lfloor(A+1)^2\rfloor+1$,
+pour $n\geq N$ : $v_n\geq A$.
+\q{3)} $w_n\to0$ : $0\leq w_n\leq\frac n{n^2}=\frac1n$. Soit $\varepsilon>0$ et $N=\left\lfloor\frac1\varepsilon\right\rfloor+1$ : pour $n\geq N$, $|w_n|\leq\frac1n<\varepsilon$.
+\retenir{on ne résout pas $|u_n-\ell|\leq\varepsilon$ exactement : on \emph{majore} $|u_n-\ell|$ par une expression simple ($\frac Cn$), puis on choisit $N$.}
+\end{corrige}
+
+\begin{exo}{sut-8}{3}{deux suites sans limite}
+On veut montrer que les suites $(\cos n)_{n\in\N}$ et $(\sin n)_{n\in\N}$ divergent.
+\begin{enumerate}
+\item Supposons que $(\cos n)$ converge vers $\ell\in\R$.
+\begin{enumerate}
+\item En étudiant $(\cos(2n))$, déterminer les valeurs possibles de $\ell$.
+\item Étudier $(\cos(n+1)+\cos(n-1))$ et conclure quant à la suite $(\cos n)$.
+\end{enumerate}
+\item En déduire que $(\sin n)$ diverge également.
+\end{enumerate}
+\end{exo}
+
+\begin{corrige}{sut-8}
+\choix{raisonnement par l'absurde : si la limite existe, toute suite extraite et toute relation entre les termes passent à la limite.}
+\q{1.(a)} $(\cos(2n))$ est extraite de $(\cos n)$, donc tend vers $\ell$. Mais $\cos(2n)=2\cos^2n-1\to2\ell^2-1$. Par unicité,
+$2\ell^2-\ell-1=0$, soit $(\ell-1)(2\ell+1)=0$ : $\ell=1$ ou $\ell=-\frac12$.
+\q{1.(b)} $(\cos(n+1))$ et $(\cos(n-1))$ tendent vers $\ell$, donc la somme tend vers $2\ell$. Or $\cos(n+1)+\cos(n-1)=2\cos n\cos1\to2\ell\cos1$.
+Donc $\ell=\ell\cos1$, soit $\ell(1-\cos1)=0$, et comme $\cos1\neq1$, $\ell=0$ : c'est incompatible avec (a). La suite $(\cos n)$ n'a pas de
+limite finie ; étant bornée, elle n'a pas de limite infinie : elle diverge.
+\q{2.} Supposons que $\sin n\to\ell'$. Alors $\sin(n+1)-\sin(n-1)\to0$. Or $\sin(n+1)-\sin(n-1)=2\cos n\sin1$, et $\sin1\neq0$ : on aurait
+$\cos n\to0$, ce que la question 1 interdit. Donc $(\sin n)$ diverge.
+\end{corrige}
+
+\begin{exo}{sut-9}{3}{racine des sommes partielles}
+Soit $(u_n)$ la suite définie par $u_0>0$ et, pour tout $n\in\N$, $u_{n+1}=\sqrt{\displaystyle\sum_{k=0}^nu_k}$.
+\begin{enumerate}
+\item Soit $n\in\N^*$. Établir une relation entre $u_{n+1}$ et $u_n$.
+\item Montrer que la suite $(u_n)$ diverge et tend vers $+\infty$.
+\end{enumerate}
+\end{exo}
+
+\begin{corrige}{sut-9}
+\q{1.} Par récurrence immédiate, $u_n>0$ pour tout $n$. Pour $n\geq1$ : $u_{n+1}^2=\sum_{k=0}^nu_k$ et $u_n^2=\sum_{k=0}^{n-1}u_k$. En soustrayant,
+$u_{n+1}^2-u_n^2=u_n$, donc $u_{n+1}=\sqrt{u_n^2+u_n}$ (racine positive).
+\q{2.} Pour $n\geq1$, $u_{n+1}^2=u_n^2+u_n>u_n^2$, donc $u_{n+1}>u_n$ : la suite est strictement croissante à partir du rang $1$. Si elle
+convergeait vers $\ell$, on aurait $\ell\geq u_1>0$, et en passant à la limite dans $u_{n+1}^2=u_n^2+u_n$ : $\ell^2=\ell^2+\ell$, soit $\ell=0$,
+contradiction. Croissante et non convergente, elle n'est pas majorée et tend vers $+\infty$ (limite monotone).
+\end{corrige}
+
+\begin{exo}{sut-10}{3}{série harmonique alternée}
+Pour $n\in\N^*$, on pose $u_n=\displaystyle\sum_{k=1}^n\frac{(-1)^k}k$. Montrer que les suites $(u_{2n})_{n\geq1}$ et $(u_{2n+1})_{n\geq1}$ sont adjacentes,
+puis que la suite $(u_n)$ converge.
+\end{exo}
+
+\begin{corrige}{sut-10}
+\q{Monotonie.} $u_{2n+2}-u_{2n}=-\frac1{2n+1}+\frac1{2n+2}<0$ : $(u_{2n})$ est décroissante. $u_{2n+3}-u_{2n+1}=\frac1{2n+2}-\frac1{2n+3}>0$ :
+$(u_{2n+1})$ est croissante.
+\q{Différence.} $u_{2n+1}-u_{2n}=\frac{(-1)^{2n+1}}{2n+1}=-\frac1{2n+1}\to0$. Les deux suites sont adjacentes : elles convergent vers une même limite $\ell$.
+\q{Conclusion.} Les suites extraites de rangs pairs et impairs ont la même limite : $u_n\to\ell$ (on peut montrer que $\ell=-\ln2$).
+\end{corrige}
+
+\begin{exo}{sut-11}{3}{constante d'Euler}
+Pour $n\in\N^*$, on pose $S_n=\displaystyle\sum_{k=1}^n\frac1k$, $u_n=S_n-\ln n$ et $v_n=S_n-\ln(n+1)$.
+\begin{enumerate}
+\item Démontrer que, pour tout $n\in\N^*$ : $\dfrac1{n+1}\leq\ln\left(\dfrac{n+1}n\right)\leq\dfrac1n$.
+\item Démontrer que les suites $(u_n)$ et $(v_n)$ sont adjacentes.
+\item En déduire l'existence d'une constante réelle $\gamma$ et d'une suite $(w_n)$ qui converge vers $0$ telles que, pour tout $n\in\N^*$,
+$\displaystyle\sum_{k=1}^n\frac1k=\ln n+\gamma+w_n$.
+\end{enumerate}
+\end{exo}
+
+\begin{corrige}{sut-11}
+\q{1.} \emph{Droite.} $f(x)=\ln(1+x)-x$ : $f'(x)=\frac1{1+x}-1\leq0$ sur $[0,+\infty[$ et $f(0)=0$, donc $\ln(1+x)\leq x$. \emph{Gauche.}
+$g(x)=\ln(1+x)-\frac x{1+x}$ : $g'(x)=\frac1{1+x}-\frac1{(1+x)^2}=\frac x{(1+x)^2}\geq0$ et $g(0)=0$, donc $\ln(1+x)\geq\frac x{1+x}$. Avec
+$x=\frac1n$ : $\frac x{1+x}=\frac1{n+1}$ et $\ln(1+x)=\ln\frac{n+1}n$.
+\q{2.} $u_{n+1}-u_n=\frac1{n+1}-\ln\frac{n+1}n\leq0$ (inégalité de gauche) : $(u_n)$ décroît.
+$v_{n+1}-v_n=\frac1{n+1}-\ln\frac{n+2}{n+1}\geq0$ (inégalité de droite au rang $n+1$) : $(v_n)$ croît.
+$u_n-v_n=\ln\left(1+\frac1n\right)\to0$. Elles sont adjacentes.
+\q{3.} Elles convergent vers une même limite $\gamma$ (et $v_1=1-\ln2\leq\gamma\leq u_1=1$). Avec $w_n=u_n-\gamma\to0$ :
+$S_n=\ln n+u_n=\ln n+\gamma+w_n$.
+\retenir{$\displaystyle\sum_{k=1}^n\frac1k=\ln n+\gamma+o(1)$, donc $\sum_{k=1}^n\frac1k\sim\ln n$ ($\gamma\approx0{,}577$).}
+\end{corrige}
+
+\begin{exo}{sut-12}{4}{irrationalité de $e$ (d'après Maths C 2014)}
+Pour $n\in\N^*$, on pose $u_n=\displaystyle\sum_{k=0}^n\frac1{k!}$ et $v_n=u_n+\dfrac1{n\times n!}$.
+\begin{enumerate}
+\item Montrer que $(u_n)$ et $(v_n)$ sont strictement monotones, et donner leur sens de variation.
+\item Montrer que $(u_n)$ et $(v_n)$ sont adjacentes. On admet que $e$ est leur limite commune.
+\item En déduire que, pour tout $n\in\N^*$ : $u_n<e<v_n$.
+\item On va montrer que $e$ est irrationnel. On suppose par l'absurde qu'il existe $(p,q)\in(\N^*)^2$ tels que $e=\frac pq$. En multipliant
+l'encadrement de la question 3 (avec $n=q$) par $q!$, aboutir à une contradiction.
+\end{enumerate}
+\end{exo}
+
+\begin{corrige}{sut-12}
+\q{1.} $u_{n+1}-u_n=\frac1{(n+1)!}>0$ : $(u_n)$ est strictement croissante. Au même dénominateur $n(n+1)(n+1)!$ :
+\[v_{n+1}-v_n=\frac1{(n+1)!}+\frac1{(n+1)(n+1)!}-\frac1{n\,n!}=\frac{n(n+1)+n-(n+1)^2}{n(n+1)(n+1)!}=\frac{-1}{n(n+1)(n+1)!}.\]
+Ce nombre est $<0$ : $(v_n)$ est strictement décroissante.
+\q{2.} $v_n-u_n=\frac1{n\,n!}\to0$ : elles sont adjacentes.
+\q{3.} Par stricte monotonie, $u_n<u_{n+1}\leq e\leq v_{n+1}<v_n$.
+\q{4.} Avec $n=q$ et en multipliant par $q!>0$ : $q!\,u_q<p\,(q-1)!<q!\,u_q+\frac1q$. Or $q!\,u_q=\sum_{k=0}^q\frac{q!}{k!}$ est un entier $N$ (chaque $\frac{q!}{k!}$ en est
+un), et $p\,(q-1)!$ aussi. On aurait un entier strictement compris entre $N$ et $N+\frac1q\leq N+1$ : impossible. Donc $e\notin\mathbb Q$.
+\retenir{les inégalités \emph{strictes} sont essentielles ici : c'est pour cela qu'on a établi la stricte monotonie à la question 1.}
+\end{corrige}
+
+\begin{exo}{sut-13}{2}{suite récurrente avec logarithme (guidé)}
+Soit $(u_n)$ définie par $u_0\geq1$ et $u_{n+1}=1+\ln(u_n)$.
+\begin{enumerate}
+\item Montrer que $I=[1,+\infty[$ est stable par $f:x\mapsto1+\ln x$. En déduire que $(u_n)$ est bien définie.
+\item Étudier le signe de $f(x)-x$ sur $I$. En déduire que $1$ est l'unique point fixe de $f$ sur $I$ et le sens de variation de $(u_n)$.
+\item Justifier que $(u_n)$ converge vers un réel $\ell\geq1$.
+\item Déterminer $\ell$.
+\end{enumerate}
+\end{exo}
+
+\begin{corrige}{sut-13}
+\q{1.} $f$ est croissante sur $I$ et $f(1)=1$ : pour $x\geq1$, $f(x)\geq f(1)=1$. $I$ est stable, $u_0\in I$ : la suite est bien définie et $u_n\geq1$.
+\q{2.} $g(x)=f(x)-x=1+\ln x-x$ : $g'(x)=\frac1x-1<0$ sur $]1,+\infty[$, donc $g$ est strictement décroissante sur $I$, avec $g(1)=0$ : $g(x)<0$
+pour $x>1$. Ainsi $1$ est l'unique point fixe sur $I$, et $f(x)\leq x$ sur $I$ : $(u_n)$ est décroissante.
+\q{3.} Décroissante et minorée par $1$ : elle converge vers $\ell$, et $\ell\geq1$ par passage à la limite dans $u_n\geq1$.
+\q{4.} $f$ est continue sur $I$ et $\ell\in I$ : $f(\ell)=\ell$, donc $\ell=1$.
+\end{corrige}
+
+\begin{exo}{sut-14}{3}{suite récurrente avec racine}
+Étudier la suite définie par $u_0>0$ et $u_{n+1}=\sqrt{1+u_n}$.
+\end{exo}
+
+\begin{corrige}{sut-14}
+\choix{plan d'étude d'une suite $u_{n+1}=f(u_n)$ : points fixes, intervalles stables, monotonie, limite.}
+\q{Stabilité.} $f(x)=\sqrt{1+x}$ est définie, continue et croissante sur $I=[0,+\infty[$, à valeurs positives : $I$ est stable, la suite est bien
+définie et positive.
+\q{Point fixe.} Pour $x\geq0$ : $\sqrt{1+x}=x\iff1+x=x^2\iff x^2-x-1=0$, d'où l'unique point fixe positif $\alpha=\frac{1+\sqrt5}2$. Et pour
+$x\geq0$, $f(x)\geq x\iff x^2-x-1\leq0\iff x\leq\alpha$.
+\q{Cas $u_0\leq\alpha$.} $I_1=[0,\alpha]$ est stable ($f$ croissante, $f(0)=1\in I_1$, $f(\alpha)=\alpha$), et $f(x)\geq x$ sur $I_1$ : $(u_n)$ est
+croissante et majorée par $\alpha$, donc converge vers $\ell\in[0,\alpha]$ ; par continuité $\ell=f(\ell)$, donc $\ell=\alpha$.
+\q{Cas $u_0\geq\alpha$.} $I_2=[\alpha,+\infty[$ est stable ($f(x)\geq f(\alpha)=\alpha$) et $f(x)\leq x$ sur $I_2$ : $(u_n)$ est décroissante et minorée
+par $\alpha$, donc converge vers un point fixe $\geq\alpha$ : $\alpha$.
+\q{Conclusion.} Pour tout $u_0>0$, $u_n\to\alpha=\frac{1+\sqrt5}2$ (le nombre d'or), de façon monotone.
+\end{corrige}
+
+\begin{exo}{sut-15}{3}{suite récurrente avec exponentielle}
+Étudier la suite définie par $u_0\in\R$ et $u_{n+1}=e^{u_n}-1$.
+\end{exo}
+
+\begin{corrige}{sut-15}
+\q{Monotonie.} $\R$ est stable par $f(x)=e^x-1$. Soit $g(x)=e^x-x-1$ : $g'(x)=e^x-1$ est négatif sur $]-\infty,0]$ et positif sur $[0,+\infty[$,
+donc $g$ a pour minimum $g(0)=0$ : $f(x)-x=g(x)\geq0$, avec égalité seulement en $0$. La suite est croissante quel que soit $u_0$, et
+$0$ est l'unique point fixe.
+\q{Cas $u_0\leq0$.} $]-\infty,0]$ est stable ($f$ croissante, $f(0)=0$). La suite est croissante et majorée par $0$ : elle converge vers un
+point fixe, donc vers $0$ ($f$ est continue).
+\q{Cas $u_0>0$.} La suite est croissante, donc $u_n\geq u_0>0$. Si elle convergeait, sa limite $\ell\geq u_0>0$ serait un point fixe, ce qui
+est impossible. Croissante et non convergente : $u_n\to+\infty$.
+\end{corrige}
+
+\begin{exo}{sut-16}{4}{méthode de Héron}
+Soient $a>0$ et $(u_n)$ définie par $u_0>0$ et $u_{n+1}=\dfrac12\left(u_n+\dfrac a{u_n}\right)$.
+\begin{enumerate}
+\item Étudier la convergence de $(u_n)$.
+\item Soit $v_n=\dfrac{u_n-\sqrt a}{u_n+\sqrt a}$. On suppose $u_0\geq\sqrt a$. Montrer que, pour tout $n\in\N$ : $u_n-\sqrt a\leq2u_0\,v_0^{2^n}$.
+\item Application : $a=2$ et $u_0=2$. Déterminer le plus petit entier $n$ pour lequel $u_n$ est une approximation de $\sqrt2$ à $10^{-10}$ près.
+\end{enumerate}
+\end{exo}
+
+\begin{corrige}{sut-16}
+\q{1.} $f(x)=\frac12\left(x+\frac ax\right)$ envoie $]0,+\infty[$ dans lui-même : la suite est bien définie et strictement positive. De plus
+\[f(x)-\sqrt a=\frac{x^2-2\sqrt a\,x+a}{2x}=\frac{(x-\sqrt a)^2}{2x}\geq0,\]
+donc $u_n\geq\sqrt a$ pour $n\geq1$. Sur $[\sqrt a,+\infty[$, $f(x)-x=\frac{a-x^2}{2x}\leq0$ : à partir du rang $1$, la suite est décroissante et minorée
+par $\sqrt a$, elle converge vers $\ell\geq\sqrt a>0$. $f$ est continue en $\ell$ : $\ell=\frac12\left(\ell+\frac a\ell\right)$, soit $\ell^2=a$ et $\ell=\sqrt a$.
+\q{2.} De même $u_{n+1}+\sqrt a=\frac{(u_n+\sqrt a)^2}{2u_n}$. En divisant : $v_{n+1}=v_n^2$, donc $v_n=v_0^{2^n}$ (récurrence). Comme $u_0\geq\sqrt a$,
+la suite décroît dès le rang $0$, donc $u_n\leq u_0$ et $u_n+\sqrt a\leq2u_0$. Ainsi $u_n-\sqrt a=v_n(u_n+\sqrt a)\leq2u_0\,v_0^{2^n}$ (avec $v_n\geq0$).
+\q{3.} $v_0=\frac{2-\sqrt2}{2+\sqrt2}=\frac{(2-\sqrt2)^2}2=3-2\sqrt2\approx0{,}1716$. La majoration $4v_0^{2^n}$ vaut environ $3{,}0\cdot10^{-6}$ pour $n=3$ et
+$2{,}3\cdot10^{-12}$ pour $n=4$ : $n=4$ suffit. Les premiers termes $u_1=1{,}5$, $u_2=1{,}41\overline6$, $u_3=1{,}41421568\ldots$ donnent
+$u_3-\sqrt2\approx2{,}1\cdot10^{-6}>10^{-10}$ : le plus petit entier est $n=4$ ($u_4-\sqrt2\approx1{,}6\cdot10^{-12}$).
+\retenir{$v_{n+1}=v_n^2$ : le nombre de décimales exactes double environ à chaque étape (convergence quadratique).}
+\end{corrige}
+
+\begin{exo}{sut-17}{3}{suite implicite : polynôme (1)}
+Soit $n\in\N^*$ et $P_n(x)=x^n+x^{n-1}+\cdots+x-1$ pour $x\geq0$.
+\begin{enumerate}
+\item Démontrer que $P_n$ a une unique racine sur $\R_+$, notée $u_n$.
+\item Comparer $P_{n+1}(u_n)$ et $P_{n+1}(u_{n+1})$. En déduire les variations de $(u_n)$.
+\item Justifier que $(u_n)$ est minorée et conclure quant à sa convergence.
+\item Montrer que $u_n\to\frac12$.
+\end{enumerate}
+\end{exo}
+
+\begin{corrige}{sut-17}
+\q{1.} $P_n$ est continue et strictement croissante sur $\R_+$ (somme de fonctions croissantes, dont $x\mapsto x$ strictement), avec
+$P_n(0)=-1<0$ et $P_n(1)=n-1\geq0$. Par le théorème des valeurs intermédiaires et la stricte monotonie, $P_n$ s'annule en un unique
+$u_n\in\,]0,1]$ (et $u_1=1$).
+\q{2.} $P_{n+1}(x)=x^{n+1}+P_n(x)$, donc $P_{n+1}(u_n)=u_n^{n+1}>0=P_{n+1}(u_{n+1})$. $P_{n+1}$ étant strictement croissante, $u_n>u_{n+1}$ : $(u_n)$
+est strictement décroissante.
+\q{3.} $u_n>0$ : décroissante et minorée, $(u_n)$ converge.
+\q{4.} Pour $n\geq2$, $P_n(1)=n-1>0$, donc $u_n\neq1$, et $P_n(u_n)=-1+\sum_{k=1}^nu_n^k=-1+u_n\frac{1-u_n^n}{1-u_n}=0$. Donc
+$u_n-u_n^{n+1}=1-u_n$, soit $2u_n-1=u_n^{n+1}$. Pour $n\geq2$, $0<u_n\leq u_2=\frac{\sqrt5-1}2<1$, donc $0<u_n^{n+1}\leq u_2^{n+1}\to0$. Ainsi
+$2u_n-1\to0$ et $u_n\to\frac12$.
+\end{corrige}
+
+\begin{exo}{sut-18}{3}{suite implicite : polynôme (2)}
+Soit $n\geq2$ et $P_n(x)=x^n-nx+1$ pour $x\in[0,1]$.
+\begin{enumerate}
+\item Démontrer que $P_n$ a une unique racine sur $[0,1]$, notée $u_n$.
+\item Comparer $P_{n+1}(u_n)$ et $P_{n+1}(u_{n+1})$. En déduire les variations de $(u_n)_{n\geq2}$.
+\item Justifier que $(u_n)$ est minorée et conclure quant à sa convergence.
+\item Montrer que $u_n\to0$.
+\end{enumerate}
+\end{exo}
+
+\begin{corrige}{sut-18}
+\q{1.} $P_n'(x)=n(x^{n-1}-1)<0$ sur $[0,1[$ : $P_n$ est strictement décroissante sur $[0,1]$, avec $P_n(0)=1>0$ et $P_n(1)=2-n\leq0$. Elle
+s'annule en un unique $u_n\in\,]0,1]$ (et $u_2=1$).
+\q{2.} $P_{n+1}(x)-P_n(x)=x^{n+1}-x^n-x=x^n(x-1)-x$. En $u_n$ : $P_{n+1}(u_n)=u_n^n(u_n-1)-u_n<0=P_{n+1}(u_{n+1})$ (car $u_n>0$ et $u_n\leq1$).
+$P_{n+1}$ étant strictement décroissante, $u_n>u_{n+1}$ : $(u_n)$ est strictement décroissante.
+\q{3.} Minorée par $0$, elle converge.
+\q{4.} $P_n(u_n)=0$ donne $nu_n=u_n^n+1\in[1,2]$, donc $\frac1n\leq u_n\leq\frac2n$ : par encadrement, $u_n\to0$.
+\end{corrige}
+
+\begin{exo}{sut-19}{3}{suite implicite : fonction logarithme}
+Soit $n\in\N$ et $f_n(x)=nx+\ln x$ pour $x>0$.
+\begin{enumerate}
+\item Démontrer que $f_n$ a une unique racine sur $\R_+^*$, notée $u_n$.
+\item Comparer $f_{n+1}(u_n)$ et $f_{n+1}(u_{n+1})$. En déduire les variations de $(u_n)$.
+\item Justifier que $(u_n)$ est minorée et conclure quant à sa convergence.
+\item Montrer que $u_n\to0$.
+\end{enumerate}
+\end{exo}
+
+\begin{corrige}{sut-19}
+\q{1.} $f_n$ est continue et strictement croissante sur $]0,+\infty[$ (somme de $x\mapsto nx$, croissante, et de $\ln$, strictement croissante),
+avec $f_n(x)\to-\infty$ en $0^+$ et $f_n(x)\to+\infty$ en $+\infty$. Elle s'annule une seule fois, en $u_n$ (et $u_0=1$).
+\q{2.} $f_{n+1}(u_n)=u_n+f_n(u_n)=u_n>0=f_{n+1}(u_{n+1})$, et $f_{n+1}$ est strictement croissante : $u_n>u_{n+1}$. La suite est strictement décroissante.
+\q{3.} Minorée par $0$ : elle converge vers $\ell\geq0$.
+\q{4.} Par l'absurde, supposons $\ell>0$. Alors $nu_n=-\ln u_n\to-\ln\ell$, limite finie ; mais $u_n\geq\ell$ (suite décroissante), donc
+$nu_n\geq n\ell\to+\infty$ : contradiction. Donc $u_n\to0$.
+\end{corrige}

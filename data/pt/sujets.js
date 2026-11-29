@@ -6,12 +6,12 @@
    Les résumés de parties sont rédigés par Le Collé d'après les énoncés ;
    ils décrivent le contenu, ils ne le remplacent pas.
    Une partie : [intitulé du sujet, thèmes, résumé].
-   Thèmes : identifiants de LC.themes (les six premiers sont nos chapitres).
+   Thèmes : identifiants de LC.themes (dont les identifiants de nos chapitres).
    ===================================================================== */
 window.LC = window.LC || {};
 
 LC.themes = [
-  ["al", "Algèbre linéaire"], ["determinants", "Déterminants"], ["red", "Réduction"],
+  ["suites", "Nombres réels et suites"], ["al", "Algèbre linéaire"], ["determinants", "Déterminants"], ["red", "Réduction"],
   ["ed", "Équations différentielles"], ["courbes", "Courbes paramétrées"], ["metrique", "Propriétés métriques, enveloppes"],
   ["euclidien", "Espaces euclidiens"], ["proba", "Probabilités"], ["series", "Séries numériques"], ["se", "Séries entières"],
   ["integrales", "Intégrales généralisées et à paramètre"], ["analyse", "Fonctions, suites, développements limités"],
@@ -93,7 +93,7 @@ LC.epreuves = {
     S(2023, "C", true, ["e1903d9a1a2593bbdcaf"], [
       ["Préambule", ["analyse"], "Décomposition en éléments simples d'une fraction à trois pôles réels simples."],
       ["Partie I", ["series", "se"], "Développements en série entière de logarithmes, rayon de convergence, série numérique étudiée avec les sommes harmoniques."],
-      ["Partie II", ["series", "integrales"], "Partie entière, sommation par parties et constante d'Euler."]]),
+      ["Partie II", ["suites", "series", "integrales"], "Partie entière, sommation par parties et constante d'Euler."]]),
     /* ------------------------------ 2022 ------------------------------ */
     S(2022, "A", true, ["33ea3999b8a4ec6df8f3"], [
       ["Partie I", ["red", "euclidien"], "Diagonalisation d'une matrice symétrique réelle $3\\times3$ en base orthonormée ; calcul de $A^n$."],
@@ -164,11 +164,11 @@ LC.epreuves = {
       ["Troisième partie", ["courbes", "geometrie"], "La spirale d'Archimède : points réguliers, tangentes, aire ; constructions à la règle et au compas."]]),
     S(2018, "C", false, ["7a17a7e1d064b07554f1", "23e861775656ad24c8bc"], [
       ["Préambule", ["integrales"], "Lemme de Riemann-Lebesgue pour une fonction de classe $\\mathcal C^1$ sur un segment."],
-      ["Partie I", ["integrales"], "Deux suites d'intégrales et la valeur de l'intégrale de Dirichlet $\\int_0^{+\\infty}\\frac{\\sin t}{t}\\,\\mathrm dt$."],
+      ["Partie I", ["integrales", "suites"], "Deux suites d'intégrales et la valeur de l'intégrale de Dirichlet $\\int_0^{+\\infty}\\frac{\\sin t}{t}\\,\\mathrm dt$."],
       ["Partie II", ["integrales", "series", "se"], "Série entière de $\\frac{\\sin t}t$, intégrale à paramètre et seconde méthode pour l'intégrale de Dirichlet."]]),
     /* ------------------------------ 2017 ------------------------------ */
     S(2017, "A", false, ["c228ce925600e70bb1a6", "0b4f6e63eb95b6d824ad"], [
-      ["Algèbre, partie I", ["red"], "Une matrice $3\\times3$ : diagonalisabilité, relation entre $A^2$, $A$ et $I_3$, calcul de $A^n$ par deux suites récurrentes."],
+      ["Algèbre, partie I", ["red", "suites"], "Une matrice $3\\times3$ : diagonalisabilité, relation entre $A^2$, $A$ et $I_3$, calcul de $A^n$ par deux suites récurrentes."],
       ["Algèbre, partie II", ["al", "red"], "Matrices $\\lambda U+\\mu V$ vérifiant une relation polynomiale de degré 3 ; rangs des puissances."],
       ["Algèbre, partie III", ["red", "al"], "Matrices $aI_n+U\\,V^T$ : trace, valeurs propres possibles, diagonalisabilité (matrices de rang 1)."],
       ["Probabilités", ["proba", "se"], "Loi géométrique, fonctions génératrices, somme, minimum et maximum de deux variables géométriques indépendantes."]]),
@@ -221,8 +221,8 @@ LC.epreuves = {
       ["Partie II", ["determinants", "geometrie"], "Aire d'un triangle, produit vectoriel, loi des sinus et formule d'Al-Kashi."],
       ["Partie III", ["al", "red"], "Noyaux et images des itérés d'un endomorphisme ; endomorphismes tels que $f^3=\\mathrm{Id}$."]]),
     S(2014, "C", false, [], [
-      ["Partie I", ["analyse", "series", "ed"], "Reste de la série exponentielle par une équation différentielle ; suites adjacentes, irrationalité de $e$."],
-      ["Partie II", ["analyse", "integrales", "series"], "Suite récurrente associée à $x\\ln x$ ; l'intégrale $\\int_0^1x^{-x}\\,\\mathrm dx$ écrite comme série."],
+      ["Partie I", ["suites", "analyse", "series", "ed"], "Reste de la série exponentielle par une équation différentielle ; suites adjacentes, irrationalité de $e$."],
+      ["Partie II", ["suites", "analyse", "integrales", "series"], "Suite récurrente associée à $x\\ln x$ ; l'intégrale $\\int_0^1x^{-x}\\,\\mathrm dx$ écrite comme série."],
       ["Partie III", ["analyse"], "Sommes de Riemann et calculs de limites."]])
   ];
 })();

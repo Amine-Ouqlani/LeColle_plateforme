@@ -85,7 +85,7 @@ $('#contenu').innerHTML = `
     <a href="pt.html">← Tous les chapitres</a>
     <span class="chap-switch">${LC.chapitres.map(c => c === C ? `<span aria-current="page" title="${c.titre}">${c.num}</span>` : `<a href="chapitre.html?id=${c.id}" title="Chapitre ${c.num} — ${c.titre}">${c.num}</a>`).join('')}</span>
   </nav>
-  <p class="kicker">Chapitre ${C.num} sur ${LC.chapitres.length}</p>
+  <p class="kicker">${C.num === 0 ? 'Chapitre 0 · rappels de première année' : `Chapitre ${C.num} sur ${LC.chapitres.filter(c => c.num > 0).length}`}</p>
   <h1>${C.titre}</h1>
   <p class="intro">${C.accroche}</p>
   <p class="suite"><b>Pour travailler ce chapitre :</b> ${conseil.slice(0, -1).join(', ')}, puis ${conseil[conseil.length - 1]}.</p>

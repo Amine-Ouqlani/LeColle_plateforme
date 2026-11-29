@@ -1,0 +1,733 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+% =====================================================================
+%  Le Collé — thème de présentation (même palette et mêmes notations que la fiche)
+% =====================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=0.92]{helvet}
+\usefonttheme{professionalfonts}
+\usepackage{amsmath,amssymb,mathrsfs,stmaryrd}
+\usepackage{microtype}
+\usepackage{booktabs,array,multicol}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,shapes.misc}
+\pgfplotsset{compat=1.17,trig format plots=rad}
+\usepackage{tkz-tab}
+
+% ---------- palette (identique à la fiche) ----------
+\definecolor{Ink}{HTML}{1C2533}\definecolor{Bleu}{HTML}{1F3A5F}\definecolor{BleuMoyen}{HTML}{4A6A8F}
+\definecolor{BleuClair}{HTML}{9DB2C9}\definecolor{Fond}{HTML}{F2F4F7}\definecolor{Ocre}{HTML}{B07A26}
+\definecolor{Brique}{HTML}{A23B2A}\definecolor{Gris}{HTML}{5E6672}\definecolor{Filet}{HTML}{C5CCD6}
+\definecolor{Vert}{HTML}{2E6B4F}
+
+% ---------- notations (identiques à la fiche) ----------
+\newcommand{\K}{\mathbb{K}}\newcommand{\R}{\mathbb{R}}\newcommand{\C}{\mathbb{C}}\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Mn}[1]{\mathcal{M}_{n}(#1)}\newcommand{\rg}{\operatorname{rg}}\newcommand{\vect}{\operatorname{Vect}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\Id}{\operatorname{Id}}\newcommand{\com}{\operatorname{com}}
+\newcommand{\vv}[1]{\overrightarrow{#1}}\newcommand{\ve}[1]{\vec{#1}}
+\newcommand{\dt}[1]{\left|\begin{matrix}#1\end{matrix}\right|}
+\DeclareRobustCommand{\HP}{{\sffamily\bfseries\scriptsize\textcolor{Brique}{[HP]}}}
+
+% ---------- réglages beamer ----------
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0.85cm,text margin right=0.85cm}
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{structure}{fg=Bleu}
+\setbeamercolor{alerted text}{fg=Brique}
+\setbeamerfont{alerted text}{series=\bfseries}
+\setbeamertemplate{itemize item}{\raisebox{0.15em}{\textcolor{Ocre}{\rule{0.38em}{0.38em}}}}
+\setbeamertemplate{itemize subitem}{\textcolor{BleuMoyen}{\scriptsize\textbullet}}
+\setbeamertemplate{enumerate item}{\textcolor{Bleu}{\sffamily\bfseries\insertenumlabel.}}
+\setlength{\leftmargini}{1.2em}
+\setbeamertemplate{blocks}[default]
+
+% numéro de la partie courante, rappelé dans le titre et le pied de page (renvoi à la fiche)
+\def\fichesec{}\def\chapnom{}
+\newcommand{\chapitre}[1]{\def\chapnom{#1}}
+
+\setbeamertemplate{frametitle}{%
+  \vskip0.28cm
+  \ifx\fichesec\empty\else
+    \tikz[baseline=(b.base)]\node[fill=Ocre,text=white,font=\sffamily\bfseries\scriptsize,inner sep=2.5pt,rounded corners=1pt](b){\fichesec};\hspace{0.45em}%
+  \fi
+  {\color{Bleu}\sffamily\bfseries\Large\insertframetitle}\par
+  \vskip0.06cm{\color{Filet}\rule{\linewidth}{0.5pt}}\vskip-0.2cm}
+
+\setbeamertemplate{footline}{%
+  \hbox to\paperwidth{%
+    \hspace*{0.85cm}{\scriptsize\sffamily\color{Gris}Le Collé\ \ \textcolor{Filet}{|}\ \ \chapnom}\hfill
+    {\scriptsize\sffamily\color{Gris}\ifx\fichesec\empty\else fiche \textbf{\color{Ocre}§\fichesec}\quad\fi\insertframenumber}\hspace*{0.85cm}}%
+  \vskip0.18cm
+  \hbox{\begin{tikzpicture}
+    \fill[Fond] (0,0) rectangle (\paperwidth,2.2pt);
+    \pgfmathsetmacro\prog{min(\insertframenumber/max(\inserttotalframenumber,1),1)}
+    \fill[Ocre] (0,0) rectangle ({\prog*\paperwidth},2.2pt);
+  \end{tikzpicture}}}
+
+% ---------- encadrés : même code couleur que la fiche ----------
+\tcbset{sb/.style={enhanced,arc=1pt,boxrule=0pt,left=6pt,right=6pt,top=3pt,bottom=3pt,before skip=0.14cm,after skip=0.14cm,
+  fontupper=\normalsize\raggedright}}
+\newcommand{\etiq}[2]{{\sffamily\bfseries\scriptsize\color{#1}\MakeUppercase{#2}}\par\vspace{2pt}}
+\newtcolorbox{DEF}[1][Définition]{sb,colback=white,borderline west={2pt}{0pt}{Bleu},before upper={\etiq{Bleu}{#1}}}
+\newtcolorbox{PROP}[1][Propriété]{sb,colback=Fond,borderline west={3pt}{0pt}{Bleu},before upper={\etiq{Bleu}{#1}}}
+\newtcolorbox{FORM}[1][Formule]{sb,colback=white,colframe=BleuMoyen,boxrule=0.6pt,before upper={\etiq{BleuMoyen}{#1}}}
+\newtcolorbox{METH}[1]{sb,colback=white,borderline north={1pt}{0pt}{Bleu},borderline south={1pt}{0pt}{Bleu},
+  before upper={{\sffamily\bfseries\scriptsize\colorbox{Bleu}{\color{white}MÉTHODE}\ \color{Bleu}#1}\par\vspace{3pt}}}
+\newtcolorbox{PIEGE}[1][Piège]{sb,colback=Brique!6,borderline west={2pt}{0pt}{Brique},before upper={\etiq{Brique}{#1}}}
+\newtcolorbox{ASTU}[1][Astuce]{sb,colback=Ocre!8,borderline west={2pt}{0pt}{Ocre},before upper={\etiq{Ocre}{#1}}}
+\newtcolorbox{HPBOX}{sb,colback=white,borderline west={2pt}{0pt}{Brique},before upper={\etiq{Brique}{Hors programme}}}
+\newtcolorbox{ATOI}[1][À toi]{sb,colback=Vert!6,borderline west={2pt}{0pt}{Vert},before upper={\etiq{Vert}{#1}}}
+\newtcolorbox{RETENIR}{sb,colback=Bleu!5,colframe=Bleu,boxrule=0.8pt,left=8pt,
+  before upper={\etiq{Bleu}{À retenir}}}
+\newtcolorbox{EX}[1][Exemple]{sb,colback=white,colframe=Filet,boxrule=0.5pt,before upper={\etiq{Gris}{#1}}}
+
+% complément pédagogique absent du livre : étiquette pointillée
+\DeclareRobustCommand{\ajout}{\tikz[baseline=(a.base)]\node[draw=Gris,dashed,text=Gris,font=\sffamily\scriptsize,inner sep=2pt,rounded corners=1pt](a){complément hors livre};}
+\DeclareRobustCommand{\livre}[1]{{\sffamily\scriptsize\color{Gris}[livre #1]}}
+\newcommand{\rep}[1]{\textcolor{Vert}{#1}}% réponse attendue de l'élève
+
+% ---------- styles de figures (identiques au livre) ----------
+\pgfplotsset{courbe/.style={axis lines=middle,axis equal image,
+  axis line style={Gris,-{Stealth[length=4pt]}},
+  xlabel={$x$},ylabel={$y$},ticklabel style={font=\scriptsize\sffamily,color=Gris},
+  every axis x label/.style={at={(ticklabel* cs:1)},anchor=west,font=\small},
+  every axis y label/.style={at={(ticklabel* cs:1)},anchor=south,font=\small},
+  samples=200,smooth}}
+\pgfplotsset{mini/.style={axis lines=middle,axis line style={Filet},xtick=\empty,ytick=\empty,width=3.9cm,height=3.9cm,
+  xmin=-1.15,xmax=1.15,ymin=-1.15,ymax=1.15,title style={font=\footnotesize\sffamily,yshift=-0.1cm},samples=100}}
+\tikzset{arcetude/.style={Bleu,line width=1.25pt},
+         reste/.style={BleuClair,line width=1pt},
+         tgte/.style={Ocre,line width=1pt},
+         asy/.style={Gris,dashed,line width=0.7pt},
+         pt/.style={circle,fill=Ink,inner sep=1.3pt},
+         >={Stealth[length=5pt]}}
+
+% ---------- diapositives de partie ----------
+% \partie{num}{titre}{question guide}{liste des parties du chapitre via \rm}
+\newcommand{\rmitem}[2]{\def\tmp{#1}%
+  \ifx\tmp\fichesec{\color{Bleu}\bfseries #1\quad #2}\else{\color{Gris!70}#1\quad #2}\fi\par\vspace{2pt}}
+\newcommand{\partie}[4]{%
+  \def\fichesec{#1}\section{#2}%
+  \begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[Bleu] (current page.north west) rectangle ([xshift=6.3cm]current page.south west);
+    \node[anchor=north west,text=white,font=\sffamily\bfseries\fontsize{40}{40}\selectfont] at ([xshift=0.8cm,yshift=-1.2cm]current page.north west) {#1};
+    \node[anchor=north west,text width=4.8cm,align=left,text=white,font=\sffamily\bfseries\Large] at ([xshift=0.8cm,yshift=-2.9cm]current page.north west) {\hyphenpenalty=10000\exhyphenpenalty=10000 #2\par};
+    \node[anchor=south west,text width=4.8cm,text=white!75!Bleu,font=\sffamily\scriptsize] at ([xshift=0.8cm,yshift=0.6cm]current page.south west) {\chapnom\\fiche \textbf{§#1}};
+  \end{tikzpicture}
+  \hspace*{5.5cm}\begin{minipage}{8.4cm}
+  {\sffamily\scriptsize\color{Ocre}\bfseries LA QUESTION}\par\vspace{2pt}
+  {\large #3}\par\vspace{0.7cm}
+  {\sffamily\scriptsize\color{Gris}\bfseries DANS CE CHAPITRE}\par\vspace{4pt}
+  {\sffamily\small #4}
+  \end{minipage}
+  \end{frame}}
+
+
+
+% ---------- exercices en séance : énoncé sur une diapositive, correction sur la suivante ----------
+\newcommand{\badgeexo}[1]{\tikz[baseline=(e.base)]\node[fill=Vert,text=white,font=\sffamily\bfseries\scriptsize,inner sep=2.5pt,rounded corners=1pt](e){EXERCICE #1};\hspace{0.4em}}
+\newcommand{\badgecor}[1]{\tikz[baseline=(e.base)]\node[draw=Vert,line width=0.8pt,text=Vert,font=\sffamily\bfseries\scriptsize,inner sep=2.2pt,rounded corners=1pt](e){CORRECTION #1};\hspace{0.4em}}
+\newtcolorbox{ENONCE}[1][]{sb,colback=Vert!6,borderline west={3pt}{0pt}{Vert},left=9pt,top=5pt,bottom=5pt,
+  before upper={{\sffamily\bfseries\scriptsize\color{Vert}À TOI\ifx\relax#1\relax\else\ \ ·\ \ \MakeUppercase{#1}\fi}\par\vspace{4pt}}}
+\newtcolorbox{INDICE}{sb,colback=white,colframe=Vert!60,boxrule=0.5pt,borderline={0.5pt}{0pt}{Vert!60,dashed},
+  before upper={\etiq{Vert}{Indice (si besoin)}}}
+\newtcolorbox{RAIS}[1][Le raisonnement]{sb,colback=Vert!5,borderline west={2pt}{0pt}{Vert},before upper={\etiq{Vert}{#1}}}
+\newtcolorbox{OUTIL}{sb,colback=Fond,borderline west={2pt}{0pt}{Bleu},before upper={\etiq{Bleu}{Propriété ou méthode utilisée}}}
+\newcommand{\etape}[1]{{\sffamily\bfseries\footnotesize\color{Vert}#1}\ }
+\newcommand{\objectif}[1]{\par\vspace{2pt}{\footnotesize\sffamily\color{Gris}Objectif : #1}}
+\newcommand{\Ker}{\operatorname{Ker}}\renewcommand{\Im}{\operatorname{Im}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GLn}[1]{\mathrm{GL}_n(#1)}
+\providecommand{\N}{\mathbb{N}}\providecommand{\ch}{\operatorname{ch}}\providecommand{\sh}{\operatorname{sh}}
+\providecommand{\ient}[2]{\llbracket #1,#2\rrbracket}
+\title{Le Collé --- Nombres réels et suites numériques}
+\begin{document}
+
+% ---------------------------------------------------------------- titre
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Bleu] (current page.north west) rectangle (current page.south east);
+  \node[anchor=north west,text=white!70!Bleu,font=\sffamily\scriptsize] at ([xshift=1cm,yshift=-1.2cm]current page.north west)
+    {LE COLLÉ\ \ ·\ \ MATHÉMATIQUES PT\ \ ·\ \ CHAPITRE 0\ \ ·\ \ RAPPELS DE PREMIÈRE ANNÉE};
+  \node[anchor=north west,text=white,font=\sffamily\bfseries\fontsize{26}{30}\selectfont,text width=13cm] at ([xshift=1cm,yshift=-2.1cm]current page.north west)
+    {Nombres réels et suites numériques};
+  \fill[Ocre] ([xshift=1cm,yshift=-4.6cm]current page.north west) rectangle ([xshift=4cm,yshift=-4.65cm]current page.north west);
+  \node[anchor=north west,text=white!80!Bleu,font=\normalsize,text width=12.5cm] at ([xshift=1cm,yshift=-5cm]current page.north west)
+    {Présentation pour expliquer, avec six exercices à chercher en séance ;\\ le \textbf{livret} pour relire, la \textbf{fiche} pour réviser.
+     Mêmes parties (§1.1 à §1.7), mêmes notations.};
+\end{tikzpicture}
+\end{frame}
+
+% ---------------------------------------------------------------- plan
+\begin{frame}{Plan : deux séances de 2 h}
+\begin{columns}[T]
+\column{0.58\textwidth}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l l r@{}}
+\multicolumn{3}{@{}l}{\sffamily\bfseries\color{Ocre}Séance 1 --- réels, suites, limites}\\
+\textbf{\color{Bleu}1.1} & Bornes, partie entière & \color{Vert}Ex.~1\\
+\textbf{\color{Bleu}1.2} & Suites usuelles, variations & \color{Vert}Ex.~2\\
+\textbf{\color{Bleu}1.3} & Limite d'une suite & \color{Vert}Ex.~3\\[2pt]
+\multicolumn{3}{@{}l}{\sffamily\bfseries\color{Ocre}Séance 2 --- prouver qu'une limite existe}\\
+\textbf{\color{Bleu}1.4} & Théorèmes d'existence & \color{Vert}Ex.~4\\
+\textbf{\color{Bleu}1.5} & Suites récurrentes, implicites & \color{Vert}Ex.~5, 6\\
+\textbf{\color{Bleu}1.6} & Suites complexes & \\
+\textbf{\color{Bleu}1.7} & Synthèse &
+\end{tabular}
+\column{0.38\textwidth}
+\begin{ASTU}[Le fil du chapitre]
+\small Calculer une limite est facile ;\\ \textbf{prouver qu'elle existe} est le vrai travail.\\[3pt]
+Tout repose sur une propriété de $\R$ : la \textbf{borne supérieure}.
+\end{ASTU}
+{\small\color{Gris}Rappels de PTSI, utilisés dans tous les chapitres de PT (séries, séries entières, réduction\dots).}
+\end{columns}
+\end{frame}
+
+\chapitre{Chapitre 0 · Nombres réels et suites}
+\newcommand{\rmI}{\rmitem{1.1}{Bornes, partie entière}\rmitem{1.2}{Suites usuelles}\rmitem{1.3}{Limites}
+  \rmitem{1.4}{Existence d'une limite}\rmitem{1.5}{Récurrentes, implicites}\rmitem{1.6}{Suites complexes}\rmitem{1.7}{Synthèse}}
+
+\begin{frame}{Le problème : une limite existe-t-elle ?}
+\begin{columns}[T]
+\column{0.5\textwidth}
+$u_n=\displaystyle\sum_{k=0}^n\frac1{k!}$ : $u_0=1$, $u_1=2$, $u_2=2{,}5$, $u_3=2{,}66\ldots$\\[6pt]
+\pause
+On ne sait pas \textbf{calculer} $u_n$\dots\\[4pt]
+\pause
+\dots\ mais on peut prouver que la suite \textbf{converge} : elle croît et reste $\leq3$.
+\column{0.46\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=6.3cm,height=4.6cm,axis lines=middle,xmin=-0.3,xmax=8.5,ymin=0,ymax=3.2,
+  ticklabel style={font=\scriptsize\sffamily,color=Gris},xtick={0,2,4,6,8},ytick={1,2,3}]
+\addplot[only marks,mark=*,mark size=1.6pt,Bleu] coordinates {(0,1)(1,2)(2,2.5)(3,2.6667)(4,2.7083)(5,2.7167)(6,2.7181)(7,2.7183)(8,2.7183)};
+\addplot[asy,domain=0:8.5] {3};
+\node[font=\scriptsize\sffamily,Gris] at (axis cs:6.5,3.12) {majorant $3$};
+\end{axis}
+\end{tikzpicture}
+\end{columns}
+\pause
+\begin{RETENIR}
+Croissante et majorée $\Rightarrow$ converge (\textbf{limite monotone}). La limite est $e$, mais le théorème ne la donne pas.
+\end{RETENIR}
+\end{frame}
+
+% =====================================================================
+\partie{1.1}{Nombres réels : bornes, partie entière}{Qu'est-ce que « le plus petit des majorants », et pourquoi existe-t-il ?}{\rmI}
+
+\begin{frame}{Majorant, maximum, borne supérieure}
+\begin{DEF}[Définitions \livre{déf.~1.1, 1.2}]
+$M$ \textbf{majore} $A$ : $a\leq M$ pour tout $a\in A$. \textbf{Maximum} : un majorant qui est dans $A$.\\
+\textbf{Borne supérieure} $\sup A$ : le \textbf{plus petit} des majorants.
+\end{DEF}
+\pause
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{EX}[$A={]0,1[}$]
+Majorants : $[1,+\infty[$ ; $\sup A=1$.\\
+Pas de maximum : $1\notin A$.
+\end{EX}
+\column{0.46\textwidth}
+\begin{PROP}[Théorème \livre{th.~1.3}]
+Toute partie \textbf{non vide majorée} de $\R$ a une borne supérieure.
+\end{PROP}
+\end{columns}
+\pause
+{\small\color{Gris}Faux dans $\mathbb Q$ : $\{x\in\mathbb Q\mid x^2<2\}$ n'a pas de borne supérieure rationnelle. Convention : $\sup A=+\infty$ si $A$ n'est pas majorée.}
+\end{frame}
+
+\begin{frame}{Caractériser et trouver une borne supérieure}
+\begin{PROP}[Caractérisation \livre{prop.~1.4}]
+$M=\sup A$ $\iff$ \textbf{(1)} $M$ majore $A$\quad et\quad \textbf{(2)} $\forall\varepsilon>0$, $\exists a\in A$, $a>M-\varepsilon$.
+\end{PROP}
+\pause
+\begin{METH}{Déterminer $\sup A$ \livre{méth.~1.1}}
+1. Deviner $M$.\quad 2. Montrer que $M$ majore $A$.\quad 3. Soit $M\in A$ (c'est le max), soit une suite $a_n\in A$ avec $a_n\to M$.
+\end{METH}
+\pause
+\begin{EX}
+$E=\left\{1-\frac1n\mid n\geq1\right\}$ : $\min E=0$ ; tous les éléments sont $<1$ et $1-\frac1n\to1$ : $\sup E=1$, non atteint.
+\end{EX}
+\end{frame}
+
+\begin{frame}{Partie entière}
+\begin{PROP}[\livre{prop.~1.6}]
+$\lfloor x\rfloor$ est l'unique entier tel que $\lfloor x\rfloor\leq x<\lfloor x\rfloor+1$, soit $x-1<\lfloor x\rfloor\leq x$.
+\end{PROP}
+\pause
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{EX}[Valeurs]
+$\lfloor2{,}5\rfloor=2$ ;\ $\lfloor\pi\rfloor=3$ ;\ $\lfloor1\rfloor=1$ ;\\
+$\lfloor-1{,}3\rfloor=-2$ \alert{(et non $-1$)}.
+\end{EX}
+\column{0.46\textwidth}
+\begin{FORM}[Propriétés \livre{prop.~1.8}]
+$\lfloor x+k\rfloor=\lfloor x\rfloor+k$ ($k\in\Z$) ;\\ $\lfloor\cdot\rfloor$ croissante ;\ $\frac{\lfloor nx\rfloor}n\to x$.
+\end{FORM}
+\end{columns}
+\pause
+\begin{METH}{Calculer avec $\lfloor\cdot\rfloor$ \livre{méth.~1.2}}
+$\lfloor y\rfloor=m$ : montrer que $m\in\Z$ et $m\leq y<m+1$. Exploiter $\lfloor x\rfloor$ : écrire $x=\lfloor x\rfloor+r$, $r\in[0,1[$.
+\end{METH}
+\end{frame}
+
+\begin{frame}{\badgeexo{1}Bornes supérieure et inférieure}
+\begin{ENONCE}[8 min]
+Bornes supérieure et inférieure, maximum, minimum, s'ils existent, de :
+\[A=\left\{\frac{(-1)^n}{n}\ \middle|\ n\in\N^*\right\},\qquad B=\left\{\frac{n}{n+1}\ \middle|\ n\in\N\right\},\qquad C=\left\{x+\frac1x\ \middle|\ x>0\right\}.\]
+\objectif{distinguer borne et maximum ; justifier qu'une borne n'est pas atteinte.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+Écrire les premiers éléments.\quad Pour $C$ : $x+\frac1x-2=\frac{(x-1)^2}x$.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{1}Bornes supérieure et inférieure}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\etape{$A$ :} $-1,\frac12,-\frac13,\frac14,\dots$\\
+pairs : $\frac1n\leq\frac12$ ; impairs : négatifs $\geq-1$.\\
+$\max A=\sup A=\frac12$ ;\ $\min A=\inf A=-1$.\\[4pt]
+\pause
+\etape{$B$ :} $\frac n{n+1}=1-\frac1{n+1}$ croît.\\
+$\min B=0$ ; $\sup B=1$ \textbf{non atteint}.
+\column{0.46\textwidth}
+\pause
+\etape{$C$ :} $x+\frac1x-2=\frac{(x-1)^2}x\geq0$, égalité en $x=1$ : $\min C=2$.\\
+Non majorée : $\sup C=+\infty$.\\[4pt]
+\begin{RAIS}[À retenir]
+Un majorant \textbf{dans} l'ensemble est le maximum. Sinon, une suite d'éléments qui tend vers le majorant.
+\end{RAIS}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+\partie{1.2}{Suites usuelles, bornes, variations}{Quelles suites sait-on exprimer en fonction de $n$, et comment étudier les autres ?}{\rmI}
+
+\begin{frame}{Trois façons de définir une suite}
+\begin{itemize}
+\item \textbf{Explicite} : $u_n=f(n)$, par exemple $u_n=\sqrt{n+1}-\sqrt n$.
+\pause
+\item \textbf{Par récurrence} : $u_0=a$, $u_{n+1}=f(u_n)$ (§1.5).
+\pause
+\item \textbf{Implicite} : $u_n$ est l'unique solution d'une équation qui dépend de $n$, par exemple $u_n^n+u_n-1=0$ (§1.5).
+\end{itemize}
+\pause
+\begin{PIEGE}
+$(u_n)$ est une \textbf{suite}, $u_n$ est un \textbf{nombre}. On dit « la suite $(u_n)$ est croissante ».
+\end{PIEGE}
+\end{frame}
+
+\begin{frame}{Suites arithmétiques, géométriques, arithmético-géométriques}
+\begin{FORM}[\livre{prop.~1.11}]
+Arithmétique : $u_n=u_p+(n-p)r$.\qquad Géométrique : $u_n=u_pq^{n-p}$.\\[2pt]
+Somme géométrique : $\displaystyle\sum_{k=p}^nq^k=q^p\,\frac{1-q^{n-p+1}}{1-q}$ ($q\neq1$).
+\end{FORM}
+\pause
+\begin{METH}{$u_{n+1}=qu_n+r$, $q\neq1$ \livre{méth.~1.3}}
+1. Point fixe : $\ell=q\ell+r$.\quad 2. $u_{n+1}-\ell=q(u_n-\ell)$ : géométrique.\quad 3. $u_n=\ell+(u_0-\ell)q^n$.
+\end{METH}
+\pause
+\begin{EX}
+$u_0=2$, $u_{n+1}=\frac13u_n+2$ : $\ell=3$, $u_n-3=-\frac1{3^n}$, donc $u_n=3-\frac1{3^n}$.
+\end{EX}
+\end{frame}
+
+\begin{frame}{Suites récurrentes linéaires d'ordre 2}
+\begin{PROP}[$u_{n+2}=bu_{n+1}+cu_n$, $c\neq0$ \livre{th.~1.15}]
+Équation caractéristique $r^2=br+c$.\\
+$\Delta>0$ : $u_n=\lambda r_1^n+\mu r_2^n$\quad;\quad $\Delta=0$ : $u_n=(\lambda n+\mu)r^n$\quad;\\
+$\Delta<0$, racines $\rho e^{\pm i\theta}$ : $u_n=\rho^n(\lambda\cos n\theta+\mu\sin n\theta)$.\quad $\lambda,\mu$ : avec $u_0$, $u_1$.
+\end{PROP}
+\pause
+\begin{EX}[Fibonacci : $u_0=0$, $u_1=1$, $u_{n+2}=u_{n+1}+u_n$]
+$r^2-r-1=0$, $r=\frac{1\pm\sqrt5}2$ ; $\lambda+\mu=0$, $\lambda(r_1-r_2)=1$ :\quad
+$u_n=\frac1{\sqrt5}\left(\left(\frac{1+\sqrt5}2\right)^n-\left(\frac{1-\sqrt5}2\right)^n\right)$.
+\end{EX}
+\end{frame}
+
+\begin{frame}{Bornes et variations}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{METH}{Majorer \livre{méth.~1.4}}
+$u_n=f(n)$ : étudier $f$.\\
+Récurrence : conjecturer, puis prouver.\\
+$|u_n|$ : inégalité triangulaire.
+\end{METH}
+\column{0.46\textwidth}
+\begin{METH}{Monotonie \livre{méth.~1.5}}
+Signe de $u_{n+1}-u_n$ (réflexe).\\
+$u_n>0$ : $\frac{u_{n+1}}{u_n}$ vs $1$.\\
+$u_n=f(n)$ : variations de $f$.
+\end{METH}
+\end{columns}
+\pause
+\begin{EX}
+$u_n=\frac{n!}{n^n}$ : $\frac{u_{n+1}}{u_n}=\left(\frac n{n+1}\right)^n<1$, décroissante.\quad $w_{n+1}=\frac13w_n+2$, $w_0=2$ : $|w_n|\leq3$ par récurrence.
+\end{EX}
+\pause
+\begin{PIEGE}
+Un majorant est une \textbf{constante} : « $u_n\leq n$ » ne prouve pas que la suite est majorée.
+\end{PIEGE}
+\end{frame}
+
+\begin{frame}{\badgeexo{2}Suites usuelles}
+\begin{ENONCE}[8 min]
+Exprimer en fonction de $n$ :\\[3pt]
+1. $u_0=1$ et $u_{n+1}=2u_n-3$.\qquad 2. $v_0=1$, $v_1=4$ et $v_{n+2}=4v_{n+1}-4v_n$.\\[3pt]
+3. $w_0=1$, $w_1=1$ et $w_{n+2}=2w_{n+1}-2w_n$.
+\objectif{point fixe ; équation caractéristique dans les trois cas.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+1. Point fixe $3$.\quad 2. Racine double.\quad 3. $1\pm i=\sqrt2\,e^{\pm i\pi/4}$.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{2}Suites usuelles}
+\etape{1.} $\ell=2\ell-3\iff\ell=3$ ; $u_{n+1}-3=2(u_n-3)$ ; $u_n=3+(1-3)2^n=3-2^{n+1}$.\\[4pt]
+\pause
+\etape{2.} $r^2-4r+4=(r-2)^2$ : $v_n=(\lambda n+\mu)2^n$ ; $\mu=1$, $2(\lambda+1)=4$ : $v_n=(n+1)2^n$.\\[4pt]
+\pause
+\etape{3.} $r^2-2r+2=0$, $r=\sqrt2\,e^{\pm i\pi/4}$ : $w_n=2^{n/2}\left(\lambda\cos\frac{n\pi}4+\mu\sin\frac{n\pi}4\right)$ ; $\lambda=1$, $1+\mu=1$ :
+$w_n=2^{n/2}\cos\frac{n\pi}4$.
+\pause
+\begin{RAIS}[Réflexe]
+Toujours \textbf{contrôler} la formule sur $u_1$, $u_2$ : $v_2=12=3\times4$ ;\ $w_3=-2=2^{3/2}\cos\frac{3\pi}4$.
+\end{RAIS}
+\end{frame}
+
+% =====================================================================
+\partie{1.3}{Limite d'une suite}{Que veut dire « $u_n$ tend vers $\ell$ », et comment calculer une limite ?}{\rmI}
+
+\begin{frame}{La définition}
+\begin{DEF}[\livre{déf.~1.23}]
+$u_n\to\ell$ :\quad $\forall\varepsilon>0,\ \exists N,\ \forall n\geq N,\ |u_n-\ell|\leq\varepsilon$.\\
+$u_n\to+\infty$ :\quad $\forall A,\ \exists N,\ \forall n\geq N,\ u_n\geq A$.
+\end{DEF}
+\pause
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{METH}{Avec des $\varepsilon$ \livre{méth.~1.6}}
+\textbf{Majorer} $|u_n-\ell|$ par $\frac Cn$, puis choisir $N>\frac C\varepsilon$.
+\end{METH}
+\column{0.46\textwidth}
+\begin{EX}
+$\frac{n-1}{n+1}\to1$ : $|u_n-1|=\frac2{n+1}\leq\frac2N\leq\varepsilon$ si $n\geq N\geq\frac2\varepsilon$.
+\end{EX}
+\end{columns}
+\pause
+\begin{PROP}[\livre{déf.~1.25, th.~1.26}]
+Converger = limite \textbf{finie}. Convergente $\Rightarrow$ bornée ; réciproque fausse : $(-1)^n$.
+\end{PROP}
+\end{frame}
+
+\begin{frame}{Opérations et formes indéterminées}
+\begin{FORM}[Formes indéterminées \livre{prop.~1.28}]
+$\infty-\infty$,\quad $0\times\infty$,\quad $\frac\infty\infty$,\quad $\frac00$,\quad $1^\infty$,\quad $0^0$,\quad $\infty^0$.
+\end{FORM}
+\pause
+\begin{METH}{Lever une forme indéterminée \livre{méth.~1.7}}
+Facteur dominant\ ·\ quantité conjuguée\ ·\ $a_n^{b_n}=e^{b_n\ln a_n}$\ ·\ croissances comparées\ ·\ encadrer ce qui oscille.
+\end{METH}
+\pause
+\begin{EX}
+$\frac{2n^2-3n+1}{5n^2+n}\to\frac25$ ;\quad $\sqrt{n^2+3}-n=\frac3{\sqrt{n^2+3}+n}\to0$ ;\quad $\frac{2n+\sin n}{n+1}\to2$ (encadrement).
+\end{EX}
+\end{frame}
+
+\begin{frame}{Croissances comparées et $\left(1+\frac xn\right)^n$}
+\begin{FORM}[\livre{th.~1.31}]
+$(\ln n)^\alpha\ \ll\ n^\beta\ \ll\ a^n\ (a>1)\ \ll\ n!\ \ll\ n^n$ :\quad chaque quotient « faible/fort » tend vers $0$.
+\end{FORM}
+\pause
+\begin{EX}[À savoir redémontrer \livre{ex.~1.32}]
+$\left(1+\frac xn\right)^n=\exp\left(n\ln\left(1+\frac xn\right)\right)$ et $n\ln\left(1+\frac xn\right)=x\cdot\frac{\ln(1+x/n)}{x/n}\to x$ :\quad
+$\left(1+\frac xn\right)^n\to e^x$.
+\end{EX}
+\pause
+\begin{PIEGE}
+$u_n\to1\not\Rightarrow u_n^n\to1$ : $\left(1+\frac1n\right)^n\to e$. « $1^\infty$ » est indéterminé.
+\end{PIEGE}
+\end{frame}
+
+\begin{frame}{Limites et inégalités}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{PROP}[Strictes \livre{th.~1.33}]
+$\lim u_n<M$ $\Rightarrow$ $u_n<M$ à partir d'un rang.\\
+$\lim u_n=\ell\neq0$ : signe de $\ell$ à partir d'un rang.
+\end{PROP}
+\column{0.46\textwidth}
+\begin{PROP}[Larges \livre{th.~1.34}]
+$u_n\leq v_n$, limites \textbf{existantes} : $\lim u_n\leq\lim v_n$.
+\end{PROP}
+\end{columns}
+\pause
+\begin{PIEGE}
+\textbf{Le strict devient large} : $\frac1n>0$ et $\lim\frac1n=0$.\\
+Et ce théorème ne \textbf{prouve pas} l'existence de la limite.
+\end{PIEGE}
+\end{frame}
+
+\begin{frame}{\badgeexo{3}Calculs de limites}
+\begin{ENONCE}[10 min]
+Déterminer la limite de :\quad
+(a) $\dfrac{3^n-2^n}{3^n+2^n}$\qquad (b) $\sqrt{n^2+n}-n$\qquad (c) $n^{1/n}$\qquad (d) $\left(1-\dfrac2n\right)^n$\qquad (e) $\dfrac{n\sin n}{n^2+1}$.
+\objectif{reconnaître la forme indéterminée et choisir l'outil.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+(a) Factoriser par $3^n$.\quad (b) Conjugué.\quad (c), (d) Forme exponentielle.\quad (e) Encadrer.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{3}Calculs de limites}
+\etape{(a)} $\frac{1-(2/3)^n}{1+(2/3)^n}\to1$.\qquad
+\etape{(b)} $\frac n{\sqrt{n^2+n}+n}=\frac1{\sqrt{1+\frac1n}+1}\to\frac12$.\\[4pt]
+\pause
+\etape{(c)} $n^{1/n}=e^{\frac{\ln n}n}\to e^0=1$.\qquad
+\etape{(d)} $e^{n\ln(1-2/n)}\to e^{-2}$ (avec $x=-2$).\\[4pt]
+\pause
+\etape{(e)} $\left|\frac{n\sin n}{n^2+1}\right|\leq\frac n{n^2+1}\leq\frac1n\to0$.
+\pause
+\begin{RAIS}[Le raisonnement]
+Repérer la \textbf{forme} : $\frac\infty\infty$ (facteur dominant), $\infty-\infty$ avec racines (conjugué), $1^\infty$ ou $\infty^0$ (exponentielle),
+terme borné qui oscille (encadrement).
+\end{RAIS}
+\end{frame}
+
+% =====================================================================
+\partie{1.4}{Théorèmes d'existence d'une limite}{Comment prouver qu'une suite a une limite sans la connaître à l'avance ?}{\rmI}
+
+\begin{frame}{Encadrement (« gendarmes »)}
+\begin{PROP}[Théorème \livre{th.~1.36}]
+$v_n\leq u_n\leq w_n$ à partir d'un rang, $v_n\to\ell$ et $w_n\to\ell$ : alors $u_n\to\ell$.\\
+$u_n\geq v_n\to+\infty$ : $u_n\to+\infty$.
+\end{PROP}
+\pause
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{ASTU}[Version pratique]
+$|u_n-\ell|\leq\varepsilon_n\to0$ $\Rightarrow$ $u_n\to\ell$.\\
+Bornée $\times$ (tend vers $0$) $\to0$.
+\end{ASTU}
+\column{0.46\textwidth}
+\begin{FORM}[Géométrique \livre{th.~1.38}]
+$q^n\to+\infty$ ($q>1$) ; $0$ ($|q|<1$) ;\\ pas de limite si $q\leq-1$.
+\end{FORM}
+\end{columns}
+\pause
+{\small Contrairement au passage à la limite dans les inégalités, l'encadrement \textbf{prouve l'existence}.}
+\end{frame}
+
+\begin{frame}{Limite monotone}
+\begin{PROP}[Théorème \livre{th.~1.39}]
+Croissante et majorée : \textbf{converge} (vers $\sup u_n$). Croissante non majorée : $\to+\infty$. (Idem en décroissant.)
+\end{PROP}
+\pause
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{EX}[Preuve en une ligne]
+$\ell=\sup\{u_n\}$ ; $\ell-\varepsilon$ ne majore pas : un $u_N>\ell-\varepsilon$, et ensuite $\ell-\varepsilon<u_N\leq u_n\leq\ell$.
+\end{EX}
+\column{0.46\textwidth}
+\begin{PIEGE}
+Croissante majorée par $M$ converge\dots\ \textbf{pas forcément vers $M$}.
+\end{PIEGE}
+\end{columns}
+\pause
+\begin{METH}{\livre{méth.~1.8}}
+1. Monotone.\quad 2. Bornée du bon côté.\quad 3. Converge vers $\ell$ ; puis identifier $\ell$ (point fixe, passage à la limite).
+\end{METH}
+\end{frame}
+
+\begin{frame}{Suites adjacentes, suites extraites}
+\begin{PROP}[Adjacentes \livre{déf.~1.41, th.~1.42}]
+$(u_n)\nearrow$, $(v_n)\searrow$, $v_n-u_n\to0$ : \textbf{même limite} $\ell$, et $u_n\leq\ell\leq v_n$ pour tout $n$.
+\end{PROP}
+\pause
+\begin{EX}
+$u_n=\sum_{k=0}^n\frac1{k!}$, $v_n=u_n+\frac1{n!}$ : $v_{n+1}-v_n=\frac{1-n}{(n+1)!}\leq0$ ; $u_5\leq e\leq v_5$, soit $2{,}716\leq e\leq2{,}725$.
+\end{EX}
+\pause
+\begin{PROP}[Extraites \livre{prop.~1.44, 1.45, méth.~1.9}]
+$u_n\to\ell\Rightarrow u_{\varphi(n)}\to\ell$.\quad $u_{2n},u_{2n+1}\to\ell\Rightarrow u_n\to\ell$.\\
+\textbf{Deux extraites de limites différentes} : pas de limite. Ex. : $\frac{(-1)^nn}{n+1}$ ($\to1$ et $\to-1$).
+\end{PROP}
+\end{frame}
+
+\begin{frame}{\badgeexo{4}Deux suites adjacentes}
+\begin{ENONCE}[10 min]
+Pour $n\geq1$ : $u_n=\displaystyle\sum_{k=1}^n\frac1{k^2}$ et $v_n=u_n+\frac1n$.\\[3pt]
+1. Montrer que $(u_n)$ et $(v_n)$ sont adjacentes.\quad 2. En déduire un encadrement de leur limite $\ell$ d'amplitude $\frac1{10}$.
+\objectif{les trois vérifications, puis l'encadrement $u_n\leq\ell\leq v_n$.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+$v_{n+1}-v_n=\frac1{(n+1)^2}-\frac1{n(n+1)}$ : réduire au même dénominateur.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{4}Deux suites adjacentes}
+\etape{Croissance.} $u_{n+1}-u_n=\frac1{(n+1)^2}>0$.\\[3pt]
+\pause
+\etape{Décroissance.} $v_{n+1}-v_n=\frac1{(n+1)^2}-\frac1{n(n+1)}=\frac{n-(n+1)}{n(n+1)^2}=-\frac1{n(n+1)^2}<0$.\\[3pt]
+\pause
+\etape{Écart.} $v_n-u_n=\frac1n\to0$ : adjacentes.\\[3pt]
+\pause
+\etape{2.} $u_n\leq\ell\leq u_n+\frac1n$ ; $n=10$ : $u_{10}=1{,}5497\ldots$, donc $1{,}549\leq\ell\leq1{,}650$.\quad {\small\color{Gris}($\ell=\frac{\pi^2}6\approx1{,}645$)}
+\begin{RAIS}[À retenir]
+Adjacentes : on obtient l'existence de la limite \textbf{et} un encadrement explicite.
+\end{RAIS}
+\end{frame}
+
+% =====================================================================
+\partie{1.5}{Suites récurrentes et implicites}{Comment étudier $u_{n+1}=f(u_n)$, ou une suite définie par une équation ?}{\rmI}
+
+\begin{frame}{$u_{n+1}=f(u_n)$ : les quatre résultats}
+\begin{PROP}[\livre{prop.~1.48 à 1.51}]
+\textbf{Stabilité} : $f(I)\subset I$ et $u_0\in I$ $\Rightarrow$ suite définie, $u_n\in I$.\\
+\textbf{Monotonie} : $f(x)\geq x$ sur $I$ $\Rightarrow$ croissante ; $f(x)\leq x$ $\Rightarrow$ décroissante.\\
+\textbf{$f$ croissante} : suite monotone, de sens donné par $u_1-u_0$.\\
+\textbf{Limite} : $f$ continue, $u_n\to\ell\in I$ $\Rightarrow$ $f(\ell)=\ell$.
+\end{PROP}
+\pause
+\begin{PIEGE}
+« $f$ croissante » $\neq$ « $(u_n)$ croissante » ($f(x)=\frac x2$).\\
+Le point fixe donne les limites \textbf{possibles} : il faut d'abord prouver la convergence.
+\end{PIEGE}
+\end{frame}
+
+\begin{frame}{Le plan d'étude, sur $u_{n+1}=\sin u_n$}
+\begin{columns}[T]
+\column{0.56\textwidth}
+\small
+\begin{METH}{\livre{méth.~1.10}}
+1. Étudier $f$, points fixes, signe de $f(x)-x$.\\
+2. Intervalle stable.\quad 3. Monotonie.\\
+4. Limite monotone.\quad 5. Limite = point fixe.
+\end{METH}
+\pause
+$u_0=1$ : $[0,1]$ stable ;\ $g(x)=\sin x-x$, $g'=\cos x-1\leq0$, $g(0)=0$ : $\sin x\leq x$, \textbf{décroissante}, minorée par $0$ : converge vers $\ell$, et $\sin\ell=\ell$ donne $\ell=0$.
+\column{0.4\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=5.2cm,height=5cm,axis lines=middle,xmin=-0.05,xmax=1.15,ymin=-0.05,ymax=1.05,xtick={1},ytick=\empty,
+  ticklabel style={font=\scriptsize\sffamily,color=Gris}]
+\addplot[Bleu,line width=1.2pt,domain=0:1.1,samples=60] {sin(x)};
+\addplot[asy,domain=0:1.1] {x};
+\draw[Ocre,line width=0.8pt] (axis cs:1,0) -- (axis cs:1,0.8415) -- (axis cs:0.8415,0.8415) -- (axis cs:0.8415,0.7456)
+  -- (axis cs:0.7456,0.7456) -- (axis cs:0.7456,0.6784) -- (axis cs:0.6784,0.6784) -- (axis cs:0.6784,0.6275);
+\end{axis}
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Suites définies implicitement}
+\begin{METH}{\livre{méth.~1.11}}
+1. TVI et stricte monotonie de $f_n$ : $u_n$ existe et est unique.\quad 2. Encadrer $u_n$.\\
+3. Signe de $f_{n+1}(u_n)$, comparé à $f_{n+1}(u_{n+1})=0$ : ordre entre $u_n$ et $u_{n+1}$.\quad 4. Limite monotone, puis passer à la limite.
+\end{METH}
+\pause
+\begin{EX}[$u_n^n+u_n-1=0$, $u_n\in{]0,1[}$]
+$f_n(x)=x^n+x-1\nearrow$. $f_{n+1}(u_n)=u_n^{n+1}-u_n^n<0$ : $u_n<u_{n+1}$. Croissante, majorée par $1$ : $\ell\leq1$.\\
+Si $\ell<1$ : $u_n^n\leq\ell^n\to0$, donc $u_n=1-u_n^n\to1$ : absurde. Donc $u_n\to1$.
+\end{EX}
+\end{frame}
+
+\begin{frame}{\badgeexo{5}Une suite récurrente}
+\begin{ENONCE}[10 min]
+$u_0=0$ et $u_{n+1}=\sqrt{2+u_n}$. Montrer que $[0,2]$ est stable, que $(u_n)$ est croissante, qu'elle converge, et trouver sa limite.
+\objectif{dérouler le plan d'étude en entier.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+Sur $[0,2]$ : $\sqrt{2+x}\geq x\iff2+x\geq x^2\iff(x-2)(x+1)\leq0$.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{5}Une suite récurrente}
+\etape{Stabilité.} $f(x)=\sqrt{2+x}$ croissante, $f(0)=\sqrt2$, $f(2)=2$ : $f([0,2])\subset[0,2]$ ; $u_0\in[0,2]$.\\[3pt]
+\pause
+\etape{Monotonie.} $f(x)\geq x\iff(x-2)(x+1)\leq0$, vrai sur $[0,2]$ : croissante.\\[3pt]
+\pause
+\etape{Convergence.} Croissante, majorée par $2$ : converge vers $\ell\in[0,2]$.\\[3pt]
+\pause
+\etape{Limite.} $f$ continue : $\ell=\sqrt{2+\ell}$, $\ell^2-\ell-2=0$, $\ell\geq0$ : $\ell=2$.
+\begin{RAIS}[À retenir]
+L'ordre compte : stabilité $\to$ monotonie $\to$ convergence $\to$ identification de la limite.
+\end{RAIS}
+\end{frame}
+
+\begin{frame}{\badgeexo{6}Une suite implicite}
+\begin{ENONCE}[8 min]
+Pour $n\geq1$, montrer que $x^5+nx-1=0$ a une unique solution réelle $u_n$, que $0<u_n<\frac1n$, puis trouver les limites de $(u_n)$ et de $(nu_n)$.
+\objectif{TVI et stricte monotonie, puis encadrement.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+Évaluer $f(x)=x^5+nx-1$ en $0$ et en $\frac1n$.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{6}Une suite implicite}
+\etape{Existence, unicité.} $f'(x)=5x^4+n>0$ : $f$ strictement croissante sur $\R$. $f(0)=-1<0$, $f\left(\frac1n\right)=\frac1{n^5}>0$ :
+une unique racine, dans $\left]0,\frac1n\right[$.\\[4pt]
+\pause
+\etape{Limites.} $0<u_n<\frac1n$ : $u_n\to0$ (encadrement). Et $nu_n=1-u_n^5\to1$.
+\pause
+\begin{RAIS}[À retenir]
+Bien choisir les points où l'on évalue $f$ donne directement un encadrement de $u_n$.
+\end{RAIS}
+\end{frame}
+
+% =====================================================================
+\partie{1.6}{Suites complexes}{Que reste-t-il vrai quand les termes sont complexes ?}{\rmI}
+
+\begin{frame}{Suites complexes}
+\begin{DEF}[\livre{déf.~1.54}]
+$u_n\to\ell\in\C$ :\ $\forall\varepsilon>0$, $\exists N$, $\forall n\geq N$, $|u_n-\ell|\leq\varepsilon$ (\textbf{module}). Bornée : $|u_n|\leq M$.
+\end{DEF}
+\pause
+\begin{PROP}[\livre{th.~1.55, prop.~1.56}]
+$u_n\to\ell\iff\operatorname{Re}u_n\to\operatorname{Re}\ell$ et $\operatorname{Im}u_n\to\operatorname{Im}\ell\iff|u_n-\ell|\to0$.\\
+Restent vrais : unicité, CV $\Rightarrow$ bornée, opérations (limites finies), extraites ; $|q|<1\Rightarrow q^n\to0$.
+\end{PROP}
+\pause
+\begin{PIEGE}
+Pas de monotonie, de majorant, ni de limite infinie dans $\C$. Ex. : $e^{in\pi/3}$ est bornée mais diverge ($u_{6n}=1$, $u_{6n+1}=e^{i\pi/3}$).
+\end{PIEGE}
+\end{frame}
+
+% =====================================================================
+\partie{1.7}{Synthèse}{Face à une suite, par quoi commencer ?}{\rmI}
+
+\begin{frame}{Quelle méthode ?}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.4\textwidth}p{0.54\textwidth}@{}}
+\toprule
+\textbf{Situation} & \textbf{Outil}\\\midrule
+$u_n$ explicite, forme indéterminée & facteur dominant, conjugué, $e^{b_n\ln a_n}$, croissances comparées\\
+terme qui oscille ($\sin n$, $(-1)^n$) & encadrement\\
+suite monotone & limite monotone, puis identifier $\ell$\\
+une croît, l'autre décroît, écart $\to0$ & adjacentes : $u_n\leq\ell\leq v_n$\\
+$u_{n+1}=qu_n+r$ ; $u_{n+2}=bu_{n+1}+cu_n$ & point fixe ; équation caractéristique\\
+$u_{n+1}=f(u_n)$ & stable, $f(x)-x$, limite monotone, point fixe\\
+$u_n$ racine de $f_n$ & TVI, signe de $f_{n+1}(u_n)$\\
+pas de limite & deux suites extraites\\
+\bottomrule
+\end{tabular}
+\pause
+\begin{RETENIR}
+\textbf{Prouver l'existence avant de calculer la limite.} Le strict devient large. $1^\infty$ est indéterminé.
+\end{RETENIR}
+\end{frame}
+
+\end{document}

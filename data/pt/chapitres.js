@@ -9,6 +9,217 @@ window.LC = window.LC || {};
 
 LC.chapitres = [
   {
+    "id": "suites",
+    "num": 0,
+    "bilan": {
+      "doc": "bilan-suites",
+      "corrige": 2,
+      "duree": 20
+    },
+    "titre": "Nombres réels et suites numériques",
+    "accroche": "Rappels de première année : bornes supérieures, partie entière, suites usuelles, limites, et surtout comment prouver qu'une suite a une limite (encadrement, limite monotone, suites adjacentes, suites récurrentes).",
+    "statut": "complet",
+    "td": {
+      "doc": "td-suites",
+      "corrections": "td-suites-corrections"
+    },
+    "prerequis": [
+      "Calcul algébrique : sommes, inégalités, valeur absolue.",
+      "Étude de fonctions, théorème des valeurs intermédiaires, raisonnement par récurrence.",
+      "Nombres complexes : module, forme exponentielle (pour le §1.6)."
+    ],
+    "cours": {
+      "doc": "livre-suites",
+      "debut": 4,
+      "fin": 21,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Nombres réels : bornes, partie entière",
+          "page": 4
+        },
+        {
+          "num": "1.2",
+          "titre": "Suites réelles : suites usuelles, bornes, variations",
+          "page": 7
+        },
+        {
+          "num": "1.3",
+          "titre": "Limite d'une suite",
+          "page": 10
+        },
+        {
+          "num": "1.4",
+          "titre": "Théorèmes d'existence d'une limite",
+          "page": 13
+        },
+        {
+          "num": "1.5",
+          "titre": "Suites définies par récurrence ou implicitement",
+          "page": 16
+        },
+        {
+          "num": "1.6",
+          "titre": "Suites complexes",
+          "page": 19
+        },
+        {
+          "num": "1.7",
+          "titre": "Quelle méthode ? Synthèse",
+          "page": 20
+        }
+      ],
+      "corriges": {
+        "debut": 22,
+        "fin": 25
+      }
+    },
+    "fiche": {
+      "doc": "fiche-suites",
+      "debut": 1,
+      "fin": 2,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Nombres réels : bornes, partie entière",
+          "page": 1
+        },
+        {
+          "num": "1.2",
+          "titre": "Suites réelles : suites usuelles, bornes, variations",
+          "page": 1
+        },
+        {
+          "num": "1.3",
+          "titre": "Limite d'une suite",
+          "page": 1
+        },
+        {
+          "num": "1.4",
+          "titre": "Théorèmes d'existence d'une limite",
+          "page": 1
+        },
+        {
+          "num": "1.5",
+          "titre": "Suites définies par récurrence ou implicitement",
+          "page": 2
+        },
+        {
+          "num": "1.6",
+          "titre": "Suites complexes",
+          "page": 2
+        },
+        {
+          "num": "1.7",
+          "titre": "Quelle méthode ? Synthèse",
+          "page": 2
+        }
+      ]
+    },
+    "presentation": {
+      "doc": "presentation-suites",
+      "debut": 1,
+      "fin": 99,
+      "statique": {
+        "doc": "presentation-suites-statique",
+        "debut": 1,
+        "fin": 41
+      },
+      "exercices": 6,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Nombres réels : bornes, partie entière",
+          "page": 7,
+          "pageStatique": 4
+        },
+        {
+          "num": "1.2",
+          "titre": "Suites usuelles, bornes, variations",
+          "page": 22,
+          "pageStatique": 10
+        },
+        {
+          "num": "1.3",
+          "titre": "Limite d'une suite",
+          "page": 41,
+          "pageStatique": 17
+        },
+        {
+          "num": "1.4",
+          "titre": "Théorèmes d'existence d'une limite",
+          "page": 59,
+          "pageStatique": 24
+        },
+        {
+          "num": "1.5",
+          "titre": "Suites récurrentes et implicites",
+          "page": 75,
+          "pageStatique": 30
+        },
+        {
+          "num": "1.6",
+          "titre": "Suites complexes",
+          "page": 93,
+          "pageStatique": 38
+        },
+        {
+          "num": "1.7",
+          "titre": "Synthèse",
+          "page": 97,
+          "pageStatique": 40
+        }
+      ]
+    },
+    "erreurs": [
+      "Calculer ou manipuler $\\lim u_n$ avant d'avoir prouvé que la limite existe.",
+      "Croire qu'une suite croissante majorée par $M$ tend vers $M$ : elle converge vers une limite $\\ell\\leq M$.",
+      "Garder une inégalité stricte à la limite : $u_n<1$ pour tout $n$ donne seulement $\\lim u_n\\leq1$.",
+      "Traiter $1^\\infty$ comme $1$ : $\\left(1+\\frac1n\\right)^n\\to e$ ; toujours écrire $a_n^{b_n}=e^{b_n\\ln a_n}$.",
+      "Déduire la monotonie de $(u_n)$ de celle de $f$ pour $u_{n+1}=f(u_n)$.",
+      "Majorer par une expression qui dépend de $n$ (« $u_n\\leq n$ ») et conclure que la suite est majorée.",
+      "Confondre borne supérieure et maximum : $\\sup\\,]0,1[=1$, mais $]0,1[$ n'a pas de maximum."
+    ],
+    "flash": [
+      {
+        "q": "Caractériser $M=\\sup A$ ?",
+        "r": "$M$ majore $A$, et pour tout $\\varepsilon>0$ il existe $a\\in A$ avec $a>M-\\varepsilon$."
+      },
+      {
+        "q": "Encadrement de $\\lfloor x\\rfloor$ ?",
+        "r": "$\\lfloor x\\rfloor\\leq x<\\lfloor x\\rfloor+1$, soit $x-1<\\lfloor x\\rfloor\\leq x$."
+      },
+      {
+        "q": "Étudier $u_{n+1}=qu_n+r$ ($q\\neq1$) ?",
+        "r": "Point fixe $\\ell=\\frac r{1-q}$ ; $u_n-\\ell$ est géométrique : $u_n=\\ell+(u_0-\\ell)q^n$."
+      },
+      {
+        "q": "Forme de $u_n$ si $u_{n+2}=bu_{n+1}+cu_n$ et $r^2=br+c$ a deux racines réelles distinctes ?",
+        "r": "$u_n=\\lambda r_1^n+\\mu r_2^n$, avec $\\lambda,\\mu$ fixés par $u_0$ et $u_1$."
+      },
+      {
+        "q": "Limite de $\\left(1+\\frac xn\\right)^n$ ?",
+        "r": "$e^x$, en écrivant $\\exp\\left(n\\ln\\left(1+\\frac xn\\right)\\right)$."
+      },
+      {
+        "q": "Théorème de la limite monotone ?",
+        "r": "Croissante et majorée : converge ; croissante non majorée : tend vers $+\\infty$."
+      },
+      {
+        "q": "Suites adjacentes ?",
+        "r": "Une croissante, une décroissante, différence qui tend vers $0$ : même limite $\\ell$, et $u_n\\leq\\ell\\leq v_n$."
+      },
+      {
+        "q": "Comment prouver qu'une suite n'a pas de limite ?",
+        "r": "Trouver deux suites extraites de limites différentes (souvent $u_{2n}$ et $u_{2n+1}$)."
+      },
+      {
+        "q": "Si $u_{n+1}=f(u_n)$ converge vers $\\ell$, que vaut $f(\\ell)$ ?",
+        "r": "$f(\\ell)=\\ell$ si $f$ est continue en $\\ell$ : la limite est un point fixe."
+      }
+    ]
+  },
+  {
     "id": "al",
     "num": 1,
     "bilan": {
