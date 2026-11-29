@@ -11,6 +11,22 @@ const MAJ = '2026-11-11';
 
 // nouveaux documents (le nombre de pages est corrigé par construire.py)
 const nouveau = (id, o) => { if (!D[id]) { const { description, ...r } = o; D[id] = Object.assign(r, { pages: 1, version: 'v1', maj: MAJ, description }); } };
+nouveau('livre-calculs', { titre: 'Calculs algébriques', sousTitre: 'Chapitre 0.1 · rappels de première année · livret : cours, méthodes, exercices corrigés', type: 'cours',
+  fichier: 'docs/pt/livres/livre-calculs.pdf', source: 'docs/pt/sources/livre-calculs.tex',
+  description: "Rappels de PTSI : symbole somme (linéarité, Chasles, changement d'indice, télescopage), sommes de référence et somme géométrique, sommes doubles, produits et factorielle, coefficients binomiaux et binôme de Newton, systèmes linéaires et pivot de Gauss. Exercices corrigés à la fin." });
+nouveau('presentation-calculs', { titre: 'Présentation — Calculs algébriques', sousTitre: 'Chapitre 0.1 · Support de deux séances · 5 exercices intégrés', type: 'presentation',
+  fichier: 'docs/pt/presentations/presentation-calculs.pdf', source: 'docs/pt/sources/presentation-calculs.tex',
+  description: "Les sept parties du livret (§1.1 à §1.7) avec animations, et cinq exercices à chercher en séance : changements d'indice et télescopages, sommes usuelles, sommes doubles, sommes binomiales, système à paramètre." });
+nouveau('presentation-calculs-statique', { titre: 'Présentation — Calculs algébriques (sans animations)', sousTitre: 'Une page par diapositive', type: 'presentation',
+  fichier: 'docs/pt/presentations/presentation-calculs-sans-animations.pdf', source: 'docs/pt/sources/presentation-calculs.tex',
+  description: "La même présentation, une page par diapositive : pour relire ou imprimer." });
+nouveau('fiche-calculs', { titre: 'Fiche de référence — Calculs algébriques', sousTitre: 'Chapitre 0.1 · imprimable', type: 'fiche',
+  fichier: 'docs/pt/fiches/fiche-calculs.pdf', source: 'docs/pt/sources/fiche-calculs.tex',
+  description: "Symbole somme, télescopage, sommes de référence, sommes doubles, produits, binôme, pivot de Gauss, choix de la méthode, pièges." });
+nouveau('bilan-calculs', { titre: 'Exercice bilan — Calculs algébriques', sousTitre: 'Chapitre 0.1 · 20 min · énoncé, corrigé détaillé, notions évaluées', type: 'bilan',
+  fichier: 'docs/pt/bilans/bilan-calculs.pdf', source: 'docs/pt/sources/exercices-bilan.tex',
+  description: "Vrai ou faux sur les pièges du symbole somme (nombre de termes, somme géométrique, produit, somme triangulaire), trois sommes, une somme double et un produit, deux sommes binomiales, un système à paramètre ; corrigé et grille de diagnostic." });
+['livre-calculs', 'presentation-calculs', 'presentation-calculs-statique', 'fiche-calculs', 'bilan-calculs'].forEach(i => { D[i].maj = '2026-11-29'; });
 nouveau('livre-suites', { titre: 'Nombres réels et suites numériques', sousTitre: 'Chapitre 0.2 · rappels de première année · livret : cours, méthodes, exercices corrigés', type: 'cours',
   fichier: 'docs/pt/livres/livre-suites.pdf', source: 'docs/pt/sources/livre-suites.tex',
   description: "Rappels de PTSI : bornes supérieure et inférieure, partie entière, suites usuelles (arithmético-géométriques, récurrentes linéaires d'ordre 2), limites et formes indéterminées, croissances comparées, encadrement, limite monotone, suites adjacentes et extraites, suites récurrentes et implicites, suites complexes. Exercices corrigés à la fin." });
@@ -134,7 +150,7 @@ D['presentation-red-statique'].titre = 'Présentation — Réduction (sans anima
 D['fiche-red'].titre = 'Fiche de référence — Réduction';
 D['fiche-red'].description = "Éléments propres, polynôme caractéristique, critères de diagonalisation, applications, trigonalisation, pièges ; synthèse « quelle méthode ? ».";
 D['livret-pt'].sousTitre = "Tous les cours : rappels de première année (chapitres 0.x), puis chapitres 1 à 8";
-D['livret-pt'].description = "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (nombres réels et suites ; relations de comparaison et développements limités), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py).";
+D['livret-pt'].description = "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (calculs algébriques ; nombres réels et suites ; relations de comparaison et développements limités), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py).";
 D['presentations-pt'].sousTitre = 'Toutes les présentations (rappels de première année, chapitres 1 à 5, 7 et 8)';
 ['livret-pt', 'presentations-pt', 'presentations-pt-statique'].forEach(i => { D[i].maj = '2026-11-29'; });
 D['volume2'].sousTitre = D['volume2'].sousTitre.replace(/Chapitre \d/, 'Chapitre ' + num.metrique);

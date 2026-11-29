@@ -12,17 +12,17 @@ LC.documents = {
     "sousTitre": "Tous les cours : rappels de première année (chapitres 0.x), puis chapitres 1 à 8",
     "type": "complet",
     "fichier": "docs/pt/livres/livret-complet-PT.pdf",
-    "pages": 199,
+    "pages": 213,
     "version": "v1",
     "maj": "2026-11-29",
-    "description": "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (nombres réels et suites ; relations de comparaison et développements limités), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py)."
+    "description": "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (calculs algébriques ; nombres réels et suites ; relations de comparaison et développements limités), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py)."
   },
   "presentations-pt": {
     "titre": "Présentations complètes PT",
     "sousTitre": "Toutes les présentations (rappels de première année, chapitres 1 à 5, 7 et 8)",
     "type": "complet",
     "fichier": "docs/pt/presentations/presentations-completes-PT.pdf",
-    "pages": 769,
+    "pages": 832,
     "version": "v1",
     "maj": "2026-11-29",
     "description": "Les présentations de tous les chapitres réunies en un seul PDF, avec un sommaire et des signets. En séance, on utilise la présentation du chapitre."
@@ -32,10 +32,66 @@ LC.documents = {
     "sousTitre": "Une page par diapositive, pour réviser ou imprimer",
     "type": "complet",
     "fichier": "docs/pt/presentations/presentations-completes-PT-sans-animations.pdf",
-    "pages": 360,
+    "pages": 388,
     "version": "v1",
     "maj": "2026-11-29",
     "description": "La même présentation complète, chaque diapositive dans son état final."
+  },
+  /* ---- Chapitre 0.1 — Calculs algébriques ---- */
+  "livre-calculs": {
+    "titre": "Calculs algébriques",
+    "sousTitre": "Chapitre 0.1 · rappels de première année · livret : cours, méthodes, exercices corrigés",
+    "type": "cours",
+    "fichier": "docs/pt/livres/livre-calculs.pdf",
+    "source": "docs/pt/sources/livre-calculs.tex",
+    "pages": 14,
+    "version": "v1",
+    "maj": "2026-11-29",
+    "description": "Rappels de PTSI : symbole somme (linéarité, Chasles, changement d'indice, télescopage), sommes de référence et somme géométrique, sommes doubles, produits et factorielle, coefficients binomiaux et binôme de Newton, systèmes linéaires et pivot de Gauss. Exercices corrigés à la fin."
+  },
+  "presentation-calculs": {
+    "titre": "Présentation — Calculs algébriques",
+    "sousTitre": "Chapitre 0.1 · Support de deux séances · 5 exercices intégrés",
+    "type": "presentation",
+    "fichier": "docs/pt/presentations/presentation-calculs.pdf",
+    "source": "docs/pt/sources/presentation-calculs.tex",
+    "pages": 63,
+    "version": "v1",
+    "maj": "2026-11-29",
+    "description": "Les sept parties du livret (§1.1 à §1.7) avec animations, et cinq exercices à chercher en séance : changements d'indice et télescopages, sommes usuelles, sommes doubles, sommes binomiales, système à paramètre."
+  },
+  "presentation-calculs-statique": {
+    "titre": "Présentation — Calculs algébriques (sans animations)",
+    "sousTitre": "Une page par diapositive",
+    "type": "presentation",
+    "fichier": "docs/pt/presentations/presentation-calculs-sans-animations.pdf",
+    "source": "docs/pt/sources/presentation-calculs.tex",
+    "pages": 28,
+    "version": "v1",
+    "maj": "2026-11-29",
+    "description": "La même présentation, une page par diapositive : pour relire ou imprimer."
+  },
+  "fiche-calculs": {
+    "titre": "Fiche de référence — Calculs algébriques",
+    "sousTitre": "Chapitre 0.1 · imprimable",
+    "type": "fiche",
+    "fichier": "docs/pt/fiches/fiche-calculs.pdf",
+    "source": "docs/pt/sources/fiche-calculs.tex",
+    "pages": 2,
+    "version": "v1",
+    "maj": "2026-11-29",
+    "description": "Symbole somme, télescopage, sommes de référence, sommes doubles, produits, binôme, pivot de Gauss, choix de la méthode, pièges."
+  },
+  "bilan-calculs": {
+    "titre": "Exercice bilan — Calculs algébriques",
+    "sousTitre": "Chapitre 0.1 · 20 min · énoncé, corrigé détaillé, notions évaluées",
+    "type": "bilan",
+    "fichier": "docs/pt/bilans/bilan-calculs.pdf",
+    "source": "docs/pt/sources/exercices-bilan.tex",
+    "pages": 3,
+    "version": "v1",
+    "maj": "2026-11-29",
+    "description": "Vrai ou faux sur les pièges du symbole somme (nombre de termes, somme géométrique, produit, somme triangulaire), trois sommes, une somme double et un produit, deux sommes binomiales, un système à paramètre ; corrigé et grille de diagnostic."
   },
   /* ---- Chapitre 0.2 — Nombres réels et suites numériques ---- */
   "livre-suites": {
@@ -720,6 +776,17 @@ LC.documents = {
     "description": "Première forme du travail : séance de deux heures découpée en étapes minutées, galerie d'exemples, séries d'entraînement. Remplacée par le livre principal, conservée pour mémoire."
   },
   /* ---- Sélections de 5 problèmes (générées par td/integrer_selection.py) ---- */
+  "selection-calculs": {
+    "titre": "Sélection — Calculs algébriques",
+    "sousTitre": "5 problèmes après le cours : énoncés, indications, corrections",
+    "type": "selection",
+    "fichier": "docs/pt/selection/Selection_calculs.pdf",
+    "source": "docs/pt/sources/selection/Selection_calculs.tex",
+    "pages": 9,
+    "version": "v1",
+    "maj": "2026-11-06",
+    "description": "Les cinq problèmes à travailler en séance après le cours, de la mise en application au niveau DS et concours, avec indications et corrections détaillées."
+  },
   "selection-suites": {
     "titre": "Sélection — Nombres réels et suites numériques",
     "sousTitre": "5 problèmes après le cours : énoncés, indications, corrections",
@@ -831,6 +898,28 @@ LC.documents = {
     "description": "Les cinq problèmes à travailler en séance après le cours, de la mise en application au niveau DS et concours, avec indications et corrections détaillées."
   },
   /* ---- TD (générés par td/build_td.py) ---- */
+  "td-calculs": {
+    "titre": "TD — Calculs algébriques",
+    "sousTitre": "Chapitre 0.1 · 25 exercices · énoncés",
+    "type": "td",
+    "fichier": "docs/pt/td/TD_calculs.pdf",
+    "source": "docs/pt/sources/td/TD_calculs.tex",
+    "pages": 8,
+    "version": "v1",
+    "maj": "2026-11-07",
+    "description": "Tous les exercices du livret (fin de chaque partie du cours) et tous les exercices du TD de la classe, en quatre parties de difficulté croissante. Sans les corrections."
+  },
+  "td-calculs-corrections": {
+    "titre": "TD — Calculs algébriques : corrections",
+    "sousTitre": "Chapitre 0.1 · corrections détaillées",
+    "type": "td",
+    "fichier": "docs/pt/td/TD_calculs_corrections.pdf",
+    "source": "docs/pt/sources/td/TD_calculs_corrections.tex",
+    "pages": 8,
+    "version": "v1",
+    "maj": "2026-11-07",
+    "description": "Les corrections détaillées des 25 exercices du TD, dans le même ordre et avec les mêmes numéros."
+  },
   "td-suites": {
     "titre": "TD — Nombres réels et suites numériques",
     "sousTitre": "Chapitre 0.2 · 31 exercices · énoncés",

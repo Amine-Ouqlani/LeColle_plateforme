@@ -1,6 +1,148 @@
 /* Le Collé PT — sélection de 5 problèmes par chapitre (généré par outils/td/integrer_selection.py) */
 window.LC = window.LC || {};
 LC.selection = {
+ "calculs": {
+  "doc": "selection-calculs",
+  "problemes": [
+   {
+    "id": "cat-8",
+    "num": 1,
+    "etape": "Mise en application",
+    "titre": "Une somme double guidée",
+    "difficulte": 2,
+    "duree": 25,
+    "origine": "TD de la classe, exercice 8 · TD complet, exercice 19",
+    "notions": [
+     "somme triangulaire",
+     "permutation des sommes",
+     "somme géométrique",
+     "changement d'indice"
+    ],
+    "objectifs": "Calculer $\\sum k2^{k-1}$ en sommant un même tableau dans les deux ordres : la technique des sommes doubles sur un exemple complet.",
+    "prerequis": [
+     "Somme géométrique",
+     "Sommes triangulaires",
+     "Changement d'indice"
+    ],
+    "indications": [
+     "1. $\\sum_{j=k}^n2^j=2^{n+1}-2^k$.",
+     "2. À $j$ fixé, $k$ va de $0$ à $j$.",
+     "3. Poser $k=j+1$ dans 2.",
+     "4. Appliquer 3. au rang $i+1$."
+    ],
+    "page": 2,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "cat-7",
+    "num": 2,
+    "etape": "Méthodes classiques",
+    "titre": "Sommes trigonométriques",
+    "difficulte": 3,
+    "duree": 25,
+    "origine": "TD de la classe, exercice 7 · TD complet, exercice 18",
+    "notions": [
+     "forme exponentielle",
+     "somme géométrique",
+     "angle moitié"
+    ],
+    "objectifs": "Calculer $\\sum\\cos(a+bk)$ et $\\sum\\sin(a+bk)$ : un calcul qui revient en séries de Fourier et en électricité.",
+    "prerequis": [
+     "Somme géométrique complexe",
+     "Formules d'Euler"
+    ],
+    "indications": [
+     "Calculer $C_n+iS_n=e^{ia}\\sum(e^{ib})^k$ ; traiter à part $b\\in2\\pi\\Z$.",
+     "Angle moitié : $e^{i\\theta}-1=2i\\sin\\frac\\theta2 e^{i\\theta/2}$."
+    ],
+    "page": 3,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "cat-16",
+    "num": 3,
+    "etape": "Approfondissement",
+    "titre": "Formule du pionnier",
+    "difficulte": 3,
+    "duree": 30,
+    "origine": "TD de la classe, exercice 16 · TD complet, exercice 22",
+    "notions": [
+     "formule de Pascal",
+     "récurrence",
+     "sommes d'entiers"
+    ],
+    "objectifs": "Démontrer une identité binomiale par récurrence, puis en tirer $\\sum k^2$ et $\\sum k^3$ sans les connaître.",
+    "prerequis": [
+     "Formule de Pascal",
+     "Raisonnement par récurrence"
+    ],
+    "indications": [
+     "1. $p$ fixé, récurrence sur $n\\geq p$ ; Pascal à l'hérédité.",
+     "2. $k^2=2\\binom k2+\\binom k1$ et $k^3=6\\binom k3+6\\binom k2+\\binom k1$."
+    ],
+    "page": 4,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "cat-19",
+    "num": 4,
+    "etape": "Problème de synthèse",
+    "titre": "Systèmes à paramètre",
+    "difficulte": 3,
+    "duree": 30,
+    "origine": "TD de la classe, exercice 19 · TD complet, exercice 24",
+    "notions": [
+     "pivot de Gauss",
+     "discussion",
+     "déterminant $2\\times2$"
+    ],
+    "objectifs": "Discuter un système selon un paramètre sans diviser par zéro : le réflexe des questions de réduction.",
+    "prerequis": [
+     "Pivot de Gauss",
+     "Systèmes de Cramer"
+    ],
+    "indications": [
+     "1. $\\delta=m^2-1$ ; traiter $m=\\pm1$ à part.",
+     "2. $L_2-L_1$, $L_3-2L_1$ ; les valeurs critiques sont $m=1$ et $m=2$."
+    ],
+    "page": 5,
+    "pageIndication": 7,
+    "pageCorrige": 9
+   },
+   {
+    "id": "cat-14",
+    "num": 5,
+    "etape": "Niveau DS / concours",
+    "titre": "Une équation fonctionnelle",
+    "difficulte": 4,
+    "duree": 45,
+    "origine": "TD de la classe, exercice 14 · TD complet, exercice 25",
+    "notions": [
+     "produit de cosinus",
+     "récurrence",
+     "continuité",
+     "équivalent de $\\sin$"
+    ],
+    "objectifs": "Trouver toutes les solutions d'une équation fonctionnelle par un produit télescopique, comme dans le sujet Maths C 2020.",
+    "prerequis": [
+     "$\\sin2a=2\\sin a\\cos a$",
+     "Récurrence",
+     "$\\sin u\\sim u$ en $0$"
+    ],
+    "indications": [
+     "1. Récurrence avec $\\sin2a=2\\sin a\\cos a$.",
+     "3. Multiplier 2. par $\\sin\\frac{\\pi x}{2^n}$ et utiliser 1.",
+     "5. Pour $x\\neq0$, $2^n\\sin\\frac{\\pi x}{2^n}\\to\\pi x$."
+    ],
+    "page": 6,
+    "pageIndication": 7,
+    "pageCorrige": 9
+   }
+  ]
+ },
  "suites": {
   "doc": "selection-suites",
   "problemes": [

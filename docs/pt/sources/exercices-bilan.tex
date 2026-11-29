@@ -103,6 +103,7 @@ qui est acquis et ce qu'il faut revoir. Justifier chaque réponse en citant la p
 \begin{tabular}{@{}l l l@{}}
 \toprule
 \textbf{Chapitre} & \textbf{Exercice bilan} & \textbf{Durée}\\\midrule
+0.1 & Calculs algébriques & 20 min\\
 0.2 & Nombres réels et suites numériques & 20 min\\
 0.6 & Relations de comparaison et DL & 20 min\\
 1 & Algèbre linéaire & 13 min\\
@@ -116,6 +117,97 @@ qui est acquis et ce qu'il faut revoir. Justifier chaque réponse en citant la p
 \bottomrule
 \end{tabular}}
 
+\fi
+\ifnum\numexpr\CHAP*(\CHAP-11)\relax=0
+% ======================================================================
+%  CHAPITRE 0.1 — CALCULS ALGÉBRIQUES (rappels de première année ; \CHAP = 11)
+% ======================================================================
+\bilan{0.1}{Calculs algébriques}{20 min}
+
+\partie{Partie A --- Cours}
+\begin{enumerate}
+\item \emph{Vrai ou faux ?} Justifier par une preuve courte ou un contre-exemple.
+  \begin{enumerate}
+  \item $\sum_{k=1}^na_kb_k=\left(\sum_{k=1}^na_k\right)\left(\sum_{k=1}^nb_k\right)$.
+  \item $\sum_{k=0}^n3=3n$.
+  \item Pour $q\neq1$, $\sum_{k=1}^nq^k=\dfrac{1-q^{n+1}}{1-q}$.
+  \item $\prod_{k=1}^n(2a_k)=2\prod_{k=1}^na_k$.
+  \item $\sum_{k=0}^n\binom nk=2^n$.
+  \item $\sum_{1\leq i\leq j\leq n}a_{i,j}=\sum_{i=1}^n\sum_{j=1}^na_{i,j}$.
+  \end{enumerate}
+\end{enumerate}
+
+\partie{Partie B --- Sommes et produits}
+\begin{enumerate}\setcounter{enumi}{1}
+\item Calculer pour $n\geq2$ :\quad (a) $\sum_{k=1}^n(3k^2-k)$\qquad (b) $\sum_{k=2}^n2^{2k-1}$\qquad (c) $\sum_{k=1}^n\dfrac1{k(k+2)}$.
+\item Calculer :\quad (a) $\sum_{1\leq i\leq j\leq n}j$\qquad (b) $\prod_{k=1}^n\big(3^kk\big)$.
+\end{enumerate}
+
+\partie{Partie C --- Binôme et système}
+\begin{enumerate}\setcounter{enumi}{3}
+\item Calculer $\sum_{k=0}^n\binom nk3^k(-1)^{n-k}$, puis $\sum_{k=0}^nk\binom nk2^k$ (dériver $x\mapsto(1+x)^n$).
+\item Résoudre selon $m\in\R$ : $\begin{cases}x+2y+z=1\\2x+5y+3z=3\\x+3y+mz=2\end{cases}$
+\end{enumerate}
+
+\ifprof
+\corrige
+\q{1.a)} \emph{Faux.} $n=2$, $a=b=(1,1)$ : $2\neq4$. Le symbole $\sum$ n'est pas multiplicatif \prop{attention après prop.~1.2}.
+
+\q{1.b)} \emph{Faux.} Il y a $n+1$ termes : $3(n+1)$ \prop{déf.~1.1}.
+
+\q{1.c)} \emph{Faux.} La somme commence à $q$ et compte $n$ termes : $q\,\frac{1-q^n}{1-q}$. La formule proposée est celle de $\sum_{k=0}^n$ \prop{th.~1.7}.
+
+\q{1.d)} \emph{Faux.} Le $2$ apparaît $n$ fois : $2^n\prod a_k$ \prop{prop.~1.14}.
+
+\q{1.e)} \emph{Vrai.} Binôme avec $a=b=1$ \prop{th.~1.18}.
+
+\q{1.f)} \emph{Faux.} Le membre de droite somme sur le carré entier ; pour $a_{i,j}=1$, on obtient $\frac{n(n+1)}2$ à gauche et $n^2$ à droite
+\prop{th.~1.10}.
+
+\q{2.a)} $3\frac{n(n+1)(2n+1)}6-\frac{n(n+1)}2=\frac{n(n+1)}2(2n+1-1)=n^2(n+1)$.
+
+\q{2.b)} $\frac12\sum_{k=2}^n4^k=\frac12\cdot16\cdot\frac{4^{n-1}-1}{3}=\frac{2^{2n+1}-8}3$ (premier terme $16$, $n-1$ termes).
+
+\q{2.c)} $\frac1{k(k+2)}=\frac12\left(\frac1k-\frac1{k+2}\right)$ ; télescopage à deux pas : $\frac12\left(1+\frac12-\frac1{n+1}-\frac1{n+2}\right)=\frac34-\frac{2n+3}{2(n+1)(n+2)}$
+\prop{méth.~1.2}.
+
+\q{3.a)} À $j$ fixé, $i$ prend $j$ valeurs : $\sum_{j=1}^nj^2=\frac{n(n+1)(2n+1)}6$ \prop{méth.~1.4}.
+
+\q{3.b)} $\prod3^k\cdot\prod k=3^{\sum k}\,n!=3^{n(n+1)/2}\,n!$.
+
+\q{4.} Binôme : $(3-1)^n=2^n$. Puis $x\frac{\mathrm d}{\mathrm dx}(1+x)^n=nx(1+x)^{n-1}=\sum_kk\binom nkx^k$ ; en $x=2$ : $2n\,3^{n-1}$ \prop{méth.~1.6}.
+
+\q{5.} $L_2\leftarrow L_2-2L_1$, $L_3\leftarrow L_3-L_1$ : $y+z=1$ et $y+(m-1)z=1$ ; $L_3\leftarrow L_3-L_2$ : $(m-2)z=0$.
+Si $m\neq2$ : $z=0$, $y=1$, $x=-1$, solution unique. Si $m=2$ : $z=t$ libre, $y=1-t$, $x=-1+t$ : une droite de solutions \prop{méth.~1.7}.
+
+\begin{GRILLE}
+\begin{tabularx}{\linewidth}{QNN}
+\entete
+1.a & $\sum$ n'est pas multiplicatif. & « Vrai » : confusion avec la linéarité.\\
+1.b & Nombre de termes. & « Vrai » : erreur de comptage $n$ au lieu de $n+1$.\\
+1.c & Somme géométrique, premier terme. & « Vrai » : formule apprise sans ses bornes.\\
+1.d & Constante dans un produit. & « Vrai » : le produit traité comme une somme.\\
+1.e & Binôme. & Résultat non reconnu.\\
+1.f & Somme triangulaire. & « Vrai » : bornes intérieures fixes.\\\midrule
+2.a & Linéarité, sommes de référence. & Formule de $\sum k^2$ non sue.\\
+2.b & Somme géométrique décalée. & Premier terme ou nombre de termes faux.\\
+2.c & Télescopage. & Décomposition non trouvée ; simplification trop rapide.\\
+3 & Somme double, produit. & Bornes ; $\prod3^k$ écrit $3^n$.\\\midrule
+4 & Binôme, dérivation. & Binôme non reconnu ; dérivée non utilisée.\\
+5 & Pivot de Gauss, paramètre. & Division par $m-2$ sans traiter $m=2$.\\
+\bottomrule
+\end{tabularx}
+\end{GRILLE}
+
+\partie{Lecture du diagnostic : quoi reprendre}
+\begin{tabularx}{\linewidth}{>{\leavevmode\sffamily\bfseries\footnotesize\color{Bleu}}p{2.2cm}>{\raggedright\arraybackslash\footnotesize}X}
+Partie A & Les règles du symbole $\sum$ ne sont pas sûres : relire le §1.1 (définition~1.1, proposition~1.2 et ses encadrés), puis les pièges
+du §1.7.\\
+Question 2 & Sommes de référence : §1.2 (théorèmes~1.6 et~1.7, méthode~1.3) ; télescopage : méthode~1.2 ; TD, exercices 2 à 5 et 9 à 11.\\
+Question 3 & Sommes doubles et produits : §1.3 et §1.4 (méthodes~1.4 et~1.5) ; TD, exercices 6, 7 et 12 à 14.\\
+Partie C & Binôme : méthode~1.6 ; systèmes : méthode~1.7 ; TD, exercices 15 à 17 et 24.\\
+\end{tabularx}
+\fi
 \fi
 \ifnum\numexpr\CHAP*(\CHAP-9)\relax=0
 % ======================================================================

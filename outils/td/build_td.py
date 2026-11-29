@@ -18,11 +18,11 @@ os.makedirs(BUILD, exist_ok=True)
 S = os.path.normpath(os.path.join(ICI, '..', '..', 'docs', 'pt', 'sources'))
 BL = os.path.normpath(os.path.join(ICI, '..', 'livrets', 'build'))   # .aux produits par outils/livrets/construire.py
 LIVRETS = {'determinants': 'livre-determinants', 'courbes': 'livre-courbes', 'metrique': 'volume2-metrique-enveloppes',
-           'ed': 'livre-equations-differentielles', 'red': 'livre-reduction', 'al': 'livre-algebre-lineaire', 'series': 'livre-series', 'se': 'livre-series-entieres', 'suites': 'livre-suites', 'dl': 'livre-dl'}
+           'ed': 'livre-equations-differentielles', 'red': 'livre-reduction', 'al': 'livre-algebre-lineaire', 'series': 'livre-series', 'se': 'livre-series-entieres', 'suites': 'livre-suites', 'dl': 'livre-dl', 'calculs': 'livre-calculs'}
 SOURCES = [f'{S}/{f}.tex' for f in LIVRETS.values()] + \
-          [f'{ICI}/nouveaux_{c}.tex' for c in ('det', 'courbes', 'metrique', 'ed', 'red', 'al', 'series', 'se', 'suites', 'dl')]
+          [f'{ICI}/nouveaux_{c}.tex' for c in ('det', 'courbes', 'metrique', 'ed', 'red', 'al', 'series', 'se', 'suites', 'dl', 'calculs')]
 # exercices des livrets écrits après la séance 1 : identifiant du livre -> source
-COURS_SRC = {'ed': f'{S}/livre-equations-differentielles.tex', 'red': f'{S}/livre-reduction.tex', 'al': f'{S}/livre-algebre-lineaire.tex', 'series': f'{S}/livre-series.tex', 'se': f'{S}/livre-series-entieres.tex', 'suites': f'{S}/livre-suites.tex', 'dl': f'{S}/livre-dl.tex'}
+COURS_SRC = {'ed': f'{S}/livre-equations-differentielles.tex', 'red': f'{S}/livre-reduction.tex', 'al': f'{S}/livre-algebre-lineaire.tex', 'series': f'{S}/livre-series.tex', 'se': f'{S}/livre-series-entieres.tex', 'suites': f'{S}/livre-suites.tex', 'dl': f'{S}/livre-dl.tex', 'calculs': f'{S}/livre-calculs.tex'}
 
 # ------------------------------------------------------------------ lecture des sources
 def groupe(s, i):
@@ -65,8 +65,8 @@ def aux(path):
     return d
 AUX = {'livre6': {**aux(f'{BL}/livre-determinants.aux'), **aux(f'{BL}/livre-courbes.aux')},
        'livre7': aux(f'{BL}/volume2-metrique-enveloppes.aux'),
-       'ed': aux(f'{BL}/livre-equations-differentielles.aux'), 'red': aux(f'{BL}/livre-reduction.aux'), 'al': aux(f'{BL}/livre-algebre-lineaire.aux'), 'series': aux(f'{BL}/livre-series.aux'), 'se': aux(f'{BL}/livre-series-entieres.aux'), 'suites': aux(f'{BL}/livre-suites.aux'), 'dl': aux(f'{BL}/livre-dl.aux')}
-NOM_LIVRE = {'livre6': 'du livret', 'livre7': 'du livret', 'ed': 'du livret', 'red': 'du livret', 'al': 'du livret', 'series': 'du livret', 'se': 'du livret', 'suites': 'du livret', 'dl': 'du livret'}
+       'ed': aux(f'{BL}/livre-equations-differentielles.aux'), 'red': aux(f'{BL}/livre-reduction.aux'), 'al': aux(f'{BL}/livre-algebre-lineaire.aux'), 'series': aux(f'{BL}/livre-series.aux'), 'se': aux(f'{BL}/livre-series-entieres.aux'), 'suites': aux(f'{BL}/livre-suites.aux'), 'dl': aux(f'{BL}/livre-dl.aux'), 'calculs': aux(f'{BL}/livre-calculs.aux')}
+NOM_LIVRE = {'livre6': 'du livret', 'livre7': 'du livret', 'ed': 'du livret', 'red': 'du livret', 'al': 'du livret', 'series': 'du livret', 'se': 'du livret', 'suites': 'du livret', 'dl': 'du livret', 'calculs': 'du livret'}
 
 ANCIENS = {e['id']: e for e in json.load(open(os.path.join(ICI, 'exercices_old.json'), encoding='utf8'))}
 
@@ -172,7 +172,7 @@ def generer(cid, pages_cor=None, pages_enon=None):
 
     # ---------------- énoncés
     corps = []
-    if cid in ('se', 'suites', 'dl'):
+    if cid in ('se', 'suites', 'dl', 'calculs'):
         legende = (r'{\small Ce livret rassemble ' + str(total) + r''' exercices, classés en quatre parties, du plus direct au plus exigeant.
 Il reprend \textbf{tous les exercices du livret} (proposés à la fin de chaque partie du cours) et \textbf{tous les exercices du TD de la
 classe}, avec leurs énoncés d'origine et des corrigés rédigés par Le Collé. L'origine de chaque exercice est indiquée en haut à droite :

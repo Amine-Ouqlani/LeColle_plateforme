@@ -1,0 +1,266 @@
+% =====================================================================
+%  TD Calculs algébriques (chapitre 0.1, rappels de PTSI)
+%  Exercices du TD 4 de la classe (énoncés repris, corrigés Le Collé).
+%  Identifiants cat-1 à cat-19 : numéro de l'exercice dans le TD de la classe.
+%  Toutes les sommes, tous les produits et systèmes ont été vérifiés par calcul formel (sympy).
+% =====================================================================
+
+\begin{exo}{cat-1}{1}{comprendre le symbole $\sum$}
+\begin{enumerate}
+\item De quelles variables dépendent les sommes suivantes ?\quad (a) $\sum_{j=1}^k\cos(j\theta)$\quad (b) $\sum_{n=0}^Nx^k$\quad (c) $\sum_{k=0}^{100}\frac{2^k}{k!}$\quad (d) $\sum_{p=0}^{10}\binom nk$
+\item Écrire avec le symbole $\sum$ :\quad (a) $3^4+3^5+\cdots+3^{15}$\quad (b) $\frac12+\frac24+\frac38+\cdots+\frac{10}{1024}$\quad
+(c) $u+\frac{u^2}2+\cdots+\frac{u^n}n$\quad (d) $\frac1{2!}+\frac1{3!}+\cdots+\frac1{(n+1)!}$.
+\end{enumerate}
+\end{exo}
+
+\begin{corrige}{cat-1}
+\q{1.} Une somme dépend de ses bornes et des lettres autres que l'indice, jamais de l'indice.
+(a) de $k$ et $\theta$ ;\quad (b) de $N$, $x$ et $k$ : le terme ne dépend pas de l'indice $n$, la somme vaut $(N+1)x^k$ ;\quad (c) d'aucune variable,
+c'est un nombre ;\quad (d) de $n$ et $k$ : elle vaut $11\binom nk$.
+\q{2.} (a) $\sum_{k=4}^{15}3^k$\quad (b) $\sum_{k=1}^{10}\frac k{2^k}$\quad (c) $\sum_{k=1}^n\frac{u^k}k$\quad (d) $\sum_{k=1}^n\frac1{(k+1)!}=\sum_{j=2}^{n+1}\frac1{j!}$.
+\piege{dans (b) de la question 1, l'indice $n$ n'apparaît pas dans le terme : on ajoute $N+1$ fois la même quantité.}
+\end{corrige}
+
+\begin{exo}{cat-2}{1}{calculs de sommes usuelles}
+Soit $n\geq4$. Calculer :
+\begin{gather*}
+\text{1)}\ \sum_{k=1}^{20}3\qquad\text{2)}\ \sum_{k=0}^n1\qquad\text{3)}\ \sum_{k=0}^{100}(-1)^kk\qquad\text{4)}\ \sum_{k=1}^{15}\frac{2k+5}3\qquad
+\text{5)}\ \sum_{k=3}^{n-2}(2k+4)\qquad\text{6)}\ \sum_{k=0}^{n+1}3^{k+1}\\
+\text{7)}\ \sum_{k=0}^n\frac1{2^{3k+2}}\qquad\text{8)}\ \sum_{k=2}^n\frac{-1}{3^k}\qquad\text{9)}\ \sum_{k=0}^{2n}5^{n+k}\qquad\text{10)}\ \sum_{k=0}^nk(2k^2+3)\qquad
+\text{11)}\ \sum_{k=1}^{n+2}\ln k\qquad\text{12)}\ \sum_{k=0}^{n-1}2^{3k+2}
+\end{gather*}
+\end{exo}
+
+\begin{corrige}{cat-2}
+\choix{compter les termes, sortir les constantes, puis appliquer une formule de référence.}
+\q{1)} $20\times3=60$.\quad \q{2)} $n+1$ termes : $n+1$.\quad
+\q{3)} On groupe par paires : $(0-1)+(2-3)+\cdots+(98-99)+100=-50+100=50$.\quad
+\q{4)} $\frac13\left(2\cdot\frac{15\cdot16}2+5\cdot15\right)=\frac{315}3=105$.
+\q{5)} $n-4$ termes ; $\sum_{k=3}^{n-2}k=\frac{(n-2)(n-1)}2-3$, donc la somme vaut $(n-2)(n-1)-6+4(n-4)=n^2+n-20=(n+5)(n-4)$.
+\q{6)} $3\sum_{k=0}^{n+1}3^k=3\cdot\frac{3^{n+2}-1}2$.\quad
+\q{7)} $\frac14\sum_{k=0}^n\left(\frac18\right)^k=\frac14\cdot\frac{1-8^{-(n+1)}}{7/8}=\frac27\left(1-\frac1{8^{n+1}}\right)$.
+\q{8)} $-\frac19\cdot\frac{1-3^{-(n-1)}}{2/3}=-\frac16\left(1-\frac1{3^{n-1}}\right)$.\quad
+\q{9)} $5^n\sum_{k=0}^{2n}5^k=5^n\cdot\frac{5^{2n+1}-1}4$.
+\q{10)} $2\cdot\frac{n^2(n+1)^2}4+3\cdot\frac{n(n+1)}2=\frac{n(n+1)(n^2+n+3)}2$.\quad
+\q{11)} $\ln\left(\prod_{k=1}^{n+2}k\right)=\ln\big((n+2)!\big)$.\quad
+\q{12)} $4\sum_{k=0}^{n-1}8^k=\frac{4(8^n-1)}7$.
+\piege{dans 8), la somme commence à $k=2$ : le premier terme est $\frac19$ et il y a $n-1$ termes.}
+\end{corrige}
+
+\begin{exo}{cat-3}{1}{deux sommes à calculer}
+Soit $n\in\N^*$. À l'aide du changement d'indice indiqué, calculer :\quad
+1) $S_n=\sum_{k=1}^nk2^k$ avec $j=k-1$ ;\quad 2) $T_n=\sum_{k=0}^n\cos^2\left(\frac{k\pi}{2n}\right)$ avec $j=n-k$.
+\end{exo}
+
+\begin{corrige}{cat-3}
+\q{1)} Avec $j=k-1$ : $S_n=\sum_{j=0}^{n-1}(j+1)2^{j+1}=2\sum_{j=0}^{n-1}j2^j+2\sum_{j=0}^{n-1}2^j$. Or $\sum_{j=0}^{n-1}j2^j=S_n-n2^n$ (le terme $j=0$ est nul).
+Donc $S_n=2S_n-n2^{n+1}+2(2^n-1)$, soit $S_n=n2^{n+1}-2^{n+1}+2=(n-1)2^{n+1}+2$. Vérification : $n=1$, $S_1=2$.
+\q{2)} Avec $j=n-k$ : $\cos\left(\frac{(n-j)\pi}{2n}\right)=\cos\left(\frac\pi2-\frac{j\pi}{2n}\right)=\sin\left(\frac{j\pi}{2n}\right)$, donc
+$T_n=\sum_{j=0}^n\sin^2\left(\frac{j\pi}{2n}\right)$. En ajoutant : $2T_n=\sum_{k=0}^n1=n+1$, d'où $T_n=\frac{n+1}2$.
+\retenir{le changement d'indice fait réapparaître la somme cherchée : on obtient une équation dont elle est l'inconnue.}
+\end{corrige}
+
+\begin{exo}{cat-4}{2}{une somme de fractions}
+1) Trouver deux réels $a$ et $b$ tels que pour tout $x\in\R\setminus\{-2,-3\}$, $\frac1{(x+2)(x+3)}=\frac a{x+2}+\frac b{x+3}$.\par
+2) En déduire $S_n=\sum_{k=0}^n\frac1{(k+2)(k+3)}$ pour $n\in\N$, puis la limite de $(S_n)$.
+\end{exo}
+
+\begin{corrige}{cat-4}
+\q{1)} En réduisant : $a(x+3)+b(x+2)=1$ pour tout $x$, donc $a+b=0$ et $3a+2b=1$ : $a=1$, $b=-1$.
+\q{2)} $\frac1{(k+2)(k+3)}=\frac1{k+2}-\frac1{k+3}$ : télescopage, $S_n=\frac12-\frac1{n+3}\xrightarrow[n\to+\infty]{}\frac12$.
+\end{corrige}
+
+\begin{exo}{cat-5}{2}{sommes et factorielles}
+Soit $n\in\N^*$. En écrivant $k=(k+1)-1$, simplifier\quad 1) $S_n=\sum_{k=1}^n\frac k{(k+1)!}$\quad 2) $T_n=\sum_{k=1}^nk\times k!$.
+\end{exo}
+
+\begin{corrige}{cat-5}
+\q{1)} $\frac k{(k+1)!}=\frac{k+1}{(k+1)!}-\frac1{(k+1)!}=\frac1{k!}-\frac1{(k+1)!}$ : $S_n=1-\frac1{(n+1)!}$.
+\q{2)} $k\times k!=(k+1)!-k!$ : $T_n=(n+1)!-1$.
+\retenir{une factorielle au dénominateur ou au numérateur : chercher la différence de deux termes consécutifs.}
+\end{corrige}
+
+\begin{exo}{cat-6}{2}{retrouver des sommes connues}
+Soit $n\in\N^*$. En calculant de deux manières $\sum_{k=0}^n\big((k+1)^2-k^2\big)$, retrouver $\sum_{k=0}^nk$ ; de même avec
+$(k+1)^3-k^3$ pour $\sum k^2$, et $(k+1)^4-k^4$ pour $\sum k^3$.
+\end{exo}
+
+\begin{corrige}{cat-6}
+Par télescopage, $\sum_{k=0}^n\big((k+1)^p-k^p\big)=(n+1)^p$.
+\q{1.} $(k+1)^2-k^2=2k+1$ : $2\sum k+(n+1)=(n+1)^2$, donc $\sum k=\frac{n(n+1)}2$.
+\q{2.} $(k+1)^3-k^3=3k^2+3k+1$ : $3\sum k^2=(n+1)^3-\frac{3n(n+1)}2-(n+1)=\frac{(n+1)(2n^2+n)}2$, donc $\sum k^2=\frac{n(n+1)(2n+1)}6$.
+\q{3.} $(k+1)^4-k^4=4k^3+6k^2+4k+1$ : $4\sum k^3=(n+1)^4-n(n+1)(2n+1)-2n(n+1)-(n+1)=(n+1)\big((n+1)^3-2n^2-3n-1\big)=(n+1)(n^3+n^2)$,
+donc $\sum k^3=\frac{n^2(n+1)^2}4$.
+\end{corrige}
+
+\begin{exo}{cat-7}{3}{sommes trigonométriques}
+Soient $n\in\N$ et $(a,b)\in\R^2$. Calculer $C_n(a,b)=\sum_{k=0}^n\cos(a+bk)$ et $S_n(a,b)=\sum_{k=0}^n\sin(a+bk)$.
+\end{exo}
+
+\begin{corrige}{cat-7}
+\choix{$C_n+iS_n=\sum e^{i(a+bk)}=e^{ia}\sum(e^{ib})^k$ : une somme géométrique, puis la technique de l'angle moitié.}
+\q{Cas $b\in2\pi\Z$.} $e^{ib}=1$ : $C_n=(n+1)\cos a$ et $S_n=(n+1)\sin a$.
+\q{Cas $b\notin2\pi\Z$.} $e^{ib}\neq1$ et
+\[\sum_{k=0}^ne^{ibk}=\frac{e^{i(n+1)b}-1}{e^{ib}-1}=\frac{e^{i(n+1)b/2}\cdot2i\sin\frac{(n+1)b}2}{e^{ib/2}\cdot2i\sin\frac b2}=e^{inb/2}\,\frac{\sin\frac{(n+1)b}2}{\sin\frac b2}.\]
+Donc $C_n+iS_n=e^{i(a+nb/2)}\dfrac{\sin\frac{(n+1)b}2}{\sin\frac b2}$ et, en prenant parties réelle et imaginaire,
+\[C_n(a,b)=\frac{\cos\left(a+\frac{nb}2\right)\sin\frac{(n+1)b}2}{\sin\frac b2},\qquad S_n(a,b)=\frac{\sin\left(a+\frac{nb}2\right)\sin\frac{(n+1)b}2}{\sin\frac b2}.\]
+\retenir{angle moitié : $e^{i\theta}-1=e^{i\theta/2}\left(e^{i\theta/2}-e^{-i\theta/2}\right)=2i\sin\frac\theta2\,e^{i\theta/2}$.}
+\end{corrige}
+
+\begin{exo}{cat-8}{2}{une somme double}
+On fixe $n\in\N$ et on pose $S_n=\sum_{k=0}^n\sum_{j=k}^n2^j$.
+1) Vérifier que $S_n=n2^{n+1}+1$.\quad 2) Montrer que $S_n=\sum_{j=0}^n(j+1)2^j$.\quad 3) En déduire $\sum_{k=1}^nk2^{k-1}=(n-1)2^n+1$.\quad
+4) Calculer $T_n=\sum_{i=1}^n\sum_{k=1}^{i+1}k2^{k-1}$.
+\end{exo}
+
+\begin{corrige}{cat-8}
+\q{1)} $\sum_{j=k}^n2^j=2^{n+1}-2^k$, donc $S_n=(n+1)2^{n+1}-(2^{n+1}-1)=n2^{n+1}+1$.
+\q{2)} On somme sur le triangle $0\leq k\leq j\leq n$ dans l'autre ordre : à $j$ fixé, $k$ va de $0$ à $j$, soit $j+1$ termes égaux à $2^j$.
+\q{3)} Avec $k=j+1$ : $S_n=\sum_{k=1}^{n+1}k2^{k-1}$, donc $\sum_{k=1}^nk2^{k-1}=S_n-(n+1)2^n=n2^{n+1}+1-(n+1)2^n=(n-1)2^n+1$.
+\q{4)} D'après 3) au rang $i+1$ : $\sum_{k=1}^{i+1}k2^{k-1}=i2^{i+1}+1$. Donc $T_n=4\sum_{i=1}^ni2^{i-1}+n=4\big((n-1)2^n+1\big)+n=(n-1)2^{n+2}+n+4$.
+\end{corrige}
+
+\begin{exo}{cat-9}{2}{calculs de sommes doubles}
+Soit $n\in\N^*$. Calculer :\quad 1) $\sum_{1\leq i,j\leq n}i$\quad 2) $\sum_{1\leq i<j\leq n}i$\quad 3) $\sum_{1\leq i\leq j\leq n}(i+j)$\quad
+4) $\sum_{1\leq i,j\leq n}(i+j)^2$\quad 5) $\sum_{0\leq i\leq j\leq n}\binom ji$\quad 6) $\sum_{1\leq i,j\leq n}\max(i,j)$.
+\end{exo}
+
+\begin{corrige}{cat-9}
+\q{1)} Le terme ne dépend pas de $j$ : $n\sum_{i=1}^ni=\frac{n^2(n+1)}2$.
+\q{2)} À $j$ fixé, $i$ va de $1$ à $j-1$ : $\sum_{j=1}^n\frac{(j-1)j}2=\frac12\left(\sum j^2-\sum j\right)=\frac{(n-1)n(n+1)}6$.
+\q{3)} À $j$ fixé : $\sum_{i=1}^j(i+j)=\frac{j(j+1)}2+j^2=\frac{3j^2+j}2$, donc la somme vaut $\frac12\left(\frac{n(n+1)(2n+1)}2+\frac{n(n+1)}2\right)=\frac{n(n+1)^2}2$.
+\q{4)} $\sum_{i,j}(i^2+2ij+j^2)=2n\sum i^2+2\left(\sum i\right)^2=\frac{n^2(n+1)(2n+1)}3+\frac{n^2(n+1)^2}2=\frac{n^2(n+1)(7n+5)}6$.
+\q{5)} À $j$ fixé, $\sum_{i=0}^j\binom ji=2^j$, donc la somme vaut $\sum_{j=0}^n2^j=2^{n+1}-1$.
+\q{6)} $\max(i,j)+\min(i,j)=i+j$. Or $\sum_{i,j}(i+j)=n^2(n+1)$ et $\sum_{i,j}\min(i,j)=\frac{n(n+1)(2n+1)}6$ (exercice~\ref{e:ca-double}),
+donc $\sum_{i,j}\max(i,j)=\frac{n(n+1)(4n-1)}6$.
+\retenir{dans un triangle, les bornes intérieures dépendent de l'indice extérieur ; pour $\max$ et $\min$, découper selon $i\leq j$ ou utiliser $\max+\min=i+j$.}
+\end{corrige}
+
+\begin{exo}{cat-10}{1}{produits d'entiers pairs ou impairs}
+Soit $n\in\N^*$. Exprimer $2\times4\times\cdots\times(2n)$, puis $1\times3\times\cdots\times(2n+1)$, à l'aide de factorielles.
+\end{exo}
+
+\begin{corrige}{cat-10}
+$\prod_{k=1}^n2k=2^nn!$. Puis $1\times3\times\cdots\times(2n+1)=\frac{(2n+1)!}{2\times4\times\cdots\times(2n)}=\frac{(2n+1)!}{2^nn!}$.
+\end{corrige}
+
+\begin{exo}{cat-11}{3}{deux inégalités}
+Montrer par récurrence sur $n\in\N^*$ :\par
+1) $\prod_{k=0}^n\left(1+\frac1{2k+1}\right)>\sqrt{2n+3}$ (on admet que $\sqrt5<\frac83$) ;\qquad
+2) pour tous $a_1,\dots,a_n\in\,]0,1[$, $\prod_{k=1}^n(1-a_k)\geq1-\sum_{k=1}^na_k$.
+\end{exo}
+
+\begin{corrige}{cat-11}
+\q{1)} Notons $P_n$ le produit. \emph{Initialisation} : $P_1=2\cdot\frac43=\frac83>\sqrt5$. \emph{Hérédité} : si $P_n>\sqrt{2n+3}$, alors
+$P_{n+1}=P_n\cdot\frac{2n+4}{2n+3}>\frac{2n+4}{\sqrt{2n+3}}$. Il suffit que $\frac{2n+4}{\sqrt{2n+3}}\geq\sqrt{2n+5}$, soit
+$(2n+4)^2\geq(2n+3)(2n+5)$ : $4n^2+16n+16\geq4n^2+16n+15$, vrai.
+\q{2)} \emph{Initialisation} : égalité pour $n=1$. \emph{Hérédité} : notons $P_n$ le produit et $S_n$ la somme. Comme $1-a_{n+1}>0$,
+$P_{n+1}=P_n(1-a_{n+1})\geq(1-S_n)(1-a_{n+1})=1-S_n-a_{n+1}+S_na_{n+1}\geq1-S_{n+1}$, car $S_na_{n+1}\geq0$.
+\piege{multiplier une inégalité par $1-a_{n+1}$ n'est permis que parce que ce nombre est positif : le dire.}
+\end{corrige}
+
+\begin{exo}{cat-12}{2}{deux produits}
+Soit $n\in\N^*$. Simplifier $P_n=\prod_{k=1}^n\left(1+\frac1k\right)$ et $Q_n=\prod_{k=2}^n\left(1-\frac1{k^2}\right)$.
+\end{exo}
+
+\begin{corrige}{cat-12}
+$P_n=\prod_{k=1}^n\frac{k+1}k=n+1$ (télescopage). $1-\frac1{k^2}=\frac{(k-1)(k+1)}{k^2}$, donc
+$Q_n=\prod_{k=2}^n\frac{k-1}k\cdot\prod_{k=2}^n\frac{k+1}k=\frac1n\cdot\frac{n+1}2=\frac{n+1}{2n}$.
+\end{corrige}
+
+\begin{exo}{cat-13}{3}{d'après Maths C 2016}
+1) Soit $n\in\N^*$. Montrer que $\prod_{k=1}^n\frac{2k-1}{2k}=\frac{(2n)!}{4^n(n!)^2}$.\par
+2) Soit $(I_n)$ définie par $I_0=\pi$ et $I_n=\frac{2n-1}{2n}I_{n-1}$ pour $n\geq1$. En déduire $I_n$ à l'aide de factorielles.
+\end{exo}
+
+\begin{corrige}{cat-13}
+\q{1)} Numérateur : $1\cdot3\cdots(2n-1)=\frac{(2n)!}{2^nn!}$ ; dénominateur : $2\cdot4\cdots(2n)=2^nn!$. Le quotient vaut $\frac{(2n)!}{4^n(n!)^2}$.
+\q{2)} Par télescopage du produit, $I_n=I_0\prod_{k=1}^n\frac{I_k}{I_{k-1}}=\pi\prod_{k=1}^n\frac{2k-1}{2k}=\frac{\pi\,(2n)!}{4^n(n!)^2}$.
+\end{corrige}
+
+\begin{exo}{cat-14}{4}{d'après Maths C 2020}
+On cherche les fonctions $h:\R\to\R$ continues en $0$ telles que $h(0)=1$ et $h(2x)=h(x)\cos(\pi x)$ pour tout $x\in\R$.
+\begin{enumerate}
+\item Montrer par récurrence que pour $n\in\N^*$ et $x\in\R$ : $\sin(\pi x)=2^n\sin\left(\frac{\pi x}{2^n}\right)\prod_{k=1}^n\cos\left(\frac{\pi x}{2^k}\right)$.
+\item Soient $n\in\N^*$ et $x\in\R$. Montrer que $h(x)=h\left(\frac x{2^n}\right)\prod_{k=1}^n\cos\left(\frac{\pi x}{2^k}\right)$.
+\item En déduire que $h(x)\sin\left(\frac{\pi x}{2^n}\right)=\frac1{2^n}h\left(\frac x{2^n}\right)\sin(\pi x)$.
+\item Soit $x\in\R$. Déterminer $\lim h\left(\frac x{2^n}\right)$ et, si $x\neq0$, $\lim\frac1{2^n}\cdot\frac x{\sin(x/2^n)}$.
+\item En déduire $h(x)$ pour tout réel $x$.
+\end{enumerate}
+\end{exo}
+
+\begin{corrige}{cat-14}
+\q{1.} $n=1$ : $\sin(\pi x)=2\sin\frac{\pi x}2\cos\frac{\pi x}2$. Hérédité : $\sin\frac{\pi x}{2^n}=2\sin\frac{\pi x}{2^{n+1}}\cos\frac{\pi x}{2^{n+1}}$, que l'on
+reporte dans la formule au rang $n$.
+\q{2.} $n=1$ : $h(x)=h\left(2\cdot\frac x2\right)=h\left(\frac x2\right)\cos\frac{\pi x}2$. Hérédité : $h\left(\frac x{2^n}\right)=h\left(\frac x{2^{n+1}}\right)\cos\frac{\pi x}{2^{n+1}}$.
+\q{3.} On multiplie 2. par $\sin\frac{\pi x}{2^n}$ et on utilise 1. : $\sin\frac{\pi x}{2^n}\prod_{k=1}^n\cos\frac{\pi x}{2^k}=\frac{\sin(\pi x)}{2^n}$.
+\q{4.} $\frac x{2^n}\to0$ et $h$ est continue en $0$ : $h\left(\frac x{2^n}\right)\to h(0)=1$. Pour $x\neq0$, $u_n=\frac x{2^n}\to0$ et $\sin u_n\sim u_n$, donc
+$\frac1{2^n}\cdot\frac x{\sin u_n}=\frac{u_n}{\sin u_n}\to1$.
+\q{5.} Soit $x\neq0$. Pour $n$ assez grand, $0<\left|\frac{\pi x}{2^n}\right|<\pi$, donc $\sin\frac{\pi x}{2^n}\neq0$ et, par 3.,
+$h(x)=h\left(\frac x{2^n}\right)\sin(\pi x)\cdot\frac{1}{2^n\sin(\pi x/2^n)}$. D'après 4. appliqué à $\pi x$, $2^n\sin\frac{\pi x}{2^n}\to\pi x$ ; en passant
+à la limite, $h(x)=\frac{\sin(\pi x)}{\pi x}$. Enfin $h(0)=1$. Réciproquement, cette fonction convient : elle est continue en $0$ et
+$\frac{\sin(2\pi x)}{2\pi x}=\frac{\sin(\pi x)}{\pi x}\cos(\pi x)$.
+\retenir{un produit de cosinus en $\frac x{2^k}$ se télescope grâce à $\sin2a=2\sin a\cos a$.}
+\end{corrige}
+
+\begin{exo}{cat-15}{2}{trois sommes binomiales}
+Soient $n\geq2$ et $f:x\mapsto(1+x)^n$. 1) Calculer $f'(x)$ et $f''(x)$. 2) En déduire
+(a) $\sum_{k=1}^nk\binom nk$\quad (b) $\sum_{k=2}^nk(k-1)\binom nk$\quad (c) $\sum_{k=1}^nk^2\binom nk$.
+\end{exo}
+
+\begin{corrige}{cat-15}
+\q{1)} $f'(x)=n(1+x)^{n-1}$, $f''(x)=n(n-1)(1+x)^{n-2}$. Avec le binôme, $f(x)=\sum_{k=0}^n\binom nkx^k$, donc
+$f'(x)=\sum_{k=1}^nk\binom nkx^{k-1}$ et $f''(x)=\sum_{k=2}^nk(k-1)\binom nkx^{k-2}$.
+\q{2)} En $x=1$ : (a) $n2^{n-1}$ ;\quad (b) $n(n-1)2^{n-2}$ ;\quad (c) $k^2=k(k-1)+k$, donc $n(n-1)2^{n-2}+n2^{n-1}=n(n+1)2^{n-2}$.
+\end{corrige}
+
+\begin{exo}{cat-16}{3}{formule du pionnier}
+1) Montrer par récurrence sur $n\in\N$ que pour tout $p\in\ient0n$, $\sum_{k=p}^n\binom kp=\binom{n+1}{p+1}$.\par
+2) En choisissant bien $p$, retrouver $\sum_{k=0}^nk$, $\sum_{k=0}^nk^2$ et $\sum_{k=0}^nk^3$.
+\end{exo}
+
+\begin{corrige}{cat-16}
+\q{1)} On fixe $p$ et on raisonne par récurrence sur $n\geq p$. Pour $n=p$ : $\binom pp=1=\binom{p+1}{p+1}$. Si la formule est vraie au rang $n$,
+$\sum_{k=p}^{n+1}\binom kp=\binom{n+1}{p+1}+\binom{n+1}p=\binom{n+2}{p+1}$ (Pascal).
+\q{2)} $p=1$ : $\sum_{k=0}^nk=\binom{n+1}2=\frac{n(n+1)}2$. $p=2$ : $\sum\frac{k(k-1)}2=\binom{n+1}3$, donc
+$\sum k^2=\frac{(n+1)n(n-1)}3+\frac{n(n+1)}2=\frac{n(n+1)(2n+1)}6$. $p=3$ : $k^3=6\binom k3+6\binom k2+\binom k1$, donc
+$\sum k^3=6\binom{n+1}4+6\binom{n+1}3+\binom{n+1}2=\frac{(n+1)n}4\big((n-1)(n-2)+4(n-1)+2\big)=\frac{n^2(n+1)^2}4$.
+\end{corrige}
+
+\begin{exo}{cat-17}{1}{systèmes linéaires $2\times2$}
+Résoudre :\quad 1) $\begin{cases}2x+4y=10\\3x+6y=15\end{cases}$\qquad 2) $\begin{cases}4x-2y=5\\-6x+3y=1\end{cases}$\qquad 3) $\begin{cases}5x-6y=1\\6x-7y=2\end{cases}$
+\end{exo}
+
+\begin{corrige}{cat-17}
+\q{1)} $\delta=12-12=0$ ; les deux équations équivalent à $x+2y=5$ : une infinité de solutions $(5-2t,t)$, $t\in\R$.
+\q{2)} $\delta=0$ ; $L_2+\frac32L_1$ donne $0=\frac{17}2$ : aucune solution.
+\q{3)} $\delta=-35+36=1\neq0$ : $x=\frac{1\cdot(-7)-(-6)\cdot2}1=5$, $y=\frac{5\cdot2-6\cdot1}1=4$. Solution unique $(5,4)$.
+\end{corrige}
+
+\begin{exo}{cat-18}{2}{systèmes linéaires $3\times3$}
+Résoudre et donner la nature géométrique de l'ensemble des solutions :
+\[\text{1)}\ \begin{cases}x+2y-3z=4\\2x+5y+z=3\\4x+9y-5z=10\end{cases}\qquad\text{2)}\ \begin{cases}x+3y-z=3\\3x+8y+2z=10\\-5x-13y-z=-17\end{cases}\qquad
+\text{3)}\ \begin{cases}5x+y+2z=2\\-4x+2y+z=3\\4x+2y+z=1\end{cases}\]
+\end{exo}
+
+\begin{corrige}{cat-18}
+\q{1)} C'est l'exemple~\ref{x:pivot} : la forme échelonnée contient la ligne $0=-1$, aucune solution (les trois plans n'ont pas de
+point commun).
+\q{2)} $L_2\leftarrow L_2-3L_1$, $L_3\leftarrow L_3+5L_1$ : $-y+5z=1$ et $2y-6z=-2$ ; puis $L_3\leftarrow L_3+2L_2$ : $4z=0$. Donc $z=0$, $y=-1$,
+$x=6$ : un point, $(6,-1,0)$.
+\q{3)} $L_3-L_2$ donne $8x=-2$, $x=-\frac14$. Il reste $2y+z=2$ et $y+2z=\frac{13}4$, d'où $y=\frac14$, $z=\frac32$ : un point, $\left(-\frac14,\frac14,\frac32\right)$.
+\piege{ici il est plus rapide de combiner $L_2$ et $L_3$ que de suivre l'algorithme à la lettre : le pivot est une méthode sûre, pas une obligation.}
+\end{corrige}
+
+\begin{exo}{cat-19}{3}{systèmes à paramètre}
+Résoudre en discutant selon $m\in\R$ :\quad 1) $\begin{cases}mx+y=1\\x+my=1\end{cases}$\qquad 2) $\begin{cases}x+y+z=1\\x+2y+mz=2\\2x+my+2z=3\end{cases}$
+\end{exo}
+
+\begin{corrige}{cat-19}
+\q{1)} $\delta=m^2-1$. Si $m\neq\pm1$ : $x=y=\frac{m-1}{m^2-1}=\frac1{m+1}$. Si $m=1$ : une seule équation $x+y=1$, solutions $(t,1-t)$, $t\in\R$.
+Si $m=-1$ : $-x+y=1$ et $x-y=1$ donnent $0=2$ : aucune solution.
+\q{2)} $L_2\leftarrow L_2-L_1$, $L_3\leftarrow L_3-2L_1$ : $y+(m-1)z=1$ et $(m-2)y=1$. Si $m=2$ : $0=1$, aucune solution. Sinon $y=\frac1{m-2}$ et
+$(m-1)z=1-y=\frac{m-3}{m-2}$. Si $m=1$ : $0\cdot z=\frac{-2}{-1}=2$, aucune solution. Si $m\notin\{1,2\}$ : $z=\frac{m-3}{(m-1)(m-2)}$ et
+$x=1-y-z=\frac{m-3}{m-1}$ : une solution unique.
+\retenir{repérer les valeurs du paramètre qui annulent un pivot avant de diviser, et les traiter séparément.}
+\end{corrige}

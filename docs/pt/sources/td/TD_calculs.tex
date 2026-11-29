@@ -1,0 +1,505 @@
+\documentclass[a4paper,11pt]{article}
+
+% ============================================================
+%  Le Collé — Séance 1 : Déterminants, courbes paramétrées
+%  © 2026 Ahmed Amine Ouqlani
+% ============================================================
+
+% ---------- Polices ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}          % texte et mathématiques : Palatino
+\usepackage[scaled=0.88]{helvet}   % titres et repères : linéale
+\linespread{1.07}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,stmaryrd}
+\usepackage{microtype}
+
+% ---------- Mise en page ----------
+\usepackage[a4paper,top=2.3cm,bottom=2.3cm,left=2.4cm,right=2.4cm,
+            headheight=14pt,headsep=0.8cm,footskip=1.1cm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em plus 0.15em minus 0.1em}
+\raggedbottom
+\emergencystretch=1.5em
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+
+% ---------- Couleurs : un bleu de nuit, un ocre, des gris ----------
+\usepackage{xcolor}
+\definecolor{Ink}{HTML}{1C2533}
+\definecolor{Bleu}{HTML}{1F3A5F}
+\definecolor{BleuMoyen}{HTML}{4A6A8F}
+\definecolor{BleuClair}{HTML}{9DB2C9}
+\definecolor{Fond}{HTML}{F2F4F7}
+\definecolor{Ocre}{HTML}{B07A26}
+\definecolor{Brique}{HTML}{A23B2A}
+\definecolor{Gris}{HTML}{5E6672}
+\definecolor{Filet}{HTML}{C5CCD6}
+
+% ---------- Packages ----------
+\usepackage{enumitem}
+\setlist{itemsep=0.25em,topsep=0.35em,parsep=0pt}
+\setlist[itemize]{label=\textcolor{BleuMoyen}{\small\textbullet},leftmargin=1.4em}
+\setlist[enumerate]{leftmargin=1.8em,label=\textsf{\small\color{Bleu}\arabic*.}}
+\usepackage{booktabs,array,multicol}
+\usepackage{needspace,float}
+\usepackage[font=small,labelfont={sf,color=Bleu},labelsep=period,skip=6pt]{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.markings}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{tkz-tab}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec,titletoc}
+\usepackage{fancyhdr,lastpage,etoolbox}
+\usepackage[colorlinks=true,linkcolor=Bleu,urlcolor=Bleu,citecolor=Bleu,
+            pdftitle={Le Collé — TD Calculs algébriques (énoncés)},pdfauthor={Ahmed Amine Ouqlani}]{hyperref}
+
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+% ---------- Titres ----------
+% Chapitres (sections) : grand numéro, titre en linéale, filet ocre
+\titleformat{\section}[display]
+  {\normalfont\sffamily\color{Ink}}
+  {{\small\color{Gris}\textls[200]{\MakeUppercase{Chapitre}}}\\[-0.2em]%
+   {\fontsize{64}{64}\selectfont\color{BleuClair}\thesection}}
+  {0.4em}
+  {\fontsize{25}{30}\selectfont\bfseries}
+  [\vspace{0.5em}{\color{Ocre}\rule{3.2cm}{1.4pt}}]
+\titlespacing*{\section}{0pt}{0pt}{1.6em}
+\titleformat{name=\section,numberless}[display]
+  {\normalfont\sffamily\color{Ink}}{}{0pt}{\fontsize{25}{30}\selectfont\bfseries}
+  [\vspace{0.5em}{\color{Ocre}\rule{3.2cm}{1.4pt}}]
+\titlespacing*{name=\section,numberless}{0pt}{0pt}{1.6em}
+
+\titleformat{\subsection}
+  {\needspace{5\baselineskip}\normalfont\sffamily\Large\bfseries\color{Ink}}
+  {\color{Bleu}\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{1.8em}{0.5em}
+\titleformat{\subsubsection}
+  {\needspace{5\baselineskip}\normalfont\sffamily\large\bfseries\color{Ink}}
+  {\color{Bleu}\thesubsubsection}{0.7em}{}
+\titlespacing*{\subsubsection}{0pt}{1.6em}{0.4em}
+\titleformat{\paragraph}[runin]{\normalfont\sffamily\bfseries\color{Ink}}{}{0pt}{}[.]
+\titlespacing*{\paragraph}{0pt}{0.9em}{0.6em}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+% ---------- Table des matières ----------
+\titlecontents{section}[0pt]{\addvspace{0.7em}\sffamily\bfseries\color{Ink}}
+  {\makebox[2.2em][l]{\color{Bleu}\thecontentslabel}}{}{\hfill\contentspage}[\addvspace{0.2em}]
+\titlecontents{subsection}[2.2em]{\small\linespread{1}\selectfont}
+  {\makebox[2.6em][l]{\color{Gris}\thecontentslabel}}{}{\titlerule*[0.7pc]{.}\contentspage}
+
+% ---------- En-têtes et pieds de page ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad#1}{}}
+\fancyhead[L]{\footnotesize\sffamily\color{Gris}\leftmark}
+\fancyhead[R]{\footnotesize\sffamily\scshape\color{Gris}Le Collé}
+\fancyfoot[C]{\small\sffamily\color{Ink}\thepage}
+\fancyfoot[L]{\scriptsize\sffamily\hyperlink{toc}{\color{Filet}sommaire}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{Filet}\hrule height\headrulewidth width\headwidth}}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\sffamily\color{Ink}\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- Énoncés ----------
+\newtheoremstyle{enonce}{0pt}{0pt}{}{}{\sffamily\bfseries\color{Bleu}}{.}{0.5em}
+  {\thmname{#1}\thmnumber{~#2}\thmnote{\ \normalfont\sffamily\color{Ink}(#3)}}
+\newtheoremstyle{exemple}{0.9em}{0.9em}{}{}{\sffamily\bfseries\color{BleuMoyen}}{.}{0.5em}
+  {\thmname{#1}\thmnumber{~#2}\thmnote{\ \normalfont\sffamily\color{Ink}(#3)}}
+\newtheoremstyle{remarque}{0.7em}{0.7em}{}{}{\sffamily\itshape}{.}{0.5em}{\thmname{#1}\thmnote{\ (#3)}}
+\theoremstyle{enonce}
+\newtheorem{definition}{Définition}[section]
+\newtheorem{theoreme}[definition]{Théorème}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{corollaire}[definition]{Corollaire}
+\theoremstyle{exemple}
+\newtheorem{exemple}[definition]{Exemple}
+\theoremstyle{remarque}
+\newtheorem*{remarque}{Remarque}
+
+\tcbset{
+  defi/.style={enhanced,breakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+     borderline west={1.2pt}{0pt}{Bleu},left=11pt,right=4pt,top=3pt,bottom=3pt,
+     before skip=1.1em,after skip=1.1em},
+  thm/.style={enhanced,breakable,colback=Fond,colframe=Fond,boxrule=0pt,arc=0pt,
+     borderline west={2.4pt}{0pt}{Bleu},left=11pt,right=8pt,top=6pt,bottom=6pt,
+     before skip=1.2em,after skip=1.2em}}
+\tcolorboxenvironment{definition}{defi}
+\tcolorboxenvironment{theoreme}{thm}
+\tcolorboxenvironment{proposition}{thm}
+\tcolorboxenvironment{corollaire}{thm}
+
+\renewcommand{\proofname}{Démonstration}
+\renewcommand{\qedsymbol}{\textcolor{BleuClair}{$\blacksquare$}}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont
+  \topsep0.5em\relax\trivlist\item[\hskip\labelsep\sffamily\itshape\color{Gris}#1.]\ignorespaces}
+  {\popQED\endtrivlist\@endpefalse}
+\makeatother
+
+% ---------- Méthode : filets haut et bas, titre en bandeau ----------
+\makeatletter\newcommand{\methlabelfix}{\protected@edef\@currentlabel{\thetcbcounter}}\makeatother
+\newtcolorbox[auto counter,number within=section]{methode}[2][]{%
+  enhanced,unbreakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+  borderline north={0.9pt}{0pt}{Bleu},borderline south={0.9pt}{0pt}{Bleu},
+  left=4pt,right=4pt,top=8pt,bottom=8pt,before skip=1.4em,after skip=1.4em,
+  before upper={\methlabelfix\phantomsection\addcontentsline{met}{metentry}{\protect\makebox[2.6em][l]{\thetcbcounter}#2}%
+     {\sffamily\bfseries\small\color{white}\colorbox{Bleu}{\strut\ MÉTHODE~\thetcbcounter\ }}%
+     \ \ {\sffamily\bfseries\color{Bleu}#2}\par\smallskip},#1}
+
+% ---------- Repères pédagogiques : un filet de couleur, un mot-clé ----------
+\newcommand{\definirbloc}[3]{% nom, couleur, libellé
+  \newtcolorbox{#1}[1][]{enhanced,breakable,blanker,
+    borderline west={1.4pt}{0pt}{#2},left=10pt,right=2pt,top=1pt,bottom=1pt,
+    before skip=1em,after skip=1em,
+    before upper={{\sffamily\bfseries\footnotesize\color{#2}\textls[120]{\MakeUppercase{#3}}}\quad},##1}}
+\definirbloc{reflexe}{Bleu}{Réflexe}
+\definirbloc{astuce}{Ocre}{Astuce}
+\definirbloc{attention}{Brique}{Attention}
+\definirbloc{enpratique}{BleuMoyen}{En pratique}
+\definirbloc{plusloin}{Gris}{Pour aller plus loin}
+\definirbloc{strategie}{Bleu}{Stratégie}
+\definirbloc{lecture}{BleuMoyen}{Lire le schéma}
+% compatibilité avec les parties reprises
+\newenvironment{garde}{\begin{attention}}{\end{attention}}
+\newenvironment{complementHP}{\begin{plusloin}}{\end{plusloin}}
+\newenvironment{interpretation}{\begin{enpratique}}{\end{enpratique}}
+
+% ---------- Exercices, corrigés ----------
+\newcounter{exo}[section]
+\renewcommand{\theexo}{\thesection.\arabic{exo}}
+\newcommand{\niveau}[1]{{\color{Ocre}\footnotesize
+  \ifcase#1\or$\bullet\circ\circ\circ\circ$\or$\bullet\bullet\circ\circ\circ$\or$\bullet\bullet\bullet\circ\circ$%
+  \or$\bullet\bullet\bullet\bullet\circ$\or$\bullet\bullet\bullet\bullet\bullet$\fi}}
+\newcommand{\serie}[1]{\par\needspace{8\baselineskip}\vspace{1.5em}%
+  \noindent{\sffamily\bfseries\color{Bleu}#1}\par\nobreak\vspace{-0.4em}%
+  \noindent{\color{Filet}\rule{\linewidth}{0.4pt}}\par\nobreak\vspace{0.1em}}
+\newenvironment{exo}[3]{%
+  \par\needspace{5\baselineskip}\vspace{0.75em}\refstepcounter{exo}\label{e:#1}%
+  \def\exolab{#1}%
+  \noindent{\sffamily\bfseries\color{Bleu}Exercice~\theexo}\quad\niveau{#2}%
+  \hfill{\footnotesize\sffamily\color{Gris}#3}\par\nobreak\vspace{0.15em}}%
+  {\par\nopagebreak\noindent\hfill{\scriptsize\sffamily\hyperref[c:\exolab]{\color{Gris}corrigé p.~\pageref{c:\exolab}}}\par}
+\newenvironment{corrige}[1]{%
+  \par\needspace{6\baselineskip}\vspace{1em}\phantomsection\label{c:#1}%
+  \noindent{\sffamily\bfseries\color{Bleu}Exercice~\ref{e:#1}}\quad
+  {\scriptsize\sffamily\hyperref[e:#1]{\color{Gris}énoncé p.~\pageref{e:#1}}}\par\nobreak\vspace{0.2em}}%
+  {\hfill\textcolor{BleuClair}{$\square$}\par}
+\newcommand{\etape}[1]{\par\smallskip\noindent{\sffamily\bfseries\small\color{BleuMoyen}#1.}\ }
+\newenvironment{solution}{\par\noindent{\sffamily\bfseries\small\color{BleuMoyen}Solution.}\ }{\hfill\textcolor{BleuClair}{$\square$}\par}
+\newcommand{\chercher}{\par\smallskip\noindent{\color{Filet}\rule[0.5ex]{1.2cm}{0.4pt}}\
+  {\footnotesize\sffamily\itshape\color{Gris}laisser chercher l'étudiant avant de poursuivre}\par\smallskip}
+
+% ---------- Guide de séance ----------
+
+\newcommand{\marge}[1]{\leavevmode\marginpar{\raggedleft\scriptsize\sffamily\color{Gris}\textls[100]{\MakeUppercase{#1}}}\ignorespaces}
+\newcommand{\Etape}[4]{%
+  \subsection[Étape #1 --- #3 {\color{Gris}(#2)}]{#3}\label{etape:#1}%
+  \noindent{\small\sffamily\color{Gris}{\color{Ocre}\bfseries Étape #1}\quad·\quad #2\quad·\quad #4}\par\medskip}
+\newcommand{\question}[1]{\par\smallskip\noindent{\sffamily\bfseries\small\color{BleuMoyen}Question.}\ \textit{#1}\par\smallskip}
+\newcommand{\rappel}[1]{\par\smallskip\noindent\phantomsection\addcontentsline{rap}{rapentry}{#1}%
+  {\sffamily\bfseries\scriptsize\colorbox{Fond}{\color{Gris}\strut RAPPEL}}\ {\sffamily\small\color{Gris}#1.}\ }
+\newcommand{\pourquoi}{\par\noindent{\sffamily\bfseries\small\color{Ocre}Pourquoi ?}\ }
+
+% Ouverture de chapitre : \ouverture{objectifs}{prérequis}{durée}
+\newcommand{\ouverture}[3]{%
+  \begin{tcolorbox}[enhanced,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,left=12pt,right=12pt,top=10pt,bottom=10pt,
+     before skip=1.2em,after skip=1.6em]
+  \begin{minipage}[t]{0.56\linewidth}
+  {\sffamily\bfseries\small\color{Bleu}OBJECTIFS}\par\vspace{0.3em}\small #1
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}
+  {\sffamily\bfseries\small\color{Bleu}PRÉREQUIS}\par\vspace{0.3em}\small #2
+  \ifx\relax#3\relax\else\par\vspace{0.6em}{\sffamily\bfseries\small\color{Bleu}DURÉE}\par\vspace{0.2em}\small #3\fi
+  \end{minipage}
+  \end{tcolorbox}}
+% Fin de chapitre
+\newenvironment{essentiel}{\par\needspace{12\baselineskip}\vspace{1.5em}%
+  \begin{tcolorbox}[enhanced,unbreakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+   borderline north={1.4pt}{0pt}{Ocre},left=2pt,right=2pt,top=8pt,bottom=4pt]
+  {\sffamily\bfseries\color{Ocre}L'ESSENTIEL DU CHAPITRE}\par\medskip}{\end{tcolorbox}}
+
+% ---------- Notations ----------
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Mn}[1]{\mathcal{M}_{n}(#1)}
+\newcommand{\GLn}[1]{\mathrm{GL}_n(#1)}
+\newcommand{\LE}{\mathcal{L}(E)}
+\newcommand{\rg}{\operatorname{rg}}
+\newcommand{\vect}{\operatorname{Vect}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\sh}{\operatorname{sh}}
+\newcommand{\ch}{\operatorname{ch}}
+\renewcommand{\th}{\operatorname{th}}
+\DeclareMathOperator{\argsh}{argsh}
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+\newcommand{\ve}[1]{\vec{#1}}
+\newcommand{\ient}[2]{\llbracket #1,#2\rrbracket}
+\newcommand{\dt}[1]{\left|\begin{matrix}#1\end{matrix}\right|}
+\newcommand{\dis}{\displaystyle}
+
+% ---------- Figures ----------
+\pgfplotsset{trig format plots=rad}
+\pgfplotsset{courbe/.style={axis lines=middle,axis equal image,
+  axis line style={Gris,-{Stealth[length=5pt]}},
+  xlabel={$x$},ylabel={$y$},ticklabel style={font=\scriptsize\sffamily,color=Gris},
+  every axis x label/.style={at={(ticklabel* cs:1)},anchor=west,font=\small},
+  every axis y label/.style={at={(ticklabel* cs:1)},anchor=south,font=\small},
+  samples=300,smooth,width=0.6\linewidth}}
+\tikzset{arcetude/.style={Bleu,line width=1.25pt},
+         reste/.style={BleuClair,line width=1pt},
+         tgte/.style={Ocre,line width=0.9pt},
+         asy/.style={Gris,dashed,line width=0.6pt},
+         pt/.style={circle,fill=Ink,inner sep=1.2pt}}
+
+% ---------- Navigation ----------
+\makeatletter
+\newcommand*\l@rapentry{\@dottedtocline{1}{0em}{0em}}
+\newcommand*\l@metentry{\@dottedtocline{1}{0em}{0em}}
+\newcommand{\listemethodes}{\@starttoc{met}}
+\newcommand{\listerappels}{\@starttoc{rap}}
+\makeatother
+% onglets de chapitre sur le bord droit
+\usepackage{eso-pic}
+\newif\ifonglets \ongletsfalse
+\newcommand{\dessineronglet}{%
+  \edef\ongcol{\ifnum\value{section}=3 Ocre\else Bleu\fi}%
+  \edef\ongnum{\the\value{section}}%
+  \pgfmathsetmacro{\ongy}{3.2+2.3*(\ongnum-1)}%
+  \begin{tikzpicture}[remember picture,overlay]
+  \fill[\ongcol] ([xshift=-0.75cm,yshift=-\ongy cm]current page.north east)
+     rectangle ([yshift=-\ongy cm-1.9cm]current page.north east);
+  \node[text=white,font=\sffamily\bfseries\large] at ([xshift=-0.37cm,yshift=-\ongy cm-0.95cm]current page.north east)
+     {\ongnum};
+  \end{tikzpicture}}
+\AddToShipoutPictureBG{\ifonglets\ifnum\value{section}>0 \dessineronglet\fi\fi}
+% blocs de navigation et d'enseignement
+\definirbloc{commencer}{Gris}{Si vous commencez ici}
+\definirbloc{horsprogramme}{Brique}{Hors programme}
+\newcommand{\HP}{\,{\sffamily\bfseries\scriptsize\textcolor{Brique}{[HP]}}}
+\newcommand{\source}[1]{{\footnotesize\sffamily\color{Gris}\,(#1)}}
+\newcommand{\coupdepouce}[1]{\par\vspace{-0.2em}\noindent{\footnotesize\sffamily\color{Gris}%
+  \textbf{Coup de pouce} (à donner si l'étudiant bloque) : #1}\par}
+\newcommand{\pointarret}[1]{\par\vspace{1em}\noindent{\color{Filet}\rule[0.5ex]{\linewidth}{0.4pt}}\par\nobreak
+  \noindent{\footnotesize\sffamily\color{Ocre}\bfseries POINT D'ARRÊT POSSIBLE}\quad{\footnotesize\sffamily\color{Gris}#1}\par\vspace{0.6em}}
+\newcommand{\demarche}[1]{\noindent{\sffamily\bfseries\small\color{BleuMoyen}Démarche.}\ \textit{#1}\par\smallskip}
+
+% ---------- Corrigés : idées, astuces, pièges, à retenir ----------
+\newcommand{\choix}[1]{\par\noindent{\sffamily\bfseries\small\color{BleuMoyen}Choix de la méthode.}\ #1\par\smallskip}
+\newcommand{\gain}[1]{\par\noindent{\sffamily\bfseries\small\color{Ocre}Astuce.}\ #1\par}
+\newcommand{\piege}[1]{\par\noindent{\sffamily\bfseries\small\color{Brique}Piège.}\ #1\par}
+\newtcolorbox{retenirbox}{enhanced,breakable,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,
+  borderline west={2pt}{0pt}{Ocre},left=8pt,right=6pt,top=4pt,bottom=4pt,before skip=0.7em,after skip=0.5em}
+\newcommand{\retenir}[1]{\begin{retenirbox}{\sffamily\bfseries\footnotesize\color{Ocre}À RETENIR}\quad #1\end{retenirbox}}
+\newcommand{\TD}[1]{{\color{Ocre}\bfseries TD\,#1}\ ·\ }
+\newcommand{\q}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{Bleu}#1}\ }
+\providecommand{\iddots}{\mathinner{\mkern1mu\raise1pt\hbox{.}\mkern2mu\raise4pt\hbox{.}\mkern2mu\raise7pt\hbox{.}\mkern1mu}}
+
+\providecommand{\Ker}{\operatorname{Ker}}\renewcommand{\Im}{\operatorname{Im}}\providecommand{\tr}{\operatorname{tr}}\providecommand{\Sp}{\operatorname{Sp}}
+
+% ================================================================ TD : mise en page propre au livret d'exercices
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{Gris}TD · Calculs algébriques · énoncés}
+\fancyhead[R]{\footnotesize\sffamily\scshape\color{Gris}Le Collé}
+\fancyfoot[C]{\small\sffamily\color{Ink}\thepage\,/\,\pageref{LastPage}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\sffamily\color{Ink}\thepage\,/\,\pageref{LastPage}}\renewcommand{\headrulewidth}{0pt}}
+\makeatletter
+\newcommand{\partie}[3]{% numéro, titre, description
+  \par\needspace{10\baselineskip}\vspace{1.4em}\phantomsection\label{partie:#1}\pdfbookmark[0]{Partie #1}{partie.#1}%
+  {\sffamily\small\color{Gris}\textls[200]{PARTIE #1}}\par\nobreak\vspace{0.1em}
+  {\sffamily\bfseries\LARGE\color{Ink}#2}\par\nobreak\vspace{0.3em}
+  {\color{Ocre}\rule{2.6cm}{1.2pt}}\par\nobreak\vspace{0.2em}
+  {\small\color{Gris}#3}\par\nobreak\vspace{0.6em}}
+\newcommand{\exercice}[7]{% numéro, difficulté, titre, origine, notions, identifiant, page du corrigé
+  \par\needspace{8\baselineskip}\vspace{1.1em}\phantomsection
+  \def\@currentlabel{#1}\label{e:#6}\pdfbookmark[1]{Exercice #1}{e.#6}%
+  \noindent{\sffamily\bfseries\large\color{Bleu}Exercice~#1}\quad\niveau{#2}\hfill{\footnotesize\sffamily\color{Gris}#4}\par\nobreak
+  \vspace{0.1em}\noindent{\sffamily\bfseries\color{Ink}#3}\par\nobreak
+  \vspace{0.1em}\noindent{\footnotesize\sffamily\color{Gris}Notions : #5.\hfill\mbox{corrigé p.~#7}\par}\nobreak
+  \vspace{0.35em}}
+\newcommand{\renvoi}[1]{\par\nopagebreak\vspace{0.2em}\noindent\hfill{\scriptsize\sffamily\color{Gris}#1}\par}
+\newcommand{\place}{\par\vspace{1.6cm plus 0.6cm minus 0.6cm}}
+\newcommand{\correction}[4]{% numéro, titre, identifiant, renvoi
+  \par\needspace{7\baselineskip}\vspace{1.3em}\phantomsection
+  \def\@currentlabel{#1}\label{e:#3}\pdfbookmark[1]{Exercice #1}{c.#3}%
+  {\color{Filet}\hrule height 0.4pt}\vspace{0.5em}
+  \noindent{\sffamily\bfseries\large\color{Bleu}Exercice~#1}\quad{\sffamily\bfseries\color{Ink}#2}\hfill{\scriptsize\sffamily\color{Gris}#4}\par\nobreak
+  \vspace{0.4em}}
+\newcommand{\sommaireligne}[3]{\noindent\hbox to 2.2em{\hfill\sffamily\color{Bleu}#1.}\enspace\begin{minipage}[t]{0.8\linewidth}\raggedright#2\end{minipage}\hfill\pageref{e:#3}\par}
+\makeatother
+\setlength{\parskip}{0.5em plus 0.15em minus 0.1em}
+
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\small\color{Gris}\textls[150]{LE COLLÉ · MATHÉMATIQUES PT · CHAPITRE 0.1}}\par\vspace{0.2em}
+{\sffamily\bfseries\fontsize{26}{30}\selectfont\color{Ink}TD --- Calculs algébriques}\par\vspace{0.3em}
+{\sffamily\Large\color{BleuMoyen}Énoncés}\par\vspace{0.4em}
+{\color{Ocre}\rule{3.2cm}{1.4pt}}\par\vspace{0.8em}
+{\small Ce livret rassemble 25 exercices, classés en quatre parties, du plus direct au plus exigeant.
+Il reprend \textbf{tous les exercices du livret} (proposés à la fin de chaque partie du cours) et \textbf{tous les exercices du TD de la
+classe}, avec leurs énoncés d'origine et des corrigés rédigés par Le Collé. L'origine de chaque exercice est indiquée en haut à droite :
+\emph{« Livret, exercice~1.5 »} ou \emph{« TD de la classe, exercice~7 »}. La difficulté va de \niveau{1} à \niveau{5}.
+Les corrections sont dans un livret séparé, \texttt{TD\_calculs\_corrections.pdf} ; la page de chaque correction est indiquée en tête de l'énoncé.}
+
+\vspace{0.6em}{\sffamily\bfseries\color{Bleu}Sommaire}\par\vspace{0.2em}{\small\setlength{\parskip}{1.5pt}\setlength{\columnsep}{1.2cm}\begin{multicols}{2}\raggedcolumns
+\vspace{0.5em}\noindent\begin{minipage}[t]{0.86\linewidth}\raggedright\leavevmode\sffamily\bfseries\color{Ink}I. Applications directes du cours\end{minipage}\hfill\pageref{partie:I}\par\vspace{0.15em}
+\sommaireligne{1}{Comprendre le symbole $\sum$}{cat-1}
+\sommaireligne{2}{Douze sommes usuelles}{cat-2}
+\sommaireligne{3}{Écrire avec $\sum$, télescoper}{ca-sigma}
+\sommaireligne{4}{Sommes usuelles}{ca-ref}
+\sommaireligne{5}{Deux sommes par changement d'indice}{cat-3}
+\sommaireligne{6}{Produits d'entiers pairs ou impairs}{cat-10}
+\sommaireligne{7}{Deux produits télescopiques}{cat-12}
+\sommaireligne{8}{Systèmes $2\times2$}{cat-17}
+\vspace{0.5em}\noindent\begin{minipage}[t]{0.86\linewidth}\raggedright\leavevmode\sffamily\bfseries\color{Ink}II. Exercices classiques et méthodes incontournables\end{minipage}\hfill\pageref{partie:II}\par\vspace{0.15em}
+\sommaireligne{9}{Une somme de fractions}{cat-4}
+\sommaireligne{10}{Sommes et factorielles}{cat-5}
+\sommaireligne{11}{Retrouver les sommes connues}{cat-6}
+\sommaireligne{12}{Six sommes doubles}{cat-9}
+\sommaireligne{13}{Sommes doubles}{ca-double}
+\sommaireligne{14}{Produits}{ca-prod}
+\sommaireligne{15}{Trois sommes binomiales}{cat-15}
+\sommaireligne{16}{Sommes binomiales}{ca-binom}
+\sommaireligne{17}{Systèmes $3\times3$}{cat-18}
+\vspace{0.5em}\noindent\begin{minipage}[t]{0.86\linewidth}\raggedright\leavevmode\sffamily\bfseries\color{Ink}III. Exercices de synthèse et approfondissement\end{minipage}\hfill\pageref{partie:III}\par\vspace{0.15em}
+\sommaireligne{18}{Sommes trigonométriques}{cat-7}
+\sommaireligne{19}{Une somme double guidée}{cat-8}
+\sommaireligne{20}{Deux inégalités par récurrence}{cat-11}
+\sommaireligne{21}{Produit de Wallis}{cat-13}
+\sommaireligne{22}{Formule du pionnier}{cat-16}
+\sommaireligne{23}{Systèmes, avec et sans paramètre}{ca-sys}
+\sommaireligne{24}{Systèmes à paramètre}{cat-19}
+\vspace{0.5em}\noindent\begin{minipage}[t]{0.86\linewidth}\raggedright\leavevmode\sffamily\bfseries\color{Ink}IV. Exercices difficiles et type concours\end{minipage}\hfill\pageref{partie:IV}\par\vspace{0.15em}
+\sommaireligne{25}{Une équation fonctionnelle}{cat-14}
+\end{multicols}}
+\clearpage
+\partie{I}{Applications directes du cours}{Lire et écrire une somme, sommes usuelles, changements d'indice, produits simples, systèmes $2\times2$.}
+\exercice{1}{1}{Comprendre le symbole $\sum$}{TD de la classe, exercice 1}{indice muet, écriture avec $\sum$}{cat-1}{1}
+\begin{enumerate}
+\item De quelles variables dépendent les sommes suivantes ?\quad (a) $\sum_{j=1}^k\cos(j\theta)$\quad (b) $\sum_{n=0}^Nx^k$\quad (c) $\sum_{k=0}^{100}\frac{2^k}{k!}$\quad (d) $\sum_{p=0}^{10}\binom nk$
+\item Écrire avec le symbole $\sum$ :\quad (a) $3^4+3^5+\cdots+3^{15}$\quad (b) $\frac12+\frac24+\frac38+\cdots+\frac{10}{1024}$\quad
+(c) $u+\frac{u^2}2+\cdots+\frac{u^n}n$\quad (d) $\frac1{2!}+\frac1{3!}+\cdots+\frac1{(n+1)!}$.
+\end{enumerate}
+\place
+\exercice{2}{1}{Douze sommes usuelles}{TD de la classe, exercice 2}{nombre de termes, somme géométrique, sommes d'entiers}{cat-2}{1}
+Soit $n\geq4$. Calculer :
+\begin{gather*}
+\text{1)}\ \sum_{k=1}^{20}3\qquad\text{2)}\ \sum_{k=0}^n1\qquad\text{3)}\ \sum_{k=0}^{100}(-1)^kk\qquad\text{4)}\ \sum_{k=1}^{15}\frac{2k+5}3\qquad
+\text{5)}\ \sum_{k=3}^{n-2}(2k+4)\qquad\text{6)}\ \sum_{k=0}^{n+1}3^{k+1}\\
+\text{7)}\ \sum_{k=0}^n\frac1{2^{3k+2}}\qquad\text{8)}\ \sum_{k=2}^n\frac{-1}{3^k}\qquad\text{9)}\ \sum_{k=0}^{2n}5^{n+k}\qquad\text{10)}\ \sum_{k=0}^nk(2k^2+3)\qquad
+\text{11)}\ \sum_{k=1}^{n+2}\ln k\qquad\text{12)}\ \sum_{k=0}^{n-1}2^{3k+2}
+\end{gather*}
+\place
+\exercice{3}{1}{Écrire avec $\sum$, télescoper}{Livret, exercice 1.1}{symbole $\sum$, changement d'indice, télescopage}{ca-sigma}{2}
+\begin{enumerate}
+\item Écrire avec le symbole $\sum$ : (a) $3^4+3^5+\cdots+3^{15}$\quad (b) $1-\frac12+\frac13-\cdots-\frac1{2n}$\quad (c) $\frac12+\frac24+\frac38+\cdots+\frac{10}{1024}$.
+\item Calculer $\sum_{k=1}^{n}\ln\left(1+\frac1k\right)$ et $\sum_{k=2}^n\frac1{k^2-1}$.
+\end{enumerate}
+\place
+\exercice{4}{2}{Sommes usuelles}{Livret, exercice 1.2}{linéarité, sommes de référence, somme géométrique}{ca-ref}{2}
+Calculer pour $n\geq1$ :\quad (a) $\sum_{k=1}^n(2k-1)$\quad (b) $\sum_{k=1}^nk(k+1)$\quad (c) $\sum_{k=0}^n2^k3^{n-k}$\quad (d) $\sum_{k=1}^n\frac{2^k+(-1)^k}{3^k}$.
+\place
+\exercice{5}{1}{Deux sommes par changement d'indice}{TD de la classe, exercice 3}{changement d'indice, renversement, symétrie}{cat-3}{2}
+Soit $n\in\N^*$. À l'aide du changement d'indice indiqué, calculer :\quad
+1) $S_n=\sum_{k=1}^nk2^k$ avec $j=k-1$ ;\quad 2) $T_n=\sum_{k=0}^n\cos^2\left(\frac{k\pi}{2n}\right)$ avec $j=n-k$.
+\place
+\exercice{6}{1}{Produits d'entiers pairs ou impairs}{TD de la classe, exercice 10}{factorielle}{cat-10}{3}
+Soit $n\in\N^*$. Exprimer $2\times4\times\cdots\times(2n)$, puis $1\times3\times\cdots\times(2n+1)$, à l'aide de factorielles.
+\place
+\exercice{7}{2}{Deux produits télescopiques}{TD de la classe, exercice 12}{télescopage, produit}{cat-12}{3}
+Soit $n\in\N^*$. Simplifier $P_n=\prod_{k=1}^n\left(1+\frac1k\right)$ et $Q_n=\prod_{k=2}^n\left(1-\frac1{k^2}\right)$.
+\place
+\exercice{8}{1}{Systèmes $2\times2$}{TD de la classe, exercice 17}{déterminant, Cramer}{cat-17}{3}
+Résoudre :\quad 1) $\begin{cases}2x+4y=10\\3x+6y=15\end{cases}$\qquad 2) $\begin{cases}4x-2y=5\\-6x+3y=1\end{cases}$\qquad 3) $\begin{cases}5x-6y=1\\6x-7y=2\end{cases}$
+\place
+\clearpage
+\partie{II}{Exercices classiques et méthodes incontournables}{Télescopages, sommes doubles, produits et factorielles, sommes binomiales, systèmes $3\times3$.}
+\exercice{9}{2}{Une somme de fractions}{TD de la classe, exercice 4}{décomposition, télescopage, limite}{cat-4}{3}
+1) Trouver deux réels $a$ et $b$ tels que pour tout $x\in\R\setminus\{-2,-3\}$, $\frac1{(x+2)(x+3)}=\frac a{x+2}+\frac b{x+3}$.\par
+2) En déduire $S_n=\sum_{k=0}^n\frac1{(k+2)(k+3)}$ pour $n\in\N$, puis la limite de $(S_n)$.
+\place
+\exercice{10}{2}{Sommes et factorielles}{TD de la classe, exercice 5}{télescopage, factorielle}{cat-5}{3}
+Soit $n\in\N^*$. En écrivant $k=(k+1)-1$, simplifier\quad 1) $S_n=\sum_{k=1}^n\frac k{(k+1)!}$\quad 2) $T_n=\sum_{k=1}^nk\times k!$.
+\place
+\exercice{11}{2}{Retrouver les sommes connues}{TD de la classe, exercice 6}{télescopage, sommes d'entiers}{cat-6}{4}
+Soit $n\in\N^*$. En calculant de deux manières $\sum_{k=0}^n\big((k+1)^2-k^2\big)$, retrouver $\sum_{k=0}^nk$ ; de même avec
+$(k+1)^3-k^3$ pour $\sum k^2$, et $(k+1)^4-k^4$ pour $\sum k^3$.
+\place
+\exercice{12}{2}{Six sommes doubles}{TD de la classe, exercice 9}{rectangle, triangle, maximum}{cat-9}{4}
+Soit $n\in\N^*$. Calculer :\quad 1) $\sum_{1\leq i,j\leq n}i$\quad 2) $\sum_{1\leq i<j\leq n}i$\quad 3) $\sum_{1\leq i\leq j\leq n}(i+j)$\quad
+4) $\sum_{1\leq i,j\leq n}(i+j)^2$\quad 5) $\sum_{0\leq i\leq j\leq n}\binom ji$\quad 6) $\sum_{1\leq i,j\leq n}\max(i,j)$.
+\place
+\exercice{13}{2}{Sommes doubles}{Livret, exercice 1.3}{somme triangulaire, permutation des sommes, minimum}{ca-double}{4}
+Calculer pour $n\geq1$ :\quad (a) $\sum_{1\leq i\leq j\leq n}\frac ij$\quad (b) $\sum_{1\leq i,j\leq n}\min(i,j)$\quad (c) $\sum_{0\leq i\leq j\leq n}2^{j}$ (en sommant d'abord sur $i$).
+\place
+\exercice{14}{2}{Produits}{Livret, exercice 1.4}{factorielle, produits de pairs et d'impairs, télescopage}{ca-prod}{5}
+\begin{enumerate}
+\item Exprimer à l'aide de factorielles $\prod_{k=1}^n(4k^2-1)$ et $\prod_{k=1}^n\frac{2k-1}{2k}$.
+\item Simplifier $\prod_{k=1}^n2^{k}$ et $\prod_{k=1}^n\left(1+\frac2k\right)$.
+\end{enumerate}
+\place
+\exercice{15}{2}{Trois sommes binomiales}{TD de la classe, exercice 15}{binôme, dérivation}{cat-15}{5}
+Soient $n\geq2$ et $f:x\mapsto(1+x)^n$. 1) Calculer $f'(x)$ et $f''(x)$. 2) En déduire
+(a) $\sum_{k=1}^nk\binom nk$\quad (b) $\sum_{k=2}^nk(k-1)\binom nk$\quad (c) $\sum_{k=1}^nk^2\binom nk$.
+\place
+\exercice{16}{2}{Sommes binomiales}{Livret, exercice 1.5}{binôme de Newton, indices pairs, formule $\frac1{k+1}\binom nk$}{ca-binom}{5}
+Calculer pour $n\geq1$ :\quad (a) $\sum_{k=0}^n\binom nk\frac{(-1)^k}{2^k}$\quad (b) $\sum_{k=0}^n\frac1{k+1}\binom nk$\quad (c) $\sum_{k=0}^n\binom{2n}{2k}$ (utiliser $(1+1)^{2n}$ et $(1-1)^{2n}$).
+\place
+\exercice{17}{2}{Systèmes $3\times3$}{TD de la classe, exercice 18}{pivot de Gauss, interprétation géométrique}{cat-18}{5}
+Résoudre et donner la nature géométrique de l'ensemble des solutions :
+\[\text{1)}\ \begin{cases}x+2y-3z=4\\2x+5y+z=3\\4x+9y-5z=10\end{cases}\qquad\text{2)}\ \begin{cases}x+3y-z=3\\3x+8y+2z=10\\-5x-13y-z=-17\end{cases}\qquad
+\text{3)}\ \begin{cases}5x+y+2z=2\\-4x+2y+z=3\\4x+2y+z=1\end{cases}\]
+\place
+\clearpage
+\partie{III}{Exercices de synthèse et approfondissement}{Sommes trigonométriques, somme double guidée, inégalités par récurrence, produits de Wallis, formule du pionnier, systèmes à paramètre.}
+\exercice{18}{3}{Sommes trigonométriques}{TD de la classe, exercice 7}{forme exponentielle, somme géométrique, angle moitié}{cat-7}{6}
+Soient $n\in\N$ et $(a,b)\in\R^2$. Calculer $C_n(a,b)=\sum_{k=0}^n\cos(a+bk)$ et $S_n(a,b)=\sum_{k=0}^n\sin(a+bk)$.
+\place
+\exercice{19}{2}{Une somme double guidée}{TD de la classe, exercice 8}{somme triangulaire, permutation des sommes, somme géométrique}{cat-8}{6}
+On fixe $n\in\N$ et on pose $S_n=\sum_{k=0}^n\sum_{j=k}^n2^j$.
+1) Vérifier que $S_n=n2^{n+1}+1$.\quad 2) Montrer que $S_n=\sum_{j=0}^n(j+1)2^j$.\quad 3) En déduire $\sum_{k=1}^nk2^{k-1}=(n-1)2^n+1$.\quad
+4) Calculer $T_n=\sum_{i=1}^n\sum_{k=1}^{i+1}k2^{k-1}$.
+\place
+\exercice{20}{3}{Deux inégalités par récurrence}{TD de la classe, exercice 11}{récurrence, produits, inégalités}{cat-11}{6}
+Montrer par récurrence sur $n\in\N^*$ :\par
+1) $\prod_{k=0}^n\left(1+\frac1{2k+1}\right)>\sqrt{2n+3}$ (on admet que $\sqrt5<\frac83$) ;\qquad
+2) pour tous $a_1,\dots,a_n\in\,]0,1[$, $\prod_{k=1}^n(1-a_k)\geq1-\sum_{k=1}^na_k$.
+\place
+\exercice{21}{3}{Produit de Wallis}{TD de la classe, exercice 13}{factorielle, produit télescopique, suite récurrente}{cat-13}{7}
+1) Soit $n\in\N^*$. Montrer que $\prod_{k=1}^n\frac{2k-1}{2k}=\frac{(2n)!}{4^n(n!)^2}$.\par
+2) Soit $(I_n)$ définie par $I_0=\pi$ et $I_n=\frac{2n-1}{2n}I_{n-1}$ pour $n\geq1$. En déduire $I_n$ à l'aide de factorielles.
+\place
+\exercice{22}{3}{Formule du pionnier}{TD de la classe, exercice 16}{formule de Pascal, récurrence, sommes d'entiers}{cat-16}{7}
+1) Montrer par récurrence sur $n\in\N$ que pour tout $p\in\ient0n$, $\sum_{k=p}^n\binom kp=\binom{n+1}{p+1}$.\par
+2) En choisissant bien $p$, retrouver $\sum_{k=0}^nk$, $\sum_{k=0}^nk^2$ et $\sum_{k=0}^nk^3$.
+\place
+\exercice{23}{2}{Systèmes, avec et sans paramètre}{Livret, exercice 1.6}{pivot de Gauss, paramètre, interprétation géométrique}{ca-sys}{7}
+\begin{enumerate}
+\item Résoudre $\begin{cases}x+y-z=1\\2x+3y+z=4\\3x+4y=5\end{cases}$ et interpréter géométriquement.
+\item Résoudre selon $m\in\R$ : $\begin{cases}mx+y=2\\4x+my=m+2\end{cases}$.
+\end{enumerate}
+\place
+\exercice{24}{3}{Systèmes à paramètre}{TD de la classe, exercice 19}{pivot de Gauss, discussion}{cat-19}{8}
+Résoudre en discutant selon $m\in\R$ :\quad 1) $\begin{cases}mx+y=1\\x+my=1\end{cases}$\qquad 2) $\begin{cases}x+y+z=1\\x+2y+mz=2\\2x+my+2z=3\end{cases}$
+\place
+\clearpage
+\partie{IV}{Exercices difficiles et type concours}{Une équation fonctionnelle résolue par un produit télescopique de cosinus.}
+\exercice{25}{4}{Une équation fonctionnelle}{TD de la classe, exercice 14}{produit de cosinus, récurrence, continuité}{cat-14}{8}
+On cherche les fonctions $h:\R\to\R$ continues en $0$ telles que $h(0)=1$ et $h(2x)=h(x)\cos(\pi x)$ pour tout $x\in\R$.
+\begin{enumerate}
+\item Montrer par récurrence que pour $n\in\N^*$ et $x\in\R$ : $\sin(\pi x)=2^n\sin\left(\frac{\pi x}{2^n}\right)\prod_{k=1}^n\cos\left(\frac{\pi x}{2^k}\right)$.
+\item Soient $n\in\N^*$ et $x\in\R$. Montrer que $h(x)=h\left(\frac x{2^n}\right)\prod_{k=1}^n\cos\left(\frac{\pi x}{2^k}\right)$.
+\item En déduire que $h(x)\sin\left(\frac{\pi x}{2^n}\right)=\frac1{2^n}h\left(\frac x{2^n}\right)\sin(\pi x)$.
+\item Soit $x\in\R$. Déterminer $\lim h\left(\frac x{2^n}\right)$ et, si $x\neq0$, $\lim\frac1{2^n}\cdot\frac x{\sin(x/2^n)}$.
+\item En déduire $h(x)$ pour tout réel $x$.
+\end{enumerate}
+\place
+\end{document}

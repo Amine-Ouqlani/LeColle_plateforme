@@ -38,6 +38,22 @@ ED_PT = [
     ]
 
 CHAPITRES = {
+  'calculs': {
+    'num': '0.1', 'titre': 'Calculs algébriques', 'court': 'Calculs algébriques', 'livre': 'calculs', 'nouveau': True,
+    'parties': [
+      ('I', "Applications directes du cours",
+       "Lire et écrire une somme, sommes usuelles, changements d'indice, produits simples, systèmes $2\\times2$.",
+       ['cat-1', 'cat-2', 'ca-sigma', 'ca-ref', 'cat-3', 'cat-10', 'cat-12', 'cat-17']),
+      ('II', "Exercices classiques et méthodes incontournables",
+       "Télescopages, sommes doubles, produits et factorielles, sommes binomiales, systèmes $3\\times3$.",
+       ['cat-4', 'cat-5', 'cat-6', 'cat-9', 'ca-double', 'ca-prod', 'cat-15', 'ca-binom', 'cat-18']),
+      ('III', "Exercices de synthèse et approfondissement",
+       "Sommes trigonométriques, somme double guidée, inégalités par récurrence, produits de Wallis, formule du pionnier, systèmes à paramètre.",
+       ['cat-7', 'cat-8', 'cat-11', 'cat-13', 'cat-16', 'ca-sys', 'cat-19']),
+      ('IV', "Exercices difficiles et type concours",
+       "Une équation fonctionnelle résolue par un produit télescopique de cosinus.",
+       ['cat-14']),
+    ]},
   'suites': {
     'num': '0.2', 'titre': 'Nombres réels et suites numériques', 'court': 'Suites', 'livre': 'suites', 'nouveau': True,
     'parties': [
@@ -199,6 +215,31 @@ EXEMPLES = {
 # titre, notions, objectif, indication — pour les exercices absents de data/exercices.js
 META = {
   # ---- Relations de comparaison et DL (livret, et TD 14 de la classe : dlt-k)
+  'ca-sigma': ("Écrire avec $\\sum$, télescoper", ["symbole $\\sum$", "changement d'indice", "télescopage"], "Écrire une somme et la calculer par télescopage.", "Logarithme d'un quotient ; décomposer $\\frac1{k^2-1}$."),
+  'ca-ref': ("Sommes usuelles", ["linéarité", "sommes de référence", "somme géométrique"], "Ramener une somme à une formule de référence.", "Développer, sortir les constantes, compter les termes."),
+  'ca-double': ("Sommes doubles", ["somme triangulaire", "permutation des sommes", "minimum"], "Choisir l'ordre de sommation.", "Sommer d'abord sur l'indice qui rend la somme intérieure simple."),
+  'ca-prod': ("Produits", ["factorielle", "produits de pairs et d'impairs", "télescopage"], "Exprimer un produit avec des factorielles.", "$4k^2-1=(2k-1)(2k+1)$ ; compléter avec les pairs."),
+  'ca-binom': ("Sommes binomiales", ["binôme de Newton", "indices pairs", "formule $\\frac1{k+1}\\binom nk$"], "Reconnaître un binôme.", "Ajouter $(1+1)^{2n}$ et $(1-1)^{2n}$."),
+  'ca-sys': ("Systèmes, avec et sans paramètre", ["pivot de Gauss", "paramètre", "interprétation géométrique"], "Échelonner et discuter.", "Repérer les valeurs qui annulent un pivot."),
+  'cat-1': ("Comprendre le symbole $\\sum$", ["indice muet", "écriture avec $\\sum$"], "Savoir de quoi dépend une somme.", "La somme ne dépend jamais de son indice."),
+  'cat-2': ("Douze sommes usuelles", ["nombre de termes", "somme géométrique", "sommes d'entiers"], "Calculer vite les sommes de référence.", "Compter les termes ; sortir les constantes des puissances."),
+  'cat-3': ("Deux sommes par changement d'indice", ["changement d'indice", "renversement", "symétrie"], "Faire réapparaître la somme cherchée.", "Écrire la somme décalée et résoudre l'équation obtenue."),
+  'cat-4': ("Une somme de fractions", ["décomposition", "télescopage", "limite"], "Décomposer puis télescoper.", "$a=1$, $b=-1$."),
+  'cat-5': ("Sommes et factorielles", ["télescopage", "factorielle"], "Reconnaître une différence de termes consécutifs.", "$k=(k+1)-1$."),
+  'cat-6': ("Retrouver les sommes connues", ["télescopage", "sommes d'entiers"], "Démontrer $\\sum k$, $\\sum k^2$, $\\sum k^3$.", "$\\sum\\big((k+1)^p-k^p\\big)=(n+1)^p$."),
+  'cat-7': ("Sommes trigonométriques", ["forme exponentielle", "somme géométrique", "angle moitié"], "Calculer $\\sum\\cos(a+bk)$.", "Distinguer $b\\in2\\pi\\Z$ ; angle moitié."),
+  'cat-8': ("Une somme double guidée", ["somme triangulaire", "permutation des sommes", "somme géométrique"], "Calculer $\\sum k2^{k-1}$ par une somme double.", "Sommer dans les deux ordres."),
+  'cat-9': ("Six sommes doubles", ["rectangle", "triangle", "maximum"], "Calculer des sommes doubles variées.", "$\\max+\\min=i+j$."),
+  'cat-10': ("Produits d'entiers pairs ou impairs", ["factorielle"], "Exprimer $2\\cdot4\\cdots(2n)$ et $1\\cdot3\\cdots(2n+1)$.", "Compléter avec les pairs."),
+  'cat-11': ("Deux inégalités par récurrence", ["récurrence", "produits", "inégalités"], "Prouver une inégalité sur un produit.", "Il suffit de comparer $(2n+4)^2$ et $(2n+3)(2n+5)$."),
+  'cat-12': ("Deux produits télescopiques", ["télescopage", "produit"], "Simplifier un produit.", "$1-\\frac1{k^2}=\\frac{(k-1)(k+1)}{k^2}$."),
+  'cat-13': ("Produit de Wallis", ["factorielle", "produit télescopique", "suite récurrente"], "Exprimer $\\prod\\frac{2k-1}{2k}$ avec des factorielles.", "Numérateur : impairs ; dénominateur : pairs."),
+  'cat-14': ("Une équation fonctionnelle", ["produit de cosinus", "récurrence", "continuité"], "Trouver toutes les fonctions $h$ par un produit télescopique.", "$\\sin2a=2\\sin a\\cos a$, puis passer à la limite."),
+  'cat-15': ("Trois sommes binomiales", ["binôme", "dérivation"], "Calculer $\\sum k\\binom nk$, $\\sum k^2\\binom nk$.", "Dériver $(1+x)^n$ puis $x=1$ ; $k^2=k(k-1)+k$."),
+  'cat-16': ("Formule du pionnier", ["formule de Pascal", "récurrence", "sommes d'entiers"], "Démontrer $\\sum_{k=p}^n\\binom kp=\\binom{n+1}{p+1}$ et l'utiliser.", "Récurrence sur $n$ à $p$ fixé ; Pascal."),
+  'cat-17': ("Systèmes $2\\times2$", ["déterminant", "Cramer"], "Résoudre un système $2\\times2$.", "Calculer $ad-bc$."),
+  'cat-18': ("Systèmes $3\\times3$", ["pivot de Gauss", "interprétation géométrique"], "Résoudre par le pivot.", "Échelonner ; lire le nombre de pivots."),
+  'cat-19': ("Systèmes à paramètre", ["pivot de Gauss", "discussion"], "Discuter selon un paramètre.", "Mettre de côté les valeurs qui annulent un pivot."),
   'dl-classe': ("Ranger des fonctions en $+\\infty$", ["négligeabilité", "croissances comparées"], "Comparer des fonctions par le quotient.", "Faire chaque quotient ; poser $t=\\sqrt x$."),
   'dl-eq': ("Équivalents simples", ["équivalents usuels", "substitution", "facteur dominant"], "Trouver un équivalent par substitution ou factorisation.", "$x^{1/x}=e^{\\ln x/x}$ ; $\\ln(1+e^x)=x+\\ln(1+e^{-x})$."),
   'dl-ln': ("Équivalents et logarithme", ["équivalents", "logarithme", "contre-exemple"], "Savoir quand on peut prendre le logarithme d'un équivalent.", "$\\ln f=\\ln g+\\ln\\frac fg$."),

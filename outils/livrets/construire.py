@@ -26,6 +26,8 @@ os.makedirs(BUILD, exist_ok=True)
 
 # ordre pédagogique du parcours PT
 CHAPITRES = [
+    dict(num='0.1', id='calculs', titre='Calculs algébriques',
+         livret='livre-calculs', presentation='presentation-calculs', fiche='fiche-calculs'),
     dict(num='0.2', id='suites', titre='Nombres réels et suites numériques',
          livret='livre-suites', presentation='presentation-suites', fiche='fiche-suites'),
     dict(num='0.6', id='dl', titre='Comparaisons et développements limités',

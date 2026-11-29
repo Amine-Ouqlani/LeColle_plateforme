@@ -1,0 +1,819 @@
+\documentclass[a4paper,11pt]{article}
+
+% ============================================================
+%  Le Collé — Calculs algébriques
+%  © 2026 Ahmed Amine Ouqlani
+% ============================================================
+
+% ---------- Polices ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}          % texte et mathématiques : Palatino
+\usepackage[scaled=0.88]{helvet}   % titres et repères : linéale
+\linespread{1.07}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,stmaryrd}
+\usepackage{microtype}
+
+% ---------- Mise en page ----------
+\usepackage[a4paper,top=2.3cm,bottom=2.3cm,left=2.4cm,right=2.4cm,
+            headheight=14pt,headsep=0.8cm,footskip=1.1cm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em plus 0.15em minus 0.1em}
+\raggedbottom
+\emergencystretch=1.5em
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+
+% ---------- Couleurs : un bleu de nuit, un ocre, des gris ----------
+\usepackage{xcolor}
+\definecolor{Ink}{HTML}{1C2533}
+\definecolor{Bleu}{HTML}{1F3A5F}
+\definecolor{BleuMoyen}{HTML}{4A6A8F}
+\definecolor{BleuClair}{HTML}{9DB2C9}
+\definecolor{Fond}{HTML}{F2F4F7}
+\definecolor{Ocre}{HTML}{B07A26}
+\definecolor{Brique}{HTML}{A23B2A}
+\definecolor{Gris}{HTML}{5E6672}
+\definecolor{Filet}{HTML}{C5CCD6}
+
+% ---------- Packages ----------
+\usepackage{enumitem}
+\setlist{itemsep=0.25em,topsep=0.35em,parsep=0pt}
+\setlist[itemize]{label=\textcolor{BleuMoyen}{\small\textbullet},leftmargin=1.4em}
+\setlist[enumerate]{leftmargin=1.8em,label=\textsf{\small\color{Bleu}\arabic*.}}
+\usepackage{booktabs,array,multicol}
+\usepackage{needspace,float}
+\usepackage[font=small,labelfont={sf,color=Bleu},labelsep=period,skip=6pt]{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.markings}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{tkz-tab}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec,titletoc}
+\usepackage{fancyhdr,lastpage,etoolbox}
+\usepackage[colorlinks=true,linkcolor=Bleu,urlcolor=Bleu,citecolor=Bleu,
+            pdftitle={Le Collé — Calculs algébriques},pdfauthor={Ahmed Amine Ouqlani}]{hyperref}
+
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+% ---------- Titres ----------
+% numéro du chapitre dans le parcours PT (affiché), distinct de la numérotation interne
+\newcommand{\grandnum}{\thesection}\newcommand{\ongletcouleur}{Bleu}
+% Chapitres (sections) : grand numéro, titre en linéale, filet ocre
+\titleformat{\section}[display]
+  {\normalfont\sffamily\color{Ink}}
+  {{\small\color{Gris}\textls[200]{\MakeUppercase{Chapitre}}}\\[-0.2em]%
+   {\fontsize{64}{64}\selectfont\color{BleuClair}\grandnum}}
+  {0.4em}
+  {\fontsize{25}{30}\selectfont\bfseries}
+  [\vspace{0.5em}{\color{Ocre}\rule{3.2cm}{1.4pt}}]
+\titlespacing*{\section}{0pt}{0pt}{1.6em}
+\titleformat{name=\section,numberless}[display]
+  {\normalfont\sffamily\color{Ink}}{}{0pt}{\fontsize{25}{30}\selectfont\bfseries}
+  [\vspace{0.5em}{\color{Ocre}\rule{3.2cm}{1.4pt}}]
+\titlespacing*{name=\section,numberless}{0pt}{0pt}{1.6em}
+
+\titleformat{\subsection}
+  {\needspace{5\baselineskip}\normalfont\sffamily\Large\bfseries\color{Ink}}
+  {\color{Bleu}\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{1.8em}{0.5em}
+\titleformat{\subsubsection}
+  {\needspace{5\baselineskip}\normalfont\sffamily\large\bfseries\color{Ink}}
+  {\color{Bleu}\thesubsubsection}{0.7em}{}
+\titlespacing*{\subsubsection}{0pt}{1.6em}{0.4em}
+\titleformat{\paragraph}[runin]{\normalfont\sffamily\bfseries\color{Ink}}{}{0pt}{}[.]
+\titlespacing*{\paragraph}{0pt}{0.9em}{0.6em}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+% ---------- Table des matières ----------
+\titlecontents{section}[0pt]{\addvspace{0.7em}\sffamily\bfseries\color{Ink}}
+  {}{}{\hfill\contentspage}[\addvspace{0.2em}]
+\titlecontents{subsection}[2.2em]{\small\linespread{1}\selectfont}
+  {\makebox[2.6em][l]{\color{Gris}\thecontentslabel}}{}{\titlerule*[0.7pc]{.}\contentspage}
+
+% ---------- En-têtes et pieds de page ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyhead[L]{\footnotesize\sffamily\color{Gris}\leftmark}
+\fancyhead[R]{\footnotesize\sffamily\scshape\color{Gris}Le Collé}
+\fancyfoot[C]{\small\sffamily\color{Ink}\thepage}
+\fancyfoot[L]{\scriptsize\sffamily\hyperlink{toc}{\color{Filet}sommaire}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{Filet}\hrule height\headrulewidth width\headwidth}}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\sffamily\color{Ink}\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- Énoncés ----------
+\newtheoremstyle{enonce}{0pt}{0pt}{}{}{\sffamily\bfseries\color{Bleu}}{.}{0.5em}
+  {\thmname{#1}\thmnumber{~#2}\thmnote{\ \normalfont\sffamily\color{Ink}(#3)}}
+\newtheoremstyle{exemple}{0.9em}{0.9em}{}{}{\sffamily\bfseries\color{BleuMoyen}}{.}{0.5em}
+  {\thmname{#1}\thmnumber{~#2}\thmnote{\ \normalfont\sffamily\color{Ink}(#3)}}
+\newtheoremstyle{remarque}{0.7em}{0.7em}{}{}{\sffamily\itshape}{.}{0.5em}{\thmname{#1}\thmnote{\ (#3)}}
+\theoremstyle{enonce}
+\newtheorem{definition}{Définition}[section]
+\newtheorem{theoreme}[definition]{Théorème}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{corollaire}[definition]{Corollaire}
+\theoremstyle{exemple}
+\newtheorem{exemple}[definition]{Exemple}
+\theoremstyle{remarque}
+\newtheorem*{remarque}{Remarque}
+
+\tcbset{
+  defi/.style={enhanced,breakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+     borderline west={1.2pt}{0pt}{Bleu},left=11pt,right=4pt,top=3pt,bottom=3pt,
+     before skip=1.1em,after skip=1.1em},
+  thm/.style={enhanced,breakable,colback=Fond,colframe=Fond,boxrule=0pt,arc=0pt,
+     borderline west={2.4pt}{0pt}{Bleu},left=11pt,right=8pt,top=6pt,bottom=6pt,
+     before skip=1.2em,after skip=1.2em}}
+\tcolorboxenvironment{definition}{defi}
+\tcolorboxenvironment{theoreme}{thm}
+\tcolorboxenvironment{proposition}{thm}
+\tcolorboxenvironment{corollaire}{thm}
+
+\renewcommand{\proofname}{Démonstration}
+\renewcommand{\qedsymbol}{\textcolor{BleuClair}{$\blacksquare$}}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont
+  \topsep0.5em\relax\trivlist\item[\hskip\labelsep\sffamily\itshape\color{Gris}#1.]\ignorespaces}
+  {\popQED\endtrivlist\@endpefalse}
+\makeatother
+
+% ---------- Méthode : filets haut et bas, titre en bandeau ----------
+\makeatletter\newcommand{\methlabelfix}{\protected@edef\@currentlabel{\thetcbcounter}}\makeatother
+\newtcolorbox[auto counter,number within=section]{methode}[2][]{%
+  enhanced,unbreakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+  borderline north={0.9pt}{0pt}{Bleu},borderline south={0.9pt}{0pt}{Bleu},
+  left=4pt,right=4pt,top=8pt,bottom=8pt,before skip=1.4em,after skip=1.4em,
+  before upper={\methlabelfix\phantomsection\addcontentsline{met}{metentry}{\protect\makebox[2.6em][l]{\thetcbcounter}#2}%
+     {\sffamily\bfseries\small\color{white}\colorbox{Bleu}{\strut\ MÉTHODE~\thetcbcounter\ }}%
+     \ \ {\sffamily\bfseries\color{Bleu}#2}\par\smallskip},#1}
+
+% ---------- Repères pédagogiques : un filet de couleur, un mot-clé ----------
+\newcommand{\definirbloc}[3]{% nom, couleur, libellé
+  \newtcolorbox{#1}[1][]{enhanced,breakable,blanker,
+    borderline west={1.4pt}{0pt}{#2},left=10pt,right=2pt,top=1pt,bottom=1pt,
+    before skip=1em,after skip=1em,
+    before upper={{\sffamily\bfseries\footnotesize\color{#2}\textls[120]{\MakeUppercase{#3}}}\quad},##1}}
+\definirbloc{reflexe}{Bleu}{Réflexe}
+\definirbloc{astuce}{Ocre}{Astuce}
+\definirbloc{attention}{Brique}{Attention}
+\definirbloc{enpratique}{BleuMoyen}{En pratique}
+\definirbloc{plusloin}{Gris}{Pour aller plus loin}
+\definirbloc{strategie}{Bleu}{Stratégie}
+\definirbloc{lecture}{BleuMoyen}{Lire le schéma}
+% compatibilité avec les parties reprises
+\newenvironment{garde}{\begin{attention}}{\end{attention}}
+\newenvironment{complementHP}{\begin{plusloin}}{\end{plusloin}}
+\newenvironment{interpretation}{\begin{enpratique}}{\end{enpratique}}
+
+% ---------- Exercices, corrigés ----------
+\newcounter{exo}[section]
+\renewcommand{\theexo}{\thesection.\arabic{exo}}
+\newcommand{\niveau}[1]{{\color{Ocre}\footnotesize
+  \ifcase#1\or$\bullet\circ\circ\circ\circ$\or$\bullet\bullet\circ\circ\circ$\or$\bullet\bullet\bullet\circ\circ$%
+  \or$\bullet\bullet\bullet\bullet\circ$\or$\bullet\bullet\bullet\bullet\bullet$\fi}}
+\newcommand{\serie}[1]{\par\needspace{8\baselineskip}\vspace{1.5em}%
+  \noindent{\sffamily\bfseries\color{Bleu}#1}\par\nobreak\vspace{-0.4em}%
+  \noindent{\color{Filet}\rule{\linewidth}{0.4pt}}\par\nobreak\vspace{0.1em}}
+\newenvironment{exo}[3]{%
+  \par\needspace{5\baselineskip}\vspace{0.75em}\refstepcounter{exo}\label{e:#1}%
+  \def\exolab{#1}%
+  \noindent{\sffamily\bfseries\color{Bleu}Exercice~\theexo}\quad\niveau{#2}%
+  \hfill{\footnotesize\sffamily\color{Gris}#3}\par\nobreak\vspace{0.15em}}%
+  {\par\nopagebreak\noindent\hfill{\scriptsize\sffamily\hyperref[c:\exolab]{\color{Gris}corrigé p.~\pageref{c:\exolab}}}\par}
+\newenvironment{corrige}[1]{%
+  \par\needspace{6\baselineskip}\vspace{1em}\phantomsection\label{c:#1}%
+  \noindent{\sffamily\bfseries\color{Bleu}Exercice~\ref{e:#1}}\quad
+  {\scriptsize\sffamily\hyperref[e:#1]{\color{Gris}énoncé p.~\pageref{e:#1}}}\par\nobreak\vspace{0.2em}}%
+  {\hfill\textcolor{BleuClair}{$\square$}\par}
+\newcommand{\etape}[1]{\par\smallskip\noindent{\sffamily\bfseries\small\color{BleuMoyen}#1.}\ }
+\newenvironment{solution}{\par\noindent{\sffamily\bfseries\small\color{BleuMoyen}Solution.}\ }{\hfill\textcolor{BleuClair}{$\square$}\par}
+\newcommand{\chercher}{\par\smallskip\noindent{\color{Filet}\rule[0.5ex]{1.2cm}{0.4pt}}\
+  {\footnotesize\sffamily\itshape\color{Gris}laisser chercher l'étudiant avant de poursuivre}\par\smallskip}
+
+% ---------- Guide de séance ----------
+
+\newcommand{\marge}[1]{\leavevmode\marginpar{\raggedleft\scriptsize\sffamily\color{Gris}\textls[100]{\MakeUppercase{#1}}}\ignorespaces}
+\newcommand{\Etape}[4]{%
+  \subsection[Étape #1 --- #3 {\color{Gris}(#2)}]{#3}\label{etape:#1}%
+  \noindent{\small\sffamily\color{Gris}{\color{Ocre}\bfseries Étape #1}\quad·\quad #2\quad·\quad #4}\par\medskip}
+\newcommand{\question}[1]{\par\smallskip\noindent{\sffamily\bfseries\small\color{BleuMoyen}Question.}\ \textit{#1}\par\smallskip}
+\newcommand{\rappel}[1]{\par\smallskip\noindent\phantomsection\addcontentsline{rap}{rapentry}{#1}%
+  {\sffamily\bfseries\scriptsize\colorbox{Fond}{\color{Gris}\strut RAPPEL}}\ {\sffamily\small\color{Gris}#1.}\ }
+\newcommand{\pourquoi}{\par\noindent{\sffamily\bfseries\small\color{Ocre}Pourquoi ?}\ }
+
+% Ouverture de chapitre : \ouverture{objectifs}{prérequis}{durée}
+\newcommand{\ouverture}[3]{%
+  \begin{tcolorbox}[enhanced,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,left=12pt,right=12pt,top=10pt,bottom=10pt,
+     before skip=1.2em,after skip=1.6em]
+  \begin{minipage}[t]{0.56\linewidth}
+  {\sffamily\bfseries\small\color{Bleu}OBJECTIFS}\par\vspace{0.3em}\small #1
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}
+  {\sffamily\bfseries\small\color{Bleu}PRÉREQUIS}\par\vspace{0.3em}\small #2
+  \ifx\relax#3\relax\else\par\vspace{0.6em}{\sffamily\bfseries\small\color{Bleu}DURÉE}\par\vspace{0.2em}\small #3\fi
+  \end{minipage}
+  \end{tcolorbox}}
+% Fin de chapitre
+\newenvironment{essentiel}{\par\needspace{12\baselineskip}\vspace{1.5em}%
+  \begin{tcolorbox}[enhanced,unbreakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+   borderline north={1.4pt}{0pt}{Ocre},left=2pt,right=2pt,top=8pt,bottom=4pt]
+  {\sffamily\bfseries\color{Ocre}L'ESSENTIEL DU CHAPITRE}\par\medskip}{\end{tcolorbox}}
+
+% ---------- Notations ----------
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Mn}[1]{\mathcal{M}_{n}(#1)}
+\newcommand{\GLn}[1]{\mathrm{GL}_n(#1)}
+\newcommand{\LE}{\mathcal{L}(E)}
+\newcommand{\rg}{\operatorname{rg}}
+\newcommand{\vect}{\operatorname{Vect}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\sh}{\operatorname{sh}}
+\newcommand{\ch}{\operatorname{ch}}
+\renewcommand{\th}{\operatorname{th}}
+\DeclareMathOperator{\argsh}{argsh}
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+\newcommand{\ve}[1]{\vec{#1}}
+\newcommand{\ient}[2]{\llbracket #1,#2\rrbracket}
+\newcommand{\dt}[1]{\left|\begin{matrix}#1\end{matrix}\right|}
+\newcommand{\dis}{\displaystyle}
+
+% ---------- Figures ----------
+\pgfplotsset{trig format plots=rad}
+\pgfplotsset{courbe/.style={axis lines=middle,axis equal image,
+  axis line style={Gris,-{Stealth[length=5pt]}},
+  xlabel={$x$},ylabel={$y$},ticklabel style={font=\scriptsize\sffamily,color=Gris},
+  every axis x label/.style={at={(ticklabel* cs:1)},anchor=west,font=\small},
+  every axis y label/.style={at={(ticklabel* cs:1)},anchor=south,font=\small},
+  samples=300,smooth,width=0.6\linewidth}}
+\tikzset{arcetude/.style={Bleu,line width=1.25pt},
+         reste/.style={BleuClair,line width=1pt},
+         tgte/.style={Ocre,line width=0.9pt},
+         asy/.style={Gris,dashed,line width=0.6pt},
+         pt/.style={circle,fill=Ink,inner sep=1.2pt}}
+
+% ---------- Navigation ----------
+\makeatletter
+\newcommand*\l@rapentry{\@dottedtocline{1}{0em}{0em}}
+\newcommand*\l@metentry{\@dottedtocline{1}{0em}{0em}}
+\newcommand{\listemethodes}{\@starttoc{met}}
+\newcommand{\listerappels}{\@starttoc{rap}}
+\makeatother
+% onglets de chapitre sur le bord droit
+\usepackage{eso-pic}
+\newif\ifonglets \ongletsfalse
+\newcommand{\dessineronglet}{%
+  \edef\ongcol{\ongletcouleur}%
+  \edef\ongnum{\grandnum}%
+  \pgfmathsetmacro{\ongy}{3.2+2.3*(\ongnum-1)}%
+  \begin{tikzpicture}[remember picture,overlay]
+  \fill[\ongcol] ([xshift=-0.75cm,yshift=-\ongy cm]current page.north east)
+     rectangle ([yshift=-\ongy cm-1.9cm]current page.north east);
+  \node[text=white,font=\sffamily\bfseries\large] at ([xshift=-0.37cm,yshift=-\ongy cm-0.95cm]current page.north east)
+     {\ongnum};
+  \end{tikzpicture}}
+\AddToShipoutPictureBG{\ifonglets\ifnum\value{section}>0 \dessineronglet\fi\fi}
+% blocs de navigation et d'enseignement
+\definirbloc{commencer}{Gris}{Si vous commencez ici}
+\definirbloc{horsprogramme}{Brique}{Hors programme}
+\newcommand{\HP}{\,{\sffamily\bfseries\scriptsize\textcolor{Brique}{[HP]}}}
+\newcommand{\source}[1]{{\footnotesize\sffamily\color{Gris}\,(#1)}}
+\newcommand{\coupdepouce}[1]{\par\vspace{-0.2em}\noindent{\footnotesize\sffamily\color{Gris}%
+  \textbf{Coup de pouce} (à donner si l'étudiant bloque) : #1}\par}
+\newcommand{\pointarret}[1]{\par\vspace{1em}\noindent{\color{Filet}\rule[0.5ex]{\linewidth}{0.4pt}}\par\nobreak
+  \noindent{\footnotesize\sffamily\color{Ocre}\bfseries POINT D'ARRÊT POSSIBLE}\quad{\footnotesize\sffamily\color{Gris}#1}\par\vspace{0.6em}}
+\newcommand{\demarche}[1]{\noindent{\sffamily\bfseries\small\color{BleuMoyen}Démarche.}\ \textit{#1}\par\smallskip}
+
+% ---------- Corrigés : idées, astuces, pièges, à retenir ----------
+\newcommand{\choix}[1]{\par\noindent{\sffamily\bfseries\small\color{BleuMoyen}Choix de la méthode.}\ #1\par\smallskip}
+\newcommand{\gain}[1]{\par\noindent{\sffamily\bfseries\small\color{Ocre}Astuce.}\ #1\par}
+\newcommand{\piege}[1]{\par\noindent{\sffamily\bfseries\small\color{Brique}Piège.}\ #1\par}
+\newtcolorbox{retenirbox}{enhanced,breakable,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,
+  borderline west={2pt}{0pt}{Ocre},left=8pt,right=6pt,top=4pt,bottom=4pt,before skip=0.7em,after skip=0.5em}
+\newcommand{\retenir}[1]{\begin{retenirbox}{\sffamily\bfseries\footnotesize\color{Ocre}À RETENIR}\quad #1\end{retenirbox}}
+\newcommand{\TD}[1]{{\color{Ocre}\bfseries TD\,#1}\ ·\ }
+\newcommand{\q}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{Bleu}#1}\ }
+\providecommand{\iddots}{\mathinner{\mkern1mu\raise1pt\hbox{.}\mkern2mu\raise4pt\hbox{.}\mkern2mu\raise7pt\hbox{.}\mkern1mu}}
+
+
+
+\begin{document}
+\renewcommand{\grandnum}{0.1}
+\pagenumbering{roman}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Bleu] (current page.north west) rectangle ([yshift=-15.5cm]current page.north east);
+  \node[anchor=north west,text=white,font=\sffamily\small] at ([xshift=2.6cm,yshift=-3.2cm]current page.north west)
+     {\textls[250]{MATHÉMATIQUES\ \ ·\ \ CPGE PT\ \ ·\ \ RAPPELS DE PREMIÈRE ANNÉE}};
+  \node[anchor=north west,text=white] at ([xshift=2.5cm,yshift=-4.4cm]current page.north west)
+     {\fontsize{62}{66}\selectfont\scshape Le Collé};
+  \draw[Ocre,line width=1.6pt] ([xshift=2.6cm,yshift=-7.3cm]current page.north west) -- ++(4.2cm,0);
+  \node[anchor=north west,text=white,font=\sffamily\Large\bfseries,align=left]
+     at ([xshift=2.6cm,yshift=-8.0cm]current page.north west) {Calculs algébriques};
+  \node[anchor=north west,text=white!90!Bleu,font=\sffamily\large,align=left]
+     at ([xshift=2.6cm,yshift=-9.0cm]current page.north west) {Sommes, produits, coefficients binomiaux\\[0.15cm]Systèmes linéaires et pivot de Gauss};
+  \node[anchor=north west,text=Ink,font=\sffamily\small,align=left,text width=12cm]
+     at ([xshift=2.6cm,yshift=-17.4cm]current page.north west)
+     {\textcolor{Bleu}{\bfseries Cours, méthodes et exercices corrigés}\\[0.3cm]\textcolor{Gris}{Manipuler le symbole $\sum$ sans
+     hésiter : changer d'indice, télescoper, reconnaître une somme géométrique ou un binôme. La vitesse de calcul de toute l'année en dépend.}};
+  \node[anchor=south west,text=Ink,font=\sffamily\large] at ([xshift=2.6cm,yshift=3.0cm]current page.south west) {Ahmed Amine Ouqlani};
+  \draw[Filet] ([xshift=2.6cm,yshift=2.6cm]current page.south west) -- ([xshift=-2.4cm,yshift=2.6cm]current page.south east);
+\end{tikzpicture}
+\end{titlepage}
+\thispagestyle{plain}
+\section*{Avant-propos}
+\markboth{Avant-propos}{}
+Ce livret fait partie des \emph{rappels de première année} (chapitre~0.1). Il reprend le chapitre « Calculs algébriques » du cours de
+PTSI : le symbole $\sum$ et ses manipulations (linéarité, changement d'indice, télescopage), les sommes de référence, les sommes
+doubles, les produits et la factorielle, les coefficients binomiaux et la formule du binôme, et la résolution des petits systèmes
+linéaires par le pivot de Gauss.
+
+Ce sont des outils et pas des théorèmes profonds : ils servent \emph{partout}, dans les séries (chapitre~7), les séries entières
+(chapitre~8), les déterminants et la réduction. Une erreur de changement d'indice ou de somme géométrique coûte une question entière
+dans une copie. Les erreurs classiques sont signalées par des encadrés \textsf{\color{Brique}ATTENTION}.
+
+Notations : $m$, $n$, $p$ désignent des entiers naturels ; $\ient pn$ est l'ensemble des entiers $k$ tels que $p\leq k\leq n$. Le TD et la
+fiche suivent la même numérotation (§1.1 à §1.7).
+
+\vfill
+{\footnotesize\sffamily\color{Gris}\textcopyright~2026 Ahmed Amine Ouqlani. Tous droits réservés.\par}
+\clearpage
+\thispagestyle{plain}
+\hypertarget{toc}{}
+\renewcommand{\contentsname}{Sommaire}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\ongletstrue
+% =====================================================================
+\section{Calculs algébriques}\label{sec:ca}
+
+Calculer $1+2+\cdots+n$, $1+q+\cdots+q^n$ ou $\sum_{k=0}^n\binom nk2^k$ en une ligne, sans écrire de points de suspension : c'est
+l'objet de ce chapitre. Le symbole $\sum$ n'est qu'une écriture compacte, mais il a ses règles, et la plupart des calculs se ramènent à
+quatre gestes : sortir une constante, changer d'indice, télescoper, reconnaître une somme connue.
+
+\ouverture{%
+\begin{itemize}[leftmargin=1.1em,itemsep=1pt]
+\item Lire et écrire une somme avec $\sum$ ; savoir de quelles variables elle dépend.
+\item Utiliser la linéarité, la relation de Chasles, le changement d'indice et le télescopage.
+\item Connaître les sommes de référence : $\sum k$, $\sum k^2$, $\sum k^3$, somme géométrique, $a^n-b^n$.
+\item Calculer une somme double (rectangle ou triangle) en permutant les sommes.
+\item Manipuler $\prod$ et la factorielle ; utiliser les coefficients binomiaux et la formule du binôme.
+\item Résoudre un système linéaire par le pivot de Gauss, éventuellement avec paramètre.
+\end{itemize}}{%
+Raisonnement par récurrence ; suites arithmétiques et géométriques ; puissances et fractions.}{Deux séances}
+
+\begin{commencer}
+\textbf{Ce qui est utilisé.} Les règles de calcul sur les puissances et les fractions, le raisonnement par récurrence, la
+trigonométrie de base (formules d'addition, forme exponentielle $e^{i\theta}$).
+\end{commencer}
+
+% =====================================================================
+\subsection{Le symbole \texorpdfstring{$\sum$}{somme}}\label{ss:sigma}
+
+\begin{definition}[somme]\label{d:somme}
+Pour des réels (ou complexes) $a_p,a_{p+1},\dots,a_n$ avec $p\leq n$, on note
+\[\sum_{k=p}^na_k=a_p+a_{p+1}+\cdots+a_n.\]
+La somme comporte $n-p+1$ termes. Si $p>n$, la somme est vide et vaut $0$ par convention. Plus généralement, pour un ensemble
+fini $I$, $\sum_{k\in I}a_k$ est la somme des $a_k$ pour $k\in I$.
+\end{definition}
+
+\begin{attention}
+L'indice est \emph{muet} : $\sum_{k=1}^nk^2=\sum_{j=1}^nj^2$. La somme ne dépend pas de $k$, elle dépend des bornes et des autres
+paramètres : $\sum_{k=1}^nx^k$ dépend de $n$ et de $x$. Hors de la somme, $k$ n'existe plus : un résultat
+« $\sum_{k=1}^nk^2=k\dots$ » n'a pas de sens. Et attention au nombre de termes : $\sum_{k=0}^n1=n+1$, pas $n$.
+\end{attention}
+
+\begin{proposition}[règles de calcul]\label{p:linearite}
+\begin{enumerate}
+\item \emph{Linéarité} : $\sum_{k=p}^n(\lambda a_k+\mu b_k)=\lambda\sum_{k=p}^na_k+\mu\sum_{k=p}^nb_k$.
+\item \emph{Relation de Chasles} : pour $p\leq m<n$, $\sum_{k=p}^na_k=\sum_{k=p}^ma_k+\sum_{k=m+1}^na_k$.
+\item \emph{Changement d'indice} $j=k+r$ : $\sum_{k=p}^na_k=\sum_{j=p+r}^{n+r}a_{j-r}$. \emph{Renversement} $j=n-k$ : $\sum_{k=0}^na_k=\sum_{j=0}^na_{n-j}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{attention}
+Le symbole $\sum$ n'est pas multiplicatif : $\sum a_kb_k\neq\left(\sum a_k\right)\left(\sum b_k\right)$ en général, et
+$\sum_{k=1}^n\lambda=n\lambda$, pas $\lambda$. Dans un changement d'indice, on change \emph{trois} choses : les deux bornes et le terme
+général.
+\end{attention}
+
+\begin{methode}{Changer d'indice}\label{m:indice}
+\begin{enumerate}
+\item Écrire la nouvelle variable en fonction de l'ancienne ($j=k-1$) et l'inverse ($k=j+1$).
+\item Calculer les nouvelles bornes : si $k$ va de $1$ à $n$, $j=k-1$ va de $0$ à $n-1$.
+\item Remplacer $k$ par $j+1$ dans le terme général, puis renommer $j$ en $k$ si on le souhaite.
+\end{enumerate}
+\end{methode}
+
+\begin{exemple}\label{x:indice}
+$\sum_{k=1}^n\frac1{k+1}=\sum_{j=2}^{n+1}\frac1j$ ($j=k+1$).\par
+$\sum_{k=0}^n\cos^2\left(\frac{k\pi}{2n}\right)$ : avec $j=n-k$, $\cos\left(\frac{(n-j)\pi}{2n}\right)=\cos\left(\frac\pi2-\frac{j\pi}{2n}\right)=\sin\left(\frac{j\pi}{2n}\right)$,
+donc la somme vaut aussi $\sum_{j=0}^n\sin^2\left(\frac{j\pi}{2n}\right)$. En ajoutant les deux écritures : $2S=\sum_{k=0}^n1=n+1$, d'où $S=\frac{n+1}2$.
+\end{exemple}
+
+\begin{theoreme}[télescopage]\label{t:telescopage}
+Pour $p\leq n$ : $\displaystyle\sum_{k=p}^n(a_{k+1}-a_k)=a_{n+1}-a_p$.
+\end{theoreme}
+
+\begin{proof}
+Par linéarité et changement d'indice $j=k+1$ : $\sum_{k=p}^na_{k+1}-\sum_{k=p}^na_k=\sum_{j=p+1}^{n+1}a_j-\sum_{k=p}^na_k=a_{n+1}-a_p$, tous
+les autres termes se simplifient.
+\end{proof}
+
+\begin{methode}{Reconnaître un télescopage}\label{m:telescopage}
+Chercher à écrire le terme général comme une différence $a_{k+1}-a_k$ :
+\begin{itemize}
+\item une fraction rationnelle : décomposer, $\frac1{k(k+1)}=\frac1k-\frac1{k+1}$ ;
+\item un logarithme : $\ln\left(1+\frac1k\right)=\ln(k+1)-\ln k$ ;
+\item une factorielle : $\frac k{(k+1)!}=\frac{(k+1)-1}{(k+1)!}=\frac1{k!}-\frac1{(k+1)!}$.
+\end{itemize}
+Écrire les premiers et derniers termes pour voir ce qui reste, et vérifier le résultat pour $n=1$.
+\end{methode}
+
+\begin{exemple}\label{x:telescope}
+$\sum_{k=1}^n\frac1{k(k+1)}=\sum_{k=1}^n\left(\frac1k-\frac1{k+1}\right)=1-\frac1{n+1}=\frac n{n+1}$ (avec $a_k=-\frac1k$). Vérification
+pour $n=1$ : $\frac12=\frac12$.
+\end{exemple}
+
+\serie{Exercices}
+
+\begin{exo}{ca-sigma}{1}{écrire avec $\sum$, changer d'indice}
+\begin{enumerate}
+\item Écrire avec le symbole $\sum$ : (a) $3^4+3^5+\cdots+3^{15}$\quad (b) $1-\frac12+\frac13-\cdots-\frac1{2n}$\quad (c) $\frac12+\frac24+\frac38+\cdots+\frac{10}{1024}$.
+\item Calculer $\sum_{k=1}^{n}\ln\left(1+\frac1k\right)$ et $\sum_{k=2}^n\frac1{k^2-1}$.
+\end{enumerate}
+\end{exo}
+
+% =====================================================================
+\subsection{Sommes de référence}\label{ss:reference}
+
+\begin{theoreme}[sommes d'entiers]\label{t:entiers}
+Pour $n\in\N$ :
+\[\sum_{k=0}^nk=\frac{n(n+1)}2,\qquad\sum_{k=0}^nk^2=\frac{n(n+1)(2n+1)}6,\qquad\sum_{k=0}^nk^3=\left(\frac{n(n+1)}2\right)^2.\]
+\end{theoreme}
+
+\begin{proof}
+\emph{Première formule} (Gauss) : en renversant, $2S=\sum_{k=0}^n\big(k+(n-k)\big)=(n+1)n$.
+\emph{Deuxième} : par télescopage, $\sum_{k=0}^n\big((k+1)^3-k^3\big)=(n+1)^3$, et $(k+1)^3-k^3=3k^2+3k+1$, donc
+$3\sum k^2=(n+1)^3-3\frac{n(n+1)}2-(n+1)=\frac{(n+1)(2n^2+n)}2$, ce qui donne la formule. La troisième s'obtient de même avec
+$(k+1)^4-k^4$, ou par récurrence.
+\end{proof}
+
+\begin{theoreme}[somme géométrique]\label{t:geom}
+Pour $q\in\C$ et $p\leq n$ :
+\[\sum_{k=p}^nq^k=\begin{cases}q^p\,\dfrac{1-q^{n-p+1}}{1-q}&\text{si }q\neq1,\\[2mm] n-p+1&\text{si }q=1.\end{cases}\]
+À retenir en mots : \emph{premier terme} $\times\dfrac{1-\text{raison}^{\,\text{nombre de termes}}}{1-\text{raison}}$.
+\end{theoreme}
+
+\begin{proof}
+$(1-q)\sum_{k=p}^nq^k=\sum_{k=p}^n(q^k-q^{k+1})=q^p-q^{n+1}$ par télescopage ; on divise par $1-q\neq0$.
+\end{proof}
+
+\begin{attention}
+Trois erreurs à ne pas faire : oublier le cas $q=1$ ; se tromper sur le nombre de termes ($n-p+1$, pas $n-p$) ; oublier le premier
+terme $q^p$ quand la somme ne commence pas à $0$. Exemple : $\sum_{k=2}^n3^k=9\cdot\frac{3^{n-1}-1}{3-1}=\frac{3^{n+1}-9}2$.
+\end{attention}
+
+\begin{proposition}[factorisation de $a^n-b^n$]\label{p:anbn}
+Pour $a,b\in\C$ et $n\geq1$ : $\displaystyle a^n-b^n=(a-b)\sum_{k=0}^{n-1}a^kb^{n-1-k}=(a-b)\left(a^{n-1}+a^{n-2}b+\cdots+b^{n-1}\right)$.
+\end{proposition}
+
+\begin{methode}{Calculer une somme « presque connue »}\label{m:usuelles}
+\begin{enumerate}
+\item Développer le terme général et utiliser la linéarité : $\sum k(2k^2+3)=2\sum k^3+3\sum k$.
+\item Sortir les facteurs constants des puissances : $\sum_{k=0}^n2^{3k+2}=4\sum_{k=0}^n8^k$, $\sum_{k=0}^{2n}5^{n+k}=5^n\sum_{k=0}^{2n}5^k$.
+\item Ramener les bornes à celles de la formule (Chasles ou changement d'indice) : $\sum_{k=3}^{n}k=\sum_{k=0}^nk-0-1-2$.
+\item Pour $\sum\cos(a+bk)$ : écrire $\cos(a+bk)=\mathrm{Re}\left(e^{ia}(e^{ib})^k\right)$ et utiliser la somme géométrique.
+\end{enumerate}
+\end{methode}
+
+\begin{exemple}\label{x:usuelles}
+$\sum_{k=1}^nk(2k^2+3)=2\frac{n^2(n+1)^2}4+3\frac{n(n+1)}2=\frac{n(n+1)(n^2+n+3)}2$.\par
+$\sum_{k=0}^{n-1}2^{3k+2}=4\cdot\frac{8^n-1}7$.\qquad $\sum_{k=1}^n(-1)^k=\frac{(-1)^n-1}2$ (vaut $-1$ ou $0$ selon la parité de $n$).
+\end{exemple}
+
+\serie{Exercices}
+
+\begin{exo}{ca-ref}{2}{sommes usuelles}
+Calculer pour $n\geq1$ :\quad (a) $\sum_{k=1}^n(2k-1)$\quad (b) $\sum_{k=1}^nk(k+1)$\quad (c) $\sum_{k=0}^n2^k3^{n-k}$\quad (d) $\sum_{k=1}^n\frac{2^k+(-1)^k}{3^k}$.
+\end{exo}
+
+% =====================================================================
+\subsection{Sommes doubles}\label{ss:doubles}
+
+Une somme double $\sum_{(i,j)\in I}a_{i,j}$ est la somme des $a_{i,j}$ sur un ensemble fini $I$ de couples. On la calcule en sommant
+« ligne par ligne » ou « colonne par colonne » : c'est la même somme.
+
+\begin{theoreme}[permutation des sommes]\label{t:fubini}
+\begin{enumerate}
+\item \emph{Rectangle} : $\displaystyle\sum_{\substack{1\leq i\leq n\\1\leq j\leq m}}a_{i,j}=\sum_{i=1}^n\sum_{j=1}^ma_{i,j}=\sum_{j=1}^m\sum_{i=1}^na_{i,j}$.
+\item \emph{Triangle} : $\displaystyle\sum_{1\leq i\leq j\leq n}a_{i,j}=\sum_{j=1}^n\sum_{i=1}^ja_{i,j}=\sum_{i=1}^n\sum_{j=i}^na_{i,j}$.
+\end{enumerate}
+\end{theoreme}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.52]
+\foreach \i in {1,...,5}{\foreach \j in {1,...,5}{\fill[Filet] (\j,\i) circle (2.5pt);}}
+\foreach \j in {1,...,5}{\foreach \i in {1,...,\j}{\fill[Bleu] (\j,\i) circle (3.5pt);}}
+\draw[->,Gris] (0.4,0.4)--(5.8,0.4) node[right,font=\scriptsize]{$j$};
+\draw[->,Gris] (0.4,0.4)--(0.4,5.8) node[above,font=\scriptsize]{$i$};
+\draw[Ocre,thick,rounded corners=2pt] (3.7,0.6) rectangle (4.3,4.4);
+\node[font=\scriptsize\sffamily,Ocre,align=left,anchor=west] at (6.2,2.6) {$j$ fixé : $i$ de $1$ à $j$};
+\draw[BleuMoyen,thick,rounded corners=2pt] (1.7,1.7) rectangle (5.3,2.3);
+\node[font=\scriptsize\sffamily,BleuMoyen,align=left,anchor=west] at (6.2,1.6) {$i$ fixé : $j$ de $i$ à $n$};
+\node[font=\scriptsize\sffamily,Gris] at (3,6.6) {points bleus : $1\leq i\leq j\leq n$};
+\end{tikzpicture}
+\end{center}
+
+\begin{proposition}[produit de deux sommes]\label{p:produit}
+$\displaystyle\left(\sum_{i=1}^na_i\right)\left(\sum_{j=1}^mb_j\right)=\sum_{i=1}^n\sum_{j=1}^ma_ib_j$. En particulier
+$\left(\sum_{i=1}^na_i\right)^2=\sum_{i=1}^na_i^2+2\sum_{1\leq i<j\leq n}a_ia_j$.
+\end{proposition}
+
+\begin{methode}{Calculer une somme double}\label{m:double}
+\begin{enumerate}
+\item Dessiner l'ensemble des indices (rectangle ou triangle).
+\item Choisir l'ordre de sommation pour que la somme \emph{intérieure} soit facile : sommer d'abord sur l'indice dont le terme ne dépend pas, ou qui donne une somme connue.
+\item Écrire les bornes de la somme intérieure en fonction de l'indice extérieur, puis calculer de l'intérieur vers l'extérieur.
+\end{enumerate}
+\end{methode}
+
+\begin{exemple}\label{x:double}
+$S=\sum_{1\leq i\leq j\leq n}i$ : à $j$ fixé, $\sum_{i=1}^ji=\frac{j(j+1)}2$, donc $S=\frac12\left(\sum j^2+\sum j\right)=\frac{n(n+1)(n+2)}6$.\par
+$T=\sum_{1\leq i,j\leq n}(i+j)=\sum_{i=1}^n\left(ni+\frac{n(n+1)}2\right)=n\frac{n(n+1)}2+n\frac{n(n+1)}2=n^2(n+1)$.
+\end{exemple}
+
+\begin{attention}
+Dans un triangle, les bornes de la somme intérieure \emph{dépendent} de l'indice extérieur. Écrire $\sum_{i=1}^n\sum_{j=1}^n$ pour
+$\sum_{i\leq j}$ est l'erreur classique ; dans $\sum_{i<j}$, l'inégalité est stricte et la diagonale est exclue.
+\end{attention}
+
+\serie{Exercices}
+
+\begin{exo}{ca-double}{2}{sommes doubles}
+Calculer pour $n\geq1$ :\quad (a) $\sum_{1\leq i\leq j\leq n}\frac ij$\quad (b) $\sum_{1\leq i,j\leq n}\min(i,j)$\quad (c) $\sum_{0\leq i\leq j\leq n}2^{j}$ (en sommant d'abord sur $i$).
+\end{exo}
+
+% =====================================================================
+\subsection{Produits et factorielle}\label{ss:produits}
+
+\begin{definition}[produit, factorielle]\label{d:produit}
+$\prod_{k=p}^na_k=a_pa_{p+1}\cdots a_n$ (produit vide égal à $1$ si $p>n$). Pour $n\in\N$, $n!=\prod_{k=1}^nk$, avec $0!=1$.
+\end{definition}
+
+\begin{proposition}[règles de calcul]\label{p:produit-regles}
+$\prod(a_kb_k)=\prod a_k\cdot\prod b_k$ ;\quad $\prod_{k=p}^n\lambda a_k=\lambda^{n-p+1}\prod_{k=p}^na_k$ ;\quad
+\emph{télescopage} : $\prod_{k=p}^n\frac{a_{k+1}}{a_k}=\frac{a_{n+1}}{a_p}$ (si les $a_k$ sont non nuls) ;\quad $\ln\left(\prod a_k\right)=\sum\ln a_k$ si $a_k>0$.
+\end{proposition}
+
+\begin{attention}
+Le produit n'est pas linéaire : $\prod_{k=1}^n2a_k=2^n\prod a_k$, et $\prod(a_k+b_k)\neq\prod a_k+\prod b_k$.
+\end{attention}
+
+\begin{methode}{Produits d'entiers pairs ou impairs}\label{m:pairs}
+\begin{itemize}
+\item Pairs : $2\times4\times\cdots\times(2n)=\prod_{k=1}^n2k=2^nn!$.
+\item Impairs : $1\times3\times\cdots\times(2n-1)=\dfrac{(2n)!}{2\times4\times\cdots\times(2n)}=\dfrac{(2n)!}{2^nn!}$ (on complète avec les pairs).
+\end{itemize}
+\end{methode}
+
+\begin{exemple}\label{x:produit}
+$\prod_{k=1}^n\left(1+\frac1k\right)=\prod_{k=1}^n\frac{k+1}k=n+1$ (télescopage).\qquad
+$\prod_{k=2}^n\left(1-\frac1{k^2}\right)=\prod_{k=2}^n\frac{k-1}k\cdot\prod_{k=2}^n\frac{k+1}k=\frac1n\cdot\frac{n+1}2=\frac{n+1}{2n}$.
+\end{exemple}
+
+\serie{Exercices}
+
+\begin{exo}{ca-prod}{2}{produits}
+\begin{enumerate}
+\item Exprimer à l'aide de factorielles $\prod_{k=1}^n(4k^2-1)$ et $\prod_{k=1}^n\frac{2k-1}{2k}$.
+\item Simplifier $\prod_{k=1}^n2^{k}$ et $\prod_{k=1}^n\left(1+\frac2k\right)$.
+\end{enumerate}
+\end{exo}
+
+% =====================================================================
+\subsection{Coefficients binomiaux et formule du binôme}\label{ss:binome}
+
+\begin{definition}[coefficient binomial]\label{d:binom}
+Pour $n\in\N$ et $k\in\Z$ : $\dbinom nk=\dfrac{n!}{k!\,(n-k)!}$ si $0\leq k\leq n$, et $\dbinom nk=0$ sinon. C'est le nombre de parties à $k$
+éléments d'un ensemble à $n$ éléments.
+\end{definition}
+
+\begin{proposition}[propriétés]\label{p:binom}
+Pour $n\geq1$ et $k\in\Z$ :
+\begin{enumerate}
+\item \emph{Symétrie} : $\binom nk=\binom n{n-k}$ ;\quad $\binom n0=\binom nn=1$, $\binom n1=n$, $\binom n2=\frac{n(n-1)}2$.
+\item \emph{Formule de Pascal} : $\binom nk+\binom n{k+1}=\binom{n+1}{k+1}$.
+\item \emph{Formule du pion} : $k\binom nk=n\binom{n-1}{k-1}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Pascal : pour $0\leq k\leq n-1$, $\frac{n!}{k!(n-k)!}+\frac{n!}{(k+1)!(n-k-1)!}=\frac{n!\,\big((k+1)+(n-k)\big)}{(k+1)!(n-k)!}=\frac{(n+1)!}{(k+1)!(n-k)!}$ ;
+les autres cas sont immédiats. Pion : $k\frac{n!}{k!(n-k)!}=\frac{n!}{(k-1)!(n-k)!}=n\frac{(n-1)!}{(k-1)!(n-k)!}$.
+\end{proof}
+
+\begin{theoreme}[formule du binôme de Newton]\label{t:binome}
+Pour $a,b\in\C$ et $n\in\N$ : $\displaystyle(a+b)^n=\sum_{k=0}^n\binom nka^kb^{n-k}$.
+\end{theoreme}
+
+\begin{proof}
+Par récurrence sur $n$, avec $(a+b)^{n+1}=a(a+b)^n+b(a+b)^n$, un changement d'indice dans la première somme et la formule de Pascal.
+\end{proof}
+
+\begin{exemple}\label{x:binome}
+$\sum_{k=0}^n\binom nk=2^n$ ($a=b=1$) ;\quad $\sum_{k=0}^n(-1)^k\binom nk=0$ pour $n\geq1$ ;\quad $\sum_{k=0}^n\binom nk2^k=3^n$.
+\end{exemple}
+
+\begin{methode}{Calculer une somme avec des coefficients binomiaux}\label{m:binome}
+\begin{enumerate}
+\item Reconnaître un binôme : faire apparaître $a^kb^{n-k}$ (sortir les constantes, écrire $2^k=a^k$\dots).
+\item Un facteur $k$ ou $k(k-1)$ : formule du pion, ou dériver $x\mapsto(1+x)^n=\sum\binom nkx^k$ puis évaluer en $x=1$.
+\item Un facteur $\frac1{k+1}$ : $\frac1{k+1}\binom nk=\frac1{n+1}\binom{n+1}{k+1}$, ou intégrer $(1+x)^n$ entre $0$ et $1$.
+\end{enumerate}
+\end{methode}
+
+\begin{exemple}\label{x:pion}
+$\sum_{k=0}^nk\binom nk=\sum_{k=1}^nn\binom{n-1}{k-1}=n\sum_{j=0}^{n-1}\binom{n-1}j=n2^{n-1}$.
+\end{exemple}
+
+\serie{Exercices}
+
+\begin{exo}{ca-binom}{2}{sommes binomiales}
+Calculer pour $n\geq1$ :\quad (a) $\sum_{k=0}^n\binom nk\frac{(-1)^k}{2^k}$\quad (b) $\sum_{k=0}^n\frac1{k+1}\binom nk$\quad (c) $\sum_{k=0}^n\binom{2n}{2k}$ (utiliser $(1+1)^{2n}$ et $(1-1)^{2n}$).
+\end{exo}
+
+% =====================================================================
+\subsection{Systèmes linéaires et pivot de Gauss}\label{ss:systemes}
+
+\begin{definition}[système linéaire]\label{d:systeme}
+Un système linéaire de $n$ équations à $p$ inconnues $x_1,\dots,x_p$ s'écrit $\sum_{j=1}^pa_{i,j}x_j=b_i$ pour $i\in\ient1n$. Il est
+\emph{compatible} s'il a au moins une solution, \emph{homogène} si tous les $b_i$ sont nuls (il a alors la solution nulle).
+\end{definition}
+
+\begin{proposition}[systèmes $2\times2$]\label{p:cramer}
+Le système $\begin{cases}ax+by=e\\cx+dy=f\end{cases}$ a une unique solution si et seulement si $\delta=ad-bc\neq0$ (système de
+\emph{Cramer}), et alors $x=\dfrac{ed-bf}{\delta}$, $y=\dfrac{af-ce}{\delta}$. Si $\delta=0$, il a zéro ou une infinité de solutions.
+\end{proposition}
+
+\begin{definition}[opérations élémentaires]\label{d:operations}
+$L_i\leftarrow L_i+\lambda L_j$ ($i\neq j$) ; $L_i\leftarrow\lambda L_i$ ($\lambda\neq0$) ; $L_i\leftrightarrow L_j$. Elles transforment un système en
+un système \emph{équivalent} (mêmes solutions).
+\end{definition}
+
+\begin{methode}{Algorithme du pivot de Gauss}\label{m:pivot}
+\begin{enumerate}
+\item \emph{Pivot} : choisir un coefficient non nul (de préférence $1$) et le placer en haut à gauche (échange de lignes).
+\item \emph{Élimination} : annuler les coefficients sous le pivot par $L_i\leftarrow L_i-\lambda_iL_1$. Supprimer une ligne $0=0$.
+\item Recommencer avec le sous-système sans la première ligne, jusqu'à une \emph{forme échelonnée}.
+\item \emph{Lire} : une ligne $0=c$ avec $c\neq0$ : aucune solution. Sinon, autant de pivots que d'inconnues : solution unique ; moins de pivots :
+une infinité de solutions, les inconnues sans pivot deviennent des paramètres.
+\item \emph{Remontée} : exprimer les inconnues de la dernière équation à la première.
+\end{enumerate}
+\end{methode}
+
+\begin{exemple}\label{x:pivot}
+\leavevmode\par\centerline{$\begin{cases}x+2y-3z=4\\2x+5y+z=3\\4x+9y-5z=10\end{cases}$\quad
+$\xrightarrow[L_3\leftarrow L_3-4L_1]{L_2\leftarrow L_2-2L_1}$
+$\begin{cases}x+2y-3z=4\\y+7z=-5\\y+7z=-6\end{cases}$
+$\xrightarrow{L_3\leftarrow L_3-L_2}$
+$\begin{cases}x+2y-3z=4\\y+7z=-5\\0=-1\end{cases}$}\par
+La dernière ligne est impossible : aucune solution.\par
+Avec second membre $(4,3,11)$ au lieu de $(4,3,10)$, la dernière ligne devient $0=0$ : $z$ est libre, $y=-5-7z$, $x=4-2y+3z=14+17z$ ; les
+solutions forment la droite $\{(14+17t,-5-7t,t),\ t\in\R\}$.
+\end{exemple}
+
+\begin{attention}
+On ne fait \emph{jamais} deux opérations simultanées qui utilisent chacune la ligne modifiée par l'autre ($L_1\leftarrow L_1-L_2$ et
+$L_2\leftarrow L_2-L_1$ en même temps perd une équation). On ne multiplie une ligne que par un réel \emph{non nul} : avec un paramètre
+$m$, diviser par $m-1$ exige de traiter à part le cas $m=1$.
+\end{attention}
+
+\begin{enpratique}
+Interprétation géométrique à trois inconnues : chaque équation définit un plan de l'espace. L'ensemble des solutions est vide, un
+point, une droite ou un plan (si toutes les équations sont proportionnelles).
+\end{enpratique}
+
+\serie{Exercices}
+
+\begin{exo}{ca-sys}{2}{systèmes, avec et sans paramètre}
+\begin{enumerate}
+\item Résoudre $\begin{cases}x+y-z=1\\2x+3y+z=4\\3x+4y=5\end{cases}$ et interpréter géométriquement.
+\item Résoudre selon $m\in\R$ : $\begin{cases}mx+y=2\\4x+my=m+2\end{cases}$.
+\end{enumerate}
+\end{exo}
+
+% =====================================================================
+\subsection{Quelle méthode ? Synthèse}\label{ss:synthese}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\small
+\begin{tabular}{p{0.38\linewidth}p{0.55\linewidth}}
+\hline
+\textbf{On voit\dots} & \textbf{Outil}\\\hline
+une somme de polynômes en $k$ & linéarité, puis $\sum k$, $\sum k^2$, $\sum k^3$ (théorème~\ref{t:entiers})\\
+$q^k$, $a^{\alpha k+\beta}$, $\cos(a+bk)$ & somme géométrique (théorème~\ref{t:geom}), après avoir sorti les constantes ; $\mathrm{Re}(e^{i\theta})$\\
+une fraction rationnelle, $\ln\frac{k+1}k$, $\frac k{(k+1)!}$ & télescopage (méthode~\ref{m:telescopage}) \\
+des bornes qui ne collent pas & changement d'indice, Chasles (méthode~\ref{m:indice})\\
+une somme symétrique ($k\leftrightarrow n-k$) & renverser et ajouter les deux écritures\\
+une somme double & dessiner, choisir l'ordre, bornes intérieures (méthode~\ref{m:double})\\
+$\binom nk$ & binôme, pion, Pascal (méthode~\ref{m:binome})\\
+un produit & télescopage, factorielles, $2^nn!$ (méthode~\ref{m:pairs}), logarithme\\
+un système linéaire & pivot de Gauss (méthode~\ref{m:pivot}), cas particuliers du paramètre\\\hline
+\end{tabular}
+\end{center}
+
+\begin{attention}\textbf{Pièges fréquents.}
+\begin{itemize}[leftmargin=1.1em]
+\item Se tromper sur le nombre de termes : $\sum_{k=p}^n1=n-p+1$.
+\item Changer d'indice sans changer les bornes, ou changer les bornes sans changer le terme général.
+\item Oublier le cas $q=1$, ou le premier terme $q^p$, dans une somme géométrique.
+\item Sortir d'un produit une constante sans la puissance : $\prod_{k=1}^n2a_k=2^n\prod a_k$.
+\item Dans une somme triangulaire, écrire des bornes intérieures fixes.
+\item Diviser par une expression qui peut s'annuler dans un système à paramètre.
+\end{itemize}
+\end{attention}
+
+\begin{essentiel}
+\begin{itemize}[leftmargin=1.1em,itemsep=2pt]
+\item $\sum$ : linéarité, Chasles, changement d'indice (bornes et terme général), télescopage $\sum(a_{k+1}-a_k)=a_{n+1}-a_p$.
+\item $\sum_{k=0}^nk=\frac{n(n+1)}2$, $\sum k^2=\frac{n(n+1)(2n+1)}6$, $\sum k^3=\frac{n^2(n+1)^2}4$ ; $\sum_{k=p}^nq^k=q^p\frac{1-q^{n-p+1}}{1-q}$ ($q\neq1$).
+\item Sommes doubles : on permute, les bornes intérieures dépendent de l'indice extérieur dans un triangle.
+\item $\prod$ : télescopage, $2\cdot4\cdots(2n)=2^nn!$, $1\cdot3\cdots(2n-1)=\frac{(2n)!}{2^nn!}$.
+\item $\binom nk$ : symétrie, Pascal, pion ; $(a+b)^n=\sum\binom nka^kb^{n-k}$.
+\item Systèmes : pivot de Gauss, forme échelonnée, zéro, une ou une infinité de solutions.
+\end{itemize}
+\end{essentiel}
+
+% =====================================================================
+%                              CORRIGÉS
+% =====================================================================
+\clearpage
+\renewcommand{\ongletcouleur}{Ocre}
+\section{Corrigés}\label{sec:corriges-ca}
+
+\begin{corrige}{ca-sigma}
+\q{1.(a)} $\sum_{k=4}^{15}3^k$.\quad \q{(b)} $\sum_{k=1}^{2n}\frac{(-1)^{k+1}}k$.\quad \q{(c)} $\sum_{k=1}^{10}\frac k{2^k}$ ($1024=2^{10}$).
+\q{2.} $\ln\left(1+\frac1k\right)=\ln(k+1)-\ln k$ : télescopage, $\sum_{k=1}^n\ln\left(1+\frac1k\right)=\ln(n+1)-\ln1=\ln(n+1)$.\par
+$\frac1{k^2-1}=\frac12\left(\frac1{k-1}-\frac1{k+1}\right)$. Ici le télescopage est « à deux pas » : en séparant,
+$\sum_{k=2}^n\frac1{k-1}-\sum_{k=2}^n\frac1{k+1}=\sum_{j=1}^{n-1}\frac1j-\sum_{j=3}^{n+1}\frac1j=1+\frac12-\frac1n-\frac1{n+1}$. D'où
+$\sum_{k=2}^n\frac1{k^2-1}=\frac34-\frac{2n+1}{2n(n+1)}$.
+\retenir{décomposer, puis changer d'indice dans chaque morceau pour aligner les bornes ; les termes communs se simplifient.}
+\end{corrige}
+
+\begin{corrige}{ca-ref}
+\q{(a)} $2\frac{n(n+1)}2-n=n^2$ : la somme des $n$ premiers impairs est $n^2$.
+\q{(b)} $\sum k^2+\sum k=\frac{n(n+1)(2n+1)}6+\frac{n(n+1)}2=\frac{n(n+1)(n+2)}3$.
+\q{(c)} $3^n\sum_{k=0}^n\left(\frac23\right)^k=3^n\frac{1-(2/3)^{n+1}}{1/3}=3^{n+1}-2^{n+1}$ (c'est aussi la factorisation de $a^{n+1}-b^{n+1}$, proposition~\ref{p:anbn}).
+\q{(d)} $\sum_{k=1}^n\left(\frac23\right)^k+\sum_{k=1}^n\left(-\frac13\right)^k=\frac23\cdot\frac{1-(2/3)^n}{1/3}-\frac13\cdot\frac{1-(-1/3)^n}{4/3}
+=2\left(1-\left(\tfrac23\right)^n\right)-\frac14\left(1-\left(-\tfrac13\right)^n\right)$.
+\piege{la somme commence à $k=1$ : le premier terme est $q$, pas $1$.}
+\end{corrige}
+
+\begin{corrige}{ca-double}
+\q{(a)} À $j$ fixé : $\sum_{i=1}^j\frac ij=\frac1j\cdot\frac{j(j+1)}2=\frac{j+1}2$, donc $\sum_{j=1}^n\frac{j+1}2=\frac12\left(\frac{n(n+1)}2+n\right)=\frac{n(n+3)}4$.
+\q{(b)} Par symétrie, $\sum_{i,j}\min(i,j)=2\sum_{i<j}i+\sum_{i=1}^ni$. Avec l'exemple~\ref{x:double}, $\sum_{i\leq j}i=\frac{n(n+1)(n+2)}6$, donc
+$\sum_{i<j}i=\frac{n(n+1)(n+2)}6-\frac{n(n+1)}2$ et le total vaut $\frac{n(n+1)(n+2)}3-\frac{n(n+1)}2=\frac{n(n+1)(2n+1)}6$.
+\q{(c)} À $j$ fixé, le terme ne dépend pas de $i$ : $\sum_{i=0}^j2^j=(j+1)2^j$. Il faut donc $\sum_{j=0}^n(j+1)2^j$ ; en sommant dans l'autre ordre,
+$\sum_{i=0}^n\sum_{j=i}^n2^j=\sum_{i=0}^n(2^{n+1}-2^i)=(n+1)2^{n+1}-(2^{n+1}-1)=n2^{n+1}+1$.
+\retenir{l'ordre de sommation est un choix : on prend celui qui rend la somme intérieure géométrique ou constante.}
+\end{corrige}
+
+\begin{corrige}{ca-prod}
+\q{1.} $4k^2-1=(2k-1)(2k+1)$, donc $\prod_{k=1}^n(4k^2-1)=\prod_{k=1}^n(2k-1)\cdot\prod_{k=1}^n(2k+1)=\frac{(2n)!}{2^nn!}\cdot\frac{(2n+1)!}{2^nn!}=\frac{(2n)!\,(2n+1)!}{4^n(n!)^2}$.\par
+$\prod_{k=1}^n\frac{2k-1}{2k}=\frac{(2n)!/(2^nn!)}{2^nn!}=\frac{(2n)!}{4^n(n!)^2}$.
+\q{2.} $\prod_{k=1}^n2^k=2^{\sum k}=2^{n(n+1)/2}$.\quad $\prod_{k=1}^n\frac{k+2}k=\frac{3\cdot4\cdots(n+2)}{1\cdot2\cdots n}=\frac{(n+1)(n+2)}2$.
+\piege{le produit d'exponentielles est l'exponentielle de la somme des exposants.}
+\end{corrige}
+
+\begin{corrige}{ca-binom}
+\q{(a)} Binôme avec $a=-\frac12$, $b=1$ : $\left(1-\frac12\right)^n=\frac1{2^n}$.
+\q{(b)} $\frac1{k+1}\binom nk=\frac{n!}{(k+1)!(n-k)!}=\frac1{n+1}\binom{n+1}{k+1}$, donc la somme vaut $\frac1{n+1}\sum_{j=1}^{n+1}\binom{n+1}j=\frac{2^{n+1}-1}{n+1}$.
+\q{(c)} $(1+1)^{2n}=\sum_{k=0}^{2n}\binom{2n}k$ et $0=(1-1)^{2n}=\sum_{k=0}^{2n}(-1)^k\binom{2n}k$. En ajoutant, les termes d'indice impair
+s'éliminent : $2\sum_{k=0}^n\binom{2n}{2k}=2^{2n}$, d'où $\sum_{k=0}^n\binom{2n}{2k}=2^{2n-1}$.
+\end{corrige}
+
+\begin{corrige}{ca-sys}
+\q{1.} $L_2\leftarrow L_2-2L_1$, $L_3\leftarrow L_3-3L_1$ : $\begin{cases}x+y-z=1\\y+3z=2\\y+3z=2\end{cases}$, puis $L_3\leftarrow L_3-L_2$ : $0=0$, ligne supprimée.
+Deux pivots pour trois inconnues : $z=t$ est libre, $y=2-3t$, $x=1-y+z=-1+4t$. Les solutions forment la droite
+$\{(-1+4t,\,2-3t,\,t),\ t\in\R\}$ : les trois plans contiennent une même droite.
+\q{2.} $\delta=m^2-4=(m-2)(m+2)$. Si $m\neq\pm2$ : système de Cramer, $x=\frac{2m-(m+2)}{m^2-4}=\frac1{m+2}$ et
+$y=\frac{m(m+2)-8}{m^2-4}=\frac{(m+4)(m-2)}{(m-2)(m+2)}=\frac{m+4}{m+2}$. Si $m=2$ : les deux équations sont proportionnelles ($2x+y=2$), une infinité de
+solutions $(t,2-2t)$. Si $m=-2$ : $-2x+y=2$ et $4x-2y=0$ ; $L_2+2L_1$ donne $0=4$ : aucune solution.
+\retenir{avec un paramètre, repérer d'abord les valeurs qui annulent un pivot (ici $\delta=0$), puis les traiter à part.}
+\end{corrige}
+
+\end{document}

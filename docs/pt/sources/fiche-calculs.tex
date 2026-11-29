@@ -1,0 +1,215 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=0.88]{helvet}
+\usepackage{amsmath,amssymb,mathrsfs,stmaryrd}
+\usepackage{microtype}
+\usepackage[a4paper,top=1.5cm,bottom=1.5cm,left=1.4cm,right=1.4cm,headheight=12pt,headsep=0.4cm,footskip=0.7cm]{geometry}
+\usepackage{xcolor}
+\definecolor{Ink}{HTML}{1C2533}\definecolor{Bleu}{HTML}{1F3A5F}\definecolor{BleuMoyen}{HTML}{4A6A8F}
+\definecolor{BleuClair}{HTML}{9DB2C9}\definecolor{Fond}{HTML}{F2F4F7}\definecolor{Ocre}{HTML}{B07A26}
+\definecolor{Brique}{HTML}{A23B2A}\definecolor{Gris}{HTML}{5E6672}\definecolor{Filet}{HTML}{C5CCD6}
+\usepackage{multicol,enumitem,booktabs,array,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.17,trig format plots=rad}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=Bleu,bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
+
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.25em}
+\setlength{\columnsep}{0.55cm}\setlength{\columnseprule}{0.3pt}\renewcommand{\columnseprulecolor}{\color{Filet}}
+\setlist{itemsep=0.05em,topsep=0.15em,parsep=0pt,leftmargin=1.1em}
+\setlist[itemize]{label=\textcolor{BleuMoyen}{\scriptsize\textbullet}}
+\setlist[enumerate]{label=\textsf{\scriptsize\color{Bleu}\arabic*.},leftmargin=1.3em}
+\linespread{1.02}
+
+\newcommand{\K}{\mathbb{K}}\newcommand{\R}{\mathbb{R}}\newcommand{\C}{\mathbb{C}}\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Mn}[1]{\mathcal{M}_{n}(#1)}\newcommand{\rg}{\operatorname{rg}}\newcommand{\vect}{\operatorname{Vect}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\Id}{\operatorname{Id}}\newcommand{\com}{\operatorname{com}}
+\newcommand{\vv}[1]{\overrightarrow{#1}}\newcommand{\ve}[1]{\vec{#1}}
+\newcommand{\dt}[1]{\left|\begin{matrix}#1\end{matrix}\right|}
+\newcommand{\HP}{{\sffamily\bfseries\scriptsize\textcolor{Brique}{[HP]}}}
+\newcommand{\livre}[1]{{\sffamily\scriptsize\color{Gris}[#1]}}
+
+% ---------- titres ----------
+\newcommand{\chapitre}[2]{\clearpage\phantomsection\pdfbookmark[0]{#1 --- #2}{chap#1}\markboth{#1 --- #2}{}%
+  \noindent\colorbox{Bleu}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{white}\sffamily\bfseries\Large\strut #1\quad
+  {\normalsize\mdseries #2}}}\par\vspace{0.4em}}
+\newcounter{nnot}\newcommand{\notion}[1]{\par\needspace{4\baselineskip}\vspace{0.5em}\phantomsection\stepcounter{nnot}\pdfbookmark[1]{#1}{nnot\thennot}\noindent{\sffamily\bfseries\color{Bleu}\large #1}\par\nobreak
+  \noindent{\color{Ocre}\rule{\linewidth}{0.8pt}}\par\nobreak\vspace{0.1em}}
+\newcommand{\sous}[1]{\par\needspace{6\baselineskip}\vspace{0.25em}\noindent{\sffamily\bfseries\small\color{BleuMoyen}#1}\par\nobreak}
+
+% ---------- encadrés ----------
+\tcbset{base/.style={enhanced,arc=0pt,boxrule=0pt,left=4pt,right=3pt,top=2pt,bottom=2pt,before skip=0.35em,after skip=0.35em,
+  fontupper=\small}}
+\newtcolorbox{DEF}[1][]{base,colback=white,borderline west={1.4pt}{0pt}{Bleu},
+  before upper={{\sffamily\bfseries\scriptsize\color{Bleu}DÉFINITION\ifx\relax#1\relax\else\ --- #1\fi}\par}}
+\newtcolorbox{PROP}[1][]{base,colback=Fond,borderline west={2pt}{0pt}{Bleu},
+  before upper={{\sffamily\bfseries\scriptsize\color{Bleu}\ifx\relax#1\relax PROPRIÉTÉ\else #1\fi}\par}}
+\newtcolorbox{FORM}[1][]{base,colback=white,colframe=BleuMoyen,boxrule=0.5pt,
+  before upper={{\sffamily\bfseries\scriptsize\color{BleuMoyen}\ifx\relax#1\relax FORMULES\else #1\fi}\par}}
+\newtcolorbox{METH}[1]{base,colback=white,borderline north={0.8pt}{0pt}{Bleu},borderline south={0.8pt}{0pt}{Bleu},
+  before upper={{\sffamily\bfseries\scriptsize\colorbox{Bleu}{\color{white}MÉTHODE}\ \color{Bleu}#1}\par\smallskip}}
+\newtcolorbox{PIEGE}{base,colback=Brique!5,borderline west={1.4pt}{0pt}{Brique},
+  before upper={{\sffamily\bfseries\scriptsize\color{Brique}PIÈGES}\par}}
+\newtcolorbox{ASTU}{base,colback=Ocre!7,borderline west={1.4pt}{0pt}{Ocre},
+  before upper={{\sffamily\bfseries\scriptsize\color{Ocre}ASTUCES}\par}}
+\newtcolorbox{REFL}{base,colback=Bleu!4,borderline west={2pt}{0pt}{BleuMoyen},
+  before upper={{\sffamily\bfseries\scriptsize\color{BleuMoyen}RÉFLEXES AVANT DE RENDRE}\par}}
+\tikzset{q/.style={draw=Bleu,fill=Fond,rounded corners=2pt,font=\scriptsize\sffamily,align=center,inner sep=3pt},
+  oui/.style={draw=Bleu,fill=Bleu,text=white,rounded corners=2pt,font=\scriptsize\sffamily\bfseries,align=center,inner sep=3pt},
+  non/.style={draw=Brique,fill=Brique!8,text=Brique,rounded corners=2pt,font=\scriptsize\sffamily\bfseries,align=center,inner sep=3pt},
+  fl/.style={-{Stealth[length=4pt]},Gris,thin},lab/.style={font=\tiny\sffamily,text=Gris}}
+\newtcolorbox{HPBOX}{base,colback=white,borderline west={1.4pt}{0pt}{Brique},
+  before upper={{\sffamily\bfseries\scriptsize\color{Brique}HORS PROGRAMME}\par}}
+
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\scriptsize\sffamily\color{Gris}\leftmark}
+\fancyhead[R]{\scriptsize\sffamily\scshape\color{Gris}Le Collé PT --- fiche Calculs algébriques}
+\fancyfoot[C]{\scriptsize\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\pgfplotsset{mini/.style={axis lines=middle,axis line style={Filet},xtick=\empty,ytick=\empty,width=3.2cm,height=3.2cm,
+  xmin=-1.15,xmax=1.15,ymin=-1.15,ymax=1.15,title style={font=\scriptsize\sffamily,yshift=-0.15cm},samples=80}}
+
+
+\newcommand{\Ker}{\operatorname{Ker}}\renewcommand{\Im}{\operatorname{Im}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GLn}[1]{\mathrm{GL}_n(#1)}
+\hypersetup{pdftitle={Le Collé — fiche de référence : calculs algébriques}}
+\providecommand{\N}{\mathbb{N}}\newcommand{\ient}[2]{\llbracket #1,#2\rrbracket}
+\providecommand{\sh}{\operatorname{sh}}\providecommand{\ch}{\operatorname{ch}}
+\begin{document}
+\thispagestyle{empty}
+\noindent\colorbox{Bleu}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{0.4em}
+{\color{white}\sffamily\scriptsize\textls[200]{LE COLLÉ\ \ ·\ \ MATHÉMATIQUES PT\ \ ·\ \ CHAPITRE 0.1\ \ ·\ \ RAPPELS DE PREMIÈRE ANNÉE}}\par\smallskip
+{\color{white}\sffamily\bfseries\LARGE Fiche de référence --- Calculs algébriques}\par\smallskip
+{\color{white!85!Bleu}\sffamily symbole $\sum$, sommes de référence, sommes doubles, produits, binôme, systèmes linéaires, quelle méthode ?}\vspace{0.4em}}}
+
+\vspace{0.6em}
+{\small Le livret sert à apprendre, la présentation à comprendre, cette fiche à réviser : mêmes numéros de parties et mêmes notations que le
+livret ; \livre{th.~1.7} y renvoie.}
+
+\vspace{0.4em}
+{\small\sffamily\noindent\begin{tabular}{@{}p{0.6\linewidth}@{}}
+1.1 Le symbole $\sum$ \dotfill\pageref{n11}\\
+1.2 Sommes de référence \dotfill\pageref{n12}\\
+1.3 Sommes doubles \dotfill\pageref{n13}\\
+1.4 Produits et factorielle \dotfill\pageref{n14}\\
+1.5 Coefficients binomiaux, binôme \dotfill\pageref{n15}\\
+1.6 Systèmes linéaires, pivot de Gauss \dotfill\pageref{n16}\\
+1.7 Quelle méthode ? Synthèse \dotfill\pageref{n17}\\
+\end{tabular}}
+
+\vspace{0.6em}
+\pdfbookmark[0]{Chapitre 0.1 --- Calculs algébriques}{chap01}\markboth{Chapitre 0.1 --- Calculs algébriques}{}
+\begin{multicols}{2}\raggedcolumns
+\notion{\texorpdfstring{1.1 Le symbole $\sum$}{1.1 Le symbole somme}}\label{n11}
+
+\begin{DEF}[\livre{déf.~1.1}]
+$\sum_{k=p}^na_k=a_p+\cdots+a_n$ : $n-p+1$ termes ; somme vide ($p>n$) $=0$. L'indice $k$ est muet.
+\end{DEF}
+
+\begin{PROP}[RÈGLES \livre{prop.~1.2}]
+Linéarité ; Chasles $\sum_p^n=\sum_p^m+\sum_{m+1}^n$ ;\\
+indice $j=k+r$ : $\sum_{k=p}^na_k=\sum_{j=p+r}^{n+r}a_{j-r}$ ; renversement $j=n-k$.\\
+\textbf{Pas} multiplicatif : $\sum a_kb_k\neq\sum a_k\sum b_k$ ; $\sum_{k=1}^n\lambda=n\lambda$.
+\end{PROP}
+
+\begin{FORM}[TÉLESCOPAGE \livre{th.~1.4}]
+$\sum_{k=p}^n(a_{k+1}-a_k)=a_{n+1}-a_p$.\\
+$\frac1{k(k+1)}=\frac1k-\frac1{k+1}$ ;\ $\ln\frac{k+1}k$ ;\ $\frac k{(k+1)!}=\frac1{k!}-\frac1{(k+1)!}$.
+\end{FORM}
+
+\begin{METH}{Changer d'indice \livre{méth.~1.1}}
+Nouvelle variable et réciproque ; \textbf{nouvelles bornes} ; nouveau terme général.
+\end{METH}
+
+\notion{1.2 Sommes de référence}\label{n12}
+
+\begin{FORM}[À SAVOIR \livre{th.~1.6, 1.7}]
+$\sum_{k=0}^nk=\frac{n(n+1)}2$ ;\ $\sum_{k=0}^nk^2=\frac{n(n+1)(2n+1)}6$ ;\ $\sum_{k=0}^nk^3=\frac{n^2(n+1)^2}4$.\\[2pt]
+$\sum_{k=p}^nq^k=q^p\,\frac{1-q^{n-p+1}}{1-q}$ si $q\neq1$ ; $n-p+1$ si $q=1$.\\
+(premier terme)$\times\frac{1-\text{raison}^{\text{nb de termes}}}{1-\text{raison}}$.\\[2pt]
+$a^n-b^n=(a-b)\sum_{k=0}^{n-1}a^kb^{n-1-k}$ \livre{prop.~1.8}.
+\end{FORM}
+
+\begin{METH}{Somme presque connue \livre{méth.~1.3}}
+Développer ; sortir les constantes ($2^{3k+2}=4\cdot8^k$) ; recaler les bornes ; $\cos(a+bk)=\mathrm{Re}\big(e^{ia}(e^{ib})^k\big)$.
+\end{METH}
+
+\notion{1.3 Sommes doubles}\label{n13}
+
+\begin{PROP}[PERMUTATION \livre{th.~1.10}]
+Rectangle : $\sum_{i=1}^n\sum_{j=1}^m=\sum_{j=1}^m\sum_{i=1}^n$.\\
+Triangle : $\sum_{1\leq i\leq j\leq n}a_{i,j}=\sum_{j=1}^n\sum_{i=1}^j=\sum_{i=1}^n\sum_{j=i}^n$.\\
+$\left(\sum a_i\right)\left(\sum b_j\right)=\sum_{i,j}a_ib_j$ ;\ $\left(\sum a_i\right)^2=\sum a_i^2+2\sum_{i<j}a_ia_j$.
+\end{PROP}
+
+\begin{METH}{\livre{méth.~1.4}}
+Dessiner ; sommer d'abord sur l'indice qui rend la somme intérieure simple ; bornes intérieures en fonction de l'indice extérieur.
+\end{METH}
+
+\notion{1.4 Produits et factorielle}\label{n14}
+
+\begin{FORM}[\livre{prop.~1.14, méth.~1.5}]
+$\prod\lambda a_k=\lambda^{n-p+1}\prod a_k$ ;\ $\prod_{k=p}^n\frac{a_{k+1}}{a_k}=\frac{a_{n+1}}{a_p}$ ;\ $\prod q^{k}=q^{\sum k}$.\\
+$2\cdot4\cdots(2n)=2^nn!$ ;\ $1\cdot3\cdots(2n-1)=\frac{(2n)!}{2^nn!}$.
+\end{FORM}
+
+\notion{1.5 Coefficients binomiaux, binôme}\label{n15}
+
+\begin{FORM}[\livre{déf.~1.16, prop.~1.17}]
+$\binom nk=\frac{n!}{k!(n-k)!}$ ($0\leq k\leq n$), $0$ sinon.\\
+Symétrie $\binom nk=\binom n{n-k}$ ; Pascal $\binom nk+\binom n{k+1}=\binom{n+1}{k+1}$ ;\\
+pion $k\binom nk=n\binom{n-1}{k-1}$ ;\ $\frac1{k+1}\binom nk=\frac1{n+1}\binom{n+1}{k+1}$.
+\end{FORM}
+
+\begin{PROP}[BINÔME \livre{th.~1.18}]
+$(a+b)^n=\sum_{k=0}^n\binom nka^kb^{n-k}$ ;\ $\sum\binom nk=2^n$ ;\ $\sum(-1)^k\binom nk=0$ ($n\geq1$).
+\end{PROP}
+
+\begin{ASTU}
+Facteur $k$ : pion, ou dériver $(1+x)^n$ en $x=1$. Indices pairs : ajouter $(1+1)^n$ et $(1-1)^n$.
+\end{ASTU}
+
+\notion{1.6 Systèmes linéaires, pivot de Gauss}\label{n16}
+
+\begin{PROP}[$2\times2$ \livre{prop.~1.22}]
+$\delta=ad-bc\neq0$ : unique solution $x=\frac{ed-bf}\delta$, $y=\frac{af-ce}\delta$. Sinon : aucune ou une infinité.
+\end{PROP}
+
+\begin{METH}{Pivot de Gauss \livre{méth.~1.7}}
+Pivot en haut à gauche ; $L_i\leftarrow L_i-\lambda_iL_1$ ; recommencer ; forme échelonnée. Ligne $0=c\neq0$ : vide.
+Autant de pivots que d'inconnues : unique. Sinon : paramètres. Remontée.
+\end{METH}
+
+\begin{PIEGE}
+Pas deux opérations croisées en même temps. Diviser par $m-1$ : traiter $m=1$ à part.
+\end{PIEGE}
+
+\notion{1.7 Quelle méthode ? Synthèse}\label{n17}
+
+{\small\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.56\linewidth}@{}}
+\toprule
+\textsf{\scriptsize On voit} & \textsf{\scriptsize Outil}\\\midrule
+polynôme en $k$ & linéarité, $\sum k$, $\sum k^2$, $\sum k^3$\\
+$q^k$, $a^{\alpha k+\beta}$ & somme géométrique\\
+$\cos(a+bk)$ & partie réelle d'une géométrique\\
+fraction, $\ln\frac{k+1}k$ & télescopage\\
+bornes décalées & changement d'indice\\
+symétrie $k\leftrightarrow n-k$ & renverser, ajouter\\
+somme double & dessiner, permuter\\
+$\binom nk$ & binôme, pion, Pascal\\
+produit & télescopage, factorielles\\
+système & pivot de Gauss\\
+\bottomrule
+\end{tabular}}
+
+\begin{REFL}
+Compter les termes. Vérifier le résultat pour $n=1$ ou $n=2$. Penser au cas $q=1$ et aux valeurs du paramètre qui annulent un pivot.
+\end{REFL}
+\end{multicols}
+\end{document}

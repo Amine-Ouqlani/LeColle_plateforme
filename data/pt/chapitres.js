@@ -9,6 +9,221 @@ window.LC = window.LC || {};
 
 LC.chapitres = [
   {
+    "id": "calculs",
+    "num": "0.1",
+    "bilan": {
+      "doc": "bilan-calculs",
+      "corrige": 2,
+      "duree": 20
+    },
+    "titre": "Calculs algébriques",
+    "accroche": "Rappels de première année : le symbole somme (changement d'indice, télescopage), les sommes de référence, les sommes doubles, les produits, le binôme de Newton et le pivot de Gauss. Les outils de calcul de toute l'année.",
+    "statut": "complet",
+    "td": {
+      "doc": "td-calculs",
+      "corrections": "td-calculs-corrections"
+    },
+    "prerequis": [
+      "Règles de calcul sur les puissances et les fractions.",
+      "Raisonnement par récurrence.",
+      "Nombres complexes : forme exponentielle (pour les sommes trigonométriques)."
+    ],
+    "cours": {
+      "doc": "livre-calculs",
+      "debut": 4,
+      "fin": 12,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Le symbole somme",
+          "page": 4
+        },
+        {
+          "num": "1.2",
+          "titre": "Sommes de référence",
+          "page": 6
+        },
+        {
+          "num": "1.3",
+          "titre": "Sommes doubles",
+          "page": 7
+        },
+        {
+          "num": "1.4",
+          "titre": "Produits et factorielle",
+          "page": 8
+        },
+        {
+          "num": "1.5",
+          "titre": "Coefficients binomiaux et formule du binôme",
+          "page": 9
+        },
+        {
+          "num": "1.6",
+          "titre": "Systèmes linéaires et pivot de Gauss",
+          "page": 10
+        },
+        {
+          "num": "1.7",
+          "titre": "Quelle méthode ? Synthèse",
+          "page": 11
+        }
+      ],
+      "corriges": {
+        "debut": 13,
+        "fin": 14
+      }
+    },
+    "fiche": {
+      "doc": "fiche-calculs",
+      "debut": 1,
+      "fin": 2,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Le symbole somme",
+          "page": 1
+        },
+        {
+          "num": "1.2",
+          "titre": "Sommes de référence",
+          "page": 1
+        },
+        {
+          "num": "1.3",
+          "titre": "Sommes doubles",
+          "page": 1
+        },
+        {
+          "num": "1.4",
+          "titre": "Produits et factorielle",
+          "page": 1
+        },
+        {
+          "num": "1.5",
+          "titre": "Coefficients binomiaux, binôme",
+          "page": 1
+        },
+        {
+          "num": "1.6",
+          "titre": "Systèmes linéaires, pivot de Gauss",
+          "page": 2
+        },
+        {
+          "num": "1.7",
+          "titre": "Quelle méthode ? Synthèse",
+          "page": 2
+        }
+      ]
+    },
+    "presentation": {
+      "doc": "presentation-calculs",
+      "debut": 1,
+      "fin": 63,
+      "statique": {
+        "doc": "presentation-calculs-statique",
+        "debut": 1,
+        "fin": 28
+      },
+      "exercices": 5,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Le symbole somme",
+          "page": 7,
+          "pageStatique": 4
+        },
+        {
+          "num": "1.2",
+          "titre": "Sommes de référence",
+          "page": 19,
+          "pageStatique": 9
+        },
+        {
+          "num": "1.3",
+          "titre": "Sommes doubles",
+          "page": 28,
+          "pageStatique": 13
+        },
+        {
+          "num": "1.4",
+          "titre": "Produits et factorielle",
+          "page": 37,
+          "pageStatique": 17
+        },
+        {
+          "num": "1.5",
+          "titre": "Binôme de Newton",
+          "page": 42,
+          "pageStatique": 19
+        },
+        {
+          "num": "1.6",
+          "titre": "Pivot de Gauss",
+          "page": 52,
+          "pageStatique": 23
+        },
+        {
+          "num": "1.7",
+          "titre": "Synthèse",
+          "page": 61,
+          "pageStatique": 27
+        }
+      ]
+    },
+    "erreurs": [
+      "Se tromper sur le nombre de termes : $\\sum_{k=p}^n1=n-p+1$, et $\\sum_{k=0}^n3=3(n+1)$.",
+      "Changer d'indice sans changer les bornes, ou changer les bornes sans changer le terme général.",
+      "Oublier le premier terme ou le cas $q=1$ dans une somme géométrique : $\\sum_{k=1}^nq^k=q\\,\\frac{1-q^n}{1-q}$.",
+      "Croire que $\\sum$ est multiplicatif : $\\sum a_kb_k\\neq\\sum a_k\\sum b_k$.",
+      "Sortir une constante d'un produit sans sa puissance : $\\prod_{k=1}^n2a_k=2^n\\prod a_k$.",
+      "Écrire des bornes fixes dans une somme triangulaire $\\sum_{i\\leq j}$.",
+      "Diviser par une expression du paramètre qui peut s'annuler dans un système."
+    ],
+    "flash": [
+      {
+        "q": "$\\sum_{k=0}^nk^2$ ?",
+        "r": "$\\frac{n(n+1)(2n+1)}6$."
+      },
+      {
+        "q": "$\\sum_{k=0}^nk^3$ ?",
+        "r": "$\\left(\\frac{n(n+1)}2\\right)^2$."
+      },
+      {
+        "q": "$\\sum_{k=p}^nq^k$ pour $q\\neq1$ ?",
+        "r": "$q^p\\,\\frac{1-q^{n-p+1}}{1-q}$ : premier terme fois $\\frac{1-\\text{raison}^{\\text{nb de termes}}}{1-\\text{raison}}$."
+      },
+      {
+        "q": "Télescopage ?",
+        "r": "$\\sum_{k=p}^n(a_{k+1}-a_k)=a_{n+1}-a_p$."
+      },
+      {
+        "q": "Décomposer $\\frac1{k(k+1)}$ ?",
+        "r": "$\\frac1k-\\frac1{k+1}$."
+      },
+      {
+        "q": "$1\\times3\\times\\cdots\\times(2n-1)$ ?",
+        "r": "$\\frac{(2n)!}{2^nn!}$."
+      },
+      {
+        "q": "Formule du binôme ?",
+        "r": "$(a+b)^n=\\sum_{k=0}^n\\binom nka^kb^{n-k}$."
+      },
+      {
+        "q": "$\\sum_{k=0}^nk\\binom nk$ ?",
+        "r": "$n2^{n-1}$ (pion, ou dériver $(1+x)^n$)."
+      },
+      {
+        "q": "Formule de Pascal ?",
+        "r": "$\\binom nk+\\binom n{k+1}=\\binom{n+1}{k+1}$."
+      },
+      {
+        "q": "Quand un système $2\\times2$ a-t-il une unique solution ?",
+        "r": "Quand $ad-bc\\neq0$ (système de Cramer)."
+      }
+    ]
+  },
+  {
     "id": "suites",
     "num": "0.2",
     "bilan": {

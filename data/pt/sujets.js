@@ -11,7 +11,7 @@
 window.LC = window.LC || {};
 
 LC.themes = [
-  ["suites", "Nombres réels et suites"], ["dl", "Comparaisons et développements limités"], ["al", "Algèbre linéaire"], ["determinants", "Déterminants"], ["red", "Réduction"],
+  ["calculs", "Calculs algébriques"], ["suites", "Nombres réels et suites"], ["dl", "Comparaisons et développements limités"], ["al", "Algèbre linéaire"], ["determinants", "Déterminants"], ["red", "Réduction"],
   ["ed", "Équations différentielles"], ["courbes", "Courbes paramétrées"], ["metrique", "Propriétés métriques, enveloppes"],
   ["euclidien", "Espaces euclidiens"], ["proba", "Probabilités"], ["series", "Séries numériques"], ["se", "Séries entières"],
   ["integrales", "Intégrales généralisées et à paramètre"], ["analyse", "Fonctions, suites, développements limités"],
@@ -93,7 +93,7 @@ LC.epreuves = {
     S(2023, "C", true, ["e1903d9a1a2593bbdcaf"], [
       ["Préambule", ["analyse"], "Décomposition en éléments simples d'une fraction à trois pôles réels simples."],
       ["Partie I", ["series", "se"], "Développements en série entière de logarithmes, rayon de convergence, série numérique étudiée avec les sommes harmoniques."],
-      ["Partie II", ["suites", "series", "integrales"], "Partie entière, sommation par parties et constante d'Euler."]]),
+      ["Partie II", ["suites", "calculs", "series", "integrales"], "Partie entière, sommation par parties et constante d'Euler."]]),
     /* ------------------------------ 2022 ------------------------------ */
     S(2022, "A", true, ["33ea3999b8a4ec6df8f3"], [
       ["Partie I", ["red", "euclidien"], "Diagonalisation d'une matrice symétrique réelle $3\\times3$ en base orthonormée ; calcul de $A^n$."],
@@ -122,7 +122,7 @@ LC.epreuves = {
       ["Préambule", ["ed", "analyse"], "Résolution de $y'+2xy=0$ ; dérivées successives de $e^{-x^2}$ et polynômes associés."],
       ["Partie I", ["integrales", "euclidien"], "Intégrales $\\int x^ne^{-x^2}\\,\\mathrm dx$ ; produit scalaire sur $\\R[X]$ et Gram-Schmidt."],
       ["Partie II", ["integrales", "series", "se"], "Une fonction définie par une intégrale : régularité, variations, série associée, développement en série entière."],
-      ["Partie III", ["proba", "analyse"], "Approximation par les polynômes de Bernstein, loi binomiale et loi faible des grands nombres."]]),
+      ["Partie III", ["proba", "analyse", "calculs"], "Approximation par les polynômes de Bernstein, loi binomiale et loi faible des grands nombres."]]),
     /* ------------------------------ 2020 ------------------------------ */
     S(2020, "A", true, [], [
       ["Algèbre, partie I", ["red", "euclidien"], "Une matrice $3\\times3$ orthogonale : diagonalisation, nature géométrique de l'endomorphisme."],
@@ -223,6 +223,6 @@ LC.epreuves = {
     S(2014, "C", false, [], [
       ["Partie I", ["suites", "analyse", "series", "ed"], "Reste de la série exponentielle par une équation différentielle ; suites adjacentes, irrationalité de $e$."],
       ["Partie II", ["suites", "analyse", "integrales", "series"], "Suite récurrente associée à $x\\ln x$ ; l'intégrale $\\int_0^1x^{-x}\\,\\mathrm dx$ écrite comme série."],
-      ["Partie III", ["analyse"], "Sommes de Riemann et calculs de limites."]])
+      ["Partie III", ["analyse", "calculs"], "Sommes de Riemann et calculs de limites."]])
   ];
 })();
