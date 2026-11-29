@@ -3,13 +3,6 @@
 
 cadre('pt', 'entrainement');
 
-const ETAPES = [
-  ['etape-1', 'Consolider le cours', 'fiche, questions rapides, exercice bilan, applications directes'],
-  ['etape-2', 'Travailler les méthodes', 'exercices classiques, erreurs fréquentes'],
-  ['etape-3', 'Les 5 problèmes', 'la sélection des séances, avec indications et corrections'],
-  ['etape-4', 'Approfondir', 'synthèse, exercices difficiles'],
-  ['etape-5', 'Se préparer aux évaluations', 'devoirs, examens blancs, annales']
-];
 
 const lienX = l => l.url ? `<a href="${l.url}" target="_blank" rel="noopener">${l.label}</a>` : `<a href="${lecteurUrl(l.doc, l.page || 1)}">${l.label}</a>`;
 const sujet = s => {
@@ -56,8 +49,6 @@ function afficher() {
 $('#contenu').innerHTML = `
   <h1>Entraînement</h1>
   <p class="intro">Les sujets à faire en conditions de devoir, classés par rubrique. Pour s'entraîner chapitre par chapitre (exercice bilan, 5 problèmes, TD corrigé), aller sur la page du chapitre.</p>
-  <details class="plus"><summary>Le parcours en cinq étapes, sur chaque page de chapitre</summary>
-    <ol class="etapes-def">${ETAPES.map(([, t, d]) => `<li><b>${t}</b> — <span class="muted">${d}</span></li>`).join('')}</ol></details>
   <nav class="choix-chap" aria-label="Filtrer par chapitre"><button type="button" data-ch="tous">Tous <span class="tag">(${LC.entrainement.length})</span></button>${chapsUtiles.map(c =>
     `<button type="button" data-ch="${c.id}">${c.titre} <span class="tag">(${LC.entrainement.filter(s => s.chapitres.includes(c.id)).length})</span></button>`).join('')}</nav>
   <p class="links small" id="sommaire-ent"></p>
