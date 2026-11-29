@@ -15,7 +15,7 @@ window.LC = window.LC || {};
 
 LC.entrainement = [
   {
-    id: "remed-2026-11-28", type: "devoir", typeTexte: "Fiche de remédiation", theme: "Séries numériques · séries entières · calcul",
+    id: "remed-2026-11-28", groupe: "en-cours", type: "devoir", typeTexte: "Fiche de remédiation", theme: "Séries numériques · séries entières · calcul",
     titre: "Fiche de remédiation – les points à reprendre avant le DS",
     seance: "Samedi 28 novembre 2026", objectif: "Reprendre un par un les points qui ont bloqué pendant la séance : croissances comparées, petits o et équivalents, méthode pour la nature d'une série, séries alternées, calculs de sommes, rayon de convergence et DSE, équations différentielles (théorème de Cauchy, raccordement).",
     chapitres: ["series", "se", "ed"], duree: 140, niveau: 2,
@@ -33,7 +33,7 @@ LC.entrainement = [
     ]
   },
   {
-    id: "ent-series-2026-11-28", type: "devoir", typeTexte: "DS blanc et séance d'entraînement", theme: "Séries numériques · séries entières · réduction",
+    id: "ent-series-2026-11-28", groupe: "en-cours", type: "devoir", typeTexte: "DS blanc et séance d'entraînement", theme: "Séries numériques · séries entières · réduction",
     titre: "Préparation au DS du 30 novembre – DS blanc d'après la Banque PT",
     seance: "Samedi 28 novembre 2026", objectif: "Se préparer au DS du lundi 30 novembre (réduction, séries numériques, équations différentielles, un peu de séries entières) sur des questions de concours, dans la forme du DS 3 de l'an dernier.",
     chapitres: ["red", "series", "se", "ed"], duree: 240, niveau: 4,
@@ -57,7 +57,7 @@ LC.entrainement = [
     ]
   },
   {
-    id: "ds3-2025", type: "devoir", typeTexte: "Sujet de l'année dernière", theme: "Sous-espaces stables · constante d'Apéry",
+    id: "ds3-2025", groupe: "en-cours", type: "devoir", typeTexte: "Sujet de l'année dernière", theme: "Sous-espaces stables · constante d'Apéry",
     titre: "Sujet de l'année dernière — DS 3 (lundi 1er décembre 2025)",
     objectif: "Se mettre en conditions de DS : 4 heures, sans document ni calculatrice, puis se corriger avec le corrigé.",
     chapitres: ["red", "series", "se", "ed"], duree: 240, niveau: 4,
