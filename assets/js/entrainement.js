@@ -34,10 +34,6 @@ $('#contenu').innerHTML = `
 
   <ol class="etapes-def">${ETAPES.map(([, t, d]) => `<li><b>${t}</b> — <span class="muted">${d}</span></li>`).join('')}</ol>
 
-  <h2>Choisis ton chapitre</h2>
-  <ul class="list">${LC.chapitres.map(c => `<li class="row"><div class="main"><span class="num">${c.num}</span><a href="chapitre.html?id=${c.id}#entrainement">${c.titre}</a></div>
-    <div class="side ex">${c.bilan ? `<a href="${lecteurUrl(c.bilan.doc, 1)}">Exercice bilan</a>` : ''}<a href="chapitre.html?id=${c.id}#etape-3">Les 5 problèmes</a></div></li>`).join('')}</ul>
-
   <h2 id="evaluations">Devoirs et examens blancs</h2>
   <p class="muted">L'étape 5, en conditions réelles : sans livre ni fiche ni calculatrice, chronomètre lancé. Corrige-toi ensuite avec la fiche, puis avec le corrigé.</p>
   <ul class="list">${LC.entrainement.map(sujet).join('')}</ul>`;
