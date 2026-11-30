@@ -17,7 +17,25 @@ window.LC = window.LC || {};
 
 LC.entrainement = [
   {
-    id: "remed-2026-11-28", groupe: "en-cours", type: "devoir", typeTexte: "Fiche de remédiation", theme: "Séries numériques · séries entières · calcul",
+    id: "ds3-2026", groupe: "en-cours", type: "devoir", typeTexte: "DS de la classe", theme: "Séries alternées · équations différentielles · réduction",
+    titre: "DS 3 de la classe (lundi 30 novembre 2026)",
+    objectif: "Refaire les questions qui ont bloqué, puis comparer sa rédaction avec le corrigé, question par question.",
+    chapitres: ["series", "ed", "se", "red"],
+    duree: 240, niveau: 4,
+    origine: "DS 3 de la classe ; énoncé retapé, corrigé Le Collé (non officiel)",
+    description: "Exercice 1 : $u_n=\\int_0^{\\pi/4}\\tan^n$, relation $u_n+u_{n+2}=\\frac1{n+1}$, série divergente et équivalent des sommes partielles, série alternée de somme $\\frac\\pi8+\\frac{\\ln2}4$. Exercice 2 : diagonalisation de $P\\mapsto\\frac12(X^2+1)P''$, résolution de $(1+x^2)y''-2y=0$, solutions de $(1+x^2)y''-3y=0$ développables en série entière. Exercice 3 : matrice tridiagonale, polynôme annulateur, valeurs propres $2\\cos\\frac{k\\pi}{n+1}$ et $\\cos\\frac\\pi5$. Le corrigé écrit toutes les étapes.",
+    liens: [
+      { label: "Sujet", doc: "ds3-2026-sujet", page: 1 },
+      { label: "Corrigé", doc: "ds3-2026-corrige", page: 1 }
+    ],
+    ressources: [
+      { label: "Corrigé de l'exercice 1", doc: "ds3-2026-corrige", page: 1, detail: "séries alternées, comparaison série-intégrale" },
+      { label: "Corrigé de l'exercice 2", doc: "ds3-2026-corrige", page: 5, detail: "diagonalisation, équations différentielles, séries entières" },
+      { label: "Corrigé de l'exercice 3", doc: "ds3-2026-corrige", page: 9, detail: "matrice tridiagonale, polynôme annulateur" }
+    ]
+  },
+  {
+    id: "remed-2026-11-28", groupe: "seances", type: "devoir", typeTexte: "Fiche de remédiation", theme: "Séries numériques · séries entières · calcul",
     titre: "Fiche de remédiation – les points à reprendre avant le DS",
     seance: "Samedi 28 novembre 2026", objectif: "Reprendre un par un les points qui ont bloqué pendant la séance : croissances comparées, petits o et équivalents, méthode pour la nature d'une série, séries alternées, calculs de sommes, rayon de convergence et DSE, équations différentielles (théorème de Cauchy, raccordement).",
     chapitres: ["series", "se", "ed"], duree: 140, niveau: 2,
@@ -35,7 +53,7 @@ LC.entrainement = [
     ]
   },
   {
-    id: "ent-series-2026-11-28", groupe: "en-cours", type: "devoir", typeTexte: "DS blanc et séance d'entraînement", theme: "Séries numériques · séries entières · réduction",
+    id: "ent-series-2026-11-28", groupe: "seances", type: "devoir", typeTexte: "DS blanc et séance d'entraînement", theme: "Séries numériques · séries entières · réduction",
     titre: "Préparation au DS du 30 novembre – DS blanc d'après la Banque PT",
     seance: "Samedi 28 novembre 2026", objectif: "Se préparer au DS du lundi 30 novembre (réduction, séries numériques, équations différentielles, un peu de séries entières) sur des questions de concours, dans la forme du DS 3 de l'an dernier.",
     chapitres: ["red", "series", "se", "ed"], duree: 240, niveau: 4,
@@ -59,7 +77,7 @@ LC.entrainement = [
     ]
   },
   {
-    id: "ds3-2025", groupe: "en-cours", type: "devoir", typeTexte: "Sujet de l'année dernière", theme: "Sous-espaces stables · constante d'Apéry",
+    id: "ds3-2025", groupe: "devoirs", type: "devoir", typeTexte: "Sujet de l'année dernière", theme: "Sous-espaces stables · constante d'Apéry",
     titre: "Sujet de l'année dernière — DS 3 (lundi 1er décembre 2025)",
     objectif: "Se mettre en conditions de DS : 4 heures, sans document ni calculatrice, puis se corriger avec le corrigé.",
     chapitres: ["red", "series", "se", "ed"], duree: 240, niveau: 4,
@@ -94,24 +112,6 @@ LC.entrainement = [
       { label: "Livret de réduction", doc: "livre-red", page: 1, detail: "critères de diagonalisabilité, §1.3" },
       { label: "DL — Bases et familles cycliques", doc: "dl3", page: 1, detail: "même argument polynomial qu'en 2015, partie III" },
       { label: "Complément : trigonalisation (Banque PT 2026, Maths A, partie A)", url: "https://wikiprepa.fr/concours/ecrit/banque-pt_maths-a_pt_2026", detail: "absente des deux sujets" }
-    ]
-  },
-  {
-    id: "ds3-2026", groupe: "devoirs", type: "devoir", typeTexte: "DS de la classe", theme: "Séries alternées · équations différentielles · réduction",
-    titre: "DS 3 de la classe (lundi 30 novembre 2026)",
-    objectif: "Refaire les questions qui ont bloqué, puis comparer sa rédaction avec le corrigé, question par question.",
-    chapitres: ["series", "ed", "se", "red"],
-    duree: 240, niveau: 4,
-    origine: "DS 3 de la classe ; énoncé retapé, corrigé Le Collé (non officiel)",
-    description: "Exercice 1 : $u_n=\\int_0^{\\pi/4}\\tan^n$, relation $u_n+u_{n+2}=\\frac1{n+1}$, série divergente et équivalent des sommes partielles, série alternée de somme $\\frac\\pi8+\\frac{\\ln2}4$. Exercice 2 : diagonalisation de $P\\mapsto\\frac12(X^2+1)P''$, résolution de $(1+x^2)y''-2y=0$, solutions de $(1+x^2)y''-3y=0$ développables en série entière. Exercice 3 : matrice tridiagonale, polynôme annulateur, valeurs propres $2\\cos\\frac{k\\pi}{n+1}$ et $\\cos\\frac\\pi5$. Le corrigé écrit toutes les étapes.",
-    liens: [
-      { label: "Sujet", doc: "ds3-2026-sujet", page: 1 },
-      { label: "Corrigé", doc: "ds3-2026-corrige", page: 1 }
-    ],
-    ressources: [
-      { label: "Corrigé de l'exercice 1", doc: "ds3-2026-corrige", page: 1, detail: "séries alternées, comparaison série-intégrale" },
-      { label: "Corrigé de l'exercice 2", doc: "ds3-2026-corrige", page: 5, detail: "diagonalisation, équations différentielles, séries entières" },
-      { label: "Corrigé de l'exercice 3", doc: "ds3-2026-corrige", page: 9, detail: "matrice tridiagonale, polynôme annulateur" }
     ]
   },
   {

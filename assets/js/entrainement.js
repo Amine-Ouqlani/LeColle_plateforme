@@ -24,8 +24,8 @@ const sujet = s => {
 
 // rubriques de la page : chaque sujet va dans la rubrique de son champ « groupe », sinon selon son type
 const RUBRIQUES = [
-  ['en-cours', 'En ce moment : préparation au DS du 30 novembre', "À faire dans l'ordre : la fiche de remédiation, puis le DS blanc (avec l'exercice 2 du DS de l'an dernier), puis le DS de l'an dernier en entier."],
-  ['seances', 'Séances par chapitre', 'Des sujets de concours travaillés en séance.'],
+  ['en-cours', 'Le dernier DS : DS 3 du 30 novembre', "Refais d'abord les questions que tu n'as pas traitées, puis compare ta rédaction avec le corrigé, question par question."],
+  ['seances', 'Séances', 'Ce qui a été travaillé en séance, du plus récent au plus ancien.'],
   ['devoirs', 'Devoirs de la classe', 'Corrigés et commentés.'],
   ['examens', 'Examens blancs', 'Sans document ni calculatrice, en temps limité.']
 ];
