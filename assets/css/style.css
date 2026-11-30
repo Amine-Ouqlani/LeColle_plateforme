@@ -85,8 +85,18 @@ p + p { margin-top: 10px; }
 .chapters li { display: grid; grid-template-columns: 2.2em 1fr; padding: 22px 0; border-top: 1px solid var(--line); }
 .chapters li:last-child { border-bottom: 1px solid var(--line); }
 .chapters .n { font-family: var(--serif); font-size: 22px; color: var(--muted); line-height: 1.3; }
-.chapters h2 { font-size: 22px; margin: 0 0 4px; }
-.chapters h2 a { color: var(--ink); }
+.chapters h2, .chapters h3 { font-size: 22px; margin: 0 0 4px; }
+.chapters h2 a, .chapters h3 a { color: var(--ink); }
+.sommaire-pt { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 22px 0 6px; }
+.sommaire-pt a { border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; font-size: 15px; color: var(--ink); background: var(--bg); }
+.sommaire-pt a:hover { border-color: var(--accent); text-decoration: none; }
+.sommaire-pt .tag { margin-left: 2px; }
+.groupe-chap { margin-top: 38px; scroll-margin-top: 16px; }
+.groupe-chap > h2 { margin-bottom: 2px; }
+.groupe-chap > h2 .tag { white-space: nowrap; font-family: var(--sans); font-weight: 400; font-size: 14px; margin-left: 6px; }
+.groupe-chap > .muted { margin: 0 0 10px; }
+.groupe-chap .chapters li { padding: 18px 0; }
+.dl-groupe { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 22px 0 4px; font-weight: 600; }
 .chapters p { color: var(--ink-2); }
 .chapters .links { margin-top: 8px; font-size: 15.5px; }
 
