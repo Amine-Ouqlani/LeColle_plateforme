@@ -1,0 +1,738 @@
+\documentclass[a4paper,11pt]{article}
+
+% ============================================================
+%  Le Collé — Algèbre linéaire (compléments de deuxième année)
+%  © 2026 Ahmed Amine Ouqlani
+% ============================================================
+
+% ---------- Polices ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}          % texte et mathématiques : Palatino
+\usepackage[scaled=0.88]{helvet}   % titres et repères : linéale
+\linespread{1.07}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,stmaryrd}
+\usepackage{microtype}
+
+% ---------- Mise en page ----------
+\usepackage[a4paper,top=2.3cm,bottom=2.3cm,left=2.4cm,right=2.4cm,
+            headheight=14pt,headsep=0.8cm,footskip=1.1cm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em plus 0.15em minus 0.1em}
+\raggedbottom
+\emergencystretch=1.5em
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+
+% ---------- Couleurs : un bleu de nuit, un ocre, des gris ----------
+\usepackage{xcolor}
+\definecolor{Ink}{HTML}{1C2533}
+\definecolor{Bleu}{HTML}{1F3A5F}
+\definecolor{BleuMoyen}{HTML}{4A6A8F}
+\definecolor{BleuClair}{HTML}{9DB2C9}
+\definecolor{Fond}{HTML}{F2F4F7}
+\definecolor{Ocre}{HTML}{B07A26}
+\definecolor{Brique}{HTML}{A23B2A}
+\definecolor{Gris}{HTML}{5E6672}
+\definecolor{Filet}{HTML}{C5CCD6}
+
+% ---------- Packages ----------
+\usepackage{enumitem}
+\setlist{itemsep=0.25em,topsep=0.35em,parsep=0pt}
+\setlist[itemize]{label=\textcolor{BleuMoyen}{\small\textbullet},leftmargin=1.4em}
+\setlist[enumerate]{leftmargin=1.8em,label=\textsf{\small\color{Bleu}\arabic*.}}
+\usepackage{booktabs,array,multicol}
+\usepackage{needspace,float}
+\usepackage[font=small,labelfont={sf,color=Bleu},labelsep=period,skip=6pt]{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.markings}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{tkz-tab}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec,titletoc}
+\usepackage{fancyhdr,lastpage,etoolbox}
+\usepackage[colorlinks=true,linkcolor=Bleu,urlcolor=Bleu,citecolor=Bleu,
+            pdftitle={DS 3 du 1er décembre 2025 — corrigé},pdfauthor={Ahmed Amine Ouqlani}]{hyperref}
+
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+% ---------- Titres ----------
+% numéro du chapitre dans le parcours PT (affiché), distinct de la numérotation interne
+\newcommand{\grandnum}{\thesection}\newcommand{\ongletcouleur}{Bleu}
+% Chapitres (sections) : grand numéro, titre en linéale, filet ocre
+\titleformat{\section}[display]
+  {\normalfont\sffamily\color{Ink}}
+  {{\small\color{Gris}\textls[200]{\MakeUppercase{Chapitre}}}\\[-0.2em]%
+   {\fontsize{64}{64}\selectfont\color{BleuClair}\grandnum}}
+  {0.4em}
+  {\fontsize{25}{30}\selectfont\bfseries}
+  [\vspace{0.5em}{\color{Ocre}\rule{3.2cm}{1.4pt}}]
+\titlespacing*{\section}{0pt}{0pt}{1.6em}
+\titleformat{name=\section,numberless}[display]
+  {\normalfont\sffamily\color{Ink}}{}{0pt}{\fontsize{25}{30}\selectfont\bfseries}
+  [\vspace{0.5em}{\color{Ocre}\rule{3.2cm}{1.4pt}}]
+\titlespacing*{name=\section,numberless}{0pt}{0pt}{1.6em}
+
+\titleformat{\subsection}
+  {\needspace{5\baselineskip}\normalfont\sffamily\Large\bfseries\color{Ink}}
+  {\color{Bleu}\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{1.8em}{0.5em}
+\titleformat{\subsubsection}
+  {\needspace{5\baselineskip}\normalfont\sffamily\large\bfseries\color{Ink}}
+  {\color{Bleu}\thesubsubsection}{0.7em}{}
+\titlespacing*{\subsubsection}{0pt}{1.6em}{0.4em}
+\titleformat{\paragraph}[runin]{\normalfont\sffamily\bfseries\color{Ink}}{}{0pt}{}[.]
+\titlespacing*{\paragraph}{0pt}{0.9em}{0.6em}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+% ---------- Table des matières ----------
+\titlecontents{section}[0pt]{\addvspace{0.7em}\sffamily\bfseries\color{Ink}}
+  {}{}{\hfill\contentspage}[\addvspace{0.2em}]
+\titlecontents{subsection}[2.2em]{\small\linespread{1}\selectfont}
+  {\makebox[2.6em][l]{\color{Gris}\thecontentslabel}}{}{\titlerule*[0.7pc]{.}\contentspage}
+
+% ---------- En-têtes et pieds de page ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyhead[L]{\footnotesize\sffamily\color{Gris}\leftmark}
+\fancyhead[R]{\footnotesize\sffamily\scshape\color{Gris}Le Collé}
+\fancyfoot[C]{\small\sffamily\color{Ink}\thepage}
+\fancyfoot[L]{\scriptsize\sffamily\hyperlink{toc}{\color{Filet}sommaire}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{Filet}\hrule height\headrulewidth width\headwidth}}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\sffamily\color{Ink}\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- Énoncés ----------
+\newtheoremstyle{enonce}{0pt}{0pt}{}{}{\sffamily\bfseries\color{Bleu}}{.}{0.5em}
+  {\thmname{#1}\thmnumber{~#2}\thmnote{\ \normalfont\sffamily\color{Ink}(#3)}}
+\newtheoremstyle{exemple}{0.9em}{0.9em}{}{}{\sffamily\bfseries\color{BleuMoyen}}{.}{0.5em}
+  {\thmname{#1}\thmnumber{~#2}\thmnote{\ \normalfont\sffamily\color{Ink}(#3)}}
+\newtheoremstyle{remarque}{0.7em}{0.7em}{}{}{\sffamily\itshape}{.}{0.5em}{\thmname{#1}\thmnote{\ (#3)}}
+\theoremstyle{enonce}
+\newtheorem{definition}{Définition}[section]
+\newtheorem{theoreme}[definition]{Théorème}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{corollaire}[definition]{Corollaire}
+\theoremstyle{exemple}
+\newtheorem{exemple}[definition]{Exemple}
+\theoremstyle{remarque}
+\newtheorem*{remarque}{Remarque}
+
+\tcbset{
+  defi/.style={enhanced,breakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+     borderline west={1.2pt}{0pt}{Bleu},left=11pt,right=4pt,top=3pt,bottom=3pt,
+     before skip=1.1em,after skip=1.1em},
+  thm/.style={enhanced,breakable,colback=Fond,colframe=Fond,boxrule=0pt,arc=0pt,
+     borderline west={2.4pt}{0pt}{Bleu},left=11pt,right=8pt,top=6pt,bottom=6pt,
+     before skip=1.2em,after skip=1.2em}}
+\tcolorboxenvironment{definition}{defi}
+\tcolorboxenvironment{theoreme}{thm}
+\tcolorboxenvironment{proposition}{thm}
+\tcolorboxenvironment{corollaire}{thm}
+
+\renewcommand{\proofname}{Démonstration}
+\renewcommand{\qedsymbol}{\textcolor{BleuClair}{$\blacksquare$}}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont
+  \topsep0.5em\relax\trivlist\item[\hskip\labelsep\sffamily\itshape\color{Gris}#1.]\ignorespaces}
+  {\popQED\endtrivlist\@endpefalse}
+\makeatother
+
+% ---------- Méthode : filets haut et bas, titre en bandeau ----------
+\makeatletter\newcommand{\methlabelfix}{\protected@edef\@currentlabel{\thetcbcounter}}\makeatother
+\newtcolorbox[auto counter,number within=section]{methode}[2][]{%
+  enhanced,unbreakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+  borderline north={0.9pt}{0pt}{Bleu},borderline south={0.9pt}{0pt}{Bleu},
+  left=4pt,right=4pt,top=8pt,bottom=8pt,before skip=1.4em,after skip=1.4em,
+  before upper={\methlabelfix\phantomsection\addcontentsline{met}{metentry}{\protect\makebox[2.6em][l]{\thetcbcounter}#2}%
+     {\sffamily\bfseries\small\color{white}\colorbox{Bleu}{\strut\ MÉTHODE~\thetcbcounter\ }}%
+     \ \ {\sffamily\bfseries\color{Bleu}#2}\par\smallskip},#1}
+
+% ---------- Repères pédagogiques : un filet de couleur, un mot-clé ----------
+\newcommand{\definirbloc}[3]{% nom, couleur, libellé
+  \newtcolorbox{#1}[1][]{enhanced,breakable,blanker,
+    borderline west={1.4pt}{0pt}{#2},left=10pt,right=2pt,top=1pt,bottom=1pt,
+    before skip=1em,after skip=1em,
+    before upper={{\sffamily\bfseries\footnotesize\color{#2}\textls[120]{\MakeUppercase{#3}}}\quad},##1}}
+\definirbloc{reflexe}{Bleu}{Réflexe}
+\definirbloc{astuce}{Ocre}{Astuce}
+\definirbloc{attention}{Brique}{Attention}
+\definirbloc{enpratique}{BleuMoyen}{En pratique}
+\definirbloc{plusloin}{Gris}{Pour aller plus loin}
+\definirbloc{strategie}{Bleu}{Stratégie}
+\definirbloc{lecture}{BleuMoyen}{Lire le schéma}
+% compatibilité avec les parties reprises
+\newenvironment{garde}{\begin{attention}}{\end{attention}}
+\newenvironment{complementHP}{\begin{plusloin}}{\end{plusloin}}
+\newenvironment{interpretation}{\begin{enpratique}}{\end{enpratique}}
+
+% ---------- Exercices, corrigés ----------
+\newcounter{exo}[section]
+\renewcommand{\theexo}{\thesection.\arabic{exo}}
+\newcommand{\niveau}[1]{{\color{Ocre}\footnotesize
+  \ifcase#1\or$\bullet\circ\circ\circ\circ$\or$\bullet\bullet\circ\circ\circ$\or$\bullet\bullet\bullet\circ\circ$%
+  \or$\bullet\bullet\bullet\bullet\circ$\or$\bullet\bullet\bullet\bullet\bullet$\fi}}
+\newcommand{\serie}[1]{\par\needspace{8\baselineskip}\vspace{1.5em}%
+  \noindent{\sffamily\bfseries\color{Bleu}#1}\par\nobreak\vspace{-0.4em}%
+  \noindent{\color{Filet}\rule{\linewidth}{0.4pt}}\par\nobreak\vspace{0.1em}}
+\newenvironment{exo}[3]{%
+  \par\needspace{5\baselineskip}\vspace{0.75em}\refstepcounter{exo}\label{e:#1}%
+  \def\exolab{#1}%
+  \noindent{\sffamily\bfseries\color{Bleu}Exercice~\theexo}\quad\niveau{#2}%
+  \hfill{\footnotesize\sffamily\color{Gris}#3}\par\nobreak\vspace{0.15em}}%
+  {\par\nopagebreak\noindent\hfill{\scriptsize\sffamily\hyperref[c:\exolab]{\color{Gris}corrigé p.~\pageref{c:\exolab}}}\par}
+\newenvironment{corrige}[1]{%
+  \par\needspace{6\baselineskip}\vspace{1em}\phantomsection\label{c:#1}%
+  \noindent{\sffamily\bfseries\color{Bleu}Exercice~\ref{e:#1}}\quad
+  {\scriptsize\sffamily\hyperref[e:#1]{\color{Gris}énoncé p.~\pageref{e:#1}}}\par\nobreak\vspace{0.2em}}%
+  {\hfill\textcolor{BleuClair}{$\square$}\par}
+\newcommand{\etape}[1]{\par\smallskip\noindent{\sffamily\bfseries\small\color{BleuMoyen}#1.}\ }
+\newenvironment{solution}{\par\noindent{\sffamily\bfseries\small\color{BleuMoyen}Solution.}\ }{\hfill\textcolor{BleuClair}{$\square$}\par}
+\newcommand{\chercher}{\par\smallskip\noindent{\color{Filet}\rule[0.5ex]{1.2cm}{0.4pt}}\
+  {\footnotesize\sffamily\itshape\color{Gris}laisser chercher l'étudiant avant de poursuivre}\par\smallskip}
+
+% ---------- Guide de séance ----------
+
+\newcommand{\marge}[1]{\leavevmode\marginpar{\raggedleft\scriptsize\sffamily\color{Gris}\textls[100]{\MakeUppercase{#1}}}\ignorespaces}
+\newcommand{\Etape}[4]{%
+  \subsection[Étape #1 --- #3 {\color{Gris}(#2)}]{#3}\label{etape:#1}%
+  \noindent{\small\sffamily\color{Gris}{\color{Ocre}\bfseries Étape #1}\quad·\quad #2\quad·\quad #4}\par\medskip}
+\newcommand{\question}[1]{\par\smallskip\noindent{\sffamily\bfseries\small\color{BleuMoyen}Question.}\ \textit{#1}\par\smallskip}
+\newcommand{\rappel}[1]{\par\smallskip\noindent\phantomsection\addcontentsline{rap}{rapentry}{#1}%
+  {\sffamily\bfseries\scriptsize\colorbox{Fond}{\color{Gris}\strut RAPPEL}}\ {\sffamily\small\color{Gris}#1.}\ }
+\newcommand{\pourquoi}{\par\noindent{\sffamily\bfseries\small\color{Ocre}Pourquoi ?}\ }
+
+% Ouverture de chapitre : \ouverture{objectifs}{prérequis}{durée}
+\newcommand{\ouverture}[3]{%
+  \begin{tcolorbox}[enhanced,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,left=12pt,right=12pt,top=10pt,bottom=10pt,
+     before skip=1.2em,after skip=1.6em]
+  \begin{minipage}[t]{0.56\linewidth}
+  {\sffamily\bfseries\small\color{Bleu}OBJECTIFS}\par\vspace{0.3em}\small #1
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}
+  {\sffamily\bfseries\small\color{Bleu}PRÉREQUIS}\par\vspace{0.3em}\small #2
+  \ifx\relax#3\relax\else\par\vspace{0.6em}{\sffamily\bfseries\small\color{Bleu}DURÉE}\par\vspace{0.2em}\small #3\fi
+  \end{minipage}
+  \end{tcolorbox}}
+% Fin de chapitre
+\newenvironment{essentiel}{\par\needspace{12\baselineskip}\vspace{1.5em}%
+  \begin{tcolorbox}[enhanced,unbreakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+   borderline north={1.4pt}{0pt}{Ocre},left=2pt,right=2pt,top=8pt,bottom=4pt]
+  {\sffamily\bfseries\color{Ocre}L'ESSENTIEL DU CHAPITRE}\par\medskip}{\end{tcolorbox}}
+
+% ---------- Notations ----------
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Mn}[1]{\mathcal{M}_{n}(#1)}
+\newcommand{\GLn}[1]{\mathrm{GL}_n(#1)}
+\newcommand{\LE}{\mathcal{L}(E)}
+\newcommand{\rg}{\operatorname{rg}}
+\newcommand{\vect}{\operatorname{Vect}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\sh}{\operatorname{sh}}
+\newcommand{\ch}{\operatorname{ch}}
+\renewcommand{\th}{\operatorname{th}}
+\DeclareMathOperator{\argsh}{argsh}
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+\newcommand{\ve}[1]{\vec{#1}}
+\newcommand{\ient}[2]{\llbracket #1,#2\rrbracket}
+\newcommand{\dt}[1]{\left|\begin{matrix}#1\end{matrix}\right|}
+\newcommand{\dis}{\displaystyle}
+
+% ---------- Figures ----------
+\pgfplotsset{trig format plots=rad}
+\pgfplotsset{courbe/.style={axis lines=middle,axis equal image,
+  axis line style={Gris,-{Stealth[length=5pt]}},
+  xlabel={$x$},ylabel={$y$},ticklabel style={font=\scriptsize\sffamily,color=Gris},
+  every axis x label/.style={at={(ticklabel* cs:1)},anchor=west,font=\small},
+  every axis y label/.style={at={(ticklabel* cs:1)},anchor=south,font=\small},
+  samples=300,smooth,width=0.6\linewidth}}
+\tikzset{arcetude/.style={Bleu,line width=1.25pt},
+         reste/.style={BleuClair,line width=1pt},
+         tgte/.style={Ocre,line width=0.9pt},
+         asy/.style={Gris,dashed,line width=0.6pt},
+         pt/.style={circle,fill=Ink,inner sep=1.2pt}}
+
+% ---------- Navigation ----------
+\makeatletter
+\newcommand*\l@rapentry{\@dottedtocline{1}{0em}{0em}}
+\newcommand*\l@metentry{\@dottedtocline{1}{0em}{0em}}
+\newcommand{\listemethodes}{\@starttoc{met}}
+\newcommand{\listerappels}{\@starttoc{rap}}
+\makeatother
+% onglets de chapitre sur le bord droit
+\usepackage{eso-pic}
+\newif\ifonglets \ongletsfalse
+\newcommand{\dessineronglet}{%
+  \edef\ongcol{\ongletcouleur}%
+  \edef\ongnum{\grandnum}%
+  \pgfmathsetmacro{\ongy}{3.2+2.3*(\ongnum-1)}%
+  \begin{tikzpicture}[remember picture,overlay]
+  \fill[\ongcol] ([xshift=-0.75cm,yshift=-\ongy cm]current page.north east)
+     rectangle ([yshift=-\ongy cm-1.9cm]current page.north east);
+  \node[text=white,font=\sffamily\bfseries\large] at ([xshift=-0.37cm,yshift=-\ongy cm-0.95cm]current page.north east)
+     {\ongnum};
+  \end{tikzpicture}}
+\AddToShipoutPictureBG{\ifonglets\ifnum\value{section}>0 \dessineronglet\fi\fi}
+% blocs de navigation et d'enseignement
+\definirbloc{commencer}{Gris}{Si vous commencez ici}
+\definirbloc{horsprogramme}{Brique}{Hors programme}
+\newcommand{\HP}{\,{\sffamily\bfseries\scriptsize\textcolor{Brique}{[HP]}}}
+\newcommand{\source}[1]{{\footnotesize\sffamily\color{Gris}\,(#1)}}
+\newcommand{\coupdepouce}[1]{\par\vspace{-0.2em}\noindent{\footnotesize\sffamily\color{Gris}%
+  \textbf{Coup de pouce} (à donner si l'étudiant bloque) : #1}\par}
+\newcommand{\pointarret}[1]{\par\vspace{1em}\noindent{\color{Filet}\rule[0.5ex]{\linewidth}{0.4pt}}\par\nobreak
+  \noindent{\footnotesize\sffamily\color{Ocre}\bfseries POINT D'ARRÊT POSSIBLE}\quad{\footnotesize\sffamily\color{Gris}#1}\par\vspace{0.6em}}
+\newcommand{\demarche}[1]{\noindent{\sffamily\bfseries\small\color{BleuMoyen}Démarche.}\ \textit{#1}\par\smallskip}
+
+% ---------- Corrigés : idées, astuces, pièges, à retenir ----------
+\newcommand{\choix}[1]{\par\noindent{\sffamily\bfseries\small\color{BleuMoyen}Choix de la méthode.}\ #1\par\smallskip}
+\newcommand{\gain}[1]{\par\noindent{\sffamily\bfseries\small\color{Ocre}Astuce.}\ #1\par}
+\newcommand{\piege}[1]{\par\noindent{\sffamily\bfseries\small\color{Brique}Piège.}\ #1\par}
+\newtcolorbox{retenirbox}{enhanced,breakable,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,
+  borderline west={2pt}{0pt}{Ocre},left=8pt,right=6pt,top=4pt,bottom=4pt,before skip=0.7em,after skip=0.5em}
+\newcommand{\retenir}[1]{\begin{retenirbox}{\sffamily\bfseries\footnotesize\color{Ocre}À RETENIR}\quad #1\end{retenirbox}}
+\newcommand{\TD}[1]{{\color{Ocre}\bfseries TD\,#1}\ ·\ }
+\newcommand{\q}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{Bleu}#1}\ }
+\providecommand{\iddots}{\mathinner{\mkern1mu\raise1pt\hbox{.}\mkern2mu\raise4pt\hbox{.}\mkern2mu\raise7pt\hbox{.}\mkern1mu}}
+
+
+% =====================================================================
+%  DS 3 de la classe — lundi 30 novembre 2026 — corrigé Le Collé
+%  Tous les résultats vérifiés par calcul formel (sympy, mpmath).
+% =====================================================================
+\providecommand{\Sp}{\operatorname{Sp}}\providecommand{\Ker}{\operatorname{Ker}}
+\fancyfoot[L]{}\fancyhead[L]{\footnotesize\sffamily\color{Gris}DS 3 du 30 novembre 2026 · corrigé Le Collé}
+\newcommand{\Exo}[1]{\par\needspace{6\baselineskip}\vspace{1.2em}\noindent{\sffamily\bfseries\Large\color{Bleu}#1}\par\vspace{2pt}{\color{Filet}\rule{\linewidth}{0.6pt}}\par\smallskip}
+\newcommand{\Partie}[1]{\par\needspace{5\baselineskip}\vspace{1.1em}\noindent
+  {\sffamily\bfseries\large\color{Bleu}#1}\par\vspace{2pt}{\color{Filet}\rule{\linewidth}{0.4pt}}\par\smallskip}
+\newcommand{\Q}[1]{\par\needspace{3\baselineskip}\medskip\noindent{\sffamily\bfseries\color{Bleu}#1}\enspace}
+
+
+\begin{document}
+\pagestyle{fancy}
+\thispagestyle{plain}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[Bleu] (current page.north west) rectangle ([yshift=-3.9cm]current page.north east);
+\node[anchor=north west,text=white,font=\sffamily\footnotesize,inner sep=0] at ([xshift=2.2cm,yshift=-1.1cm]current page.north west)
+  {\textls[120]{MATHÉMATIQUES · CPGE PT · DEVOIR SURVEILLÉ N\textsuperscript{o}\,3}};
+\node[anchor=north west,text=white,font=\sffamily\bfseries\LARGE,inner sep=0] at ([xshift=2.2cm,yshift=-1.75cm]current page.north west)
+  {Séries alternées · Équations différentielles · Réduction};
+\node[anchor=north west,text=white,font=\sffamily\normalsize,inner sep=0] at ([xshift=2.2cm,yshift=-2.75cm]current page.north west)
+  {Lundi 30 novembre 2026 · corrigé détaillé};
+\node[anchor=north east,text=white,font=\sffamily\scshape\large,inner sep=0] at ([xshift=-2.2cm,yshift=-1.05cm]current page.north east)
+  {Le Collé};
+\end{tikzpicture}
+\vspace*{2.6cm}
+
+\begin{tcolorbox}[enhanced,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,left=10pt,right=10pt,top=8pt,bottom=8pt]
+\small
+\textbf{\sffamily\color{Bleu}Ce document.} Corrigé rédigé par Le Collé (non officiel) du DS 3 de la classe. Chaque question est
+rédigée comme sur une copie : toutes les étapes sont écrites et chaque théorème utilisé est cité avec ses hypothèses.
+\textbf{Exercice 1} : intégrales de Wallis de $\tan$, séries alternées, comparaison série-intégrale. \textbf{Exercice 2} : diagonalisation
+d'un endomorphisme de $\R_n[X]$, équations différentielles linéaires d'ordre 2, séries entières. \textbf{Exercice 3} : réduction d'une
+matrice tridiagonale, polynôme annulateur, suites récurrentes linéaires d'ordre 2.
+\end{tcolorbox}
+
+% =====================================================================
+\Exo{Exercice 1 — Séries alternées}
+
+Pour tout $n\in\N$, la fonction $x\mapsto\tan(x)^n$ est continue sur le segment $[0,\frac\pi4]$, donc $u_n$ est bien défini. De plus,
+pour $x\in[0,\frac\pi4]$, on a $0\leq\tan x\leq1$.
+
+\Partie{Partie I — La relation de récurrence $(\mathcal R)$}
+
+\Q{1.} Soit $n\in\N$. Par linéarité de l'intégrale,
+\[u_n+u_{n+2}=\int_0^{\pi/4}\tan(x)^n\big(1+\tan(x)^2\big)\,dx .\]
+On reconnaît une dérivée : $\tan'=1+\tan^2$, donc $x\mapsto\dfrac{\tan(x)^{n+1}}{n+1}$ a pour dérivée $\tan(x)^n\big(1+\tan(x)^2\big)$. Ainsi
+\[u_n+u_{n+2}=\left[\frac{\tan(x)^{n+1}}{n+1}\right]_0^{\pi/4}=\frac{1^{n+1}-0}{n+1}=\frac1{n+1}.\]
+\textbf{Pour tout $n\in\N$, $u_n+u_{n+2}=\dfrac1{n+1}$.}
+
+\Q{2.} \emph{Les deux premiers termes.} $u_0=\int_0^{\pi/4}dx=\dfrac\pi4$. Pour $u_1$ : sur $[0,\frac\pi4]$, $\cos x>0$ et
+$\tan x=\dfrac{\sin x}{\cos x}=-\dfrac{\cos'(x)}{\cos x}$, donc
+\[u_1=\big[-\ln(\cos x)\big]_0^{\pi/4}=-\ln\left(\frac{\sqrt2}2\right)+\ln1=\ln(\sqrt2)=\frac{\ln2}2.\]
+\emph{Avec $(\mathcal R)$.}
+\[u_2=1-u_0=1-\frac\pi4,\qquad u_4=\frac13-u_2=\frac\pi4-\frac23,\]
+\[u_3=\frac12-u_1=\frac12-\frac{\ln2}2,\qquad u_5=\frac14-u_3=\frac{\ln2}2-\frac14.\]
+\textbf{$u_4=\dfrac\pi4-\dfrac23$ et $u_5=\dfrac{\ln2}2-\dfrac14$.}
+
+\emph{Généralisation.} En itérant, le signe alterne et on retranche à chaque fois une somme partielle :
+\[\boxed{u_{2p}=(-1)^p\left(\frac\pi4-\sum_{k=1}^p\frac{(-1)^{k-1}}{2k-1}\right),\qquad u_{2p+1}=(-1)^p\left(\frac{\ln2}2-\sum_{k=1}^p\frac{(-1)^{k-1}}{2k}\right).}\]
+On vérifie : $p=1$ donne $u_2=-(\frac\pi4-1)$ et $u_3=-(\frac{\ln2}2-\frac12)$ ; $p=2$ donne $u_4=\frac\pi4-(1-\frac13)$ et $u_5=\frac{\ln2}2-(\frac12-\frac14)$.
+
+\textit{Justification (non demandée).} Posons $v_p=(-1)^pu_{2p}$. Avec $(\mathcal R)$ au rang $2p-2$ :
+$v_p-v_{p-1}=(-1)^p\big(u_{2p}+u_{2p-2}\big)=\frac{(-1)^p}{2p-1}$, et on somme de $1$ à $p$ (télescopage). Même calcul pour les indices impairs.
+
+\Partie{Partie II — Sur la série $\sum u_n$}
+
+\Q{3.} Soit $n\in\N$. Pour $x\in[0,\frac\pi4]$, $0\leq\tan x\leq1$, donc $\tan(x)^{n+1}=\tan(x)^n\tan(x)\leq\tan(x)^n$. Par croissance de
+l'intégrale ($0\leq\frac\pi4$) :
+\[u_{n+1}=\int_0^{\pi/4}\tan(x)^{n+1}\,dx\leq\int_0^{\pi/4}\tan(x)^n\,dx=u_n .\]
+\textbf{La suite $(u_n)$ est décroissante.} Elle est de plus positive, comme intégrale d'une fonction positive.
+
+\Q{4.} Soit $n\in\N$. Par décroissance, $u_{n+2}\leq u_n$, donc avec $(\mathcal R)$ :
+\[2u_{n+2}\leq u_n+u_{n+2}=\frac1{n+1}\leq2u_n .\]
+L'inégalité de droite donne $u_n\geq\dfrac1{2(n+1)}$. L'inégalité de gauche, écrite au rang $n-2$ pour $n\geq2$, donne $u_n\leq\dfrac1{2(n-1)}$. Donc
+\[\boxed{\forall n\geq2,\quad\frac1{2(n+1)}\leq u_n\leq\frac1{2(n-1)}.}\]
+Les deux bornes tendent vers $0$ : par le théorème des gendarmes, \textbf{$u_n\to0$}. (On obtient même $u_n\sim\frac1{2n}$, car les deux bornes sont
+équivalentes à $\frac1{2n}$.)
+
+\Q{5.} D'après Q4, pour tout $n\in\N$, $u_n\geq\dfrac1{2(n+1)}\geq0$. La série $\sum\frac1{n+1}$ est la série harmonique (décalée), divergente ; donc
+$\sum\frac1{2(n+1)}$ diverge. Les séries étant à termes positifs, par comparaison, \textbf{$\sum u_n$ diverge}.
+
+\Q{6.} La fonction $t\mapsto\frac1t$ est continue et décroissante sur $]0,+\infty[$. Pour $k\geq1$ et $t\in[k,k+1]$ : $\frac1{k+1}\leq\frac1t\leq\frac1k$.
+En intégrant sur $[k,k+1]$ (de longueur $1$) :
+\[\int_k^{k+1}\frac{dt}t\leq\frac1k\qquad(k\geq1),\qquad\frac1k\leq\int_{k-1}^k\frac{dt}t\qquad(k\geq2).\]
+On somme la première pour $k$ de $1$ à $n$, et la seconde pour $k$ de $2$ à $n$, en ajoutant $1$ (terme $k=1$) ; avec la relation de Chasles :
+\[\ln(n+1)=\int_1^{n+1}\frac{dt}t\leq\sum_{k=1}^n\frac1k\leq1+\int_1^n\frac{dt}t=1+\ln n .\]
+Pour $n\geq2$, $\ln n>0$ ; on divise par $\ln n$ :
+\[\frac{\ln(n+1)}{\ln n}\leq\frac{\sum_{k=1}^n\frac1k}{\ln n}\leq\frac1{\ln n}+1 .\]
+Or $\ln(n+1)=\ln n+\ln\left(1+\frac1n\right)$, donc $\dfrac{\ln(n+1)}{\ln n}=1+\dfrac{\ln(1+1/n)}{\ln n}\to1$ ; et $\dfrac1{\ln n}+1\to1$. Par
+encadrement, \textbf{$\dis\sum_{k=1}^n\frac1k\underset{+\infty}{\sim}\ln n$}.
+
+\Q{7.} Notons $H_n=\sum_{k=1}^n\frac1k$ et $S_n=\sum_{k=0}^nu_k$. On somme l'encadrement de Q4.
+
+\emph{Minoration.} Pour tout $k\in\N$, $u_k\geq\frac1{2(k+1)}$, donc $S_n\geq\sum_{k=0}^n\frac1{2(k+1)}=\frac12H_{n+1}$.
+
+\emph{Majoration.} Pour $n\geq2$ : $S_n=u_0+u_1+\sum_{k=2}^nu_k\leq u_0+u_1+\sum_{k=2}^n\frac1{2(k-1)}=u_0+u_1+\frac12H_{n-1}$.
+
+\emph{Équivalents.} D'après Q6, $H_{n+1}\sim\ln(n+1)\sim\ln n$ et $H_{n-1}\sim\ln(n-1)\sim\ln n$ (car $\ln(n\pm1)=\ln n+\ln(1\pm\frac1n)$ et
+$\ln(1\pm\frac1n)\to0$, négligeable devant $\ln n\to+\infty$). La constante $u_0+u_1$ est aussi négligeable devant $\ln n$. Donc, en divisant par
+$\frac12\ln n>0$ :
+\[\frac{H_{n+1}}{\ln n}\leq\frac{S_n}{\frac12\ln n}\leq\frac{2(u_0+u_1)}{\ln n}+\frac{H_{n-1}}{\ln n},\]
+et les deux bornes tendent vers $1$. \textbf{$\dis\sum_{k=0}^nu_k\underset{+\infty}{\sim}\frac{\ln n}2$}.
+
+\Partie{Partie III — Sur la série alternée $\sum(-1)^nu_n$}
+
+\Q{8.} \emph{Convergence.} D'après Q3 et Q4, la suite $(u_n)$ est positive, décroissante et de limite nulle. Par le critère spécial des
+séries alternées, \textbf{$\sum(-1)^nu_n$ converge}.
+
+\emph{Valeur de la somme.} Soit $n\in\N$ et $x\in[0,\frac\pi4]$. Somme géométrique de raison $-\tan x\neq1$ :
+\[\sum_{k=0}^n(-1)^k\tan(x)^k=\sum_{k=0}^n\big(-\tan x\big)^k=\frac{1-(-\tan x)^{n+1}}{1+\tan x}.\]
+On intègre sur $[0,\frac\pi4]$ (linéarité) :
+\[\sum_{k=0}^n(-1)^ku_k=\int_0^{\pi/4}\frac{dx}{1+\tan x}-(-1)^{n+1}\int_0^{\pi/4}\frac{\tan(x)^{n+1}}{1+\tan x}\,dx .\]
+Comme $1+\tan x\geq1$, on a $0\leq\dfrac{\tan(x)^{n+1}}{1+\tan x}\leq\tan(x)^{n+1}$, donc
+\[\left|\sum_{k=0}^n(-1)^ku_k-\int_0^{\pi/4}\frac{dx}{1+\tan x}\right|\leq u_{n+1}\xrightarrow[n\to+\infty]{}0 .\]
+\textbf{Donc $\dis\sum_{n=0}^{+\infty}(-1)^nu_n=\int_0^{\pi/4}\frac{dx}{1+\tan x}=L$.}
+
+\Q{9.} D'après Q8 (ou directement par le critère spécial, qui majore le reste par la valeur absolue du premier terme négligé) :
+\[\left|L-\sum_{k=0}^n(-1)^ku_k\right|\leq u_{n+1}.\]
+Pour $n\geq1$, l'encadrement de Q4 au rang $n+1\geq2$ donne $u_{n+1}\leq\dfrac1{2((n+1)-1)}=\dfrac1{2n}$. \textbf{La somme partielle est donc une valeur
+approchée de $L$ à $\frac1{2n}$ près.}
+
+\Q{10.} \emph{Changement de variable.} $x\mapsto\tan x$ est de classe $\mathcal C^1$ et strictement croissante sur $[0,\frac\pi4]$, à valeurs dans $[0,1]$.
+Avec $u=\tan x$, $du=(1+\tan^2x)\,dx=(1+u^2)\,dx$ :
+\[L=\int_0^1\frac{1}{1+u}\cdot\frac{du}{1+u^2}=\int_0^1\frac{du}{(1+u)(1+u^2)}.\]
+\emph{Décomposition.} On cherche $a,b,c$ réels tels que $\dfrac1{(1+X)(1+X^2)}=\dfrac{aX+b}{1+X^2}+\dfrac c{1+X}$, soit, en réduisant au même
+dénominateur, $1=(aX+b)(1+X)+c(1+X^2)$.
+\begin{itemize}
+\item En $X=-1$ : $1=2c$, donc $c=\frac12$.
+\item En $X=0$ : $1=b+c$, donc $b=\frac12$.
+\item Coefficient de $X^2$ : $0=a+c$, donc $a=-\frac12$.
+\end{itemize}
+Ainsi $\dfrac1{(1+u)(1+u^2)}=\dfrac12\cdot\dfrac1{1+u}+\dfrac12\cdot\dfrac1{1+u^2}-\dfrac12\cdot\dfrac u{1+u^2}$.
+
+\emph{Intégration.}
+\[L=\frac12\big[\ln(1+u)\big]_0^1+\frac12\big[\arctan u\big]_0^1-\frac14\big[\ln(1+u^2)\big]_0^1=\frac{\ln2}2+\frac\pi8-\frac{\ln2}4 .\]
+\textbf{$L=\dfrac\pi8+\dfrac{\ln2}4$.}
+
+\Q{11.} \emph{Regroupement par paquets de quatre.} Soit $n\in\N$. On écrit les indices de $0$ à $4n+3$ sous la forme $4j,4j+1,4j+2,4j+3$
+avec $j\in\ient0n$ ; les signes $(-1)^k$ valent alors $+,-,+,-$ :
+\[\sum_{k=0}^{4n+3}(-1)^ku_k=\sum_{j=0}^n\Big[\big(u_{4j}+u_{4j+2}\big)-\big(u_{4j+1}+u_{4j+3}\big)\Big].\]
+\emph{Avec $(\mathcal R)$.} Aux rangs $4j$ et $4j+1$ : $u_{4j}+u_{4j+2}=\dfrac1{4j+1}$ et $u_{4j+1}+u_{4j+3}=\dfrac1{4j+2}$. Donc
+\[\sum_{k=0}^{4n+3}(-1)^ku_k=\sum_{j=0}^n\left(\frac1{4j+1}-\frac1{4j+2}\right)=\sum_{j=0}^n\frac1{(4j+1)(4j+2)} .\]
+\emph{Passage à la limite.} La série $\sum\frac1{(4j+1)(4j+2)}$ est à termes positifs et $\frac1{(4j+1)(4j+2)}\sim\frac1{16j^2}$, terme d'une série de
+Riemann convergente : elle converge. Le membre de gauche est la somme partielle d'indice $4n+3$ d'une série convergente de somme $L$ (Q8) ;
+c'est une suite extraite des sommes partielles, qui tend donc vers $L$. En faisant $n\to+\infty$ :
+\[\boxed{\sum_{k=0}^{+\infty}\frac1{(4k+1)(4k+2)}=L=\frac\pi8+\frac{\ln2}4 .}\]
+
+\Q{12.} \emph{Convergence.} La suite $\left(\frac1{2n+1}\right)$ est positive, décroissante et tend vers $0$ : par le critère spécial, la série
+$\sum\frac{(-1)^n}{2n+1}$ converge.
+
+\emph{Somme.} $(\mathcal R)$ au rang $2n$ donne $\dfrac1{2n+1}=u_{2n}+u_{2n+2}$. Donc, pour $N\in\N$,
+\[\sum_{n=0}^N\frac{(-1)^n}{2n+1}=\sum_{n=0}^N(-1)^nu_{2n}+\sum_{n=0}^N(-1)^nu_{2n+2}=\sum_{n=0}^N(-1)^nu_{2n}-\sum_{m=1}^{N+1}(-1)^mu_{2m}\]
+(changement d'indice $m=n+1$ dans la seconde somme). Tous les termes se simplifient sauf le premier et le dernier :
+\[\sum_{n=0}^N\frac{(-1)^n}{2n+1}=u_0-(-1)^{N+1}u_{2N+2}.\]
+Comme $u_{2N+2}\to0$ (Q4), on obtient \textbf{$\dis\sum_{n=0}^{+\infty}\frac{(-1)^n}{2n+1}=u_0=\frac\pi4$}.
+
+% =====================================================================
+\Exo{Exercice 2 — Équation différentielle et diagonalisation}
+
+\Partie{Partie I — Diagonalisation}
+
+\Q{1.} La base canonique est $(1,X,\dots,X^n)$. Pour $k\in\ient0n$ : si $k\leq1$, $(X^k)''=0$ donc $f(X^k)=0$ ; si $k\geq2$,
+\[f(X^k)=\frac12(X^2+1)\,k(k-1)X^{k-2}=\frac{k(k-1)}2X^k+\frac{k(k-1)}2X^{k-2}.\]
+Cette formule reste vraie pour $k\in\{0,1\}$ (les deux coefficients sont nuls). En notant $\lambda_k=\frac{k(k-1)}2$, la colonne $k$ de $A$ (colonnes
+numérotées de $0$ à $n$) a pour seuls coefficients éventuellement non nuls $\lambda_k$ en ligne $k$ et $\lambda_k$ en ligne $k-2$ :
+\[A=(a_{i,j})_{0\leq i,j\leq n},\qquad a_{k,k}=\lambda_k,\quad a_{k-2,k}=\lambda_k\ (k\geq2),\quad\text{les autres coefficients nuls.}\]
+Par exemple, pour $n=4$ :\quad $A=\begin{pmatrix}0&0&1&0&0\\0&0&0&3&0\\0&0&1&0&6\\0&0&0&3&0\\0&0&0&0&6\end{pmatrix}$.
+$A$ est \textbf{triangulaire supérieure}, de diagonale $(\lambda_0,\lambda_1,\dots,\lambda_n)=(0,0,1,3,6,\dots,\frac{n(n-1)}2)$.
+
+\Q{2.} \emph{Valeurs propres.} $A$ est triangulaire, donc ses valeurs propres sont ses coefficients diagonaux : $\Sp(f)=\{\lambda_k,\ 0\leq k\leq n\}$.
+La suite $k\mapsto\frac{k(k-1)}2$ est strictement croissante pour $k\geq1$ ($\lambda_{k+1}-\lambda_k=k>0$) et $\lambda_0=\lambda_1=0$. Donc :
+$0$ est valeur propre d'ordre de multiplicité $2$ (si $n\geq1$), et $\lambda_2,\dots,\lambda_n$ sont des valeurs propres simples, distinctes de $0$.
+
+\emph{Dimensions des espaces propres.} $\Ker f=\{P\in\R_n[X],\ (X^2+1)P''=0\}=\{P,\ P''=0\}=\R_1[X]$ (car $X^2+1\neq0$ et $\R[X]$ est intègre),
+de dimension $2$ si $n\geq1$. Pour une valeur propre simple, l'espace propre est de dimension $1$ (entre $1$ et la multiplicité).
+
+\emph{Conclusion.} La somme des dimensions des espaces propres vaut $2+(n-1)=n+1=\dim\R_n[X]$ si $n\geq1$ ; si $n=0$, $f$ est l'endomorphisme nul.
+\textbf{Dans tous les cas, $f$ est diagonalisable.}
+
+\Q{3.} Pour $n=3$, dans la base $(1,X,X^2,X^3)$ : $f(1)=f(X)=0$, $f(X^2)=X^2+1$, $f(X^3)=3X^3+3X$, et
+\[A=\begin{pmatrix}0&0&1&0\\0&0&0&3\\0&0&1&0\\0&0&0&3\end{pmatrix},\qquad\Sp(f)=\{0,1,3\}.\]
+\begin{itemize}
+\item $E_0(f)=\Ker f=\R_1[X]=\vect(1,X)$.
+\item $E_1(f)$ : on cherche $P=X^2+bX+c$ (de degré $2$, car $E_1$ est de dimension $1$ et $A$ est triangulaire). $f(P)=X^2+1$ et $f(P)=P$ donnent $b=0$,
+$c=1$. \textbf{$E_1(f)=\vect(X^2+1)$.}
+\item $E_3(f)$ : on cherche $P=X^3+bX^2+cX+d$. $f(P)=3X^3+3X+b(X^2+1)$ et $3P=3X^3+3bX^2+3cX+3d$. Par identification : $b=3b$, $3=3c$, $b=3d$,
+donc $b=0$, $c=1$, $d=0$. \textbf{$E_3(f)=\vect(X^3+X)$.}
+\end{itemize}
+Vérification : $f(X^3+X)=\frac12(X^2+1)\cdot6X=3(X^3+X)$.
+
+\Q{4.} $f$ est une projection si et seulement si $f\circ f=f$. Comme $f$ est diagonalisable (Q2), il existe une base de vecteurs propres
+$(P_0,\dots,P_n)$, $f(P_k)=\lambda_kP_k$ (valeurs propres comptées avec multiplicité). Alors $f\circ f=f\iff\forall k,\ \lambda_k^2=\lambda_k\iff\forall k,\ \lambda_k\in\{0,1\}$.
+Les valeurs propres sont $0,0,1,3,6,\dots$ : elles sont toutes dans $\{0,1\}$ si et seulement si $3$ n'en fait pas partie, c'est-à-dire $n\leq2$.
+
+\textbf{$f$ est une projection si et seulement si $n\in\{0,1,2\}$} (pour $n\in\{0,1\}$, $f=0$ ; pour $n=2$, $f$ est la projection sur $\vect(X^2+1)$
+parallèlement à $\R_1[X]$).
+
+\Partie{Partie II — Équation différentielle $(\mathcal E_2)$}
+
+\Q{1.} Sur $\R$, posons $x=\tan\theta$ avec $\theta\in\,]-\frac\pi2,\frac\pi2[$ : c'est un changement de variable $\mathcal C^1$ bijectif, $dx=(1+\tan^2\theta)\,d\theta$, et
+$1+x^2=1+\tan^2\theta=\dfrac1{\cos^2\theta}$. Alors
+\[\int\frac{dx}{(1+x^2)^2}=\int\frac{(1+\tan^2\theta)\,d\theta}{(1+\tan^2\theta)^2}=\int\cos^2\theta\,d\theta=\int\frac{1+\cos(2\theta)}2\,d\theta=\frac\theta2+\frac{\sin(2\theta)}4 .\]
+On revient à $x$ : $\theta=\arctan x$ et $\sin(2\theta)=2\sin\theta\cos\theta=2\tan\theta\cos^2\theta=\dfrac{2x}{1+x^2}$. Donc
+\[\boxed{G(x)=\frac12\left(\arctan x+\frac x{1+x^2}\right)}\]
+est une primitive de $g$ sur $\R$. Vérification : $G'(x)=\frac12\left(\frac1{1+x^2}+\frac{1-x^2}{(1+x^2)^2}\right)=\frac12\cdot\frac{2}{(1+x^2)^2}=g(x)$.
+
+\Q{2.} Pour un polynôme $P$ : $P$ est solution de $(\mathcal E_2)$ $\iff(1+X^2)P''=2P\iff\frac12(1+X^2)P''=P\iff f(P)=P$. Les polynômes non nuls
+de $\R_2[X]$ solutions sont donc les vecteurs propres de $f$ (avec $n=2$) pour la valeur propre $1$. D'après Q3 (le calcul de $E_1$ ne fait
+intervenir que $\R_2[X]$), $E_1(f)=\vect(X^2+1)$. \textbf{$P=X^2+1$ est solution de $(\mathcal E_2)$} ; vérification : $(1+x^2)\cdot2-2(x^2+1)=0$.
+
+\Q{3.} \emph{Structure.} Sur $\R$, $1+x^2$ ne s'annule pas ; $(\mathcal E_2)$ équivaut à $y''-\dfrac2{1+x^2}y=0$, équation linéaire homogène d'ordre $2$ à
+coefficient continu. D'après le théorème de Cauchy linéaire, l'ensemble des solutions est un espace vectoriel de dimension $2$.
+
+\emph{Changement de fonction inconnue.} Notons $y_0(x)=1+x^2$, solution qui ne s'annule pas sur $\R$. Toute fonction $y$ de classe $\mathcal C^2$ s'écrit
+$y=y_0z$ avec $z=\frac y{y_0}$ de classe $\mathcal C^2$. On calcule :
+\[y'=2xz+(1+x^2)z',\qquad y''=2z+4xz'+(1+x^2)z''.\]
+Donc
+\[(1+x^2)y''-2y=(1+x^2)\big[2z+4xz'+(1+x^2)z''\big]-2(1+x^2)z=(1+x^2)\big[(1+x^2)z''+4xz'\big].\]
+Ainsi $y$ est solution de $(\mathcal E_2)$ $\iff(1+x^2)z''+4xz'=0\iff w=z'$ vérifie $w'=-\dfrac{4x}{1+x^2}w$.
+
+\emph{Résolution en $w$.} C'est une équation linéaire d'ordre $1$ ; une primitive de $-\frac{4x}{1+x^2}$ est $-2\ln(1+x^2)$, donc
+$w(x)=C\,e^{-2\ln(1+x^2)}=\dfrac C{(1+x^2)^2}$, $C\in\R$.
+
+\emph{Retour à $y$.} $z'=Cg$, donc $z=C\,G+D$ avec $D\in\R$, et $y=(1+x^2)\big(C\,G(x)+D\big)$. Les solutions de $(\mathcal E_2)$ sur $\R$ sont donc
+\[\boxed{y(x)=D(1+x^2)+\frac C2\Big(x+(1+x^2)\arctan x\Big),\qquad(C,D)\in\R^2.}\]
+Vérification pour $y_2(x)=x+(1+x^2)\arctan x$ : $y_2'=2+2x\arctan x$, $y_2''=2\arctan x+\frac{2x}{1+x^2}$, et $(1+x^2)y_2''=2(1+x^2)\arctan x+2x=2y_2$.
+
+\Partie{Partie III — Équation différentielle $(\mathcal E_3)$ et séries entières}
+
+\Q{1.} Soit $P$ un polynôme non nul solution, de degré $n$. Alors $(1+X^2)P''=3P$, soit $f(P)=\frac32P$ avec $f$ défini sur $\R_n[X]$ : $\frac32$ serait une
+valeur propre de $f$, donc de la forme $\frac{k(k-1)}2$ avec $k\in\N$ (Q2). Or $\frac{k(k-1)}2=\frac32\iff k^2-k-3=0$, dont le discriminant $13$ n'est pas un
+carré : pas de racine entière. Contradiction. \textbf{Le seul polynôme solution de $(\mathcal E_3)$ est le polynôme nul.}
+
+\Q{2.} \emph{Structure.} Comme en II.3, $(\mathcal E_3)\iff y''=\dfrac3{1+x^2}y$ sur $\R$, à coefficient continu. Par le théorème de Cauchy linéaire,
+pour tout $(\alpha,\beta)\in\R^2$ il existe une unique solution $y$ telle que $y(0)=\alpha$, $y'(0)=\beta$ ; l'application
+$\Phi:\Gamma\to\R^2$, $y\mapsto(y(0),y'(0))$, est donc linéaire et bijective : c'est un isomorphisme, et $\dim\Gamma=2$.
+
+\emph{Définition de la base.} Soient $y_1=\Phi^{-1}(1,0)$ et $y_2=\Phi^{-1}(0,1)$. Image réciproque de la base canonique de $\R^2$ par un isomorphisme,
+\textbf{$(y_1,y_2)$ est une base de $\Gamma$}.
+
+\emph{Régularité.} Une solution est $\mathcal C^2$. Si elle est $\mathcal C^k$, alors $y''=\frac{3y}{1+x^2}$ est $\mathcal C^k$, donc $y$ est $\mathcal C^{k+2}$.
+Par récurrence, $y_1,y_2\in\mathcal C^\infty(\R)$.
+
+\emph{Parité.} Soit $y\in\Gamma$ et $z(x)=y(-x)$. Alors $z''(x)=y''(-x)$ et
+$(1+x^2)z''(x)-3z(x)=\big(1+(-x)^2\big)y''(-x)-3y(-x)=0$ : $z\in\Gamma$.
+\begin{itemize}
+\item Pour $y=y_1$ : $z(0)=1$ et $z'(0)=-y_1'(0)=0$. Par unicité (Cauchy), $z=y_1$ : \textbf{$y_1$ est paire}.
+\item Pour $y=y_2$, posons $w=-z$, $w(x)=-y_2(-x)$, aussi dans $\Gamma$ : $w(0)=0$ et $w'(0)=y_2'(0)=1$. Par unicité, $w=y_2$ : \textbf{$y_2$ est impaire}.
+\end{itemize}
+
+\Q{3.(a)} Sur $]-r,r[$, une série entière se dérive terme à terme avec le même rayon :
+\[S''(x)=\sum_{n=2}^{+\infty}n(n-1)a_nx^{n-2}=\sum_{n=0}^{+\infty}(n+2)(n+1)a_{n+2}x^n,\qquad x^2S''(x)=\sum_{n=0}^{+\infty}n(n-1)a_nx^n\]
+(changement d'indice $n\to n+2$ dans la première ; dans la seconde, les termes $n=0,1$ sont nuls). En reportant dans $(\mathcal E_3)$ :
+\[\forall x\in\,]-r,r[,\quad\sum_{n=0}^{+\infty}\Big[(n+2)(n+1)a_{n+2}+n(n-1)a_n-3a_n\Big]x^n=0 .\]
+Par unicité des coefficients d'une série entière de rayon non nul, chaque coefficient est nul :
+\[(n+2)(n+1)a_{n+2}=\big(3-n(n-1)\big)a_n,\qquad\text{soit}\qquad\boxed{a_{n+2}=a_n\,\frac{3+n-n^2}{(n+2)(n+1)}}\quad(n\in\N).\]
+
+\Q{3.(b)} Posons $\rho_n=\left|\dfrac{3+n-n^2}{(n+2)(n+1)}\right|$, de sorte que $|a_{n+2}|=\rho_n|a_n|$. Montrons que $\rho_n\leq1$ pour $n\geq1$ :
+\begin{itemize}
+\item $n=1$ : $\rho_1=\frac36=\frac12$ ; \quad $n=2$ : $\rho_2=\frac1{12}$ ;
+\item $n\geq3$ : $n^2-n-3=n(n-1)-3\geq3>0$, donc $\rho_n=\dfrac{n^2-n-3}{n^2+3n+2}<1$ car $n^2-n-3<n^2+3n+2\iff-5<4n$.
+\end{itemize}
+Donc $|a_{n+2}|\leq|a_n|$ pour tout $n\geq1$ : les suites $(|a_{2p}|)_{p\geq1}$ et $(|a_{2p+1}|)_{p\geq0}$ sont décroissantes. Pour $n\geq1$,
+$|a_n|\leq\max(|a_1|,|a_2|)$ avec $a_2=\frac32a_0$ ($\rho_0=\frac32$). \textbf{La suite $(a_n)$ est bornée par $\max\big(|a_0|,|a_1|,\frac32|a_0|\big)$.}
+
+\Q{3.(c)} La suite $(a_n\cdot1^n)$ est bornée : par le lemme d'Abel, \textbf{le rayon de convergence $R$ de $S$ vérifie $R\geq1$}.
+
+\textit{Complément.} Si $a_0\neq0$, comme $3+n-n^2$ ne s'annule pour aucun entier (Q1), tous les $a_{2p}$ sont non nuls et
+$\left|\dfrac{a_{2p+2}x^{2p+2}}{a_{2p}x^{2p}}\right|=\rho_{2p}|x|^2\to|x|^2$ : par la règle de d'Alembert, la partie paire a pour rayon exactement $1$ ; de même
+pour la partie impaire si $a_1\neq0$. Pour $S\neq0$, on a donc $R=1$.
+
+\Q{3.(d)} \emph{Construction de deux séries solutions.} Soit $(a_n)$ la suite définie par $a_0=1$, $a_1=0$ et la relation de 3.(a). Le calcul de 3.(b) ne
+dépend que de la relation de récurrence : $(a_n)$ est bornée, donc la série entière $S_1(x)=\sum a_nx^n$ a un rayon $\geq1$. Sur $]-1,1[$, le calcul de 3.(a)
+lu dans l'autre sens montre que tous les coefficients de $(1+x^2)S_1''-3S_1$ sont nuls : \textbf{$S_1$ est solution de $(\mathcal E_3)$ sur $]-1,1[$}, avec
+$S_1(0)=a_0=1$ et $S_1'(0)=a_1=0$. De même, avec $a_0=0$, $a_1=1$, on obtient $S_2$ solution sur $]-1,1[$ avec $S_2(0)=0$, $S_2'(0)=1$.
+
+\emph{Identification.} Sur l'intervalle $]-1,1[$, $y_1$ et $S_1$ sont deux solutions de $(\mathcal E_3)$ avec les mêmes conditions initiales en $0$. Par
+l'unicité du théorème de Cauchy linéaire, $y_1=S_1$ sur $]-1,1[$ ; de même $y_2=S_2$.
+
+\emph{Conclusion.} Toute solution s'écrit $y=\alpha y_1+\beta y_2$ (Q2), donc $y(x)=\alpha S_1(x)+\beta S_2(x)=\sum_{n=0}^{+\infty}(\alpha a_n^{(1)}+\beta a_n^{(2)})x^n$
+pour $|x|<1$. \textbf{Toutes les solutions de $(\mathcal E_3)$ sont développables en série entière sur $]-1,1[$.}
+
+% =====================================================================
+\Exo{Exercice 3 — Matrice tridiagonale}
+
+\Partie{Partie I — $n=3$, $M=A_3$}
+
+\Q{1.} Développement selon la première ligne :
+\begin{align*}\chi_M(\lambda)=\det(\lambda I_3-M)&=\begin{vmatrix}\lambda&-1&0\\-1&\lambda&-1\\0&-1&\lambda\end{vmatrix}
+=\lambda\begin{vmatrix}\lambda&-1\\-1&\lambda\end{vmatrix}-(-1)\begin{vmatrix}-1&-1\\0&\lambda\end{vmatrix}\\
+&=\lambda(\lambda^2-1)+(-\lambda)=\lambda^3-2\lambda .\end{align*}
+\textbf{$\chi_M=X^3-2X=X(X-\sqrt2)(X+\sqrt2)$.} $\chi_M$ est scindé sur $\R$ à racines simples ($0$, $\sqrt2$, $-\sqrt2$) : $M$ a trois valeurs propres
+distinctes en dimension $3$, \textbf{$M$ est diagonalisable}.
+
+\Q{2.} On résout $MV=\lambda V$ avec $V=(x,y,z)^T$, soit le système $y=\lambda x$, $x+z=\lambda y$, $y=\lambda z$.
+\begin{itemize}
+\item $\lambda=0$ : $y=0$ et $z=-x$. \textbf{$E_0(M)=\vect\big((1,0,-1)^T\big)$.}
+\item $\lambda=\sqrt2$ : $y=\sqrt2x$, $z=\frac y{\sqrt2}=x$, et la deuxième équation $x+x=\sqrt2\cdot\sqrt2x$ est vérifiée. \textbf{$E_{\sqrt2}(M)=\vect\big((1,\sqrt2,1)^T\big)$.}
+\item $\lambda=-\sqrt2$ : $y=-\sqrt2x$, $z=x$. \textbf{$E_{-\sqrt2}(M)=\vect\big((1,-\sqrt2,1)^T\big)$.}
+\end{itemize}
+
+\Q{3.} Soit $P$ la matrice dont les colonnes sont $e_1'=(1,0,-1)^T$, $e_2'=(1,\sqrt2,1)^T$, $e_3'=(1,-\sqrt2,1)^T$ :
+\[P=\begin{pmatrix}1&1&1\\0&\sqrt2&-\sqrt2\\-1&1&1\end{pmatrix}.\]
+Ce sont des vecteurs propres associés à des valeurs propres distinctes : la famille est libre, de cardinal $3$, c'est une base de $\R^3$ et $P$ est
+inversible. La formule de changement de base donne $P^{-1}MP=D$ avec $D=\mathrm{diag}(0,\sqrt2,-\sqrt2)$ : \textbf{$M$ est semblable à $D$}.
+
+\Q{4.} \emph{Décomposition de $D$.}
+\[D=\sqrt2\cdot\begin{pmatrix}1&0&0\\0&1&0\\0&0&-1\end{pmatrix}\begin{pmatrix}0&0&0\\0&1&0\\0&0&1\end{pmatrix}.\]
+Dans la base $\mathcal B'=(e_1',e_2',e_3')$, notons $p$, $s$, $h$ les endomorphismes de matrices respectives $\mathrm{diag}(0,1,1)$, $\mathrm{diag}(1,1,-1)$,
+$\sqrt2I_3$. Alors $\Mat_{\mathcal B'}(h\circ s\circ p)=\sqrt2\,\mathrm{diag}(1,1,-1)\mathrm{diag}(0,1,1)=D=\Mat_{\mathcal B'}(f)$, donc $f=h\circ s\circ p$.
+\begin{itemize}
+\item $p$ : $p(e_1')=0$, $p(e_2')=e_2'$, $p(e_3')=e_3'$. C'est la \textbf{projection sur le plan $\vect(e_2',e_3')$ parallèlement à la droite $\vect(e_1')$}.
+Ce plan a pour équation $x=z$ (vérifiée par $e_2'$ et $e_3'$, qui ne sont pas colinéaires).
+\item $s$ : $s(e_1')=e_1'$, $s(e_2')=e_2'$, $s(e_3')=-e_3'$. C'est la \textbf{symétrie par rapport au plan $\vect(e_1',e_2')$ parallèlement à la droite
+$\vect(e_3')$}. Ce plan a pour équation $x-\sqrt2y+z=0$ (vérifiée par $e_1'$ et $e_2'$).
+\item $h$ : l'\textbf{homothétie de rapport $\sqrt2$}.
+\end{itemize}
+
+\Q{5.} On remarque que $H=bI_3+aM$. Soit $V$ un vecteur propre de $M$ pour $\lambda$ : $HV=bV+aMV=(b+a\lambda)V$. Donc les trois vecteurs propres
+$e_1',e_2',e_3'$ de $M$ sont vecteurs propres de $H$, et
+\[P^{-1}HP=bI_3+aD=\mathrm{diag}\big(b,\ b+a\sqrt2,\ b-a\sqrt2\big).\]
+\begin{itemize}
+\item Si $a\neq0$ : $H$ a trois valeurs propres distinctes $b$, $b+a\sqrt2$, $b-a\sqrt2$, et $E_b(H)=\vect(e_1')$, $E_{b+a\sqrt2}(H)=\vect(e_2')$,
+$E_{b-a\sqrt2}(H)=\vect(e_3')$.
+\item Si $a=0$ : $H=bI_3$, seule valeur propre $b$, et $E_b(H)=\R^3$.
+\end{itemize}
+Dans tous les cas, \textbf{$H$ est diagonalisable, avec la même matrice de passage $P$}.
+
+\Partie{Partie II — $n=4$, $N=A_4$}
+
+\Q{1.} On calcule :
+\[N^2=\begin{pmatrix}1&0&1&0\\0&2&0&1\\1&0&2&0\\0&1&0&1\end{pmatrix},\qquad
+N^4=(N^2)^2=\begin{pmatrix}2&0&3&0\\0&5&0&3\\3&0&5&0\\0&3&0&2\end{pmatrix}.\]
+(Par exemple, la ligne $1$ de $N^4$ est la somme des lignes $1$ et $3$ de $N^2$, car la ligne $1$ de $N^2$ est $(1,0,1,0)$.) Et
+\[3N^2-I_4=\begin{pmatrix}3-1&0&3&0\\0&6-1&0&3\\3&0&6-1&0\\0&3&0&3-1\end{pmatrix}=N^4 .\]
+\textbf{$N^4=3N^2-I_4$}, c'est-à-dire $\omega_N(N)=0$.
+
+\Q{2.} Soit $\lambda\in\Sp(N)$ et $V\neq0$ tel que $NV=\lambda V$. Par récurrence, $N^kV=\lambda^kV$ pour tout $k\in\N$. Donc
+\[0=\omega_N(N)V=N^4V-3N^2V+V=(\lambda^4-3\lambda^2+1)V=\omega_N(\lambda)V .\]
+Comme $V\neq0$, \textbf{$\omega_N(\lambda)=0$}.
+
+\Q{3.} Soit $\lambda\in\R$ et $V=(x_1,x_2,x_3,x_4)^T$. $NV=\lambda V$ s'écrit
+\[(L_1)\ x_2=\lambda x_1,\qquad(L_2)\ x_1+x_3=\lambda x_2,\qquad(L_3)\ x_2+x_4=\lambda x_3,\qquad(L_4)\ x_3=\lambda x_4 .\]
+Posons $t=x_4$. On résout de bas en haut : $(L_4)$ donne $x_3=\lambda t$ ; $(L_3)$ donne $x_2=\lambda x_3-x_4=(\lambda^2-1)t$ ; $(L_2)$ donne
+$x_1=\lambda x_2-x_3=(\lambda^3-2\lambda)t$. Il reste $(L_1)$ :
+\[(\lambda^2-1)t=\lambda(\lambda^3-2\lambda)t\iff(\lambda^4-3\lambda^2+1)t=0\iff\omega_N(\lambda)\,t=0 .\]
+Notons $V_\lambda=(\lambda^3-2\lambda,\lambda^2-1,\lambda,1)^T$, qui est non nul (dernière coordonnée $1$).
+\begin{itemize}
+\item[$\Rightarrow$] Si $\omega_N(\lambda)=0$ : la condition $(L_1)$ est vérifiée pour tout $t$, et les solutions sont exactement les $tV_\lambda$, $t\in\R$.
+Donc $E_\lambda(N)=\vect(V_\lambda)$.
+\item[$\Leftarrow$] Si $E_\lambda(N)=\vect(V_\lambda)$, alors $V_\lambda$, avec $t=1$, est solution, donc $\omega_N(\lambda)\cdot1=0$.
+\end{itemize}
+\textbf{$\lambda$ est racine de $\omega_N\iff E_\lambda(N)=\vect(V_\lambda)$.}
+
+\Q{4.} \emph{Racines de $\omega_N$.} Avec $Y=X^2$ : $Y^2-3Y+1=0$, de discriminant $5$, d'où $Y=\frac{3\pm\sqrt5}2$, deux réels strictement positifs (car
+$\sqrt5<3$). Donc $\omega_N$ a quatre racines réelles distinctes :
+\[\pm\sqrt{\frac{3+\sqrt5}2},\qquad\pm\sqrt{\frac{3-\sqrt5}2}.\]
+\emph{Spectre.} D'après Q2, $\Sp(N)$ est inclus dans l'ensemble de ces quatre racines. D'après Q3, pour chacune, $E_\lambda(N)=\vect(V_\lambda)\neq\{0\}$ :
+chacune est valeur propre. Donc $N$ a exactement quatre valeurs propres distinctes, en dimension $4$. \textbf{$N$ est diagonalisable.}
+
+\Partie{Partie III — Cas général}
+
+\Q{1.} \emph{Les espaces propres sont de dimension au plus $1$.} Soit $\lambda\in\R$ et $X=(x_1,\dots,x_n)^T$ tel que $A_nX=\lambda X$. La forme de $A_n$
+donne, ligne par ligne : $x_2=\lambda x_1$, puis $x_{i-1}+x_{i+1}=\lambda x_i$ pour $2\leq i\leq n-1$, soit $x_{i+1}=\lambda x_i-x_{i-1}$. Par récurrence,
+toutes les coordonnées sont déterminées par $x_1$ : $X=x_1W$ pour un vecteur $W$ fixé (celui obtenu avec $x_1=1$). Donc $\dim E_\lambda(A_n)\leq1$.
+
+\emph{Sens $\Leftarrow$.} Si $\chi_n$ est scindé sur $\R$ à racines simples, $A_n$ a $n$ valeurs propres distinctes en dimension $n$ : $A_n$ est diagonalisable.
+
+\emph{Sens $\Rightarrow$.} Si $A_n$ est diagonalisable, $\chi_n$ est scindé sur $\R$ et $\R^n$ est la somme directe des espaces propres. Chacun étant de
+dimension $1$, il y a exactement $n$ valeurs propres distinctes ; $\chi_n$, de degré $n$, a donc $n$ racines distinctes : elles sont simples.
+
+\Q{2.} \emph{Démarche.} On calcule $\chi_n(X)=\det(XI_n-A_n)$ en développant selon la première ligne, et on reconnaît $\chi_{n-1}$ et $\chi_{n-2}$ dans
+les mineurs. La matrice $XI_n-A_n$ a des $X$ sur la diagonale, des $-1$ juste au-dessus et juste en dessous, des $0$ ailleurs. Soit $n\geq3$.
+\begin{itemize}
+\item Coefficient $(1,1)$, égal à $X$ : en supprimant la ligne $1$ et la colonne $1$, il reste $XI_{n-1}-A_{n-1}$, de déterminant $\chi_{n-1}(X)$, avec le
+signe $(-1)^{1+1}=+1$.
+\item Coefficient $(1,2)$, égal à $-1$, avec le signe $(-1)^{1+2}=-1$. En supprimant la ligne $1$ et la colonne $2$, on obtient une matrice dont la
+première colonne est $(-1,0,\dots,0)^T$ ; en la développant selon cette colonne, on trouve $(-1)\times\det(XI_{n-2}-A_{n-2})=-\chi_{n-2}(X)$.
+\item Les autres coefficients de la première ligne sont nuls.
+\end{itemize}
+Donc $\chi_n(X)=X\chi_{n-1}(X)+(-1)\cdot(-1)\cdot\big(-\chi_{n-2}(X)\big)=X\chi_{n-1}(X)-\chi_{n-2}(X)$. En évaluant en $X=2\cos\alpha$ :
+\[\boxed{u_n=2\cos(\alpha)\,u_{n-1}-u_{n-2}\qquad(n\geq3).}\]
+\emph{Cas $n=2$.} $\chi_1(X)=X$ et $\chi_2(X)=\begin{vmatrix}X&-1\\-1&X\end{vmatrix}=X^2-1$, donc $u_1=2\cos\alpha$ et $u_2=4\cos^2\alpha-1$. Avec $u_0=1$ :
+$2\cos(\alpha)u_1-u_0=4\cos^2\alpha-1=u_2$. La relation est vraie aussi pour $n=2$.
+
+\Q{3.} Montrons par récurrence double que $u_n=\dfrac{\sin((n+1)\alpha)}{\sin\alpha}$ pour tout $n\geq0$ ($\sin\alpha\neq0$ car $\alpha\in\,]0,\pi[$).
+\begin{itemize}
+\item $n=0$ : $\frac{\sin\alpha}{\sin\alpha}=1=u_0$. \quad $n=1$ : $\frac{\sin(2\alpha)}{\sin\alpha}=\frac{2\sin\alpha\cos\alpha}{\sin\alpha}=2\cos\alpha=u_1$.
+\item Hérédité : soit $n\geq2$ tel que la formule soit vraie aux rangs $n-1$ et $n-2$. Avec la formule $\sin(a+b)+\sin(a-b)=2\sin a\cos b$, appliquée à
+$a=n\alpha$ et $b=\alpha$ : $2\cos\alpha\sin(n\alpha)-\sin((n-1)\alpha)=\sin((n+1)\alpha)$. Donc, par Q2,
+\[u_n=2\cos\alpha\,\frac{\sin(n\alpha)}{\sin\alpha}-\frac{\sin((n-1)\alpha)}{\sin\alpha}=\frac{\sin((n+1)\alpha)}{\sin\alpha}.\]
+\end{itemize}
+
+\Q{4.} Soit $k\in\ient1n$ et $\alpha_k=\dfrac{k\pi}{n+1}\in\,]0,\pi[$. D'après Q3,
+\[\chi_n\big(2\cos\alpha_k\big)=\frac{\sin\big((n+1)\alpha_k\big)}{\sin\alpha_k}=\frac{\sin(k\pi)}{\sin\alpha_k}=0 .\]
+\textbf{$\lambda_k=2\cos\left(\frac{k\pi}{n+1}\right)$ est valeur propre de $A_n$} pour tout $k\in\ient1n$.
+
+\Q{5.} Les réels $\frac{k\pi}{n+1}$, $1\leq k\leq n$, sont dans $]0,\pi[$ où $\cos$ est strictement décroissante : $\lambda_1>\lambda_2>\cdots>\lambda_n$
+sont $n$ valeurs propres distinctes. $\chi_n$ est de degré $n$ : ce sont toutes ses racines, et elles sont simples. Par Q1 (ou directement : $n$ valeurs
+propres distinctes en dimension $n$), \textbf{$A_n$ est diagonalisable}, et $\Sp(A_n)=\left\{2\cos\frac{k\pi}{n+1},\ 1\leq k\leq n\right\}$.
+
+\Q{6.} \emph{Choix de $\alpha$.} Soit $\lambda\in\Sp(A_n)$. D'après Q5, $\lambda=2\cos\left(\frac{k\pi}{n+1}\right)$ pour un $k\in\ient1n$ ; on pose
+$\alpha=\frac{k\pi}{n+1}=\arccos\left(\frac\lambda2\right)\in\,]0,\pi[$, de sorte que $\lambda=2\cos\alpha$.
+
+\emph{Un vecteur propre de dernière coordonnée $1$.} Soit $X=(x_1,\dots,x_n)^T$ un vecteur propre pour $\lambda$. Si $x_n=0$, la dernière ligne donne
+$x_{n-1}=\lambda x_n=0$, puis la ligne $i$ donne $x_{i-1}=\lambda x_i-x_{i+1}$ et, en remontant, toutes les coordonnées seraient nulles : impossible. Donc
+$x_n\neq0$ et $Y_\lambda=\frac1{x_n}X$ est un vecteur propre de dernière coordonnée $1$. On note ses coordonnées de bas en haut : $y_0=1$ (dernière), $y_1$,
+\dots, $y_{n-1}$ (première), c'est-à-dire $x_i=y_{n-i}$.
+
+\emph{La relation de récurrence.} La dernière ligne de $A_nY_\lambda=\lambda Y_\lambda$ donne $y_1=\lambda y_0=2\cos\alpha$. La ligne $i$, pour $2\leq i\leq n-1$,
+donne $y_{n-i+1}+y_{n-i-1}=\lambda y_{n-i}$ ; avec $j=n-i+1$, qui décrit $\ient2{n-1}$ :
+\[\boxed{y_j=2\cos(\alpha)\,y_{j-1}-y_{j-2},\qquad j\in\ient2{n-1}\supset\ient2{n-2},\qquad\alpha=\arccos\left(\frac\lambda2\right).}\]
+
+\Q{7.} La suite $(y_j)_{0\leq j\leq n-1}$ vérifie $y_0=1$, $y_1=2\cos\alpha$ et la même relation de récurrence que $(u_n)$ en Q2 et Q3. La même récurrence double
+qu'en Q3 donne, pour $j\in\ient1{n-1}$ (et aussi $j=0$) :
+\[\boxed{y_j=\frac{\sin((j+1)\alpha)}{\sin\alpha},\qquad\alpha=\frac{k\pi}{n+1}.}\]
+
+\Q{8.} On applique la partie III à $n=4$ : $A_4=N$ et, par Q5, $\Sp(N)=\left\{2\cos\frac{k\pi}5,\ 1\leq k\leq4\right\}$. Par la partie II (Q2 et Q4),
+$\Sp(N)=\left\{\pm\sqrt{\frac{3+\sqrt5}2},\ \pm\sqrt{\frac{3-\sqrt5}2}\right\}$. Ces deux ensembles sont égaux ; comparons leurs plus grands éléments.
+\begin{itemize}
+\item $\cos$ est strictement décroissante sur $[0,\pi]$ : le plus grand des $2\cos\frac{k\pi}5$ est obtenu pour $k=1$, c'est $2\cos\frac\pi5$.
+\item Le plus grand des quatre réels $\pm\sqrt{\frac{3\pm\sqrt5}2}$ est $\sqrt{\frac{3+\sqrt5}2}$.
+\end{itemize}
+Donc $2\cos\frac\pi5=\sqrt{\dfrac{3+\sqrt5}2}$, soit
+\[\boxed{\cos\left(\frac\pi5\right)=\frac12\sqrt{\frac{3+\sqrt5}2}=\frac{\sqrt{3+\sqrt5}}{2\sqrt2}.}\]
+\textit{Remarque.} $\frac{3+\sqrt5}2=\left(\frac{1+\sqrt5}2\right)^2$, donc on retrouve la forme classique $\cos\frac\pi5=\frac{1+\sqrt5}4$.
+
+\end{document}

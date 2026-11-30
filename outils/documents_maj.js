@@ -132,6 +132,13 @@ D['remed-1128'].maj = '2026-11-28';
 D['remed-1128'].version = 'v2';
 ['selection-se', 'td-se', 'td-se-corrections'].forEach(i => { D[i].maj = '2026-11-26'; });
 ['selection-suites', 'td-suites', 'td-suites-corrections'].forEach(i => { D[i].maj = '2026-11-29'; });
+nouveau('ds3-2026-sujet', { titre: 'DS 3 de la classe (30 novembre 2026)', sousTitre: 'Énoncé retapé · séries alternées, équations différentielles, réduction', type: 'devoir',
+  fichier: 'docs/pt/examens/ds3-2026-sujet.pdf', source: 'docs/pt/sources/ds3-2026-sujet.tex',
+  description: "Le devoir surveillé n° 3 de la classe (lundi 30 novembre 2026, 4 h). Exercice 1 : intégrales de tan^n, séries alternées, comparaison série-intégrale. Exercice 2 : diagonalisation de P ↦ ½(X²+1)P'', équations différentielles et séries entières. Exercice 3 : matrice tridiagonale, polynôme annulateur, valeurs propres 2cos(kπ/(n+1))." });
+nouveau('ds3-2026-corrige', { titre: 'DS 3 de la classe (30 novembre 2026) : corrigé Le Collé', sousTitre: 'Corrigé détaillé · non officiel', type: 'devoir',
+  fichier: 'docs/pt/examens/ds3-2026-corrige.pdf', source: 'docs/pt/sources/ds3-2026-corrige.tex',
+  description: "Corrigé complet du DS 3 du 30 novembre 2026, rédigé par Le Collé (non officiel), toutes les étapes écrites : Exercice 1 page 1, Exercice 2 page 5, Exercice 3 page 9." });
+['ds3-2026-sujet', 'ds3-2026-corrige'].forEach(i => { D[i].maj = '2026-11-30'; });
 nouveau('ds3-2025-sujet', { titre: "Sujet de l'année dernière — DS 3 (1er décembre 2025)", sousTitre: 'Énoncé · sous-espaces stables, constante d\'Apéry', type: 'devoir',
   fichier: 'docs/pt/examens/ds3-2025-sujet.pdf', source: 'docs/pt/examens/ds3-2025-sujet.pdf',
   description: "Le devoir surveillé n° 3 de la classe, l'an dernier (lundi 1er décembre 2025). Exercice 1 : plans et droites stables d'un endomorphisme de R³. Exercice 2 : ζ(3), séries, intégrales généralisées, équation différentielle et séries entières." });

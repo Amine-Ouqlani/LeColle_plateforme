@@ -9,6 +9,8 @@
    d'auteur) ; corrigé Le Collé : docs/pt/examens/ent-red-corrige.pdf.
    Sujet de l'année dernière : DS 3 de la classe (1er décembre 2025), énoncé et
    corrigé Le Collé dans docs/pt/examens/ (source ds3-2025-corrige.tex).
+   DS 3 de la classe (30 novembre 2026) : énoncé retapé et corrigé Le Collé
+   (sources ds3-2026-sujet.tex et ds3-2026-corrige.tex).
    Champ « liens » : liste de liens (url externe ou doc/page du lecteur).
    ===================================================================== */
 window.LC = window.LC || {};
@@ -92,6 +94,24 @@ LC.entrainement = [
       { label: "Livret de réduction", doc: "livre-red", page: 1, detail: "critères de diagonalisabilité, §1.3" },
       { label: "DL — Bases et familles cycliques", doc: "dl3", page: 1, detail: "même argument polynomial qu'en 2015, partie III" },
       { label: "Complément : trigonalisation (Banque PT 2026, Maths A, partie A)", url: "https://wikiprepa.fr/concours/ecrit/banque-pt_maths-a_pt_2026", detail: "absente des deux sujets" }
+    ]
+  },
+  {
+    id: "ds3-2026", groupe: "devoirs", type: "devoir", typeTexte: "DS de la classe", theme: "Séries alternées · équations différentielles · réduction",
+    titre: "DS 3 de la classe (lundi 30 novembre 2026)",
+    objectif: "Refaire les questions qui ont bloqué, puis comparer sa rédaction avec le corrigé, question par question.",
+    chapitres: ["series", "ed", "se", "red"],
+    duree: 240, niveau: 4,
+    origine: "DS 3 de la classe ; énoncé retapé, corrigé Le Collé (non officiel)",
+    description: "Exercice 1 : $u_n=\\int_0^{\\pi/4}\\tan^n$, relation $u_n+u_{n+2}=\\frac1{n+1}$, série divergente et équivalent des sommes partielles, série alternée de somme $\\frac\\pi8+\\frac{\\ln2}4$. Exercice 2 : diagonalisation de $P\\mapsto\\frac12(X^2+1)P''$, résolution de $(1+x^2)y''-2y=0$, solutions de $(1+x^2)y''-3y=0$ développables en série entière. Exercice 3 : matrice tridiagonale, polynôme annulateur, valeurs propres $2\\cos\\frac{k\\pi}{n+1}$ et $\\cos\\frac\\pi5$. Le corrigé écrit toutes les étapes.",
+    liens: [
+      { label: "Sujet", doc: "ds3-2026-sujet", page: 1 },
+      { label: "Corrigé", doc: "ds3-2026-corrige", page: 1 }
+    ],
+    ressources: [
+      { label: "Corrigé de l'exercice 1", doc: "ds3-2026-corrige", page: 1, detail: "séries alternées, comparaison série-intégrale" },
+      { label: "Corrigé de l'exercice 2", doc: "ds3-2026-corrige", page: 5, detail: "diagonalisation, équations différentielles, séries entières" },
+      { label: "Corrigé de l'exercice 3", doc: "ds3-2026-corrige", page: 9, detail: "matrice tridiagonale, polynôme annulateur" }
     ]
   },
   {

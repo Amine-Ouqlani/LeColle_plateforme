@@ -22,6 +22,8 @@ LC.empreintes = {
  "docs/pt/examens/ds-blanc-sujet.pdf": "f87397334c",
  "docs/pt/examens/ds3-2025-corrige.pdf": "bb92a0b182",
  "docs/pt/examens/ds3-2025-sujet.pdf": "3f0b939a6c",
+ "docs/pt/examens/ds3-2026-corrige.pdf": "cd20d0c327",
+ "docs/pt/examens/ds3-2026-sujet.pdf": "b3eb6c2d5f",
  "docs/pt/examens/eb-al-det-corrige.pdf": "39976ea213",
  "docs/pt/examens/eb-al-det-sujet.pdf": "1fc7b6be08",
  "docs/pt/examens/ent-red-corrige.pdf": "28693dd619",
