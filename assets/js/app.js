@@ -92,27 +92,27 @@ function ressourcesChapitre(C) {
   const R = [];
   const d = id => LC.documents[id];
   R.push({ cle: 'livret', groupe: 'apprendre', nom: 'Livret', doc: C.cours.doc,
-    desc: 'le cours complet : définitions, méthodes, exemples, exercices corrigés',
+    desc: 'Le cours, les méthodes et des exercices corrigés.',
     actions: [['Lire', lecteurUrl(C.cours.doc, C.cours.debut)]] });
   if (C.presentation) R.push({ cle: 'presentation', groupe: 'apprendre', nom: 'Présentation', doc: C.presentation.doc,
-    desc: `les diapositives de la séance${C.presentation.exercices ? `, avec ${C.presentation.exercices} exercices intégrés` : ''} · <a href="${slidesUrl(C.presentation.statique.doc, C.presentation.statique.debut)}">version sans animations</a>`,
+    desc: `Les diapositives de la séance${C.presentation.exercices ? `, avec ${C.presentation.exercices} exercices` : ''}. <a href="${slidesUrl(C.presentation.statique.doc, C.presentation.statique.debut)}">Version sans animations</a>`,
     actions: [['Voir', slidesUrl(C.presentation.doc, C.presentation.debut)]] });
   if (C.fiche) R.push({ cle: 'fiche', groupe: 'apprendre', nom: 'Fiche', doc: C.fiche.doc,
-    desc: `l'essentiel du chapitre en ${d(C.fiche.doc).pages} pages, à imprimer et à relire`,
+    desc: `L'essentiel en ${d(C.fiche.doc).pages} pages, à imprimer.`,
     actions: [['Lire', lecteurUrl(C.fiche.doc, 1)]] });
   if (C.bilan) R.push({ cle: 'bilan', groupe: 'entrainer', nom: 'Exercice bilan', doc: C.bilan.doc,
-    desc: `${C.bilan.duree} min, sans document : vérifier ce qui est acquis avant la séance suivante`,
+    desc: `${C.bilan.duree} min, sans document.`,
     actions: [['Énoncé', lecteurUrl(C.bilan.doc, 1)], ['Corrigé', lecteurUrl(C.bilan.doc, C.bilan.corrige)]] });
   const sel = LC.selection && LC.selection[C.id];
   if (sel) R.push({ cle: 'problemes', groupe: 'entrainer', nom: '5 problèmes', doc: sel.doc,
-    desc: 'la sélection après le cours, du plus simple au niveau concours, avec indications',
+    desc: 'Du plus simple au niveau concours, avec indications.',
     actions: [['Voir les problèmes', `chapitre.html?id=${C.id}#etape-3`]] });
   if (C.td) {
     R.push({ cle: 'td', groupe: 'entrainer', nom: 'TD', doc: C.td.doc,
-      desc: `${(LC.exercices || []).filter(e => e.chapitre === C.id).length || ''} exercices classés en quatre niveaux, énoncés seuls`.trim(),
+      desc: `${(LC.exercices || []).filter(e => e.chapitre === C.id).length || ''} exercices, énoncés seuls.`.trim(),
       actions: [['Lire', lecteurUrl(C.td.doc, 1)]] });
     R.push({ cle: 'corrections', groupe: 'entrainer', nom: 'Corrections du TD', court: 'Corrections', doc: C.td.corrections,
-      desc: 'chaque exercice du TD corrigé en détail',
+      desc: 'Tous les exercices du TD corrigés.',
       actions: [['Lire', lecteurUrl(C.td.corrections, 1)]] });
   }
   return R;

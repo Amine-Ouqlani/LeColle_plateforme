@@ -1,4 +1,4 @@
-/* Le Collé PT — entraînement : le parcours en cinq étapes, par chapitre, puis les évaluations communes */
+/* Le Collé PT — entraînement : devoirs, séances et examens blancs */
 'use strict';
 
 cadre('pt', 'entrainement');
@@ -9,24 +9,25 @@ const sujet = s => {
   const total = s.parties ? s.parties.reduce((t, p) => t + p.points, 0) : s.bareme ? s.bareme.reduce((t, b) => t + b.points, 0) : null;
   const liens = s.liens ? s.liens.map(lienX).join('') : (s.sujetExterne ? `<a href="${s.sujetExterne.url}" target="_blank" rel="noopener">${s.sujetExterne.label}</a>` : '') +
     (s.enonce ? `<a href="${lecteurUrl(s.enonce.doc, s.enonce.page)}">${s.enonce.label || 'Sujet'}</a><a href="${lecteurUrl(s.corrige.doc, s.corrige.page)}">Corrigé</a>` : '');
-  const infos = (s.seance || s.objectif) ? `<p class="small" style="margin-top:4px">${s.seance ? `<span class="badge-seance">Séance du ${s.seance.charAt(0).toLowerCase() + s.seance.slice(1)}</span> ` : ''}${s.typeTexte ? `<b>${s.typeTexte}</b>` : ''}${s.theme ? ` · thème : ${s.theme}` : ''}${s.objectif ? `<br><span class="muted">Objectif : ${s.objectif}</span>` : ''}</p>` : '';
-  const ressources = s.ressources ? `<details class="plus"><summary>Ressources complémentaires</summary><ul class="small">${s.ressources.map(r =>
-    `<li>${r.url ? `<a href="${r.url}" target="_blank" rel="noopener">${r.label}</a>` : `<a href="${lecteurUrl(r.doc, r.page || 1)}">${r.label}</a>`}${r.detail ? ` <span class="muted">— ${r.detail}</span>` : ''}</li>`).join('')}</ul></details>` : '';
-  const parties = s.parties ? `<details class="plus"><summary>Composition et barème</summary><ol class="small">${s.parties.map(p => {
+  const seance = s.seance ? ' · séance du ' + s.seance.charAt(0).toLowerCase() + s.seance.slice(1) : '';
+  const ressources = s.ressources ? `<p class="small"><b>Pour aller plus loin.</b></p><ul class="small">${s.ressources.map(r =>
+    `<li>${r.url ? `<a href="${r.url}" target="_blank" rel="noopener">${r.label}</a>` : `<a href="${lecteurUrl(r.doc, r.page || 1)}">${r.label}</a>`}${r.detail ? ` <span class="muted">— ${r.detail}</span>` : ''}</li>`).join('')}</ul>` : '';
+  const compo = s.parties ? `<p class="small"><b>Composition et barème.</b></p><ol class="small">${s.parties.map(p => {
     const a = LC.annales.find(x => x.id === p.annale);
     return `<li><a href="annale.html?id=${a.id}">${a.concours} ${a.annee}, ${a.partie}</a> — ${p.questions} <span class="tag">(${String(p.points).replace('.', ',')} pts : ${p.detail})</span></li>`;
-  }).join('')}</ol></details>` : s.bareme ? `<details class="plus"><summary>Composition et barème</summary><ol class="small">${s.bareme.map(b =>
-    `<li>${b.titre} <span class="tag">(${String(b.points).replace('.', ',')} pts : ${b.detail})</span></li>`).join('')}</ol></details>` : '';
-  return `<li id="${s.id}"><div class="row"><div class="main">${s.titre}<br><span class="tag">${dureeTexte(s.duree)}${total ? ` · noté sur ${total}` : ''} · ${s.chapitres.map(id => chap(id).titre).join(', ')}</span></div><div class="side">${liens}</div></div>
-    ${infos}<details class="plus"><summary>Contenu du sujet</summary><p class="small muted" style="margin-top:4px">${s.description}</p></details>${parties}${ressources}</li>`;
+  }).join('')}</ol>` : s.bareme ? `<p class="small"><b>Composition et barème.</b></p><ol class="small">${s.bareme.map(b =>
+    `<li>${b.titre} <span class="tag">(${String(b.points).replace('.', ',')} pts : ${b.detail})</span></li>`).join('')}</ol>` : '';
+  const objectif = s.objectif ? `<p class="small">${s.objectif.charAt(0).toUpperCase() + s.objectif.slice(1)}</p>` : '';
+  return `<li id="${s.id}"><div class="row"><div class="main">${s.titre}<br><span class="tag">${dureeTexte(s.duree)}${total ? ` · noté sur ${total}` : ''}${seance} · ${s.chapitres.map(id => chap(id).titre).join(', ')}</span></div><div class="side">${liens}</div></div>
+    <details class="plus"><summary>Détails</summary><div class="detail-sujet">${objectif}<p class="small muted">${s.description}</p>${compo}${ressources}</div></details></li>`;
 };
 
 // rubriques de la page : chaque sujet va dans la rubrique de son champ « groupe », sinon selon son type
 const RUBRIQUES = [
   ['en-cours', 'En ce moment : préparation au DS du 30 novembre', "À faire dans l'ordre : la fiche de remédiation, puis le DS blanc (avec l'exercice 2 du DS de l'an dernier), puis le DS de l'an dernier en entier."],
-  ['seances', 'Séances d\'entraînement par chapitre', 'Sujets de concours travaillés en séance sur un chapitre, avec corrigé Le Collé.'],
-  ['devoirs', 'Devoirs de la classe', 'Les devoirs de la classe, corrigés et commentés, et un problème type devoir.'],
-  ['examens', 'Examens blancs', 'En conditions réelles : sans livre ni fiche ni calculatrice, chronomètre lancé. Corrige-toi avec la fiche, puis avec le corrigé.']
+  ['seances', 'Séances par chapitre', 'Des sujets de concours travaillés en séance.'],
+  ['devoirs', 'Devoirs de la classe', 'Corrigés et commentés.'],
+  ['examens', 'Examens blancs', 'Sans document ni calculatrice, en temps limité.']
 ];
 const rubrique = s => s.groupe || (s.type === 'examen' ? 'examens' : s.type === 'concours' ? 'seances' : 'devoirs');
 const E = { ch: 'tous' };
@@ -42,18 +43,20 @@ function afficher() {
   $('#rubriques').innerHTML = blocs || '<p class="muted">Aucun sujet pour ce chapitre pour l\'instant.</p>';
   $('#sommaire-ent').innerHTML = RUBRIQUES.filter(([id]) => LC.entrainement.some(s => rubrique(s) === id && garde(s)))
     .map(([id, titre]) => `<a href="#${id}">${titre.replace(/ :.*/, '')}</a>`).join('');
-  document.querySelectorAll('.choix-chap button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ch === E.ch)));
   renderMath($('#rubriques'));
 }
 
 $('#contenu').innerHTML = `
   <h1>Entraînement</h1>
-  <p class="intro">Les sujets à faire en conditions de devoir, classés par rubrique. Pour s'entraîner chapitre par chapitre (exercice bilan, 5 problèmes, TD corrigé), aller sur la page du chapitre.</p>
-  <nav class="choix-chap" aria-label="Filtrer par chapitre"><button type="button" data-ch="tous">Tous <span class="tag">(${LC.entrainement.length})</span></button>${chapsUtiles.map(c =>
-    `<button type="button" data-ch="${c.id}">${c.titre} <span class="tag">(${LC.entrainement.filter(s => s.chapitres.includes(c.id)).length})</span></button>`).join('')}</nav>
-  <p class="links small" id="sommaire-ent"></p>
+  <p class="intro">Les devoirs, les séances et les examens blancs. Les exercices d'un chapitre sont sur sa page.</p>
+  <div class="filtre-ent">
+    <label for="filtre-chap">Chapitre</label>
+    <select id="filtre-chap"><option value="tous">Tous (${LC.entrainement.length})</option>${chapsUtiles.map(c =>
+      `<option value="${c.id}">${c.num} · ${c.titre} (${LC.entrainement.filter(s => s.chapitres.includes(c.id)).length})</option>`).join('')}</select>
+    <p class="links small" id="sommaire-ent"></p>
+  </div>
   <div id="rubriques"></div>`;
-document.querySelectorAll('.choix-chap button').forEach(b => b.addEventListener('click', () => { E.ch = b.dataset.ch; afficher(); }));
+$('#filtre-chap').addEventListener('change', ev => { E.ch = ev.target.value; afficher(); });
 afficher();
 
 if (location.hash) setTimeout(() => { const el = document.getElementById(location.hash.slice(1)); if (el) { el.querySelector('details')?.setAttribute('open', ''); el.scrollIntoView(); } }, 0);

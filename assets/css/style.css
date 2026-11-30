@@ -304,3 +304,18 @@ a.dl::after, .dl-chips a::after { content: " ↓"; }
 /* séance programmée (entraînement) */
 .badge-seance { display: inline-block; padding: 1px 8px; border: 1px solid var(--accent); border-radius: 3px;
   color: var(--accent); font-size: 13.5px; font-weight: 600; margin-right: 4px; }
+
+/* page de chapitre : ancres et blocs d'exercices */
+.ancres { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 18px 0 0; font-size: 15.5px; }
+.bloc { margin-top: 26px; scroll-margin-top: 16px; }
+.bloc > h3 { font-size: 19px; margin: 0 0 4px; }
+.bloc > .muted { margin: 0 0 8px; }
+.autres-liens { margin-top: 18px; font-size: 15.5px; }
+#exercices, #devoirs, #ressources { scroll-margin-top: 16px; }
+.filtre-ent { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 22px 0 4px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.filtre-ent label { font-size: 15px; color: var(--ink-2); }
+.filtre-ent select { font: inherit; font-size: 15px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); max-width: 100%; }
+.filtre-ent #sommaire-ent { margin: 0 0 0 auto; }
+.detail-sujet { padding: 4px 0 6px; }
+.detail-sujet p { margin: 6px 0; }
+@media (max-width: 600px) { .filtre-ent #sommaire-ent { margin-left: 0; width: 100%; } }

@@ -58,7 +58,7 @@ function vueSujets() {
   const opt = (v, t, cur) => `<option value="${v}"${String(v) === String(cur) ? ' selected' : ''}>${t}</option>`;
   const nbTh = id => SUJETS.filter(s => s.themes.includes(id)).length;
   return `
-  <p class="muted">Les trois épreuves écrites de mathématiques de la Banque PT, sessions ${annees[annees.length - 1]} à ${annees[0]} : ${Object.entries(LC.epreuves).map(([k, e]) => `<b>${k}</b> (${e.contenu})`).join(', ')}. Quatre heures chacune, sans calculatrice. Les sujets et les rapports du jury sont hébergés par WikiPrépa, les corrigés par l'UPS (prepas.org).</p>
+  <p class="muted">Les trois épreuves écrites de mathématiques de la Banque PT, sessions ${annees[annees.length - 1]} à ${annees[0]} : ${Object.entries(LC.epreuves).map(([k, e]) => `<b>${k}</b> (${e.contenu})`).join(', ')}. 4 h chacune, sans calculatrice. Sujets et rapports sur WikiPrépa, corrigés de l'UPS.</p>
   <div class="filtres" role="search">
     <span class="segments" role="group" aria-label="Épreuve">${[['', 'Toutes'], ...Object.keys(LC.epreuves).map(k => [k, 'Maths ' + k])].map(([k, t]) => `<button type="button" data-ep="${k}" aria-pressed="${E.ep === k}">${t}</button>`).join('')}</span>
     <label>Thème <select id="f-theme">${opt('', 'tous', E.th)}<optgroup label="Nos chapitres">${LC.themes.filter(t => CHAPS.includes(t[0])).map(t => opt(t[0], `${t[1]} (${nbTh(t[0])})`, E.th)).join('')}</optgroup>
@@ -108,7 +108,7 @@ function questions(cid) {
 }
 function vueQuestions() {
   const sans = LC.chapitres.filter(c => !nbQ(c.id));
-  return `<p class="muted">Des questions de sujets officiels, classées par notion du cours, chacune avec une indication et une correction rédigée par Le Collé. Cherche la question sur le sujet avant d'ouvrir la correction.</p>
+  return `<p class="muted">Des questions de sujets officiels, classées par notion, avec indication et correction. Cherche avant d'ouvrir la correction.</p>
   ${choixChap(nbQ)}<div id="par-chapitre"></div>
   ${sans.length ? `<p class="small muted" style="margin-top:18px">Pas encore de correction pas à pas pour ${sans.map(c => `<a href="annales.html?theme=${c.id}">${c.titre}</a>`).join(', ')} : les liens mènent aux sujets officiels qui portent sur ces chapitres, avec leurs corrigés.</p>` : ''}`;
 }
@@ -138,7 +138,7 @@ function brancherChapitres(rendu) {
 /* ------------------------------------------------------------------ page */
 $('#contenu').innerHTML = `
   <h1>Annales</h1>
-  <p class="intro">Tous les sujets de mathématiques de la Banque PT depuis 2014, à filtrer par épreuve et par thème ; des questions corrigées pas à pas ; et les exercices classiques à savoir refaire.</p>
+  <p class="intro">Les sujets de la Banque PT depuis 2014, des questions corrigées et les exercices classiques.</p>
   <nav class="onglets" role="tablist" aria-label="Rubriques des annales">${VUES.map(([id, t, n]) => `<button type="button" role="tab" data-vue="${id}" aria-selected="${id === E.vue}">${t} <span class="tag">${n}</span></button>`).join('')}</nav>
   <div id="vue" role="tabpanel"></div>`;
 

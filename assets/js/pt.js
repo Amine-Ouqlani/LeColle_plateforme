@@ -28,7 +28,7 @@ const ligneChapitre = c => {
   return `<li><span class="n">${c.num}</span><div>
     <h3><a href="chapitre.html?id=${c.id}">${c.titre}</a></h3>
     <p>${c.accroche.replace(/^Rappels de première année : (.)/, (m, l) => l.toUpperCase())}</p>
-    <p class="links"><a href="chapitre.html?id=${c.id}"><b>Ouvrir le chapitre →</b></a>${acces}</p></div></li>`;
+    <p class="links">${acces}</p></div></li>`;
 };
 const chapitres = groupes.map(g => `<section class="groupe-chap" id="${g.id}">
     <h2>${g.titre} <span class="tag">${pluriel(g.chap.length)}</span></h2>
@@ -53,7 +53,7 @@ const sources = [...new Set(Object.values(LC.documents).filter(d => d.source).ma
 
 $('#contenu').innerHTML = `
   <h1>Mathématiques PT</h1>
-  <p class="intro">Chaque chapitre a sa page : le cours (livret, présentation, fiche), puis les exercices pour s'entraîner (exercice bilan, cinq problèmes, TD corrigé). Ouvre le chapitre que tu travailles. Les rappels de première année sont là pour reprendre une notion de PTSI qui manque.</p>
+  <p class="intro">Un chapitre par page : le cours, puis les exercices. Les rappels de première année reprennent les bases de PTSI.</p>
 
   <nav class="sommaire-pt" id="chapitres" aria-label="Parties">${groupes.map(g => `<a href="#${g.id}">${g.titre} <span class="tag">${g.chap.length}</span></a>`).join('')}<a href="#documents">Documents à télécharger</a></nav>
 

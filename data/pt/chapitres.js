@@ -17,7 +17,7 @@ LC.chapitres = [
       "duree": 20
     },
     "titre": "Calculs algébriques",
-    "accroche": "Rappels de première année : le symbole somme (changement d'indice, télescopage), les sommes de référence, les sommes doubles, les produits, le binôme de Newton et le pivot de Gauss. Les outils de calcul de toute l'année.",
+    "accroche": "Le symbole somme (changement d'indice, télescopage), les sommes de référence, les sommes doubles, les produits, le binôme de Newton et le pivot de Gauss. Les outils de calcul de toute l'année.",
     "statut": "complet",
     "td": {
       "doc": "td-calculs",
@@ -232,7 +232,7 @@ LC.chapitres = [
       "duree": 20
     },
     "titre": "Nombres réels et suites numériques",
-    "accroche": "Rappels de première année : bornes supérieures, partie entière, suites usuelles, limites, et surtout comment prouver qu'une suite a une limite (encadrement, limite monotone, suites adjacentes, suites récurrentes).",
+    "accroche": "Bornes supérieures, partie entière, suites usuelles, limites, et surtout comment prouver qu'une suite a une limite (encadrement, limite monotone, suites adjacentes, suites récurrentes).",
     "statut": "complet",
     "td": {
       "doc": "td-suites",
@@ -443,7 +443,7 @@ LC.chapitres = [
       "duree": 20
     },
     "titre": "Relations de comparaison et développements limités",
-    "accroche": "Rappels de première année : petits o, équivalents, développements limités. Savoir à quelle vitesse une fonction tend vers sa limite : l'outil des limites, des séries, des séries entières et des intégrales généralisées.",
+    "accroche": "Petits o, équivalents, développements limités. Savoir à quelle vitesse une fonction tend vers sa limite : l'outil des limites, des séries, des séries entières et des intégrales généralisées.",
     "statut": "complet",
     "td": {
       "doc": "td-dl",
@@ -1722,6 +1722,7 @@ LC.chapitres = [
     "titre": "Séries numériques",
     "accroche": "Donner un sens à $u_0+u_1+u_2+\\cdots$ et décider de la convergence sans calculer la somme : séries de référence, comparaison, convergence absolue, séries alternées.",
     "statut": "complet",
+    "td": {"doc": "td-series", "corrections": "td-series-corrections"},
     "prerequis": [
       "Suites réelles et complexes : limites, théorème de la limite monotone, suites adjacentes (rappelés au §1.1).",
       "Développements limités usuels en $0$, équivalents, croissances comparées.",

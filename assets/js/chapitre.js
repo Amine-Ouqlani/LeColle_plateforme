@@ -1,4 +1,4 @@
-/* Le Collé — page d'un chapitre PT : le cours, puis un parcours d'entraînement en cinq étapes */
+/* Le Collé — page d'un chapitre PT : le cours, les exercices, les devoirs et annales */
 'use strict';
 
 const C = chap(params.get('id')) || LC.chapitres[0];
@@ -43,21 +43,20 @@ const ligneExo = e => {
 };
 const listeTD = (parties, resume) => {
   const l = EXOS.filter(e => parties.includes(e.partie)).sort((a, b) => a.num - b.num);
-  return l.length ? `<details class="plus"><summary>${resume} <span class="tag">(${l.length} exercices du TD)</span></summary><ul class="list">${l.map(ligneExo).join('')}</ul></details>` : '';
+  return l.length ? `<details class="plus"><summary>${resume} <span class="tag">(${l.length})</span></summary><ul class="list">${l.map(ligneExo).join('')}</ul></details>` : '';
 };
 
-/* ---------------------------------------------------------------- étape 3 : les cinq problèmes */
+/* ---------------------------------------------------------------- les cinq problèmes */
 const probleme = p => `<li class="pb" id="pb-${p.num}">
-  <p class="pb-tete"><span class="pb-num">${p.num}</span><span><span class="tag">${p.etape} · ${dots(p.difficulte)} · ${dureeTexte(p.duree)}</span><br><b>${p.titre}</b></span></p>
+  <p class="pb-tete"><span class="pb-num">${p.num}</span><span><b>${p.titre}</b> <span class="tag">${dureeTexte(p.duree)} ${dots(p.difficulte)}</span></span></p>
   <div class="pb-corps">
     <p>${p.objectifs}</p>
-    <p class="tag">Notions : ${p.notions.join(', ')}.${p.prerequis.length ? ` Prérequis : ${p.prerequis.join(' ; ')}.` : ''} Origine : ${p.origine}.</p>
     <p class="links pb-actions"><a href="${lecteurUrl(SEL.doc, p.page)}">Énoncé</a><a href="#pb-${p.num}" data-indic="${p.num}" aria-expanded="false" aria-controls="indic-${p.num}">Indications</a><a href="${lecteurUrl(SEL.doc, p.pageCorrige)}">Correction</a></p>
     <div class="detail indic" id="indic-${p.num}" hidden>${p.indications.map(x => `<p>${x}</p>`).join('')}</div>
   </div>
 </li>`;
 
-/* ---------------------------------------------------------------- étape 5 : évaluations */
+/* ---------------------------------------------------------------- devoirs et annales */
 const parAnnale = {};
 QUESTIONS.forEach(q => (parAnnale[q.annale] = parAnnale[q.annale] || []).push(q));
 const annalesChap = Object.entries(parAnnale).sort((a, b) => annale(b[0]).annee - annale(a[0]).annee).map(([id, qs]) => {
@@ -65,77 +64,54 @@ const annalesChap = Object.entries(parAnnale).sort((a, b) => annale(b[0]).annee 
   return ligne(`<a href="annale.html?id=${id}">${a.concours} ${a.annee} — ${a.titre}</a>`, `${a.epreuve}, ${a.partie} · questions ${qs.map(q => q.label).join(', ')}`, `<a href="${a.liens.sujet}" target="_blank" rel="noopener">Sujet</a>`);
 }).join('');
 const lienX = l => l.url ? `<a href="${l.url}" target="_blank" rel="noopener">${l.label}</a>` : `<a href="${lecteurUrl(l.doc, l.page || 1)}">${l.label}</a>`;
-const evaluations = SUJETS.map(s => ligne(`<a href="entrainement.html#${s.id}">${s.titre}</a>`, `${dureeTexte(s.duree)} · ${s.typeTexte ? s.typeTexte.charAt(0).toLowerCase() + s.typeTexte.slice(1) : s.type === 'examen' ? (s.parties ? 'examen blanc, extraits d\'annales' : 'examen blanc') : 'devoir'}${s.seance ? ' · séance du ' + s.seance.toLowerCase() : ''}`,
+const evaluations = SUJETS.map(s => ligne(`<a href="entrainement.html#${s.id}">${s.titre}</a>`, `${dureeTexte(s.duree)} · ${s.typeTexte ? (/^[A-Z]{2}/.test(s.typeTexte) ? s.typeTexte : s.typeTexte.charAt(0).toLowerCase() + s.typeTexte.slice(1)) : s.type === 'examen' ? (s.parties ? 'examen blanc, extraits d\'annales' : 'examen blanc') : 'devoir'}${s.seance ? ' · séance du ' + s.seance.toLowerCase() : ''}`,
   s.liens ? s.liens.map(lienX).join('') : (s.sujetExterne ? `<a href="${s.sujetExterne.url}" target="_blank" rel="noopener">${s.sujetExterne.label}</a>` : '') +
   (s.enonce ? `<a href="${lecteurUrl(s.enonce.doc, s.enonce.page)}">${s.enonce.label || 'Sujet'}</a><a href="${lecteurUrl(s.corrige.doc, s.corrige.page)}">Corrigé</a>` : ''))).join('');
 
 /* ---------------------------------------------------------------- page */
-const ETAPES = [['etape-1', 'Consolider le cours'], ['etape-2', 'Travailler les méthodes'], ['etape-3', 'Les 5 problèmes'], ['etape-4', 'Approfondir'], ['etape-5', 'Se préparer aux évaluations']];
 const i = LC.chapitres.indexOf(C), prev = LC.chapitres[i - 1], next = LC.chapitres[i + 1];
-
 const B = C.bilan;
-const bilanLigne = B ? `<ul class="list">${ligne(`Exercice bilan <span class="tag">· ${B.duree} min, sans document</span>`, 'les notions essentielles du chapitre ; le corrigé indique, question par question, ce qu\'une erreur révèle',
-  `<a href="${lecteurUrl(B.doc, 1)}">Énoncé</a><a href="${lecteurUrl(B.doc, B.corrige)}">Corrigé</a>`)}</ul>` : '';
-const lien = (cle, texte) => { const r = RES.find(x => x.cle === cle); return r ? `<a href="#res-${cle}">${texte}</a>` : ''; };
-const conseil = [C.presentation && `suis la ${lien('presentation', 'présentation')} en séance`, `relis ${C.fiche ? `la ${lien('fiche', 'fiche')}` : `le ${lien('livret', 'livret')}`}`,
-  B && `vérifie tes acquis avec l'${lien('bilan', 'exercice bilan')}`, 'travaille <a href="#etape-3">les 5 problèmes</a>'].filter(Boolean);
+const pdfDe = (id, texte) => { const d = doc(id); return `<a href="${urlFichier(d.fichier)}" download="${nomFichier(d)}">${texte}</a>`; };
 
 $('#contenu').innerHTML = `
   <nav class="fil" aria-label="Chapitres">
     <a href="pt.html">← Tous les chapitres</a>
     <span class="chap-switch">${LC.chapitres.map(c => c === C ? `<span aria-current="page" title="${c.titre}">${c.num}</span>` : `<a href="chapitre.html?id=${c.id}" title="Chapitre ${c.num} — ${c.titre}">${c.num}</a>`).join('')}</span>
   </nav>
-  <p class="kicker">${Number(C.num) < 1 ? `Chapitre ${C.num} · rappels de première année` : `Chapitre ${C.num} sur ${LC.chapitres.filter(c => Number(c.num) >= 1).length}`}</p>
+  <p class="kicker">${Number(C.num) < 1 ? `Chapitre ${C.num} · rappels de première année` : `Chapitre ${C.num}`}</p>
   <h1>${C.titre}</h1>
   <p class="intro">${C.accroche}</p>
-  <p class="suite"><b>Pour travailler ce chapitre :</b> ${conseil.slice(0, -1).join(', ')}, puis ${conseil[conseil.length - 1]}.</p>
+  <p class="ancres"><a href="#ressources">Cours</a><a href="#exercices">Exercices</a>${evaluations || annalesChap ? '<a href="#devoirs">Devoirs et annales</a>' : ''}</p>
 
-  <h2 id="ressources">Les ressources du chapitre</h2>
-  <h3 class="groupe">Apprendre le cours</h3>
+  <h2 id="ressources">Cours</h2>
   <ul class="cartes">${groupe('apprendre')}</ul>
   ${sansFiche}
   ${parties}
-  <h3 class="groupe">S'entraîner</h3>
-  <ul class="cartes deux">${groupe('entrainer')}</ul>
 
-  <h2 id="entrainement">Le parcours d'entraînement</h2>
-  <p class="muted">Cinq étapes, du cours au niveau concours. Fais-les dans l'ordre, ou va directement à celle qui te correspond.</p>
-  <ol class="etapes">${ETAPES.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ol>
+  <h2 id="exercices">Exercices</h2>
+  ${B ? `<section class="bloc" id="res-bilan"><h3>Exercice bilan</h3>
+    <ul class="list">${ligne(`${B.duree} min, sans document`, 'à faire après la fiche ; le corrigé dit ce qu\'il faut revoir', `<a href="${lecteurUrl(B.doc, 1)}">Énoncé</a><a href="${lecteurUrl(B.doc, B.corrige)}">Corrigé</a>`)}</ul>
+    ${C.flash && C.flash.length ? `<details class="plus"><summary>Questions rapides <span class="tag">(${C.flash.length})</span></summary><div class="qa">${C.flash.map(f => `<details><summary>${f.q}</summary><p>${f.r}</p></details>`).join('')}</div></details>` : ''}
+  </section>` : ''}
 
-  <section class="etape" id="etape-1"><h3><span class="etape-num">1</span>Consolider le cours</h3>
-    <p>Relis ${C.fiche ? `la <a href="${lecteurUrl(C.fiche.doc, 1)}">fiche</a>` : `le <a href="${lecteurUrl(coursDoc, C.cours.debut)}">livret</a>`}, réponds de tête aux questions rapides, puis fais l'exercice bilan : il dit tout de suite ce qui est acquis et ce qu'il faut revoir.</p>
-    ${bilanLigne}
-    <details class="plus"><summary>Questions rapides <span class="tag">(${C.flash.length})</span></summary><div class="qa">${C.flash.map(f => `<details><summary>${f.q}</summary><p>${f.r}</p></details>`).join('')}</div></details>
-    ${listeTD(['I'], 'Applications directes du cours')}
-  </section>
-
-  <section class="etape" id="etape-2"><h3><span class="etape-num">2</span>Travailler les méthodes</h3>
-    <p>Les exercices classiques du chapitre, et les erreurs à ne plus faire.</p>
-    ${listeTD(['II'], 'Exercices classiques')}
-    <details class="plus"><summary>Erreurs fréquentes <span class="tag">(${C.erreurs.length})</span></summary><ul class="erreurs">${C.erreurs.map(x => `<li>${x}</li>`).join('')}</ul></details>
-  </section>
-
-  <section class="etape principale" id="etape-3"><h3><span class="etape-num">3</span>Les 5 problèmes</h3>
-    <p>La sélection des séances, du plus simple au niveau concours. Pour chacun : cherche, ouvre une indication si tu bloques, lis la correction à la fin. Les cinq sont réunis dans le <a href="${lecteurUrl(SEL.doc, 1)}">livret de la sélection</a> (${lienPdf(doc(SEL.doc))}).</p>
+  ${SEL ? `<section class="bloc" id="etape-3"><h3>Cinq problèmes</h3>
+    <p class="muted">Du plus simple au niveau concours. Cherche d'abord, ouvre les indications si tu bloques. Les cinq en un seul PDF : ${pdfDe(SEL.doc, 'télécharger')}.</p>
     <ol class="pbs">${SEL.problemes.map(probleme).join('')}</ol>
-  </section>
+  </section>` : ''}
 
-  <section class="etape" id="etape-4"><h3><span class="etape-num">4</span>Approfondir</h3>
-    <p>Des exercices de synthèse et de niveau supérieur, pour gagner en autonomie.</p>
-    ${listeTD(['III'], 'Synthèse et approfondissement')}
-    ${listeTD(['IV'], 'Exercices difficiles et type concours')}
-  </section>
+  ${T ? `<section class="bloc" id="res-td"><h3>TD corrigé</h3>
+    <p class="muted">${EXOS.length} exercices, du plus direct au plus difficile. ${pdfDe(T.doc, 'Énoncés')} et ${pdfDe(T.corrections, 'corrections')} en PDF.</p>
+    ${listeTD(['I'], 'Applications directes')}
+    ${listeTD(['II'], 'Exercices classiques')}
+    ${listeTD(['III'], 'Synthèse')}
+    ${listeTD(['IV'], 'Difficiles, type concours')}
+    ${C.erreurs && C.erreurs.length ? `<details class="plus"><summary>Erreurs fréquentes <span class="tag">(${C.erreurs.length})</span></summary><ul class="erreurs">${C.erreurs.map(x => `<li>${x}</li>`).join('')}</ul></details>` : ''}
+  </section>` : ''}
 
-  <section class="etape" id="etape-5"><h3><span class="etape-num">5</span>Se préparer aux évaluations</h3>
-    <p>En temps limité, sans documents : un devoir ou un examen blanc, et les questions de concours sur ce chapitre.</p>
+  ${evaluations || annalesChap ? `<h2 id="devoirs">Devoirs et annales</h2>
     ${evaluations ? `<ul class="list">${evaluations}</ul>` : ''}
-    ${annalesChap ? `<details class="plus"><summary>Questions de concours corrigées sur ce chapitre <span class="tag">(${QUESTIONS.length} questions)</span></summary><ul class="list">${annalesChap}</ul>
-      <p class="muted" style="margin-top:8px"><a href="annales.html?ch=${C.id}">Les mêmes questions, classées par notion →</a></p></details>` : ''}
-    <p style="margin-top:12px">${C.programme === 'PTSI'
-      ? '<span class="muted">Les sujets de concours sur ce chapitre utilisent le cours de deuxième année : ils viendront avec la suite du chapitre.</span>'
-      : `<a href="annales.html?theme=${C.id}">Les sujets officiels de la Banque PT qui portent sur ce chapitre →</a>`}<br>
-      <a href="annales.html?vue=classiques&ch=${C.id}">Les exercices classiques du chapitre →</a></p>
-  </section>
+    ${annalesChap ? `<details class="plus"><summary>Questions de concours corrigées <span class="tag">(${QUESTIONS.length})</span></summary><ul class="list">${annalesChap}</ul></details>` : ''}` : ''}
+  <p class="links autres-liens">${C.programme === 'PTSI' || Number(C.num) < 1 ? '' : `<a href="annales.html?theme=${C.id}">Sujets de la Banque PT sur ce chapitre</a>`}<a href="annales.html?vue=classiques&ch=${C.id}">Exercices classiques</a></p>
 
   <nav class="pager" aria-label="Chapitre précédent ou suivant">${prev ? `<a href="chapitre.html?id=${prev.id}"><span class="tag">← Chapitre ${prev.num}</span>${prev.titre}</a>` : '<span></span>'}${next ? `<a class="next" href="chapitre.html?id=${next.id}"><span class="tag">Chapitre ${next.num} →</span>${next.titre}</a>` : ''}</nav>`;
 renderMath($('#contenu'));
@@ -147,7 +123,8 @@ $$('[data-indic]').forEach(a => a.addEventListener('click', ev => {
 }));
 
 /* ancres, y compris celles des versions précédentes du site */
-const alias = { cours: 'ressources', presentation: 'res-presentation', fiche: 'res-fiche', bilan: 'res-bilan', ensemble: '', td: 'res-td', revision: 'etape-1', annales: 'etape-5' };
+const alias = { cours: 'ressources', presentation: 'res-presentation', fiche: 'res-fiche', bilan: 'res-bilan', ensemble: '', td: 'res-td', revision: 'res-bilan', annales: 'devoirs',
+  'res-problemes': 'etape-3', 'res-corrections': 'res-td', entrainement: 'exercices', 'etape-1': 'res-bilan', 'etape-2': 'res-td', 'etape-4': 'res-td', 'etape-5': 'devoirs' };
 const h = location.hash.slice(1);
 const cible = h in alias ? alias[h] : h;
 const exo = params.get('exo');
