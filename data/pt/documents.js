@@ -12,17 +12,17 @@ LC.documents = {
     "sousTitre": "Tous les cours : rappels de première année (chapitres 0.x), puis chapitres 1 à 8",
     "type": "complet",
     "fichier": "docs/pt/livres/livret-complet-PT.pdf",
-    "pages": 237,
+    "pages": 249,
     "version": "v1",
     "maj": "2026-11-29",
-    "description": "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (calculs algébriques ; nombres réels et suites ; limites et continuité ; dérivabilité ; relations de comparaison et développements limités), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py)."
+    "description": "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (calculs algébriques ; nombres réels et suites ; limites et continuité ; dérivabilité ; primitives et équations différentielles ; relations de comparaison et développements limités), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py)."
   },
   "presentations-pt": {
     "titre": "Présentations complètes PT",
     "sousTitre": "Toutes les présentations (rappels de première année, chapitres 1 à 5, 7 et 8)",
     "type": "complet",
     "fichier": "docs/pt/presentations/presentations-completes-PT.pdf",
-    "pages": 941,
+    "pages": 992,
     "version": "v1",
     "maj": "2026-11-29",
     "description": "Les présentations de tous les chapitres réunies en un seul PDF, avec un sommaire et des signets. En séance, on utilise la présentation du chapitre."
@@ -32,7 +32,7 @@ LC.documents = {
     "sousTitre": "Une page par diapositive, pour réviser ou imprimer",
     "type": "complet",
     "fichier": "docs/pt/presentations/presentations-completes-PT-sans-animations.pdf",
-    "pages": 442,
+    "pages": 468,
     "version": "v1",
     "maj": "2026-11-29",
     "description": "La même présentation complète, chaque diapositive dans son état final."
@@ -260,6 +260,62 @@ LC.documents = {
     "version": "v1",
     "maj": "2026-12-02",
     "description": "Vrai ou faux sur les contre-exemples classiques, une dérivabilité en un point, une fonction constante par intervalles, une inégalité, une suite récurrente, une dérivée n-ième ; corrigé et grille de diagnostic."
+  },
+  /* ---- Chapitre 0.5 — Primitives et équations différentielles ---- */
+  "livre-primitives": {
+    "titre": "Primitives et équations différentielles",
+    "sousTitre": "Chapitre 0.5 · rappels de première année · livret : cours, méthodes, exercices corrigés",
+    "type": "cours",
+    "fichier": "docs/pt/livres/livre-primitives.pdf",
+    "source": "docs/pt/sources/livre-primitives.tex",
+    "pages": 12,
+    "version": "v1",
+    "maj": "2026-12-02",
+    "description": "Rappels de PTSI : intégrale et primitives, primitives usuelles et composées, intégration par parties, changement de variable, fractions rationnelles, équations linéaires d'ordre 1 (variation de la constante) et d'ordre 2 à coefficients constants. Exercices corrigés à la fin."
+  },
+  "presentation-primitives": {
+    "titre": "Présentation — Primitives et équations différentielles",
+    "sousTitre": "Chapitre 0.5 · Support de deux séances · 5 exercices intégrés",
+    "type": "presentation",
+    "fichier": "docs/pt/presentations/presentation-primitives.pdf",
+    "source": "docs/pt/sources/presentation-primitives.tex",
+    "pages": 51,
+    "version": "v1",
+    "maj": "2026-12-02",
+    "description": "Les sept parties du livret avec animations, et cinq exercices : primitives de composées, intégrations par parties, le changement u = tan(t/2), deux équations d'ordre 1, deux problèmes de Cauchy d'ordre 2."
+  },
+  "presentation-primitives-statique": {
+    "titre": "Présentation — Primitives et équations différentielles (sans animations)",
+    "sousTitre": "Une page par diapositive",
+    "type": "presentation",
+    "fichier": "docs/pt/presentations/presentation-primitives-sans-animations.pdf",
+    "source": "docs/pt/sources/presentation-primitives.tex",
+    "pages": 26,
+    "version": "v1",
+    "maj": "2026-12-02",
+    "description": "La même présentation, une page par diapositive : pour relire ou imprimer."
+  },
+  "fiche-primitives": {
+    "titre": "Fiche de référence — Primitives et équations différentielles",
+    "sousTitre": "Chapitre 0.5 · imprimable",
+    "type": "fiche",
+    "fichier": "docs/pt/fiches/fiche-primitives.pdf",
+    "source": "docs/pt/sources/fiche-primitives.tex",
+    "pages": 1,
+    "version": "v1",
+    "maj": "2026-12-02",
+    "description": "Primitives usuelles et composées, IPP, changements de variable, fractions rationnelles, équations d'ordre 1 et 2, choix de la méthode, pièges."
+  },
+  "bilan-primitives": {
+    "titre": "Exercice bilan — Primitives et équations différentielles",
+    "sousTitre": "Chapitre 0.5 · 20 min · énoncé, corrigé détaillé, notions évaluées",
+    "type": "bilan",
+    "fichier": "docs/pt/bilans/bilan-primitives.pdf",
+    "source": "docs/pt/sources/exercices-bilan.tex",
+    "pages": 2,
+    "version": "v1",
+    "maj": "2026-12-02",
+    "description": "Vrai ou faux (intervalle, résonance, conditions initiales, bornes variables), trois primitives, une IPP, une équation d'ordre 1, une équation d'ordre 2 résonante ; corrigé et grille de diagnostic."
   },
   /* ---- Chapitre 0.6 — Relations de comparaison et développements limités ---- */
   "livre-dl": {
@@ -932,6 +988,17 @@ LC.documents = {
     "maj": "2026-11-06",
     "description": "Les cinq problèmes à travailler en séance après le cours, de la mise en application au niveau DS et concours, avec indications et corrections détaillées."
   },
+  "selection-primitives": {
+    "titre": "Sélection — Primitives et équations différentielles",
+    "sousTitre": "5 problèmes après le cours : énoncés, indications, corrections",
+    "type": "selection",
+    "fichier": "docs/pt/selection/Selection_primitives.pdf",
+    "source": "docs/pt/sources/selection/Selection_primitives.tex",
+    "pages": 9,
+    "version": "v1",
+    "maj": "2026-11-06",
+    "description": "Les cinq problèmes à travailler en séance après le cours, de la mise en application au niveau DS et concours, avec indications et corrections détaillées."
+  },
   "selection-dl": {
     "titre": "Sélection — Relations de comparaison et DL",
     "sousTitre": "5 problèmes après le cours : énoncés, indications, corrections",
@@ -1032,6 +1099,28 @@ LC.documents = {
     "description": "Les cinq problèmes à travailler en séance après le cours, de la mise en application au niveau DS et concours, avec indications et corrections détaillées."
   },
   /* ---- TD (générés par td/build_td.py) ---- */
+  "td-primitives": {
+    "titre": "TD — Primitives et équations différentielles",
+    "sousTitre": "Chapitre 0.5 · 20 exercices · énoncés",
+    "type": "td",
+    "fichier": "docs/pt/td/TD_primitives.pdf",
+    "source": "docs/pt/sources/td/TD_primitives.tex",
+    "pages": 7,
+    "version": "v1",
+    "maj": "2026-11-07",
+    "description": "Tous les exercices du livret (fin de chaque partie du cours) et tous les exercices du TD de la classe, en quatre parties de difficulté croissante. Sans les corrections."
+  },
+  "td-primitives-corrections": {
+    "titre": "TD — Primitives et équations différentielles : corrections",
+    "sousTitre": "Chapitre 0.5 · corrections détaillées",
+    "type": "td",
+    "fichier": "docs/pt/td/TD_primitives_corrections.pdf",
+    "source": "docs/pt/sources/td/TD_primitives_corrections.tex",
+    "pages": 7,
+    "version": "v1",
+    "maj": "2026-11-07",
+    "description": "Les corrections détaillées des 20 exercices du TD, dans le même ordre et avec les mêmes numéros."
+  },
   "td-derivabilite": {
     "titre": "TD — Dérivabilité",
     "sousTitre": "Chapitre 0.4 · 29 exercices · énoncés",

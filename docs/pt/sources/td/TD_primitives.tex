@@ -1,0 +1,453 @@
+\documentclass[a4paper,11pt]{article}
+
+% ============================================================
+%  Le Collé — Séance 1 : Déterminants, courbes paramétrées
+%  © 2026 Ahmed Amine Ouqlani
+% ============================================================
+
+% ---------- Polices ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}          % texte et mathématiques : Palatino
+\usepackage[scaled=0.88]{helvet}   % titres et repères : linéale
+\linespread{1.07}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,stmaryrd}
+\usepackage{microtype}
+
+% ---------- Mise en page ----------
+\usepackage[a4paper,top=2.3cm,bottom=2.3cm,left=2.4cm,right=2.4cm,
+            headheight=14pt,headsep=0.8cm,footskip=1.1cm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em plus 0.15em minus 0.1em}
+\raggedbottom
+\emergencystretch=1.5em
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+
+% ---------- Couleurs : un bleu de nuit, un ocre, des gris ----------
+\usepackage{xcolor}
+\definecolor{Ink}{HTML}{1C2533}
+\definecolor{Bleu}{HTML}{1F3A5F}
+\definecolor{BleuMoyen}{HTML}{4A6A8F}
+\definecolor{BleuClair}{HTML}{9DB2C9}
+\definecolor{Fond}{HTML}{F2F4F7}
+\definecolor{Ocre}{HTML}{B07A26}
+\definecolor{Brique}{HTML}{A23B2A}
+\definecolor{Gris}{HTML}{5E6672}
+\definecolor{Filet}{HTML}{C5CCD6}
+
+% ---------- Packages ----------
+\usepackage{enumitem}
+\setlist{itemsep=0.25em,topsep=0.35em,parsep=0pt}
+\setlist[itemize]{label=\textcolor{BleuMoyen}{\small\textbullet},leftmargin=1.4em}
+\setlist[enumerate]{leftmargin=1.8em,label=\textsf{\small\color{Bleu}\arabic*.}}
+\usepackage{booktabs,array,multicol}
+\usepackage{needspace,float}
+\usepackage[font=small,labelfont={sf,color=Bleu},labelsep=period,skip=6pt]{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.markings}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{tkz-tab}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec,titletoc}
+\usepackage{fancyhdr,lastpage,etoolbox}
+\usepackage[colorlinks=true,linkcolor=Bleu,urlcolor=Bleu,citecolor=Bleu,
+            pdftitle={Le Collé — TD Primitives et équations différentielles (énoncés)},pdfauthor={Ahmed Amine Ouqlani}]{hyperref}
+
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+% ---------- Titres ----------
+% Chapitres (sections) : grand numéro, titre en linéale, filet ocre
+\titleformat{\section}[display]
+  {\normalfont\sffamily\color{Ink}}
+  {{\small\color{Gris}\textls[200]{\MakeUppercase{Chapitre}}}\\[-0.2em]%
+   {\fontsize{64}{64}\selectfont\color{BleuClair}\thesection}}
+  {0.4em}
+  {\fontsize{25}{30}\selectfont\bfseries}
+  [\vspace{0.5em}{\color{Ocre}\rule{3.2cm}{1.4pt}}]
+\titlespacing*{\section}{0pt}{0pt}{1.6em}
+\titleformat{name=\section,numberless}[display]
+  {\normalfont\sffamily\color{Ink}}{}{0pt}{\fontsize{25}{30}\selectfont\bfseries}
+  [\vspace{0.5em}{\color{Ocre}\rule{3.2cm}{1.4pt}}]
+\titlespacing*{name=\section,numberless}{0pt}{0pt}{1.6em}
+
+\titleformat{\subsection}
+  {\needspace{5\baselineskip}\normalfont\sffamily\Large\bfseries\color{Ink}}
+  {\color{Bleu}\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{1.8em}{0.5em}
+\titleformat{\subsubsection}
+  {\needspace{5\baselineskip}\normalfont\sffamily\large\bfseries\color{Ink}}
+  {\color{Bleu}\thesubsubsection}{0.7em}{}
+\titlespacing*{\subsubsection}{0pt}{1.6em}{0.4em}
+\titleformat{\paragraph}[runin]{\normalfont\sffamily\bfseries\color{Ink}}{}{0pt}{}[.]
+\titlespacing*{\paragraph}{0pt}{0.9em}{0.6em}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+% ---------- Table des matières ----------
+\titlecontents{section}[0pt]{\addvspace{0.7em}\sffamily\bfseries\color{Ink}}
+  {\makebox[2.2em][l]{\color{Bleu}\thecontentslabel}}{}{\hfill\contentspage}[\addvspace{0.2em}]
+\titlecontents{subsection}[2.2em]{\small\linespread{1}\selectfont}
+  {\makebox[2.6em][l]{\color{Gris}\thecontentslabel}}{}{\titlerule*[0.7pc]{.}\contentspage}
+
+% ---------- En-têtes et pieds de page ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad#1}{}}
+\fancyhead[L]{\footnotesize\sffamily\color{Gris}\leftmark}
+\fancyhead[R]{\footnotesize\sffamily\scshape\color{Gris}Le Collé}
+\fancyfoot[C]{\small\sffamily\color{Ink}\thepage}
+\fancyfoot[L]{\scriptsize\sffamily\hyperlink{toc}{\color{Filet}sommaire}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{Filet}\hrule height\headrulewidth width\headwidth}}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\sffamily\color{Ink}\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- Énoncés ----------
+\newtheoremstyle{enonce}{0pt}{0pt}{}{}{\sffamily\bfseries\color{Bleu}}{.}{0.5em}
+  {\thmname{#1}\thmnumber{~#2}\thmnote{\ \normalfont\sffamily\color{Ink}(#3)}}
+\newtheoremstyle{exemple}{0.9em}{0.9em}{}{}{\sffamily\bfseries\color{BleuMoyen}}{.}{0.5em}
+  {\thmname{#1}\thmnumber{~#2}\thmnote{\ \normalfont\sffamily\color{Ink}(#3)}}
+\newtheoremstyle{remarque}{0.7em}{0.7em}{}{}{\sffamily\itshape}{.}{0.5em}{\thmname{#1}\thmnote{\ (#3)}}
+\theoremstyle{enonce}
+\newtheorem{definition}{Définition}[section]
+\newtheorem{theoreme}[definition]{Théorème}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{corollaire}[definition]{Corollaire}
+\theoremstyle{exemple}
+\newtheorem{exemple}[definition]{Exemple}
+\theoremstyle{remarque}
+\newtheorem*{remarque}{Remarque}
+
+\tcbset{
+  defi/.style={enhanced,breakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+     borderline west={1.2pt}{0pt}{Bleu},left=11pt,right=4pt,top=3pt,bottom=3pt,
+     before skip=1.1em,after skip=1.1em},
+  thm/.style={enhanced,breakable,colback=Fond,colframe=Fond,boxrule=0pt,arc=0pt,
+     borderline west={2.4pt}{0pt}{Bleu},left=11pt,right=8pt,top=6pt,bottom=6pt,
+     before skip=1.2em,after skip=1.2em}}
+\tcolorboxenvironment{definition}{defi}
+\tcolorboxenvironment{theoreme}{thm}
+\tcolorboxenvironment{proposition}{thm}
+\tcolorboxenvironment{corollaire}{thm}
+
+\renewcommand{\proofname}{Démonstration}
+\renewcommand{\qedsymbol}{\textcolor{BleuClair}{$\blacksquare$}}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont
+  \topsep0.5em\relax\trivlist\item[\hskip\labelsep\sffamily\itshape\color{Gris}#1.]\ignorespaces}
+  {\popQED\endtrivlist\@endpefalse}
+\makeatother
+
+% ---------- Méthode : filets haut et bas, titre en bandeau ----------
+\makeatletter\newcommand{\methlabelfix}{\protected@edef\@currentlabel{\thetcbcounter}}\makeatother
+\newtcolorbox[auto counter,number within=section]{methode}[2][]{%
+  enhanced,unbreakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+  borderline north={0.9pt}{0pt}{Bleu},borderline south={0.9pt}{0pt}{Bleu},
+  left=4pt,right=4pt,top=8pt,bottom=8pt,before skip=1.4em,after skip=1.4em,
+  before upper={\methlabelfix\phantomsection\addcontentsline{met}{metentry}{\protect\makebox[2.6em][l]{\thetcbcounter}#2}%
+     {\sffamily\bfseries\small\color{white}\colorbox{Bleu}{\strut\ MÉTHODE~\thetcbcounter\ }}%
+     \ \ {\sffamily\bfseries\color{Bleu}#2}\par\smallskip},#1}
+
+% ---------- Repères pédagogiques : un filet de couleur, un mot-clé ----------
+\newcommand{\definirbloc}[3]{% nom, couleur, libellé
+  \newtcolorbox{#1}[1][]{enhanced,breakable,blanker,
+    borderline west={1.4pt}{0pt}{#2},left=10pt,right=2pt,top=1pt,bottom=1pt,
+    before skip=1em,after skip=1em,
+    before upper={{\sffamily\bfseries\footnotesize\color{#2}\textls[120]{\MakeUppercase{#3}}}\quad},##1}}
+\definirbloc{reflexe}{Bleu}{Réflexe}
+\definirbloc{astuce}{Ocre}{Astuce}
+\definirbloc{attention}{Brique}{Attention}
+\definirbloc{enpratique}{BleuMoyen}{En pratique}
+\definirbloc{plusloin}{Gris}{Pour aller plus loin}
+\definirbloc{strategie}{Bleu}{Stratégie}
+\definirbloc{lecture}{BleuMoyen}{Lire le schéma}
+% compatibilité avec les parties reprises
+\newenvironment{garde}{\begin{attention}}{\end{attention}}
+\newenvironment{complementHP}{\begin{plusloin}}{\end{plusloin}}
+\newenvironment{interpretation}{\begin{enpratique}}{\end{enpratique}}
+
+% ---------- Exercices, corrigés ----------
+\newcounter{exo}[section]
+\renewcommand{\theexo}{\thesection.\arabic{exo}}
+\newcommand{\niveau}[1]{{\color{Ocre}\footnotesize
+  \ifcase#1\or$\bullet\circ\circ\circ\circ$\or$\bullet\bullet\circ\circ\circ$\or$\bullet\bullet\bullet\circ\circ$%
+  \or$\bullet\bullet\bullet\bullet\circ$\or$\bullet\bullet\bullet\bullet\bullet$\fi}}
+\newcommand{\serie}[1]{\par\needspace{8\baselineskip}\vspace{1.5em}%
+  \noindent{\sffamily\bfseries\color{Bleu}#1}\par\nobreak\vspace{-0.4em}%
+  \noindent{\color{Filet}\rule{\linewidth}{0.4pt}}\par\nobreak\vspace{0.1em}}
+\newenvironment{exo}[3]{%
+  \par\needspace{5\baselineskip}\vspace{0.75em}\refstepcounter{exo}\label{e:#1}%
+  \def\exolab{#1}%
+  \noindent{\sffamily\bfseries\color{Bleu}Exercice~\theexo}\quad\niveau{#2}%
+  \hfill{\footnotesize\sffamily\color{Gris}#3}\par\nobreak\vspace{0.15em}}%
+  {\par\nopagebreak\noindent\hfill{\scriptsize\sffamily\hyperref[c:\exolab]{\color{Gris}corrigé p.~\pageref{c:\exolab}}}\par}
+\newenvironment{corrige}[1]{%
+  \par\needspace{6\baselineskip}\vspace{1em}\phantomsection\label{c:#1}%
+  \noindent{\sffamily\bfseries\color{Bleu}Exercice~\ref{e:#1}}\quad
+  {\scriptsize\sffamily\hyperref[e:#1]{\color{Gris}énoncé p.~\pageref{e:#1}}}\par\nobreak\vspace{0.2em}}%
+  {\hfill\textcolor{BleuClair}{$\square$}\par}
+\newcommand{\etape}[1]{\par\smallskip\noindent{\sffamily\bfseries\small\color{BleuMoyen}#1.}\ }
+\newenvironment{solution}{\par\noindent{\sffamily\bfseries\small\color{BleuMoyen}Solution.}\ }{\hfill\textcolor{BleuClair}{$\square$}\par}
+\newcommand{\chercher}{\par\smallskip\noindent{\color{Filet}\rule[0.5ex]{1.2cm}{0.4pt}}\
+  {\footnotesize\sffamily\itshape\color{Gris}laisser chercher l'étudiant avant de poursuivre}\par\smallskip}
+
+% ---------- Guide de séance ----------
+
+\newcommand{\marge}[1]{\leavevmode\marginpar{\raggedleft\scriptsize\sffamily\color{Gris}\textls[100]{\MakeUppercase{#1}}}\ignorespaces}
+\newcommand{\Etape}[4]{%
+  \subsection[Étape #1 --- #3 {\color{Gris}(#2)}]{#3}\label{etape:#1}%
+  \noindent{\small\sffamily\color{Gris}{\color{Ocre}\bfseries Étape #1}\quad·\quad #2\quad·\quad #4}\par\medskip}
+\newcommand{\question}[1]{\par\smallskip\noindent{\sffamily\bfseries\small\color{BleuMoyen}Question.}\ \textit{#1}\par\smallskip}
+\newcommand{\rappel}[1]{\par\smallskip\noindent\phantomsection\addcontentsline{rap}{rapentry}{#1}%
+  {\sffamily\bfseries\scriptsize\colorbox{Fond}{\color{Gris}\strut RAPPEL}}\ {\sffamily\small\color{Gris}#1.}\ }
+\newcommand{\pourquoi}{\par\noindent{\sffamily\bfseries\small\color{Ocre}Pourquoi ?}\ }
+
+% Ouverture de chapitre : \ouverture{objectifs}{prérequis}{durée}
+\newcommand{\ouverture}[3]{%
+  \begin{tcolorbox}[enhanced,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,left=12pt,right=12pt,top=10pt,bottom=10pt,
+     before skip=1.2em,after skip=1.6em]
+  \begin{minipage}[t]{0.56\linewidth}
+  {\sffamily\bfseries\small\color{Bleu}OBJECTIFS}\par\vspace{0.3em}\small #1
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}
+  {\sffamily\bfseries\small\color{Bleu}PRÉREQUIS}\par\vspace{0.3em}\small #2
+  \ifx\relax#3\relax\else\par\vspace{0.6em}{\sffamily\bfseries\small\color{Bleu}DURÉE}\par\vspace{0.2em}\small #3\fi
+  \end{minipage}
+  \end{tcolorbox}}
+% Fin de chapitre
+\newenvironment{essentiel}{\par\needspace{12\baselineskip}\vspace{1.5em}%
+  \begin{tcolorbox}[enhanced,unbreakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+   borderline north={1.4pt}{0pt}{Ocre},left=2pt,right=2pt,top=8pt,bottom=4pt]
+  {\sffamily\bfseries\color{Ocre}L'ESSENTIEL DU CHAPITRE}\par\medskip}{\end{tcolorbox}}
+
+% ---------- Notations ----------
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Mn}[1]{\mathcal{M}_{n}(#1)}
+\newcommand{\GLn}[1]{\mathrm{GL}_n(#1)}
+\newcommand{\LE}{\mathcal{L}(E)}
+\newcommand{\rg}{\operatorname{rg}}
+\newcommand{\vect}{\operatorname{Vect}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\sh}{\operatorname{sh}}
+\newcommand{\ch}{\operatorname{ch}}
+\renewcommand{\th}{\operatorname{th}}
+\DeclareMathOperator{\argsh}{argsh}
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+\newcommand{\ve}[1]{\vec{#1}}
+\newcommand{\ient}[2]{\llbracket #1,#2\rrbracket}
+\newcommand{\dt}[1]{\left|\begin{matrix}#1\end{matrix}\right|}
+\newcommand{\dis}{\displaystyle}
+
+% ---------- Figures ----------
+\pgfplotsset{trig format plots=rad}
+\pgfplotsset{courbe/.style={axis lines=middle,axis equal image,
+  axis line style={Gris,-{Stealth[length=5pt]}},
+  xlabel={$x$},ylabel={$y$},ticklabel style={font=\scriptsize\sffamily,color=Gris},
+  every axis x label/.style={at={(ticklabel* cs:1)},anchor=west,font=\small},
+  every axis y label/.style={at={(ticklabel* cs:1)},anchor=south,font=\small},
+  samples=300,smooth,width=0.6\linewidth}}
+\tikzset{arcetude/.style={Bleu,line width=1.25pt},
+         reste/.style={BleuClair,line width=1pt},
+         tgte/.style={Ocre,line width=0.9pt},
+         asy/.style={Gris,dashed,line width=0.6pt},
+         pt/.style={circle,fill=Ink,inner sep=1.2pt}}
+
+% ---------- Navigation ----------
+\makeatletter
+\newcommand*\l@rapentry{\@dottedtocline{1}{0em}{0em}}
+\newcommand*\l@metentry{\@dottedtocline{1}{0em}{0em}}
+\newcommand{\listemethodes}{\@starttoc{met}}
+\newcommand{\listerappels}{\@starttoc{rap}}
+\makeatother
+% onglets de chapitre sur le bord droit
+\usepackage{eso-pic}
+\newif\ifonglets \ongletsfalse
+\newcommand{\dessineronglet}{%
+  \edef\ongcol{\ifnum\value{section}=3 Ocre\else Bleu\fi}%
+  \edef\ongnum{\the\value{section}}%
+  \pgfmathsetmacro{\ongy}{3.2+2.3*(\ongnum-1)}%
+  \begin{tikzpicture}[remember picture,overlay]
+  \fill[\ongcol] ([xshift=-0.75cm,yshift=-\ongy cm]current page.north east)
+     rectangle ([yshift=-\ongy cm-1.9cm]current page.north east);
+  \node[text=white,font=\sffamily\bfseries\large] at ([xshift=-0.37cm,yshift=-\ongy cm-0.95cm]current page.north east)
+     {\ongnum};
+  \end{tikzpicture}}
+\AddToShipoutPictureBG{\ifonglets\ifnum\value{section}>0 \dessineronglet\fi\fi}
+% blocs de navigation et d'enseignement
+\definirbloc{commencer}{Gris}{Si vous commencez ici}
+\definirbloc{horsprogramme}{Brique}{Hors programme}
+\newcommand{\HP}{\,{\sffamily\bfseries\scriptsize\textcolor{Brique}{[HP]}}}
+\newcommand{\source}[1]{{\footnotesize\sffamily\color{Gris}\,(#1)}}
+\newcommand{\coupdepouce}[1]{\par\vspace{-0.2em}\noindent{\footnotesize\sffamily\color{Gris}%
+  \textbf{Coup de pouce} (à donner si l'étudiant bloque) : #1}\par}
+\newcommand{\pointarret}[1]{\par\vspace{1em}\noindent{\color{Filet}\rule[0.5ex]{\linewidth}{0.4pt}}\par\nobreak
+  \noindent{\footnotesize\sffamily\color{Ocre}\bfseries POINT D'ARRÊT POSSIBLE}\quad{\footnotesize\sffamily\color{Gris}#1}\par\vspace{0.6em}}
+\newcommand{\demarche}[1]{\noindent{\sffamily\bfseries\small\color{BleuMoyen}Démarche.}\ \textit{#1}\par\smallskip}
+
+% ---------- Corrigés : idées, astuces, pièges, à retenir ----------
+\newcommand{\choix}[1]{\par\noindent{\sffamily\bfseries\small\color{BleuMoyen}Choix de la méthode.}\ #1\par\smallskip}
+\newcommand{\gain}[1]{\par\noindent{\sffamily\bfseries\small\color{Ocre}Astuce.}\ #1\par}
+\newcommand{\piege}[1]{\par\noindent{\sffamily\bfseries\small\color{Brique}Piège.}\ #1\par}
+\newtcolorbox{retenirbox}{enhanced,breakable,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,
+  borderline west={2pt}{0pt}{Ocre},left=8pt,right=6pt,top=4pt,bottom=4pt,before skip=0.7em,after skip=0.5em}
+\newcommand{\retenir}[1]{\begin{retenirbox}{\sffamily\bfseries\footnotesize\color{Ocre}À RETENIR}\quad #1\end{retenirbox}}
+\newcommand{\TD}[1]{{\color{Ocre}\bfseries TD\,#1}\ ·\ }
+\newcommand{\q}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{Bleu}#1}\ }
+\providecommand{\iddots}{\mathinner{\mkern1mu\raise1pt\hbox{.}\mkern2mu\raise4pt\hbox{.}\mkern2mu\raise7pt\hbox{.}\mkern1mu}}
+
+\providecommand{\Ker}{\operatorname{Ker}}\renewcommand{\Im}{\operatorname{Im}}\providecommand{\tr}{\operatorname{tr}}\providecommand{\Sp}{\operatorname{Sp}}
+
+% ================================================================ TD : mise en page propre au livret d'exercices
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{Gris}TD · Primitives et équations différentielles · énoncés}
+\fancyhead[R]{\footnotesize\sffamily\scshape\color{Gris}Le Collé}
+\fancyfoot[C]{\small\sffamily\color{Ink}\thepage\,/\,\pageref{LastPage}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\sffamily\color{Ink}\thepage\,/\,\pageref{LastPage}}\renewcommand{\headrulewidth}{0pt}}
+\makeatletter
+\newcommand{\partie}[3]{% numéro, titre, description
+  \par\needspace{10\baselineskip}\vspace{1.4em}\phantomsection\label{partie:#1}\pdfbookmark[0]{Partie #1}{partie.#1}%
+  {\sffamily\small\color{Gris}\textls[200]{PARTIE #1}}\par\nobreak\vspace{0.1em}
+  {\sffamily\bfseries\LARGE\color{Ink}#2}\par\nobreak\vspace{0.3em}
+  {\color{Ocre}\rule{2.6cm}{1.2pt}}\par\nobreak\vspace{0.2em}
+  {\small\color{Gris}#3}\par\nobreak\vspace{0.6em}}
+\newcommand{\exercice}[7]{% numéro, difficulté, titre, origine, notions, identifiant, page du corrigé
+  \par\needspace{8\baselineskip}\vspace{1.1em}\phantomsection
+  \def\@currentlabel{#1}\label{e:#6}\pdfbookmark[1]{Exercice #1}{e.#6}%
+  \noindent{\sffamily\bfseries\large\color{Bleu}Exercice~#1}\quad\niveau{#2}\hfill{\footnotesize\sffamily\color{Gris}#4}\par\nobreak
+  \vspace{0.1em}\noindent{\sffamily\bfseries\color{Ink}#3}\par\nobreak
+  \vspace{0.1em}\noindent{\footnotesize\sffamily\color{Gris}Notions : #5.\hfill\mbox{corrigé p.~#7}\par}\nobreak
+  \vspace{0.35em}}
+\newcommand{\renvoi}[1]{\par\nopagebreak\vspace{0.2em}\noindent\hfill{\scriptsize\sffamily\color{Gris}#1}\par}
+\newcommand{\place}{\par\vspace{1.6cm plus 0.6cm minus 0.6cm}}
+\newcommand{\correction}[4]{% numéro, titre, identifiant, renvoi
+  \par\needspace{7\baselineskip}\vspace{1.3em}\phantomsection
+  \def\@currentlabel{#1}\label{e:#3}\pdfbookmark[1]{Exercice #1}{c.#3}%
+  {\color{Filet}\hrule height 0.4pt}\vspace{0.5em}
+  \noindent{\sffamily\bfseries\large\color{Bleu}Exercice~#1}\quad{\sffamily\bfseries\color{Ink}#2}\hfill{\scriptsize\sffamily\color{Gris}#4}\par\nobreak
+  \vspace{0.4em}}
+\newcommand{\sommaireligne}[3]{\noindent\hbox to 2.2em{\hfill\sffamily\color{Bleu}#1.}\enspace\begin{minipage}[t]{0.8\linewidth}\raggedright#2\end{minipage}\hfill\pageref{e:#3}\par}
+\makeatother
+\setlength{\parskip}{0.5em plus 0.15em minus 0.1em}
+
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\small\color{Gris}\textls[150]{LE COLLÉ · MATHÉMATIQUES PT · CHAPITRE 0.5}}\par\vspace{0.2em}
+{\sffamily\bfseries\fontsize{26}{30}\selectfont\color{Ink}TD --- Primitives et équations différentielles}\par\vspace{0.3em}
+{\sffamily\Large\color{BleuMoyen}Énoncés}\par\vspace{0.4em}
+{\color{Ocre}\rule{3.2cm}{1.4pt}}\par\vspace{0.8em}
+{\small Ce livret rassemble 20 exercices, classés en quatre parties, du plus direct au plus exigeant.
+Il reprend \textbf{tous les exercices du livret} (proposés à la fin de chaque partie du cours) et \textbf{tous les exercices du TD de la
+classe}, avec leurs énoncés d'origine et des corrigés rédigés par Le Collé. L'origine de chaque exercice est indiquée en haut à droite :
+\emph{« Livret, exercice~1.5 »} ou \emph{« TD de la classe, exercice~7 »}. La difficulté va de \niveau{1} à \niveau{5}.
+Les corrections sont dans un livret séparé, \texttt{TD\_primitives\_corrections.pdf} ; la page de chaque correction est indiquée en tête de l'énoncé.}
+
+\vspace{0.6em}{\sffamily\bfseries\color{Bleu}Sommaire}\par\vspace{0.2em}{\small\setlength{\parskip}{1.5pt}\setlength{\columnsep}{1.2cm}\begin{multicols}{2}\raggedcolumns
+\vspace{0.5em}\noindent\begin{minipage}[t]{0.86\linewidth}\raggedright\leavevmode\sffamily\bfseries\color{Ink}I. Applications directes du cours\end{minipage}\hfill\pageref{partie:I}\par\vspace{0.15em}
+\sommaireligne{1}{Assurons les bases}{pet-1}
+\sommaireligne{2}{Un cran au-dessus}{pet-2}
+\sommaireligne{3}{Primitives de composées}{pe-prim}
+\sommaireligne{4}{Intégrations par parties}{pe-ipp}
+\sommaireligne{5}{Deux trinômes}{pe-frac}
+\sommaireligne{6}{Deux équations d'ordre 1}{pe-ed1}
+\sommaireligne{7}{Deux équations d'ordre 2}{pe-ed2}
+\vspace{0.5em}\noindent\begin{minipage}[t]{0.86\linewidth}\raggedright\leavevmode\sffamily\bfseries\color{Ink}II. Exercices classiques et méthodes incontournables\end{minipage}\hfill\pageref{partie:II}\par\vspace{0.15em}
+\sommaireligne{8}{Primitives en vrac}{pet-3}
+\sommaireligne{9}{Primitives moins évidentes}{pet-4}
+\sommaireligne{10}{D'après Maths C 2019}{pet-5}
+\sommaireligne{11}{Intégrale à bornes variables}{pet-6}
+\sommaireligne{12}{Un changement de variable}{pe-cv}
+\sommaireligne{13}{Équations d'ordre 1}{pet-10}
+\sommaireligne{14}{D'après Maths C 2019}{pet-11}
+\sommaireligne{15}{Problèmes de Cauchy d'ordre 2}{pet-12}
+\vspace{0.5em}\noindent\begin{minipage}[t]{0.86\linewidth}\raggedright\leavevmode\sffamily\bfseries\color{Ink}III. Exercices de synthèse et approfondissement\end{minipage}\hfill\pageref{partie:III}\par\vspace{0.15em}
+\sommaireligne{16}{Encore des primitives}{pet-7}
+\sommaireligne{17}{Une intégrale trigonométrique}{pet-8}
+\sommaireligne{18}{D'après Maths C 2019}{pet-9}
+\sommaireligne{19}{Équations fonctionnelles}{pet-13}
+\sommaireligne{20}{Équation à coefficients non constants}{pet-14}
+\end{multicols}}
+\clearpage
+\partie{I}{Applications directes du cours}{Primitives usuelles et composées, intégrations par parties, ordre 1.}
+\exercice{1}{1}{Assurons les bases}{TD de la classe, exercice 1}{primitives usuelles}{pet-1}{1}
+Pour chaque fonction, préciser un intervalle où elle est continue et donner une primitive :\par
+1) $-5$\quad 2) $3t^2$\quad 3) $\frac1t$\quad 4) $e^{-t}$\quad 5) $\frac2{\sqrt{1-t^2}}$\quad 6) $\sin\frac t3$\quad 7) $2t$\quad 8) $\frac1{t^4}$\quad 9) $\frac1{\sqrt t}$\quad 10) $\cos(2t)$\quad
+11) $\sh(-3t)$\quad 12) $-\frac1{1+t^2}$.
+\place
+\exercice{2}{1}{Un cran au-dessus}{TD de la classe, exercice 2}{composées}{pet-2}{2}
+Même question :\quad 1) $-6te^{t^2}$\quad 2) $-\frac t{1+t^2}$\quad 3) $-t^2\sin(t^3)$\quad 4) $\frac{\sh t}{\ch t}$\quad 5) $\frac{-2e^t}{e^t+3}$\quad 6) $\frac1{t\ln t}$\quad 7) $\frac3t\ln t$\quad
+8) $\frac{t^3}{1+t}$\quad 9) $\tan^2t$.
+\place
+\exercice{3}{1}{Primitives de composées}{Livret, exercice 1.1}{dérivée d'une composée}{pe-prim}{2}
+Donner une primitive, en précisant un intervalle :\quad (a) $\tan t$\quad (b) $\frac t{1+t^4}$\quad (c) $\cos t\sin^3t$\quad (d) $\frac{e^{\sqrt t}}{\sqrt t}$\quad (e) $\frac1{t\ln t}$.
+\place
+\exercice{4}{1}{Intégrations par parties}{Livret, exercice 1.2}{IPP, identification}{pe-ipp}{2}
+Donner une primitive de :\quad (a) $x^2e^x$\quad (b) $\ln x$ sur $\R_+^*$\quad (c) $x\arctan x$.
+\place
+\exercice{5}{2}{Deux trinômes}{Livret, exercice 1.4}{fractions rationnelles, discriminant}{pe-frac}{3}
+Donner une primitive de $\frac1{t^2-3t+2}$ sur $]2,+\infty[$ et de $\frac1{t^2+2t+5}$ sur $\R$.
+\place
+\exercice{6}{1}{Deux équations d'ordre 1}{Livret, exercice 1.5}{équation linéaire d'ordre 1}{pe-ed1}{3}
+Résoudre :\quad (a) $(1+t^2)y'+2ty=1$ sur $\R$\quad (b) $y'-y=e^t$ sur $\R$, avec $y(0)=2$.
+\place
+\exercice{7}{2}{Deux équations d'ordre 2}{Livret, exercice 1.6}{équation caractéristique, résonance}{pe-ed2}{3}
+Résoudre :\quad (a) $y''+y'-2y=e^t$\quad (b) $y''+2y'+5y=0$ avec $y(0)=1$, $y'(0)=0$.
+\place
+\clearpage
+\partie{II}{Exercices classiques et méthodes incontournables}{Fractions rationnelles, passage en complexe, bornes variables, équations d'ordre 1 et 2 avec conditions initiales.}
+\exercice{8}{2}{Primitives en vrac}{TD de la classe, exercice 3}{fractions rationnelles, identification, complexes}{pet-3}{3}
+Même question :\quad 1) $\frac1{t^2+t+1}$\quad 2) $\frac1{-2t^2+12t-18}$\quad 3) $\frac{t-7}{-2t^2+12t-18}$\quad 4) $\frac3{-6t^2-t+12}$\quad 5) $\frac{3t-\frac{11}4}{-6t^2-t+12}$\quad
+6) $\frac1{8t^2-48t+74}$\quad 7) $(6t^2-2t+6)e^{2t}$\quad 8) $e^{-3t}\big(6\cos(2t)-5\sin(2t)\big)$\quad 9) $\frac{e^t}{e^{2t}+1}$.
+\place
+\exercice{9}{2}{Primitives moins évidentes}{TD de la classe, exercice 4}{IPP}{pet-4}{4}
+Même question :\quad 1) $\arctan t$\quad 2) $\arcsin t$\quad 3) $3t^2\ln(1+t)$\quad 4) $(t^2+1)e^{-t}$\quad 5) $\sin(t)e^t$\quad 6) $(t^2+1)\sin(2t)$.
+\place
+\exercice{10}{2}{D'après Maths C 2019}{TD de la classe, exercice 5}{passage en complexe}{pet-5}{4}
+Donner une primitive sur $\R$ de $f(x)=e^{-x}\cos x$, en utilisant $g:x\mapsto e^{-x}e^{ix}$.
+\place
+\exercice{11}{2}{Intégrale à bornes variables}{TD de la classe, exercice 6}{théorème fondamental}{pet-6}{4}
+Soit $G(x)=\int_x^{x^2}e^{\sqrt t}\,dt$. Déterminer son domaine de définition et de dérivabilité, puis calculer sa dérivée.
+\place
+\exercice{12}{2}{Un changement de variable}{Livret, exercice 1.3}{changement de variable}{pe-cv}{4}
+Calculer $\int_0^1\sqrt{1-t^2}\,dt$ en posant $t=\sin\theta$, et interpréter géométriquement le résultat.
+\place
+\exercice{13}{2}{Équations d'ordre 1}{TD de la classe, exercice 10}{variation de la constante, condition initiale}{pet-10}{5}
+Résoudre :\quad 1) $y'-2ty=6t$ sur $\R$, $y(0)=1$.\quad 2) $y'+\frac2{t^3}y=(-2t+3)e^{1/t^2}$ sur $\R_+^*$, $y(1)=e$.\quad 3) $ty'-y=t\ln t$ sur $]0,+\infty[$, $y(1)=-3$.\quad
+4) $(t+1)y'-ty=2t^2-t+2$ sur $]-1,+\infty[$, $y\left(\frac32\right)=5e^{3/2}$.
+\place
+\exercice{14}{2}{D'après Maths C 2019}{TD de la classe, exercice 11}{variation de la constante}{pet-11}{5}
+Sur $]-1,1[$ : $(E)\ (1-x^2)y'-xy=1$.\quad 1) Solution générale de l'équation homogène.\quad 2) Solution générale de $(E)$ par variation de la constante.\quad
+3) Solutions de $(E)$ avec $y(0)=0$, puis avec $y(0)=\frac\pi2$.
+\place
+\exercice{15}{2}{Problèmes de Cauchy d'ordre 2}{TD de la classe, exercice 12}{équation caractéristique, second membre exponentiel}{pet-12}{5}
+Résoudre sur $\R$ :\quad 1) $y''-5y'+6y=10\cos t+12e^t$, $y(0)=8$, $y'(0)=6$\quad 2) $y''-4y'+4y=e^{-t}$, $y(0)=-2$, $y'(0)=1$\quad
+3) $y''+4y=3\sin2t$, $y(0)=1$, $y'(0)=2$\quad 4) $y''+8y'+25y=e^{-4t}\cos5t$, $y(0)=2$, $y'(0)=3$.
+\place
+\clearpage
+\partie{III}{Exercices de synthèse et approfondissement}{Changements de variable, intégrales trigonométriques, équations fonctionnelles, équation d'Euler.}
+\exercice{16}{3}{Encore des primitives}{TD de la classe, exercice 7}{changement de variable, composées}{pet-7}{6}
+Même question :\quad 1) $\frac1{\ch t}$\quad 2) $\frac1{e^t+1}$\quad 3) $\frac1{t+t\ln t}$\quad 4) $\frac{\sqrt t}{t+t^2}$\quad 5) $\frac{\sin^3t\cos t}{1+\cos^2t}$\quad 6) $\frac1{1+\sqrt t}$.
+\place
+\exercice{17}{3}{Une intégrale trigonométrique}{TD de la classe, exercice 8}{changement de variable $\tan\frac t2$}{pet-8}{6}
+Soit $I=\int_0^{\pi/2}\frac{dt}{\sin t+2}$.\quad 1) Pour $t\in\,]-\pi,\pi[$, avec $u=\tan\frac t2$, montrer que $\cos t=\frac{1-u^2}{1+u^2}$ et $\sin t=\frac{2u}{1+u^2}$.\quad
+2) En déduire $a,b$ tels que $I=\int_a^b\frac{du}{u^2+u+1}$.\quad 3) En déduire $I$.
+\place
+\exercice{18}{3}{D'après Maths C 2019}{TD de la classe, exercice 9}{changement de variable, $\arctan$}{pet-9}{6}
+Pour $x\in\,]-1,1[$, $F(x)=\int_0^{\pi/2}\frac{dt}{1-x\cos t}$. Avec $u=\tan\frac t2$, montrer que $F(x)=\frac2{\sqrt{1-x^2}}\arctan\sqrt{\frac{1+x}{1-x}}$.
+\place
+\exercice{19}{3}{Équations fonctionnelles}{TD de la classe, exercice 13}{équations différentielles}{pet-13}{7}
+1) Déterminer les $f:\R\to\R$ deux fois dérivables telles que $f'(t)=f(-t)$.\quad 2) Celles telles que $f(t+s)=f(t)+f(s)+ts$ pour tous $t,s$.\quad
+3) Les $f$ dérivables telles que $f'(t)=-f(t)+\int_0^2f(u)\,du$ et $f(1)=3$.
+\place
+\exercice{20}{3}{Équation à coefficients non constants}{TD de la classe, exercice 14}{changement de variable $t=e^u$}{pet-14}{7}
+Sur $]0,+\infty[$ : $t^2y''+ty'+y=6t-1$.\quad 1) Est-elle dans le cadre du cours ?\quad 2) On pose $t=e^u$ et $z(u)=y(e^u)$. Domaine de $z$ ? $z$ est-elle deux fois
+dérivable ?\quad 3) Exprimer $y$, $y'$, $y''$ à l'aide de $z$.\quad 4) Montrer que $z''(u)+z(u)=6e^u-1$.\quad 5) Résoudre, puis en déduire $y$.
+\place
+\end{document}

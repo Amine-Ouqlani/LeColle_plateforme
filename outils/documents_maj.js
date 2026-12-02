@@ -59,6 +59,22 @@ nouveau('bilan-derivabilite', { titre: 'Exercice bilan — Dérivabilité', sous
   fichier: 'docs/pt/bilans/bilan-derivabilite.pdf', source: 'docs/pt/sources/exercices-bilan.tex',
   description: "Vrai ou faux sur les contre-exemples classiques, une dérivabilité en un point, une fonction constante par intervalles, une inégalité, une suite récurrente, une dérivée n-ième ; corrigé et grille de diagnostic." });
 ['livre-derivabilite', 'presentation-derivabilite', 'presentation-derivabilite-statique', 'fiche-derivabilite', 'bilan-derivabilite'].forEach(i => { D[i].maj = '2026-12-02'; });
+nouveau('livre-primitives', { titre: 'Primitives et équations différentielles', sousTitre: 'Chapitre 0.5 · rappels de première année · livret : cours, méthodes, exercices corrigés', type: 'cours',
+  fichier: 'docs/pt/livres/livre-primitives.pdf', source: 'docs/pt/sources/livre-primitives.tex',
+  description: "Rappels de PTSI : intégrale et primitives, primitives usuelles et composées, intégration par parties, changement de variable, fractions rationnelles, équations linéaires d'ordre 1 (variation de la constante) et d'ordre 2 à coefficients constants. Exercices corrigés à la fin." });
+nouveau('presentation-primitives', { titre: 'Présentation — Primitives et équations différentielles', sousTitre: 'Chapitre 0.5 · Support de deux séances · 5 exercices intégrés', type: 'presentation',
+  fichier: 'docs/pt/presentations/presentation-primitives.pdf', source: 'docs/pt/sources/presentation-primitives.tex',
+  description: "Les sept parties du livret avec animations, et cinq exercices : primitives de composées, intégrations par parties, le changement u = tan(t/2), deux équations d'ordre 1, deux problèmes de Cauchy d'ordre 2." });
+nouveau('presentation-primitives-statique', { titre: 'Présentation — Primitives et équations différentielles (sans animations)', sousTitre: 'Une page par diapositive', type: 'presentation',
+  fichier: 'docs/pt/presentations/presentation-primitives-sans-animations.pdf', source: 'docs/pt/sources/presentation-primitives.tex',
+  description: "La même présentation, une page par diapositive : pour relire ou imprimer." });
+nouveau('fiche-primitives', { titre: 'Fiche de référence — Primitives et équations différentielles', sousTitre: 'Chapitre 0.5 · imprimable', type: 'fiche',
+  fichier: 'docs/pt/fiches/fiche-primitives.pdf', source: 'docs/pt/sources/fiche-primitives.tex',
+  description: "Primitives usuelles et composées, IPP, changements de variable, fractions rationnelles, équations d'ordre 1 et 2, choix de la méthode, pièges." });
+nouveau('bilan-primitives', { titre: 'Exercice bilan — Primitives et équations différentielles', sousTitre: 'Chapitre 0.5 · 20 min · énoncé, corrigé détaillé, notions évaluées', type: 'bilan',
+  fichier: 'docs/pt/bilans/bilan-primitives.pdf', source: 'docs/pt/sources/exercices-bilan.tex',
+  description: "Vrai ou faux (intervalle, résonance, conditions initiales, bornes variables), trois primitives, une IPP, une équation d'ordre 1, une équation d'ordre 2 résonante ; corrigé et grille de diagnostic." });
+['livre-primitives', 'presentation-primitives', 'presentation-primitives-statique', 'fiche-primitives', 'bilan-primitives'].forEach(i => { D[i].maj = '2026-12-02'; });
 nouveau('livre-suites', { titre: 'Nombres réels et suites numériques', sousTitre: 'Chapitre 0.2 · rappels de première année · livret : cours, méthodes, exercices corrigés', type: 'cours',
   fichier: 'docs/pt/livres/livre-suites.pdf', source: 'docs/pt/sources/livre-suites.tex',
   description: "Rappels de PTSI : bornes supérieure et inférieure, partie entière, suites usuelles (arithmético-géométriques, récurrentes linéaires d'ordre 2), limites et formes indéterminées, croissances comparées, encadrement, limite monotone, suites adjacentes et extraites, suites récurrentes et implicites, suites complexes. Exercices corrigés à la fin." });
@@ -189,7 +205,7 @@ D['presentation-red-statique'].titre = 'Présentation — Réduction (sans anima
 D['fiche-red'].titre = 'Fiche de référence — Réduction';
 D['fiche-red'].description = "Éléments propres, polynôme caractéristique, critères de diagonalisation, applications, trigonalisation, pièges ; synthèse « quelle méthode ? ».";
 D['livret-pt'].sousTitre = "Tous les cours : rappels de première année (chapitres 0.x), puis chapitres 1 à 8";
-D['livret-pt'].description = "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (calculs algébriques ; nombres réels et suites ; limites et continuité ; dérivabilité ; relations de comparaison et développements limités), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py).";
+D['livret-pt'].description = "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (calculs algébriques ; nombres réels et suites ; limites et continuité ; dérivabilité ; primitives et équations différentielles ; relations de comparaison et développements limités), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py).";
 D['presentations-pt'].sousTitre = 'Toutes les présentations (rappels de première année, chapitres 1 à 5, 7 et 8)';
 ['livret-pt', 'presentations-pt', 'presentations-pt-statique'].forEach(i => { D[i].maj = '2026-11-29'; });
 D['volume2'].sousTitre = D['volume2'].sousTitre.replace(/Chapitre \d/, 'Chapitre ' + num.metrique);

@@ -1,6 +1,142 @@
 /* Le Collé PT — sélection de 5 problèmes par chapitre (généré par outils/td/integrer_selection.py) */
 window.LC = window.LC || {};
 LC.selection = {
+ "primitives": {
+  "doc": "selection-primitives",
+  "problemes": [
+   {
+    "id": "pet-3",
+    "num": 1,
+    "etape": "Mise en application",
+    "titre": "Primitives en vrac",
+    "difficulte": 2,
+    "duree": 30,
+    "origine": "TD de la classe, exercice 3 · TD complet, exercice 8",
+    "notions": [
+     "fractions rationnelles",
+     "discriminant",
+     "identification",
+     "passage en complexe"
+    ],
+    "objectifs": "Passer en revue les techniques de primitivation sur neuf fonctions : trinômes, éléments simples, polynôme fois exponentielle, $e^{at}\\cos bt$.",
+    "prerequis": [
+     "Primitives usuelles",
+     "Discriminant",
+     "Forme exponentielle"
+    ],
+    "indications": [
+     "1) à 6) : discriminant du dénominateur ; forme canonique si $\\Delta<0$.",
+     "7) Chercher $(at^2+bt+c)e^{2t}$ ; 8) chercher $e^{-3t}(A\\cos2t+B\\sin2t)$."
+    ],
+    "page": 2,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "pet-8",
+    "num": 2,
+    "etape": "Méthodes classiques",
+    "titre": "Une intégrale trigonométrique",
+    "difficulte": 3,
+    "duree": 25,
+    "origine": "TD de la classe, exercice 8 · TD complet, exercice 17",
+    "notions": [
+     "changement de variable $u=\\tan\\frac t2$",
+     "trinôme",
+     "$\\arctan$"
+    ],
+    "objectifs": "Ramener une intégrale en $\\sin t$ à une fraction rationnelle par le changement de variable $u=\\tan\\frac t2$.",
+    "prerequis": [
+     "Changement de variable",
+     "Formules de trigonométrie"
+    ],
+    "indications": [
+     "1) $\\cos^2\\frac t2=\\frac1{1+u^2}$.",
+     "3) $u^2+u+1=(u+\\frac12)^2+\\frac34$."
+    ],
+    "page": 3,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "pet-10",
+    "num": 3,
+    "etape": "Approfondissement",
+    "titre": "Quatre équations d'ordre 1",
+    "difficulte": 2,
+    "duree": 35,
+    "origine": "TD de la classe, exercice 10 · TD complet, exercice 13",
+    "notions": [
+     "variation de la constante",
+     "normalisation",
+     "condition initiale"
+    ],
+    "objectifs": "Résoudre des équations d'ordre 1 de difficulté croissante, jusqu'à une variation de la constante avec intégration par parties.",
+    "prerequis": [
+     "Primitives",
+     "Intégration par parties"
+    ],
+    "indications": [
+     "Normaliser, trouver une primitive $A$ de $a$, puis $C'=be^{A}$.",
+     "4) $\\frac t{t+1}=1-\\frac1{t+1}$ ; une primitive de $(2t^2-t+2)e^{-t}$ est $-(2t^2+3t+5)e^{-t}$."
+    ],
+    "page": 4,
+    "pageIndication": 7,
+    "pageCorrige": 9
+   },
+   {
+    "id": "pet-12",
+    "num": 4,
+    "etape": "Problème de synthèse",
+    "titre": "Problèmes de Cauchy d'ordre 2",
+    "difficulte": 2,
+    "duree": 35,
+    "origine": "TD de la classe, exercice 12 · TD complet, exercice 15",
+    "notions": [
+     "équation caractéristique",
+     "résonance",
+     "passage en complexe"
+    ],
+    "objectifs": "Les quatre situations du second membre exponentiel : non résonant, racine double, résonance, exponentielle complexe.",
+    "prerequis": [
+     "Équation caractéristique",
+     "Nombres complexes"
+    ],
+    "indications": [
+     "Calculer $P(\\lambda)$ ; si $\\lambda$ est racine, multiplier par $t$.",
+     "Fixer les constantes après avoir ajouté $y_p$."
+    ],
+    "page": 5,
+    "pageIndication": 7,
+    "pageCorrige": 9
+   },
+   {
+    "id": "pet-14",
+    "num": 5,
+    "etape": "Niveau DS / concours",
+    "titre": "Une équation d'Euler",
+    "difficulte": 3,
+    "duree": 35,
+    "origine": "TD de la classe, exercice 14 · TD complet, exercice 20",
+    "notions": [
+     "changement de variable $t=e^u$",
+     "équation à coefficients constants"
+    ],
+    "objectifs": "Transformer une équation à coefficients non constants en équation à coefficients constants, une technique qui revient au chapitre 4 de PT.",
+    "prerequis": [
+     "Dérivée d'une composée",
+     "Équations d'ordre 2 à coefficients constants"
+    ],
+    "indications": [
+     "3) $y(t)=z(\\ln t)$, puis dériver deux fois.",
+     "5) Solution particulière $3e^u-1$."
+    ],
+    "page": 6,
+    "pageIndication": 7,
+    "pageCorrige": 9
+   }
+  ]
+ },
  "derivabilite": {
   "doc": "selection-derivabilite",
   "problemes": [

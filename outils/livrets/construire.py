@@ -34,6 +34,8 @@ CHAPITRES = [
          livret='livre-limites', presentation='presentation-limites', fiche='fiche-limites'),
     dict(num='0.4', id='derivabilite', titre='Dérivabilité',
          livret='livre-derivabilite', presentation='presentation-derivabilite', fiche='fiche-derivabilite'),
+    dict(num='0.5', id='primitives', titre='Primitives et équations différentielles',
+         livret='livre-primitives', presentation='presentation-primitives', fiche='fiche-primitives'),
     dict(num='0.6', id='dl', titre='Comparaisons et développements limités',
          livret='livre-dl', presentation='presentation-dl', fiche='fiche-dl'),
     dict(num=1, id='al', titre='Algèbre linéaire',

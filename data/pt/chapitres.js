@@ -650,7 +650,7 @@ LC.chapitres = [
       "duree": 20
     },
     "titre": "Dérivabilité",
-    "accroche": "Nombre dérivé, théorème de Rolle et accroissements finis, signe de la dérivée et monotonie, suites récurrentes, fonctions de classe C^n et formule de Leibniz.",
+    "accroche": "Nombre dérivé, théorème de Rolle et accroissements finis, signe de la dérivée et monotonie, suites récurrentes, fonctions de classe $\\mathcal C^n$ et formule de Leibniz.",
     "statut": "complet",
     "td": {
       "doc": "td-derivabilite",
@@ -693,7 +693,7 @@ LC.chapitres = [
         },
         {
           "num": "1.6",
-          "titre": "Fonctions de classe C^n",
+          "titre": "Fonctions de classe $\\mathcal C^n$",
           "page": 8
         },
         {
@@ -739,7 +739,7 @@ LC.chapitres = [
         },
         {
           "num": "1.6",
-          "titre": "Classe C^n, Leibniz",
+          "titre": "Classe $\\mathcal C^n$, Leibniz",
           "page": 1
         },
         {
@@ -792,7 +792,7 @@ LC.chapitres = [
         },
         {
           "num": "1.6",
-          "titre": "Classe C^n, Leibniz",
+          "titre": "Classe $\\mathcal C^n$, Leibniz",
           "page": 44,
           "pageStatique": 22
         },
@@ -844,6 +844,212 @@ LC.chapitres = [
       {
         "q": "$\\sin^{(n)}(x)$ ?",
         "r": "$\\sin\\left(x+n\\frac\\pi2\\right)$."
+      }
+    ]
+  },
+  {
+    "id": "primitives",
+    "num": "0.5",
+    "bilan": {
+      "doc": "bilan-primitives",
+      "corrige": 2,
+      "duree": 20
+    },
+    "titre": "Primitives et équations différentielles",
+    "accroche": "Primitives usuelles et composées, intégration par parties, changement de variable, fractions rationnelles, puis équations linéaires d'ordre 1 et d'ordre 2 à coefficients constants.",
+    "statut": "complet",
+    "td": {
+      "doc": "td-primitives",
+      "corrections": "td-primitives-corrections"
+    },
+    "prerequis": [
+      "Dérivabilité (chapitre 0.4) : dérivées usuelles et composées.",
+      "Nombres complexes, forme exponentielle.",
+      "Discriminant d'un trinôme."
+    ],
+    "cours": {
+      "doc": "livre-primitives",
+      "debut": 4,
+      "fin": 10,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Intégrale et primitives",
+          "page": 4
+        },
+        {
+          "num": "1.2",
+          "titre": "Primitives usuelles et composées",
+          "page": 5
+        },
+        {
+          "num": "1.3",
+          "titre": "Intégration par parties, changement de variable",
+          "page": 5
+        },
+        {
+          "num": "1.4",
+          "titre": "Fractions rationnelles",
+          "page": 7
+        },
+        {
+          "num": "1.5",
+          "titre": "Équations linéaires du premier ordre",
+          "page": 7
+        },
+        {
+          "num": "1.6",
+          "titre": "Équations du second ordre à coefficients constants",
+          "page": 8
+        },
+        {
+          "num": "1.7",
+          "titre": "Quelle méthode ? Synthèse",
+          "page": 9
+        }
+      ],
+      "corriges": {
+        "debut": 11,
+        "fin": 12
+      }
+    },
+    "fiche": {
+      "doc": "fiche-primitives",
+      "debut": 1,
+      "fin": 1,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Intégrale et primitives",
+          "page": 1
+        },
+        {
+          "num": "1.2",
+          "titre": "Primitives usuelles et composées",
+          "page": 1
+        },
+        {
+          "num": "1.3",
+          "titre": "IPP, changement de variable",
+          "page": 1
+        },
+        {
+          "num": "1.4",
+          "titre": "Fractions rationnelles",
+          "page": 1
+        },
+        {
+          "num": "1.5",
+          "titre": "Équations d'ordre 1",
+          "page": 1
+        },
+        {
+          "num": "1.6",
+          "titre": "Équations d'ordre 2",
+          "page": 1
+        },
+        {
+          "num": "1.7",
+          "titre": "Quelle méthode ? Synthèse",
+          "page": 1
+        }
+      ]
+    },
+    "presentation": {
+      "doc": "presentation-primitives",
+      "debut": 1,
+      "fin": 51,
+      "statique": {
+        "doc": "presentation-primitives-statique",
+        "debut": 1,
+        "fin": 26
+      },
+      "exercices": 5,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Intégrale et primitives",
+          "page": 3,
+          "pageStatique": 3
+        },
+        {
+          "num": "1.2",
+          "titre": "Usuelles et composées",
+          "page": 7,
+          "pageStatique": 5
+        },
+        {
+          "num": "1.3",
+          "titre": "IPP, changement de variable",
+          "page": 15,
+          "pageStatique": 9
+        },
+        {
+          "num": "1.4",
+          "titre": "Fractions rationnelles",
+          "page": 29,
+          "pageStatique": 15
+        },
+        {
+          "num": "1.5",
+          "titre": "Ordre 1",
+          "page": 33,
+          "pageStatique": 17
+        },
+        {
+          "num": "1.6",
+          "titre": "Ordre 2",
+          "page": 41,
+          "pageStatique": 21
+        },
+        {
+          "num": "1.7",
+          "titre": "Synthèse",
+          "page": 49,
+          "pageStatique": 25
+        }
+      ]
+    },
+    "erreurs": [
+      "Donner une primitive sans préciser l'intervalle, ou écrire $\\ln t$ au lieu de $\\ln|t|$ sur $\\R_-^*$.",
+      "Oublier de changer les bornes dans un changement de variable.",
+      "Se tromper de constante multiplicative : $te^{t^2}\\to\\frac12e^{t^2}$.",
+      "Résoudre une équation d'ordre 1 sans la normaliser, ou sur un intervalle où le coefficient de $y'$ s'annule.",
+      "Chercher $y_p=Ke^{\\lambda t}$ quand $\\lambda$ est racine de l'équation caractéristique (résonance).",
+      "Fixer les constantes avant d'avoir ajouté la solution particulière."
+    ],
+    "flash": [
+      {
+        "q": "Primitive de $\\frac{u'}{1+u^2}$ ?",
+        "r": "$\\arctan u$."
+      },
+      {
+        "q": "Primitive de $\\frac1{a^2+x^2}$ ?",
+        "r": "$\\frac1a\\arctan\\frac xa$."
+      },
+      {
+        "q": "Formule d'intégration par parties ?",
+        "r": "$\\int_a^bu'v=[uv]_a^b-\\int_a^buv'$."
+      },
+      {
+        "q": "Changement de variable $u=\\tan\\frac t2$ : $\\sin t$, $\\cos t$, $dt$ ?",
+        "r": "$\\sin t=\\frac{2u}{1+u^2}$, $\\cos t=\\frac{1-u^2}{1+u^2}$, $dt=\\frac{2du}{1+u^2}$."
+      },
+      {
+        "q": "Solutions de $y'+a(t)y=0$ ?",
+        "r": "$Ce^{-A(t)}$, avec $A$ primitive de $a$."
+      },
+      {
+        "q": "Variation de la constante pour $y'+ay=b$ ?",
+        "r": "$y_p=C(t)e^{-A}$ avec $C'=be^{A}$."
+      },
+      {
+        "q": "Solutions de $ay''+by'+cy=0$ si les racines sont $\\alpha\\pm i\\omega$ ?",
+        "r": "$e^{\\alpha t}(\\lambda\\cos\\omega t+\\mu\\sin\\omega t)$."
+      },
+      {
+        "q": "Solution particulière pour $Ke^{\\lambda t}$, $\\lambda$ racine simple ?",
+        "r": "$\\frac K{P'(\\lambda)}te^{\\lambda t}$."
       }
     ]
   },

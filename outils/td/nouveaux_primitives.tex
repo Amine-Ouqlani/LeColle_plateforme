@@ -1,0 +1,185 @@
+% =====================================================================
+%  TD Primitives et équations différentielles (chapitre 0.5, rappels de PTSI)
+%  Exercices du TD 12 de la classe (énoncés repris, corrigés Le Collé).
+%  Identifiants pet-1 à pet-14 : numéro de l'exercice dans le TD de la classe.
+%  Primitives, intégrales et solutions vérifiées par calcul formel (sympy).
+% =====================================================================
+
+\begin{exo}{pet-1}{1}{assurons les bases}
+Pour chaque fonction, préciser un intervalle où elle est continue et donner une primitive :\par
+1) $-5$\quad 2) $3t^2$\quad 3) $\frac1t$\quad 4) $e^{-t}$\quad 5) $\frac2{\sqrt{1-t^2}}$\quad 6) $\sin\frac t3$\quad 7) $2t$\quad 8) $\frac1{t^4}$\quad 9) $\frac1{\sqrt t}$\quad 10) $\cos(2t)$\quad
+11) $\sh(-3t)$\quad 12) $-\frac1{1+t^2}$.
+\end{exo}
+
+\begin{corrige}{pet-1}
+\q{1)} $\R$ : $-5t$.\quad \q{2)} $\R$ : $t^3$.\quad \q{3)} $\R_+^*$ : $\ln t$.\quad \q{4)} $\R$ : $-e^{-t}$.\quad \q{5)} $]-1,1[$ : $2\arcsin t$.\quad \q{6)} $\R$ : $-3\cos\frac t3$.\quad
+\q{7)} $\R$ : $t^2$.\quad \q{8)} $\R_+^*$ : $-\frac1{3t^3}$.\quad \q{9)} $\R_+^*$ : $2\sqrt t$.\quad \q{10)} $\R$ : $\frac12\sin(2t)$.\quad \q{11)} $\R$ : $-\frac13\ch(3t)$ ($\ch$ est paire).\quad
+\q{12)} $\R$ : $-\arctan t$.
+\end{corrige}
+
+\begin{exo}{pet-2}{1}{un cran au-dessus}
+Même question :\quad 1) $-6te^{t^2}$\quad 2) $-\frac t{1+t^2}$\quad 3) $-t^2\sin(t^3)$\quad 4) $\frac{\sh t}{\ch t}$\quad 5) $\frac{-2e^t}{e^t+3}$\quad 6) $\frac1{t\ln t}$\quad 7) $\frac3t\ln t$\quad
+8) $\frac{t^3}{1+t}$\quad 9) $\tan^2t$.
+\end{exo}
+
+\begin{corrige}{pet-2}
+\choix{repérer $u$ et $u'$ (méthode~\ref{m:composee}).}
+\q{1)} $\R$ : $-3e^{t^2}$.\quad \q{2)} $\R$ : $-\frac12\ln(1+t^2)$.\quad \q{3)} $\R$ : $\frac13\cos(t^3)$.\quad \q{4)} $\R$ : $\ln(\ch t)$.\quad \q{5)} $\R$ : $-2\ln(e^t+3)$.\quad
+\q{6)} $]1,+\infty[$ : $\ln(\ln t)$.\quad \q{7)} $\R_+^*$ : $\frac32\ln^2t$.\quad
+\q{8)} $]-1,+\infty[$ : division, $\frac{t^3}{1+t}=t^2-t+1-\frac1{1+t}$, primitive $\frac{t^3}3-\frac{t^2}2+t-\ln(1+t)$.\quad
+\q{9)} $\left]-\frac\pi2,\frac\pi2\right[$ : $\tan^2t=(1+\tan^2t)-1$, primitive $\tan t-t$.
+\end{corrige}
+
+\begin{exo}{pet-3}{2}{primitives en vrac}
+Même question :\quad 1) $\frac1{t^2+t+1}$\quad 2) $\frac1{-2t^2+12t-18}$\quad 3) $\frac{t-7}{-2t^2+12t-18}$\quad 4) $\frac3{-6t^2-t+12}$\quad 5) $\frac{3t-\frac{11}4}{-6t^2-t+12}$\quad
+6) $\frac1{8t^2-48t+74}$\quad 7) $(6t^2-2t+6)e^{2t}$\quad 8) $e^{-3t}\big(6\cos(2t)-5\sin(2t)\big)$\quad 9) $\frac{e^t}{e^{2t}+1}$.
+\end{exo}
+
+\begin{corrige}{pet-3}
+\q{1)} $\Delta<0$ : $\left(t+\frac12\right)^2+\frac34$, primitive $\frac2{\sqrt3}\arctan\frac{2t+1}{\sqrt3}$ sur $\R$.
+\q{2)} $-2t^2+12t-18=-2(t-3)^2$ : sur $]3,+\infty[$, primitive $\frac1{2(t-3)}$.
+\q{3)} $\frac{t-7}{-2(t-3)^2}=-\frac{(t-3)-4}{2(t-3)^2}=-\frac1{2(t-3)}+\frac2{(t-3)^2}$ : sur $]3,+\infty[$, $-\frac12\ln(t-3)-\frac2{t-3}$.
+\q{4)} Racines de $6t^2+t-12$ : $\frac43$ et $-\frac32$, et $-6t^2-t+12=-(3t-4)(2t+3)$. Éléments simples : $\frac1{(3t-4)(2t+3)}=\frac3{17}\cdot\frac1{3t-4}-\frac2{17}\cdot\frac1{2t+3}$.
+Sur $\left]-\frac32,\frac43\right[$ : primitive $\frac3{17}\ln\frac{2t+3}{4-3t}$.
+\q{5)} Même dénominateur : $\frac{3t-\frac{11}4}{(3t-4)(2t+3)}=\frac{15}{68}\cdot\frac1{3t-4}+\frac{29}{34}\cdot\frac1{2t+3}$ (évaluation aux pôles). Sur $\left]-\frac32,\frac43\right[$ :
+primitive $-\frac5{68}\ln(4-3t)-\frac{29}{68}\ln(2t+3)$.
+\q{6)} $8(t-3)^2+2=2\big(4(t-3)^2+1\big)$ : primitive $\frac14\arctan\big(2(t-3)\big)$ sur $\R$.
+\q{7)} On cherche $(at^2+bt+c)e^{2t}$, de dérivée $\big(2at^2+(2a+2b)t+b+2c\big)e^{2t}$ : $a=3$, $b=-4$, $c=5$. Primitive $(3t^2-4t+5)e^{2t}$ sur $\R$.
+\q{8)} On cherche $e^{-3t}(A\cos2t+B\sin2t)$ : dérivée $e^{-3t}\big((-3A+2B)\cos2t+(-2A-3B)\sin2t\big)$, d'où $-3A+2B=6$ et $-2A-3B=-5$ :
+$A=-\frac8{13}$, $B=\frac{27}{13}$. Primitive $\frac{e^{-3t}}{13}\big(27\sin2t-8\cos2t\big)$.
+\q{9)} $\frac{u'}{1+u^2}$ avec $u=e^t$ : $\arctan(e^t)$ sur $\R$.
+\end{corrige}
+
+\begin{exo}{pet-4}{2}{primitives moins évidentes}
+Même question :\quad 1) $\arctan t$\quad 2) $\arcsin t$\quad 3) $3t^2\ln(1+t)$\quad 4) $(t^2+1)e^{-t}$\quad 5) $\sin(t)e^t$\quad 6) $(t^2+1)\sin(2t)$.
+\end{exo}
+
+\begin{corrige}{pet-4}
+\q{1)} IPP ($u'=1$) : $t\arctan t-\frac12\ln(1+t^2)$ sur $\R$.
+\q{2)} IPP : $t\arcsin t-\int\frac t{\sqrt{1-t^2}}dt=t\arcsin t+\sqrt{1-t^2}$ sur $]-1,1[$.
+\q{3)} IPP ($u'=3t^2$, $v=\ln(1+t)$) sur $]-1,+\infty[$ : $t^3\ln(1+t)-\int\frac{t^3}{1+t}dt=t^3\ln(1+t)-\frac{t^3}3+\frac{t^2}2-t+\ln(1+t)$.
+\q{4)} On cherche $(at^2+bt+c)e^{-t}$ : $-(t^2+2t+3)e^{-t}$.
+\q{5)} $\mathrm{Im}\,e^{(1+i)t}\to\mathrm{Im}\frac{e^{(1+i)t}}{1+i}=\mathrm{Im}\frac{(1-i)e^te^{it}}2$ : $\frac{e^t}2(\sin t-\cos t)$.
+\q{6)} Deux IPP : $-\frac{(t^2+1)\cos2t}2+\int t\cos2t\,dt=-\frac{(t^2+1)\cos2t}2+\frac{t\sin2t}2+\frac{\cos2t}4$.
+\end{corrige}
+
+\begin{exo}{pet-5}{2}{d'après Maths C 2019}
+Donner une primitive sur $\R$ de $f(x)=e^{-x}\cos x$, en utilisant $g:x\mapsto e^{-x}e^{ix}$.
+\end{exo}
+
+\begin{corrige}{pet-5}
+$f=\mathrm{Re}\,g$ et $g(x)=e^{(-1+i)x}$ a pour primitive $\frac{e^{(-1+i)x}}{-1+i}=\frac{(-1-i)}2e^{-x}(\cos x+i\sin x)$. Partie réelle :
+$\frac{e^{-x}}2(-\cos x+\sin x)$. Une primitive de $f$ est $\frac{e^{-x}}2(\sin x-\cos x)$.
+\end{corrige}
+
+\begin{exo}{pet-6}{2}{dérivée d'une intégrale à bornes variables}
+Soit $G(x)=\int_x^{x^2}e^{\sqrt t}\,dt$. Déterminer son domaine de définition et de dérivabilité, puis calculer sa dérivée.
+\end{exo}
+
+\begin{corrige}{pet-6}
+$t\mapsto e^{\sqrt t}$ est continue sur $\R_+$. $G(x)$ a un sens si le segment d'extrémités $x$ et $x^2$ est inclus dans $\R_+$, c'est-à-dire $x\geq0$.
+Soit $F(u)=\int_0^ue^{\sqrt t}\,dt$, primitive de $e^{\sqrt t}$ sur $\R_+$ (théorème fondamental) : $G(x)=F(x^2)-F(x)$ est dérivable sur $\R_+$ (à droite en $0$) et
+$G'(x)=2xe^{\sqrt{x^2}}-e^{\sqrt x}=2xe^x-e^{\sqrt x}$.
+\end{corrige}
+
+\begin{exo}{pet-7}{3}{encore des primitives}
+Même question :\quad 1) $\frac1{\ch t}$\quad 2) $\frac1{e^t+1}$\quad 3) $\frac1{t+t\ln t}$\quad 4) $\frac{\sqrt t}{t+t^2}$\quad 5) $\frac{\sin^3t\cos t}{1+\cos^2t}$\quad 6) $\frac1{1+\sqrt t}$.
+\end{exo}
+
+\begin{corrige}{pet-7}
+\q{1)} $\frac1{\ch t}=\frac{2e^t}{e^{2t}+1}$ : $2\arctan(e^t)$ sur $\R$.
+\q{2)} $\frac1{e^t+1}=1-\frac{e^t}{e^t+1}$ : $t-\ln(e^t+1)$ sur $\R$.
+\q{3)} $\frac1{t(1+\ln t)}=\frac{u'}u$ avec $u=1+\ln t$ : $\ln(1+\ln t)$ sur $\left]\frac1e,+\infty\right[$.
+\q{4)} $\frac{\sqrt t}{t(1+t)}=\frac1{\sqrt t(1+t)}$ ; avec $u=\sqrt t$, $\frac{2u'}{1+u^2}$ : $2\arctan\sqrt t$ sur $\R_+^*$.
+\q{5)} $u=\cos t$, $du=-\sin t\,dt$ : $\sin^3t\cos t\,dt=-(1-u^2)u\,du$ et $\frac{(1-u^2)u}{1+u^2}=\frac{2u}{1+u^2}-u$. Primitive $\frac{\cos^2t}2-\ln(1+\cos^2t)$ sur $\R$.
+\q{6)} $u=\sqrt t$, $dt=2u\,du$ : $\int\frac{2u}{1+u}du=2u-2\ln(1+u)$. Primitive $2\sqrt t-2\ln(1+\sqrt t)$ sur $\R_+$.
+\end{corrige}
+
+\begin{exo}{pet-8}{3}{une intégrale trigonométrique}
+Soit $I=\int_0^{\pi/2}\frac{dt}{\sin t+2}$.\quad 1) Pour $t\in\,]-\pi,\pi[$, avec $u=\tan\frac t2$, montrer que $\cos t=\frac{1-u^2}{1+u^2}$ et $\sin t=\frac{2u}{1+u^2}$.\quad
+2) En déduire $a,b$ tels que $I=\int_a^b\frac{du}{u^2+u+1}$.\quad 3) En déduire $I$.
+\end{exo}
+
+\begin{corrige}{pet-8}
+\q{1)} $\cos t=\cos^2\frac t2-\sin^2\frac t2=\cos^2\frac t2(1-u^2)$ et $\sin t=2\sin\frac t2\cos\frac t2=2u\cos^2\frac t2$, avec $\cos^2\frac t2=\frac1{1+\tan^2\frac t2}=\frac1{1+u^2}$.
+\q{2)} $t=2\arctan u$, $dt=\frac{2du}{1+u^2}$ ; $t=0\mapsto u=0$, $t=\frac\pi2\mapsto u=1$. $\frac1{\frac{2u}{1+u^2}+2}\cdot\frac2{1+u^2}=\frac1{u^2+u+1}$ : $a=0$, $b=1$.
+\q{3)} $I=\frac2{\sqrt3}\left[\arctan\frac{2u+1}{\sqrt3}\right]_0^1=\frac2{\sqrt3}\left(\frac\pi3-\frac\pi6\right)=\frac\pi{3\sqrt3}$.
+\end{corrige}
+
+\begin{exo}{pet-9}{3}{d'après Maths C 2019}
+Pour $x\in\,]-1,1[$, $F(x)=\int_0^{\pi/2}\frac{dt}{1-x\cos t}$. Avec $u=\tan\frac t2$, montrer que $F(x)=\frac2{\sqrt{1-x^2}}\arctan\sqrt{\frac{1+x}{1-x}}$.
+\end{exo}
+
+\begin{corrige}{pet-9}
+$1-x\frac{1-u^2}{1+u^2}=\frac{(1-x)+(1+x)u^2}{1+u^2}$ et $dt=\frac{2du}{1+u^2}$, bornes $0$ et $1$. Donc $F(x)=\int_0^1\frac{2\,du}{(1-x)+(1+x)u^2}=\frac2{1+x}\int_0^1\frac{du}{k^2+u^2}$
+avec $k=\sqrt{\frac{1-x}{1+x}}>0$. Ainsi $F(x)=\frac2{1+x}\cdot\frac1k\arctan\frac1k=\frac2{1+x}\sqrt{\frac{1+x}{1-x}}\arctan\sqrt{\frac{1+x}{1-x}}=\frac2{\sqrt{1-x^2}}\arctan\sqrt{\frac{1+x}{1-x}}$.
+\end{corrige}
+
+\begin{exo}{pet-10}{2}{équations d'ordre 1}
+Résoudre :\quad 1) $y'-2ty=6t$ sur $\R$, $y(0)=1$.\quad 2) $y'+\frac2{t^3}y=(-2t+3)e^{1/t^2}$ sur $\R_+^*$, $y(1)=e$.\quad 3) $ty'-y=t\ln t$ sur $]0,+\infty[$, $y(1)=-3$.\quad
+4) $(t+1)y'-ty=2t^2-t+2$ sur $]-1,+\infty[$, $y\left(\frac32\right)=5e^{3/2}$.
+\end{exo}
+
+\begin{corrige}{pet-10}
+\q{1)} Homogène : $A=-t^2$, $y=Ce^{t^2}$. Solution évidente $-3$. $y=Ce^{t^2}-3$, $y(0)=C-3=1$ : $y=4e^{t^2}-3$.
+\q{2)} $A(t)=-\frac1{t^2}$, homogène $Ce^{1/t^2}$. Variation : $C'=-2t+3$, $C=-t^2+3t+K$. $y(1)=(2+K)e=e$ : $y=(-t^2+3t-1)e^{1/t^2}$.
+\q{3)} C'est l'exemple~\ref{x:ed1} : $y=t\left(\frac{\ln^2t}2-3\right)$.
+\q{4)} Normalisée : $y'-\frac t{t+1}y=\frac{2t^2-t+2}{t+1}$. $\frac t{t+1}=1-\frac1{t+1}$ a pour primitive $t-\ln(t+1)$ : homogène $C\frac{e^t}{t+1}$. Variation :
+$C'(t)=(2t^2-t+2)e^{-t}$, et $-(2t^2+3t+5)e^{-t}$ en est une primitive (on dérive pour vérifier). Donc $y=\frac{Ke^t-(2t^2+3t+5)}{t+1}$. En $t=\frac32$ :
+$\frac{Ke^{3/2}-14}{5/2}=5e^{3/2}$, d'où $K=\frac{25}2+14e^{-3/2}$.
+\retenir{une constante qui n'est pas « ronde » se vérifie en reportant $t=\frac32$ dans la solution.}
+\end{corrige}
+
+\begin{exo}{pet-11}{2}{d'après Maths C 2019}
+Sur $]-1,1[$ : $(E)\ (1-x^2)y'-xy=1$.\quad 1) Solution générale de l'équation homogène.\quad 2) Solution générale de $(E)$ par variation de la constante.\quad
+3) Solutions de $(E)$ avec $y(0)=0$, puis avec $y(0)=\frac\pi2$.
+\end{exo}
+
+\begin{corrige}{pet-11}
+\q{1)} $1-x^2>0$ sur $]-1,1[$ : $y'=\frac x{1-x^2}y$. Une primitive de $\frac x{1-x^2}$ est $-\frac12\ln(1-x^2)$, donc $y=Ce^{-\frac12\ln(1-x^2)}=\frac C{\sqrt{1-x^2}}$.
+\q{2)} $y=\frac{C(x)}{\sqrt{1-x^2}}$ : $(1-x^2)\frac{C'}{\sqrt{1-x^2}}=1$, $C'=\frac1{\sqrt{1-x^2}}$, $C=\arcsin x+K$. Solutions : $y=\frac{\arcsin x+K}{\sqrt{1-x^2}}$.
+\q{3)} $y(0)=K$ : $y=\frac{\arcsin x}{\sqrt{1-x^2}}$ ; puis $y=\frac{\arcsin x+\frac\pi2}{\sqrt{1-x^2}}$.
+\end{corrige}
+
+\begin{exo}{pet-12}{2}{problèmes de Cauchy d'ordre 2}
+Résoudre sur $\R$ :\quad 1) $y''-5y'+6y=10\cos t+12e^t$, $y(0)=8$, $y'(0)=6$\quad 2) $y''-4y'+4y=e^{-t}$, $y(0)=-2$, $y'(0)=1$\quad
+3) $y''+4y=3\sin2t$, $y(0)=1$, $y'(0)=2$\quad 4) $y''+8y'+25y=e^{-4t}\cos5t$, $y(0)=2$, $y'(0)=3$.
+\end{exo}
+
+\begin{corrige}{pet-12}
+\q{1)} C'est l'exemple~\ref{x:ed2} : $y=2e^{2t}-e^{3t}+6e^t+\cos t-\sin t$.
+\q{2)} $r^2-4r+4=(r-2)^2$ : homogène $(\lambda+\mu t)e^{2t}$. $P(-1)=9$ : $y_p=\frac19e^{-t}$. $y(0)=\lambda+\frac19=-2$, $\lambda=-\frac{19}9$ ;
+$y'(0)=2\lambda+\mu-\frac19=1$, $\mu=\frac{16}3$. $y=\left(\frac{16}3t-\frac{19}9\right)e^{2t}+\frac19e^{-t}$.
+\q{3)} $2i$ racine simple de $r^2+4$, $P'(2i)=4i$ : $y_p=\mathrm{Im}\left(\frac3{4i}te^{2it}\right)=-\frac34t\cos2t$. $y=\lambda\cos2t+\mu\sin2t-\frac34t\cos2t$ ; $\lambda=1$,
+$2\mu-\frac34=2$ : $\mu=\frac{11}8$.
+\q{4)} Racines $-4\pm3i$. $P(-4+5i)=(-4+5i)^2+8(-4+5i)+25=-16$ : $y_p=\mathrm{Re}\left(-\frac1{16}e^{(-4+5i)t}\right)=-\frac1{16}e^{-4t}\cos5t$.
+$y=e^{-4t}(\lambda\cos3t+\mu\sin3t)-\frac1{16}e^{-4t}\cos5t$ ; $y(0)=\lambda-\frac1{16}=2$, $\lambda=\frac{33}{16}$ ; $y'(0)=-4\lambda+3\mu+\frac14=3$, $\mu=\frac{11}3$.
+\end{corrige}
+
+\begin{exo}{pet-13}{3}{équations fonctionnelles}
+1) Déterminer les $f:\R\to\R$ deux fois dérivables telles que $f'(t)=f(-t)$.\quad 2) Celles telles que $f(t+s)=f(t)+f(s)+ts$ pour tous $t,s$.\quad
+3) Les $f$ dérivables telles que $f'(t)=-f(t)+\int_0^2f(u)\,du$ et $f(1)=3$.
+\end{exo}
+
+\begin{corrige}{pet-13}
+\q{1)} En dérivant : $f''(t)=-f'(-t)=-f(t)$. Donc $f=A\cos+B\sin$. Alors $f'(t)=-A\sin t+B\cos t$ et $f(-t)=A\cos t-B\sin t$ : il faut $B=A$.
+Solutions : $f(t)=A(\cos t+\sin t)$, $A\in\R$ (réciproque : vérification directe).
+\q{2)} $t=s=0$ : $f(0)=0$. En dérivant par rapport à $s$ : $f'(t+s)=f'(s)+t$, puis $s=0$ : $f'(t)=f'(0)+t$. Donc $f(t)=\frac{t^2}2+at$ avec $a=f'(0)$. Réciproquement,
+$\frac{(t+s)^2}2+a(t+s)=\frac{t^2}2+at+\frac{s^2}2+as+ts$ : ces fonctions conviennent.
+\q{3)} $K=\int_0^2f$ est une constante : $f'+f=K$, donc $f(t)=K+Ce^{-t}$. Alors $K=\int_0^2(K+Ce^{-u})du=2K+C(1-e^{-2})$, d'où $K=-C(1-e^{-2})$, et
+$f(t)=C\left(e^{-t}-1+e^{-2}\right)$. $f(1)=3$ donne $C=\frac3{e^{-1}+e^{-2}-1}$ (dénominateur non nul : il vaut environ $-0{,}50$).
+\end{corrige}
+
+\begin{exo}{pet-14}{3}{une équation à coefficients non constants}
+Sur $]0,+\infty[$ : $t^2y''+ty'+y=6t-1$.\quad 1) Est-elle dans le cadre du cours ?\quad 2) On pose $t=e^u$ et $z(u)=y(e^u)$. Domaine de $z$ ? $z$ est-elle deux fois
+dérivable ?\quad 3) Exprimer $y$, $y'$, $y''$ à l'aide de $z$.\quad 4) Montrer que $z''(u)+z(u)=6e^u-1$.\quad 5) Résoudre, puis en déduire $y$.
+\end{exo}
+
+\begin{corrige}{pet-14}
+\q{1)} Non : les coefficients $t^2$ et $t$ ne sont pas constants.
+\q{2)} $u\mapsto e^u$ va de $\R$ dans $]0,+\infty[$ : $z$ est définie sur $\R$, deux fois dérivable comme composée.
+\q{3)} $y(t)=z(\ln t)$, $y'(t)=\frac1tz'(\ln t)$, $y''(t)=-\frac1{t^2}z'(\ln t)+\frac1{t^2}z''(\ln t)$.
+\q{4)} $t^2y''+ty'+y=z''(\ln t)-z'(\ln t)+z'(\ln t)+z(\ln t)=z''(u)+z(u)$ avec $u=\ln t$, et $6t-1=6e^u-1$.
+\q{5)} Homogène : $A\cos u+B\sin u$. Particulière : $3e^u-1$ (car $P(1)=2$ et constante $-1$). Donc $z(u)=A\cos u+B\sin u+3e^u-1$, et
+$y(t)=A\cos(\ln t)+B\sin(\ln t)+3t-1$, $(A,B)\in\R^2$.
+\end{corrige}

@@ -38,6 +38,19 @@ ED_PT = [
     ]
 
 CHAPITRES = {
+  'primitives': {
+    'num': '0.5', 'titre': 'Primitives et équations différentielles', 'court': 'Primitives et ED', 'livre': 'primitives', 'nouveau': True,
+    'parties': [
+      ('I', "Applications directes du cours",
+       "Primitives usuelles et composées, intégrations par parties, ordre 1.",
+       ['pet-1', 'pet-2', 'pe-prim', 'pe-ipp', 'pe-frac', 'pe-ed1', 'pe-ed2']),
+      ('II', "Exercices classiques et méthodes incontournables",
+       "Fractions rationnelles, passage en complexe, bornes variables, équations d'ordre 1 et 2 avec conditions initiales.",
+       ['pet-3', 'pet-4', 'pet-5', 'pet-6', 'pe-cv', 'pet-10', 'pet-11', 'pet-12']),
+      ('III', "Exercices de synthèse et approfondissement",
+       "Changements de variable, intégrales trigonométriques, équations fonctionnelles, équation d'Euler.",
+       ['pet-7', 'pet-8', 'pet-9', 'pet-13', 'pet-14']),
+    ]},
   'derivabilite': {
     'num': '0.4', 'titre': 'Dérivabilité', 'court': 'Dérivabilité', 'livre': 'derivabilite', 'nouveau': True,
     'parties': [
@@ -241,6 +254,26 @@ EXEMPLES = {
 # titre, notions, objectif, indication — pour les exercices absents de data/exercices.js
 META = {
   # ---- Relations de comparaison et DL (livret, et TD 14 de la classe : dlt-k)
+  'pe-prim': ("Primitives de composées", ["dérivée d'une composée"], "Reconnaître $u'g(u)$.", "Repérer $u$ et $u'$."),
+  'pe-ipp': ("Intégrations par parties", ["IPP", "identification"], "Choisir ce qu'on dérive.", "$\\ln$ : $u'=1$."),
+  'pe-cv': ("Un changement de variable", ["changement de variable"], "Calculer $\\int_0^1\\sqrt{1-t^2}\\,dt$.", "$t=\\sin\\theta$."),
+  'pe-frac': ("Deux trinômes", ["fractions rationnelles", "discriminant"], "Primitiver $\\frac1{at^2+bt+c}$.", "Selon le signe de $\\Delta$."),
+  'pe-ed1': ("Deux équations d'ordre 1", ["équation linéaire d'ordre 1"], "Résoudre une équation d'ordre 1.", "Reconnaître une dérivée de produit."),
+  'pe-ed2': ("Deux équations d'ordre 2", ["équation caractéristique", "résonance"], "Résoudre une équation d'ordre 2.", "$1$ est racine simple."),
+  'pet-1': ("Assurons les bases", ["primitives usuelles"], "Connaître le tableau des primitives.", "Préciser l'intervalle."),
+  'pet-2': ("Un cran au-dessus", ["composées"], "Reconnaître des composées.", "Repérer $u'$."),
+  'pet-3': ("Primitives en vrac", ["fractions rationnelles", "identification", "complexes"], "Varier les techniques.", "Discriminant, éléments simples, $Q(t)e^{at}$."),
+  'pet-4': ("Primitives moins évidentes", ["IPP"], "Intégrer par parties.", "Dériver $\\arctan$, $\\arcsin$, $\\ln$."),
+  'pet-5': ("D'après Maths C 2019", ["passage en complexe"], "Primitiver $e^{-x}\\cos x$.", "Partie réelle de $e^{(-1+i)x}$."),
+  'pet-6': ("Intégrale à bornes variables", ["théorème fondamental"], "Dériver $\\int_x^{x^2}$.", "$G=F(x^2)-F(x)$."),
+  'pet-7': ("Encore des primitives", ["changement de variable", "composées"], "Choisir le bon changement de variable.", "$u=\\sqrt t$, $u=\\cos t$, $u=e^t$."),
+  'pet-8': ("Une intégrale trigonométrique", ["changement de variable $\\tan\\frac t2$"], "Calculer $\\int_0^{\\pi/2}\\frac{dt}{\\sin t+2}$.", "$\\sin t=\\frac{2u}{1+u^2}$."),
+  'pet-9': ("D'après Maths C 2019", ["changement de variable", "$\\arctan$"], "Calculer une intégrale à paramètre.", "$u=\\tan\\frac t2$, puis $\\frac1{k^2+u^2}$."),
+  'pet-10': ("Équations d'ordre 1", ["variation de la constante", "condition initiale"], "Résoudre quatre équations d'ordre 1.", "Normaliser, puis variation de la constante."),
+  'pet-11': ("D'après Maths C 2019", ["variation de la constante"], "Résoudre $(1-x^2)y'-xy=1$.", "$C'=\\frac1{\\sqrt{1-x^2}}$."),
+  'pet-12': ("Problèmes de Cauchy d'ordre 2", ["équation caractéristique", "second membre exponentiel"], "Résoudre avec deux conditions initiales.", "Résonance : multiplier par $t$."),
+  'pet-13': ("Équations fonctionnelles", ["équations différentielles"], "Se ramener à une équation différentielle.", "Dériver la relation."),
+  'pet-14': ("Équation à coefficients non constants", ["changement de variable $t=e^u$"], "Résoudre une équation d'Euler.", "$z(u)=y(e^u)$ vérifie $z''+z=6e^u-1$."),
   'dv-def': ("Dérivabilité en un point", ["taux d'accroissement", "classe $\\mathcal C^1$"], "Étudier la dérivabilité en un point de raccord.", "Taux d'accroissement en $0$."),
   'dv-rolle': ("Racines d'un polynôme et de sa dérivée", ["théorème de Rolle"], "Compter des racines avec Rolle.", "Rolle entre deux racines consécutives."),
   'dv-iaf': ("Inégalités par les accroissements finis", ["TAF", "télescopage"], "Encadrer $\\ln b-\\ln a$.", "TAF pour $\\ln$ sur $[a,b]$."),

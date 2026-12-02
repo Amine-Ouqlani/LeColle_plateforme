@@ -1,0 +1,424 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+% =====================================================================
+%  Le Collé — thème de présentation (même palette et mêmes notations que la fiche)
+% =====================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=0.92]{helvet}
+\usefonttheme{professionalfonts}
+\usepackage{amsmath,amssymb,mathrsfs,stmaryrd}
+\usepackage{microtype}
+\usepackage{booktabs,array,multicol}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,shapes.misc}
+\pgfplotsset{compat=1.17,trig format plots=rad}
+\usepackage{tkz-tab}
+
+% ---------- palette (identique à la fiche) ----------
+\definecolor{Ink}{HTML}{1C2533}\definecolor{Bleu}{HTML}{1F3A5F}\definecolor{BleuMoyen}{HTML}{4A6A8F}
+\definecolor{BleuClair}{HTML}{9DB2C9}\definecolor{Fond}{HTML}{F2F4F7}\definecolor{Ocre}{HTML}{B07A26}
+\definecolor{Brique}{HTML}{A23B2A}\definecolor{Gris}{HTML}{5E6672}\definecolor{Filet}{HTML}{C5CCD6}
+\definecolor{Vert}{HTML}{2E6B4F}
+
+% ---------- notations (identiques à la fiche) ----------
+\newcommand{\K}{\mathbb{K}}\newcommand{\R}{\mathbb{R}}\newcommand{\C}{\mathbb{C}}\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Mn}[1]{\mathcal{M}_{n}(#1)}\newcommand{\rg}{\operatorname{rg}}\newcommand{\vect}{\operatorname{Vect}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\Id}{\operatorname{Id}}\newcommand{\com}{\operatorname{com}}
+\newcommand{\vv}[1]{\overrightarrow{#1}}\newcommand{\ve}[1]{\vec{#1}}
+\newcommand{\dt}[1]{\left|\begin{matrix}#1\end{matrix}\right|}
+\DeclareRobustCommand{\HP}{{\sffamily\bfseries\scriptsize\textcolor{Brique}{[HP]}}}
+
+% ---------- réglages beamer ----------
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0.85cm,text margin right=0.85cm}
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{structure}{fg=Bleu}
+\setbeamercolor{alerted text}{fg=Brique}
+\setbeamerfont{alerted text}{series=\bfseries}
+\setbeamertemplate{itemize item}{\raisebox{0.15em}{\textcolor{Ocre}{\rule{0.38em}{0.38em}}}}
+\setbeamertemplate{itemize subitem}{\textcolor{BleuMoyen}{\scriptsize\textbullet}}
+\setbeamertemplate{enumerate item}{\textcolor{Bleu}{\sffamily\bfseries\insertenumlabel.}}
+\setlength{\leftmargini}{1.2em}
+\setbeamertemplate{blocks}[default]
+
+% numéro de la partie courante, rappelé dans le titre et le pied de page (renvoi à la fiche)
+\def\fichesec{}\def\chapnom{}
+\newcommand{\chapitre}[1]{\def\chapnom{#1}}
+
+\setbeamertemplate{frametitle}{%
+  \vskip0.28cm
+  \ifx\fichesec\empty\else
+    \tikz[baseline=(b.base)]\node[fill=Ocre,text=white,font=\sffamily\bfseries\scriptsize,inner sep=2.5pt,rounded corners=1pt](b){\fichesec};\hspace{0.45em}%
+  \fi
+  {\color{Bleu}\sffamily\bfseries\Large\insertframetitle}\par
+  \vskip0.06cm{\color{Filet}\rule{\linewidth}{0.5pt}}\vskip-0.2cm}
+
+\setbeamertemplate{footline}{%
+  \hbox to\paperwidth{%
+    \hspace*{0.85cm}{\scriptsize\sffamily\color{Gris}Le Collé\ \ \textcolor{Filet}{|}\ \ \chapnom}\hfill
+    {\scriptsize\sffamily\color{Gris}\ifx\fichesec\empty\else fiche \textbf{\color{Ocre}§\fichesec}\quad\fi\insertframenumber}\hspace*{0.85cm}}%
+  \vskip0.18cm
+  \hbox{\begin{tikzpicture}
+    \fill[Fond] (0,0) rectangle (\paperwidth,2.2pt);
+    \pgfmathsetmacro\prog{min(\insertframenumber/max(\inserttotalframenumber,1),1)}
+    \fill[Ocre] (0,0) rectangle ({\prog*\paperwidth},2.2pt);
+  \end{tikzpicture}}}
+
+% ---------- encadrés : même code couleur que la fiche ----------
+\tcbset{sb/.style={enhanced,arc=1pt,boxrule=0pt,left=6pt,right=6pt,top=3pt,bottom=3pt,before skip=0.14cm,after skip=0.14cm,
+  fontupper=\normalsize\raggedright}}
+\newcommand{\etiq}[2]{{\sffamily\bfseries\scriptsize\color{#1}\MakeUppercase{#2}}\par\vspace{2pt}}
+\newtcolorbox{DEF}[1][Définition]{sb,colback=white,borderline west={2pt}{0pt}{Bleu},before upper={\etiq{Bleu}{#1}}}
+\newtcolorbox{PROP}[1][Propriété]{sb,colback=Fond,borderline west={3pt}{0pt}{Bleu},before upper={\etiq{Bleu}{#1}}}
+\newtcolorbox{FORM}[1][Formule]{sb,colback=white,colframe=BleuMoyen,boxrule=0.6pt,before upper={\etiq{BleuMoyen}{#1}}}
+\newtcolorbox{METH}[1]{sb,colback=white,borderline north={1pt}{0pt}{Bleu},borderline south={1pt}{0pt}{Bleu},
+  before upper={{\sffamily\bfseries\scriptsize\colorbox{Bleu}{\color{white}MÉTHODE}\ \color{Bleu}#1}\par\vspace{3pt}}}
+\newtcolorbox{PIEGE}[1][Piège]{sb,colback=Brique!6,borderline west={2pt}{0pt}{Brique},before upper={\etiq{Brique}{#1}}}
+\newtcolorbox{ASTU}[1][Astuce]{sb,colback=Ocre!8,borderline west={2pt}{0pt}{Ocre},before upper={\etiq{Ocre}{#1}}}
+\newtcolorbox{HPBOX}{sb,colback=white,borderline west={2pt}{0pt}{Brique},before upper={\etiq{Brique}{Hors programme}}}
+\newtcolorbox{ATOI}[1][À toi]{sb,colback=Vert!6,borderline west={2pt}{0pt}{Vert},before upper={\etiq{Vert}{#1}}}
+\newtcolorbox{RETENIR}{sb,colback=Bleu!5,colframe=Bleu,boxrule=0.8pt,left=8pt,
+  before upper={\etiq{Bleu}{À retenir}}}
+\newtcolorbox{EX}[1][Exemple]{sb,colback=white,colframe=Filet,boxrule=0.5pt,before upper={\etiq{Gris}{#1}}}
+
+% complément pédagogique absent du livre : étiquette pointillée
+\DeclareRobustCommand{\ajout}{\tikz[baseline=(a.base)]\node[draw=Gris,dashed,text=Gris,font=\sffamily\scriptsize,inner sep=2pt,rounded corners=1pt](a){complément hors livre};}
+\DeclareRobustCommand{\livre}[1]{{\sffamily\scriptsize\color{Gris}[livre #1]}}
+\newcommand{\rep}[1]{\textcolor{Vert}{#1}}% réponse attendue de l'élève
+
+% ---------- styles de figures (identiques au livre) ----------
+\pgfplotsset{courbe/.style={axis lines=middle,axis equal image,
+  axis line style={Gris,-{Stealth[length=4pt]}},
+  xlabel={$x$},ylabel={$y$},ticklabel style={font=\scriptsize\sffamily,color=Gris},
+  every axis x label/.style={at={(ticklabel* cs:1)},anchor=west,font=\small},
+  every axis y label/.style={at={(ticklabel* cs:1)},anchor=south,font=\small},
+  samples=200,smooth}}
+\pgfplotsset{mini/.style={axis lines=middle,axis line style={Filet},xtick=\empty,ytick=\empty,width=3.9cm,height=3.9cm,
+  xmin=-1.15,xmax=1.15,ymin=-1.15,ymax=1.15,title style={font=\footnotesize\sffamily,yshift=-0.1cm},samples=100}}
+\tikzset{arcetude/.style={Bleu,line width=1.25pt},
+         reste/.style={BleuClair,line width=1pt},
+         tgte/.style={Ocre,line width=1pt},
+         asy/.style={Gris,dashed,line width=0.7pt},
+         pt/.style={circle,fill=Ink,inner sep=1.3pt},
+         >={Stealth[length=5pt]}}
+
+% ---------- diapositives de partie ----------
+% \partie{num}{titre}{question guide}{liste des parties du chapitre via \rm}
+\newcommand{\rmitem}[2]{\def\tmp{#1}%
+  \ifx\tmp\fichesec{\color{Bleu}\bfseries #1\quad #2}\else{\color{Gris!70}#1\quad #2}\fi\par\vspace{2pt}}
+\newcommand{\partie}[4]{%
+  \def\fichesec{#1}\section{#2}%
+  \begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[Bleu] (current page.north west) rectangle ([xshift=6.3cm]current page.south west);
+    \node[anchor=north west,text=white,font=\sffamily\bfseries\fontsize{40}{40}\selectfont] at ([xshift=0.8cm,yshift=-1.2cm]current page.north west) {#1};
+    \node[anchor=north west,text width=4.8cm,align=left,text=white,font=\sffamily\bfseries\Large] at ([xshift=0.8cm,yshift=-2.9cm]current page.north west) {\hyphenpenalty=10000\exhyphenpenalty=10000 #2\par};
+    \node[anchor=south west,text width=4.8cm,text=white!75!Bleu,font=\sffamily\scriptsize] at ([xshift=0.8cm,yshift=0.6cm]current page.south west) {\chapnom\\fiche \textbf{§#1}};
+  \end{tikzpicture}
+  \hspace*{5.5cm}\begin{minipage}{8.4cm}
+  {\sffamily\scriptsize\color{Ocre}\bfseries LA QUESTION}\par\vspace{2pt}
+  {\large #3}\par\vspace{0.7cm}
+  {\sffamily\scriptsize\color{Gris}\bfseries DANS CE CHAPITRE}\par\vspace{4pt}
+  {\sffamily\small #4}
+  \end{minipage}
+  \end{frame}}
+
+
+
+% ---------- exercices en séance : énoncé sur une diapositive, correction sur la suivante ----------
+\newcommand{\badgeexo}[1]{\tikz[baseline=(e.base)]\node[fill=Vert,text=white,font=\sffamily\bfseries\scriptsize,inner sep=2.5pt,rounded corners=1pt](e){EXERCICE #1};\hspace{0.4em}}
+\newcommand{\badgecor}[1]{\tikz[baseline=(e.base)]\node[draw=Vert,line width=0.8pt,text=Vert,font=\sffamily\bfseries\scriptsize,inner sep=2.2pt,rounded corners=1pt](e){CORRECTION #1};\hspace{0.4em}}
+\newtcolorbox{ENONCE}[1][]{sb,colback=Vert!6,borderline west={3pt}{0pt}{Vert},left=9pt,top=5pt,bottom=5pt,
+  before upper={{\sffamily\bfseries\scriptsize\color{Vert}À TOI\ifx\relax#1\relax\else\ \ ·\ \ \MakeUppercase{#1}\fi}\par\vspace{4pt}}}
+\newtcolorbox{INDICE}{sb,colback=white,colframe=Vert!60,boxrule=0.5pt,borderline={0.5pt}{0pt}{Vert!60,dashed},
+  before upper={\etiq{Vert}{Indice (si besoin)}}}
+\newtcolorbox{RAIS}[1][Le raisonnement]{sb,colback=Vert!5,borderline west={2pt}{0pt}{Vert},before upper={\etiq{Vert}{#1}}}
+\newtcolorbox{OUTIL}{sb,colback=Fond,borderline west={2pt}{0pt}{Bleu},before upper={\etiq{Bleu}{Propriété ou méthode utilisée}}}
+\newcommand{\etape}[1]{{\sffamily\bfseries\footnotesize\color{Vert}#1}\ }
+\newcommand{\objectif}[1]{\par\vspace{2pt}{\footnotesize\sffamily\color{Gris}Objectif : #1}}
+\newcommand{\Ker}{\operatorname{Ker}}\renewcommand{\Im}{\operatorname{Im}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GLn}[1]{\mathrm{GL}_n(#1)}
+\providecommand{\N}{\mathbb{N}}\providecommand{\ch}{\operatorname{ch}}\providecommand{\sh}{\operatorname{sh}}
+\providecommand{\ient}[2]{\llbracket #1,#2\rrbracket}
+\title{Le Collé --- Primitives et équations différentielles}
+\providecommand{\dis}{\displaystyle}
+\begin{document}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Bleu] (current page.north west) rectangle (current page.south east);
+  \node[anchor=north west,text=white!70!Bleu,font=\sffamily\scriptsize] at ([xshift=1cm,yshift=-1.2cm]current page.north west)
+    {LE COLLÉ\ \ ·\ \ MATHÉMATIQUES PT\ \ ·\ \ CHAPITRE 0.5\ \ ·\ \ RAPPELS DE PREMIÈRE ANNÉE};
+  \node[anchor=north west,text=white,font=\sffamily\bfseries\fontsize{26}{30}\selectfont,text width=13cm] at ([xshift=1cm,yshift=-2.1cm]current page.north west)
+    {Primitives et équations différentielles};
+  \fill[Ocre] ([xshift=1cm,yshift=-4.6cm]current page.north west) rectangle ([xshift=4cm,yshift=-4.65cm]current page.north west);
+  \node[anchor=north west,text=white!80!Bleu,font=\normalsize,text width=12.5cm] at ([xshift=1cm,yshift=-5cm]current page.north west)
+    {Présentation pour expliquer, avec cinq exercices à chercher en séance ;\\ le \textbf{livret} pour relire, la \textbf{fiche} pour réviser.
+     Mêmes parties (§1.1 à §1.7), mêmes notations.};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Plan : deux séances de 2 h}
+\begin{columns}[T]
+\column{0.58\textwidth}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l l r@{}}
+\multicolumn{3}{@{}l}{\sffamily\bfseries\color{Ocre}Séance 1 --- primitiver}\\
+\textbf{\color{Bleu}1.1} & Intégrale et primitives & \\
+\textbf{\color{Bleu}1.2} & Usuelles, composées & \color{Vert}Ex.~1\\
+\textbf{\color{Bleu}1.3} & IPP, changement de variable & \color{Vert}Ex.~2, 3\\
+\textbf{\color{Bleu}1.4} & Fractions rationnelles & \\[2pt]
+\multicolumn{3}{@{}l}{\sffamily\bfseries\color{Ocre}Séance 2 --- équations différentielles}\\
+\textbf{\color{Bleu}1.5} & Ordre 1 & \color{Vert}Ex.~4\\
+\textbf{\color{Bleu}1.6} & Ordre 2, coefficients constants & \color{Vert}Ex.~5\\
+\textbf{\color{Bleu}1.7} & Synthèse &
+\end{tabular}
+\column{0.38\textwidth}
+\begin{ASTU}[Le fil du chapitre]
+\small Résoudre $y'+ay=b$, c'est surtout \textbf{trouver une primitive} : les deux moitiés du chapitre se tiennent.
+\end{ASTU}
+{\small\color{Gris}Sert partout en PT : intégrales généralisées, séries, ED du chapitre 4.}
+\end{columns}
+\end{frame}
+
+\chapitre{Chapitre 0.5 · Primitives et ED}
+\newcommand{\rmI}{\rmitem{1.1}{Primitives}\rmitem{1.2}{Usuelles}\rmitem{1.3}{IPP, CV}
+  \rmitem{1.4}{Fractions}\rmitem{1.5}{Ordre 1}\rmitem{1.6}{Ordre 2}\rmitem{1.7}{Synthèse}}
+
+% =====================================================================
+\partie{1.1}{Intégrale et primitives}{Quel lien entre aire et primitive ?}{\rmI}
+
+\begin{frame}{Le théorème fondamental}
+\begin{PROP}[\livre{th.~1.2}]
+$f$ continue sur $I$ : $F(x)=\int_a^xf(t)\,dt$ est la primitive de $f$ nulle en $a$. Sur un \textbf{intervalle}, les primitives sont les $F+C$ ;
+$\int_a^bf=G(b)-G(a)$.
+\end{PROP}
+\pause
+\begin{PROP}[\livre{prop.~1.3}]
+$\left(\int_{u(x)}^{v(x)}f\right)'=v'(x)f(v(x))-u'(x)f(u(x))$.
+\end{PROP}
+\pause
+\begin{EX}[\livre{ex.~1.4}]
+$G(x)=\int_x^{x^2}e^{\sqrt t}\,dt$ : définie pour $x\geq0$, $G'(x)=2xe^x-e^{\sqrt x}$.
+\end{EX}
+\end{frame}
+
+% =====================================================================
+\partie{1.2}{Primitives usuelles et composées}{Comment reconnaître une primitive ?}{\rmI}
+
+\begin{frame}{Repérer $u$ et $u'$}
+\begin{FORM}[\livre{méth.~1.1}]
+$u'u^\alpha\to\frac{u^{\alpha+1}}{\alpha+1}$\quad $\frac{u'}u\to\ln|u|$\quad $u'e^u\to e^u$\quad $\frac{u'}{1+u^2}\to\arctan u$\quad $u'\cos u\to\sin u$
+\end{FORM}
+\pause
+\begin{EX}[\livre{ex.~1.6}]
+$\frac{\sh t}{\ch t}\to\ln\ch t$ ;\ $\frac{e^t}{e^{2t}+1}\to\arctan e^t$ ;\ $\tan^2t=(1+\tan^2t)-1\to\tan t-t$.
+\end{EX}
+\pause
+\begin{METH}{\livre{méth.~1.2}}
+$e^{-t}\cos t=\mathrm{Re}\,e^{(-1+i)t}\to\mathrm{Re}\frac{e^{(-1+i)t}}{-1+i}=\frac{e^{-t}}2(\sin t-\cos t)$.
+\end{METH}
+\end{frame}
+
+\begin{frame}{\badgeexo{1}Primitives de composées}
+\begin{ENONCE}[8 min]
+Primitive et intervalle :\quad (a) $-6te^{t^2}$\quad (b) $-t^2\sin(t^3)$\quad (c) $\dfrac{-2e^t}{e^t+3}$\quad (d) $\dfrac1{t\ln t}$\quad (e) $\dfrac3t\ln t$\quad (f) $\dfrac1{\ch t}$
+\objectif{repérer $u$ et $u'$, ajuster la constante.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+(d) $u=\ln t$.\quad (f) $\frac1{\ch t}=\frac{2e^t}{e^{2t}+1}$.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{1}Primitives de composées}
+\etape{(a)} $-3e^{t^2}$ sur $\R$.\quad \etape{(b)} $\frac13\cos(t^3)$ sur $\R$.\quad \etape{(c)} $-2\ln(e^t+3)$ sur $\R$.\\[4pt]
+\pause
+\etape{(d)} $\ln(\ln t)$ sur $]1,+\infty[$.\quad \etape{(e)} $\frac32\ln^2t$ sur $\R_+^*$.\quad \etape{(f)} $2\arctan(e^t)$ sur $\R$.
+\begin{RAIS}[À retenir]
+Vérifier en dérivant : c'est rapide et ça évite les erreurs de constante.
+\end{RAIS}
+\end{frame}
+
+% =====================================================================
+\partie{1.3}{Intégration par parties, changement de variable}{Que faire quand aucune forme ne se reconnaît ?}{\rmI}
+
+\begin{frame}{IPP et changement de variable}
+\begin{PROP}[\livre{th.~1.7, 1.9}]
+$\int_a^bu'v=[uv]_a^b-\int_a^buv'$.\quad $x=\varphi(t)$ : $dx=\varphi'(t)dt$, \alert{changer les bornes}.
+\end{PROP}
+\pause
+\begin{METH}{\livre{méth.~1.3, 1.4}}
+Dériver $\ln$, $\arctan$, polynômes. $P(t)e^{at}$ : chercher $Q(t)e^{at}$.\quad $u=\sqrt t$, $u=e^t$, $t=\sin\theta$, $u=\tan\frac t2$.
+\end{METH}
+\pause
+\begin{EX}[\livre{ex.~1.8}]
+$\int\arctan t\,dt=t\arctan t-\frac12\ln(1+t^2)$.
+\end{EX}
+\end{frame}
+
+\begin{frame}{\badgeexo{2}Intégrations par parties}
+\begin{ENONCE}[10 min]
+Primitive de :\quad (a) $\arcsin t$ sur $]-1,1[$\quad (b) $(t^2+1)e^{-t}$\quad (c) $(t^2+1)\sin(2t)$
+\objectif{choisir ce qu'on dérive.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+(a) $u'=1$.\quad (b) Chercher $(at^2+bt+c)e^{-t}$.\quad (c) Deux IPP.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{2}Intégrations par parties}
+\etape{(a)} $t\arcsin t-\int\frac t{\sqrt{1-t^2}}dt=t\arcsin t+\sqrt{1-t^2}$.\\[4pt]
+\pause
+\etape{(b)} Dérivée de $(at^2+bt+c)e^{-t}$ : $\big(-at^2+(2a-b)t+b-c\big)e^{-t}$ ; $a=-1$, $b=-2$, $c=-3$ : $-(t^2+2t+3)e^{-t}$.\\[4pt]
+\pause
+\etape{(c)} $-\frac{(t^2+1)\cos2t}2+\int t\cos2t=-\frac{(t^2+1)\cos2t}2+\frac{t\sin2t}2+\frac{\cos2t}4$.
+\begin{RAIS}[À retenir]
+Polynôme $\times e^{at}$ : l'identification évite plusieurs IPP.
+\end{RAIS}
+\end{frame}
+
+\begin{frame}{\badgeexo{3}Le changement $u=\tan\frac t2$}
+\begin{ENONCE}[12 min]
+Calculer $I=\dis\int_0^{\pi/2}\frac{dt}{\sin t+2}$.\quad 1. Avec $u=\tan\frac t2$, montrer $\sin t=\frac{2u}{1+u^2}$.\quad 2. Écrire $I=\int_0^1\frac{du}{u^2+u+1}$.\quad 3. Conclure.
+\objectif{changement de variable, puis trinôme à $\Delta<0$.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+$\sin t=2\sin\frac t2\cos\frac t2=\frac{2\tan(t/2)}{1+\tan^2(t/2)}$ ;\ $dt=\frac{2du}{1+u^2}$ ;\ forme canonique.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{3}Le changement $u=\tan\frac t2$}
+\etape{1.} $\sin t=2\sin\frac t2\cos\frac t2=2\tan\frac t2\cos^2\frac t2=\frac{2u}{1+u^2}$.\\[4pt]
+\pause
+\etape{2.} $t\in[0,\frac\pi2]\mapsto u\in[0,1]$, $dt=\frac{2du}{1+u^2}$ : $\frac1{\frac{2u}{1+u^2}+2}\cdot\frac2{1+u^2}=\frac1{u^2+u+1}$.\\[4pt]
+\pause
+\etape{3.} $u^2+u+1=\left(u+\frac12\right)^2+\frac34$ : $I=\frac2{\sqrt3}\left[\arctan\frac{2u+1}{\sqrt3}\right]_0^1=\frac2{\sqrt3}\left(\frac\pi3-\frac\pi6\right)=\frac\pi{3\sqrt3}$.
+\begin{RAIS}[À retenir]
+Les bornes changent avec la variable : $0\to0$, $\frac\pi2\to1$.
+\end{RAIS}
+\end{frame}
+
+% =====================================================================
+\partie{1.4}{Fractions rationnelles}{Comment primitiver $\frac1{at^2+bt+c}$ ?}{\rmI}
+
+\begin{frame}{Selon le discriminant}
+\begin{METH}{\livre{méth.~1.5}}
+$\Delta>0$ : éléments simples, $\ln$.\quad $\Delta=0$ : $-\frac1{a(t-r)}$.\quad $\Delta<0$ : forme canonique, $\frac1k\arctan\frac uk$.
+\end{METH}
+\pause
+\begin{EX}[\livre{ex.~1.11}]
+$\frac1{t^2+t+1}\to\frac2{\sqrt3}\arctan\frac{2t+1}{\sqrt3}$ ;\quad $\frac1{-2t^2+12t-18}=-\frac1{2(t-3)^2}\to\frac1{2(t-3)}$ sur $]3,+\infty[$.
+\end{EX}
+\pause
+\begin{METH}{\livre{méth.~1.6}}
+Numérateur de degré $\geq$ : division d'abord. $\frac{t^3}{1+t}=t^2-t+1-\frac1{1+t}$.
+\end{METH}
+\end{frame}
+
+% =====================================================================
+\partie{1.5}{Équations linéaires d'ordre 1}{Comment résoudre $y'+a(t)y=b(t)$ ?}{\rmI}
+
+\begin{frame}{Méthode}
+\begin{PROP}[\livre{th.~1.13}]
+$A$ primitive de $a$ : solutions $Ce^{-A}+y_p$. Cauchy : une seule solution avec $y(t_0)=y_0$.
+\end{PROP}
+\pause
+\begin{METH}{Variation de la constante \livre{méth.~1.7}}
+$y_p=C(t)e^{-A(t)}$ : $C'=be^A$. Chercher d'abord une solution évidente.
+\end{METH}
+\pause
+\begin{PIEGE}
+Normaliser sur un intervalle où le coefficient de $y'$ ne s'annule pas.
+\end{PIEGE}
+\end{frame}
+
+\begin{frame}{\badgeexo{4}Deux équations d'ordre 1}
+\begin{ENONCE}[12 min]
+(a) $y'+\frac2{t^3}y=(-2t+3)e^{1/t^2}$ sur $\R_+^*$, $y(1)=e$.\qquad (b) $(1-x^2)y'-xy=1$ sur $]-1,1[$, $y(0)=0$.
+\objectif{primitive de $a$, puis variation de la constante.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+(a) $A(t)=-\frac1{t^2}$.\quad (b) Normaliser ; $\int\frac x{1-x^2}dx=-\frac12\ln(1-x^2)$.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{4}Deux équations d'ordre 1}
+\etape{(a)} Homogène $Ce^{1/t^2}$. $C'e^{1/t^2}=(-2t+3)e^{1/t^2}$ : $C=-t^2+3t+K$. $y(1)=(2+K)e=e$ : $K=-1$, $y=(-t^2+3t-1)e^{1/t^2}$.\\[4pt]
+\pause
+\etape{(b)} $y'-\frac x{1-x^2}y=\frac1{1-x^2}$. Homogène $\frac C{\sqrt{1-x^2}}$. $\frac{C'}{\sqrt{1-x^2}}=\frac1{1-x^2}$ : $C=\arcsin x+K$. $y(0)=0$ : $y=\frac{\arcsin x}{\sqrt{1-x^2}}$.
+\begin{RAIS}[À retenir]
+Vérifier la solution trouvée en la reportant dans l'équation.
+\end{RAIS}
+\end{frame}
+
+% =====================================================================
+\partie{1.6}{Ordre 2 à coefficients constants}{Comment résoudre $ay''+by'+cy=f(t)$ ?}{\rmI}
+
+\begin{frame}{Équation caractéristique et second membre}
+\begin{FORM}[\livre{th.~1.16}]
+$ar^2+br+c=0$ :\ $\lambda e^{r_1t}+\mu e^{r_2t}$ ;\ $(\lambda+\mu t)e^{rt}$ ;\ $e^{\alpha t}(\lambda\cos\omega t+\mu\sin\omega t)$.
+\end{FORM}
+\pause
+\begin{METH}{$Ke^{\lambda t}$ \livre{méth.~1.8}}
+$\frac K{P(\lambda)}e^{\lambda t}$ ;\ racine simple : $\frac K{P'(\lambda)}te^{\lambda t}$ ;\ double : $\frac K{2a}t^2e^{\lambda t}$. $\cos$, $\sin$ : via $e^{i\omega t}$.
+\end{METH}
+\pause
+\begin{PIEGE}
+Constantes déterminées \textbf{après} avoir ajouté $y_p$.
+\end{PIEGE}
+\end{frame}
+
+\begin{frame}{\badgeexo{5}Problèmes de Cauchy d'ordre 2}
+\begin{ENONCE}[12 min]
+(a) $y''+4y=3\sin2t$, $y(0)=1$, $y'(0)=2$.\qquad (b) $y''+8y'+25y=e^{-4t}\cos5t$, $y(0)=2$, $y'(0)=3$.
+\objectif{reconnaître la résonance, passer en complexe.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+(a) $2i$ est racine de $r^2+4$ : $y_p=\mathrm{Im}(ate^{2it})$.\quad (b) $P(-4+5i)=-16$.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{5}Problèmes de Cauchy d'ordre 2}
+\etape{(a)} $P'(2i)=4i$, $\frac3{4i}=-\frac{3i}4$ : $y_p=\mathrm{Im}\left(-\frac{3i}4te^{2it}\right)=-\frac34t\cos2t$. $y=\lambda\cos2t+\mu\sin2t-\frac34t\cos2t$ ;
+$\lambda=1$, $2\mu-\frac34=2$ : $\mu=\frac{11}8$.\\[4pt]
+\pause
+\etape{(b)} Racines $-4\pm3i$. $y_p=\mathrm{Re}\left(-\frac1{16}e^{(-4+5i)t}\right)=-\frac1{16}e^{-4t}\cos5t$. $y=e^{-4t}(\lambda\cos3t+\mu\sin3t)+y_p$ ;
+$\lambda=\frac{33}{16}$, $-4\lambda+3\mu+\frac14=3$ : $\mu=\frac{11}3$.
+\begin{RAIS}[À retenir]
+Résonance : $\lambda$ racine de $P$, on multiplie par $t$.
+\end{RAIS}
+\end{frame}
+
+% =====================================================================
+\partie{1.7}{Synthèse}{Face à une primitive ou une équation, par quoi commencer ?}{\rmI}
+
+\begin{frame}{Quelle méthode ?}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.42\textwidth}p{0.52\textwidth}@{}}
+\toprule
+\textbf{On voit} & \textbf{Outil}\\\midrule
+$u'\times g(u)$ & composée\\
+$e^{at}\cos bt$, $e^{at}\sin bt$ & passage en complexe\\
+$\ln$, $\arctan$, $P(t)e^{at}$ & IPP, ou identification\\
+$\sqrt t$, $e^t$, $\sqrt{1-t^2}$, $\sin$, $\cos$ & changement de variable\\
+$\frac1{at^2+bt+c}$ & discriminant\\
+$y'+ay=b$ & $Ce^{-A}$, variation de la constante\\
+$ay''+by'+cy=Ke^{\lambda t}$ & caractéristique, $y_p$ selon $\lambda$\\
+\bottomrule
+\end{tabular}
+\pause
+\begin{RETENIR}
+Toujours un intervalle. Vérifier en dérivant, ou en reportant dans l'équation.
+\end{RETENIR}
+\end{frame}
+
+\end{document}
