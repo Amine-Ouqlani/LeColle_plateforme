@@ -1,0 +1,497 @@
+\documentclass[a4paper,11pt]{article}
+
+% ============================================================
+%  Le Collé — Séance 1 : Déterminants, courbes paramétrées
+%  © 2026 Ahmed Amine Ouqlani
+% ============================================================
+
+% ---------- Polices ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}          % texte et mathématiques : Palatino
+\usepackage[scaled=0.88]{helvet}   % titres et repères : linéale
+\linespread{1.07}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,stmaryrd}
+\usepackage{microtype}
+
+% ---------- Mise en page ----------
+\usepackage[a4paper,top=2.3cm,bottom=2.3cm,left=2.4cm,right=2.4cm,
+            headheight=14pt,headsep=0.8cm,footskip=1.1cm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em plus 0.15em minus 0.1em}
+\raggedbottom
+\emergencystretch=1.5em
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+
+% ---------- Couleurs : un bleu de nuit, un ocre, des gris ----------
+\usepackage{xcolor}
+\definecolor{Ink}{HTML}{1C2533}
+\definecolor{Bleu}{HTML}{1F3A5F}
+\definecolor{BleuMoyen}{HTML}{4A6A8F}
+\definecolor{BleuClair}{HTML}{9DB2C9}
+\definecolor{Fond}{HTML}{F2F4F7}
+\definecolor{Ocre}{HTML}{B07A26}
+\definecolor{Brique}{HTML}{A23B2A}
+\definecolor{Gris}{HTML}{5E6672}
+\definecolor{Filet}{HTML}{C5CCD6}
+
+% ---------- Packages ----------
+\usepackage{enumitem}
+\setlist{itemsep=0.25em,topsep=0.35em,parsep=0pt}
+\setlist[itemize]{label=\textcolor{BleuMoyen}{\small\textbullet},leftmargin=1.4em}
+\setlist[enumerate]{leftmargin=1.8em,label=\textsf{\small\color{Bleu}\arabic*.}}
+\usepackage{booktabs,array,multicol}
+\usepackage{needspace,float}
+\usepackage[font=small,labelfont={sf,color=Bleu},labelsep=period,skip=6pt]{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.markings}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{tkz-tab}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec,titletoc}
+\usepackage{fancyhdr,lastpage,etoolbox}
+\usepackage[colorlinks=true,linkcolor=Bleu,urlcolor=Bleu,citecolor=Bleu,
+            pdftitle={Le Collé — TD Dérivabilité (énoncés)},pdfauthor={Ahmed Amine Ouqlani}]{hyperref}
+
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+% ---------- Titres ----------
+% Chapitres (sections) : grand numéro, titre en linéale, filet ocre
+\titleformat{\section}[display]
+  {\normalfont\sffamily\color{Ink}}
+  {{\small\color{Gris}\textls[200]{\MakeUppercase{Chapitre}}}\\[-0.2em]%
+   {\fontsize{64}{64}\selectfont\color{BleuClair}\thesection}}
+  {0.4em}
+  {\fontsize{25}{30}\selectfont\bfseries}
+  [\vspace{0.5em}{\color{Ocre}\rule{3.2cm}{1.4pt}}]
+\titlespacing*{\section}{0pt}{0pt}{1.6em}
+\titleformat{name=\section,numberless}[display]
+  {\normalfont\sffamily\color{Ink}}{}{0pt}{\fontsize{25}{30}\selectfont\bfseries}
+  [\vspace{0.5em}{\color{Ocre}\rule{3.2cm}{1.4pt}}]
+\titlespacing*{name=\section,numberless}{0pt}{0pt}{1.6em}
+
+\titleformat{\subsection}
+  {\needspace{5\baselineskip}\normalfont\sffamily\Large\bfseries\color{Ink}}
+  {\color{Bleu}\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{1.8em}{0.5em}
+\titleformat{\subsubsection}
+  {\needspace{5\baselineskip}\normalfont\sffamily\large\bfseries\color{Ink}}
+  {\color{Bleu}\thesubsubsection}{0.7em}{}
+\titlespacing*{\subsubsection}{0pt}{1.6em}{0.4em}
+\titleformat{\paragraph}[runin]{\normalfont\sffamily\bfseries\color{Ink}}{}{0pt}{}[.]
+\titlespacing*{\paragraph}{0pt}{0.9em}{0.6em}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+% ---------- Table des matières ----------
+\titlecontents{section}[0pt]{\addvspace{0.7em}\sffamily\bfseries\color{Ink}}
+  {\makebox[2.2em][l]{\color{Bleu}\thecontentslabel}}{}{\hfill\contentspage}[\addvspace{0.2em}]
+\titlecontents{subsection}[2.2em]{\small\linespread{1}\selectfont}
+  {\makebox[2.6em][l]{\color{Gris}\thecontentslabel}}{}{\titlerule*[0.7pc]{.}\contentspage}
+
+% ---------- En-têtes et pieds de page ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad#1}{}}
+\fancyhead[L]{\footnotesize\sffamily\color{Gris}\leftmark}
+\fancyhead[R]{\footnotesize\sffamily\scshape\color{Gris}Le Collé}
+\fancyfoot[C]{\small\sffamily\color{Ink}\thepage}
+\fancyfoot[L]{\scriptsize\sffamily\hyperlink{toc}{\color{Filet}sommaire}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{Filet}\hrule height\headrulewidth width\headwidth}}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\sffamily\color{Ink}\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- Énoncés ----------
+\newtheoremstyle{enonce}{0pt}{0pt}{}{}{\sffamily\bfseries\color{Bleu}}{.}{0.5em}
+  {\thmname{#1}\thmnumber{~#2}\thmnote{\ \normalfont\sffamily\color{Ink}(#3)}}
+\newtheoremstyle{exemple}{0.9em}{0.9em}{}{}{\sffamily\bfseries\color{BleuMoyen}}{.}{0.5em}
+  {\thmname{#1}\thmnumber{~#2}\thmnote{\ \normalfont\sffamily\color{Ink}(#3)}}
+\newtheoremstyle{remarque}{0.7em}{0.7em}{}{}{\sffamily\itshape}{.}{0.5em}{\thmname{#1}\thmnote{\ (#3)}}
+\theoremstyle{enonce}
+\newtheorem{definition}{Définition}[section]
+\newtheorem{theoreme}[definition]{Théorème}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{corollaire}[definition]{Corollaire}
+\theoremstyle{exemple}
+\newtheorem{exemple}[definition]{Exemple}
+\theoremstyle{remarque}
+\newtheorem*{remarque}{Remarque}
+
+\tcbset{
+  defi/.style={enhanced,breakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+     borderline west={1.2pt}{0pt}{Bleu},left=11pt,right=4pt,top=3pt,bottom=3pt,
+     before skip=1.1em,after skip=1.1em},
+  thm/.style={enhanced,breakable,colback=Fond,colframe=Fond,boxrule=0pt,arc=0pt,
+     borderline west={2.4pt}{0pt}{Bleu},left=11pt,right=8pt,top=6pt,bottom=6pt,
+     before skip=1.2em,after skip=1.2em}}
+\tcolorboxenvironment{definition}{defi}
+\tcolorboxenvironment{theoreme}{thm}
+\tcolorboxenvironment{proposition}{thm}
+\tcolorboxenvironment{corollaire}{thm}
+
+\renewcommand{\proofname}{Démonstration}
+\renewcommand{\qedsymbol}{\textcolor{BleuClair}{$\blacksquare$}}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont
+  \topsep0.5em\relax\trivlist\item[\hskip\labelsep\sffamily\itshape\color{Gris}#1.]\ignorespaces}
+  {\popQED\endtrivlist\@endpefalse}
+\makeatother
+
+% ---------- Méthode : filets haut et bas, titre en bandeau ----------
+\makeatletter\newcommand{\methlabelfix}{\protected@edef\@currentlabel{\thetcbcounter}}\makeatother
+\newtcolorbox[auto counter,number within=section]{methode}[2][]{%
+  enhanced,unbreakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+  borderline north={0.9pt}{0pt}{Bleu},borderline south={0.9pt}{0pt}{Bleu},
+  left=4pt,right=4pt,top=8pt,bottom=8pt,before skip=1.4em,after skip=1.4em,
+  before upper={\methlabelfix\phantomsection\addcontentsline{met}{metentry}{\protect\makebox[2.6em][l]{\thetcbcounter}#2}%
+     {\sffamily\bfseries\small\color{white}\colorbox{Bleu}{\strut\ MÉTHODE~\thetcbcounter\ }}%
+     \ \ {\sffamily\bfseries\color{Bleu}#2}\par\smallskip},#1}
+
+% ---------- Repères pédagogiques : un filet de couleur, un mot-clé ----------
+\newcommand{\definirbloc}[3]{% nom, couleur, libellé
+  \newtcolorbox{#1}[1][]{enhanced,breakable,blanker,
+    borderline west={1.4pt}{0pt}{#2},left=10pt,right=2pt,top=1pt,bottom=1pt,
+    before skip=1em,after skip=1em,
+    before upper={{\sffamily\bfseries\footnotesize\color{#2}\textls[120]{\MakeUppercase{#3}}}\quad},##1}}
+\definirbloc{reflexe}{Bleu}{Réflexe}
+\definirbloc{astuce}{Ocre}{Astuce}
+\definirbloc{attention}{Brique}{Attention}
+\definirbloc{enpratique}{BleuMoyen}{En pratique}
+\definirbloc{plusloin}{Gris}{Pour aller plus loin}
+\definirbloc{strategie}{Bleu}{Stratégie}
+\definirbloc{lecture}{BleuMoyen}{Lire le schéma}
+% compatibilité avec les parties reprises
+\newenvironment{garde}{\begin{attention}}{\end{attention}}
+\newenvironment{complementHP}{\begin{plusloin}}{\end{plusloin}}
+\newenvironment{interpretation}{\begin{enpratique}}{\end{enpratique}}
+
+% ---------- Exercices, corrigés ----------
+\newcounter{exo}[section]
+\renewcommand{\theexo}{\thesection.\arabic{exo}}
+\newcommand{\niveau}[1]{{\color{Ocre}\footnotesize
+  \ifcase#1\or$\bullet\circ\circ\circ\circ$\or$\bullet\bullet\circ\circ\circ$\or$\bullet\bullet\bullet\circ\circ$%
+  \or$\bullet\bullet\bullet\bullet\circ$\or$\bullet\bullet\bullet\bullet\bullet$\fi}}
+\newcommand{\serie}[1]{\par\needspace{8\baselineskip}\vspace{1.5em}%
+  \noindent{\sffamily\bfseries\color{Bleu}#1}\par\nobreak\vspace{-0.4em}%
+  \noindent{\color{Filet}\rule{\linewidth}{0.4pt}}\par\nobreak\vspace{0.1em}}
+\newenvironment{exo}[3]{%
+  \par\needspace{5\baselineskip}\vspace{0.75em}\refstepcounter{exo}\label{e:#1}%
+  \def\exolab{#1}%
+  \noindent{\sffamily\bfseries\color{Bleu}Exercice~\theexo}\quad\niveau{#2}%
+  \hfill{\footnotesize\sffamily\color{Gris}#3}\par\nobreak\vspace{0.15em}}%
+  {\par\nopagebreak\noindent\hfill{\scriptsize\sffamily\hyperref[c:\exolab]{\color{Gris}corrigé p.~\pageref{c:\exolab}}}\par}
+\newenvironment{corrige}[1]{%
+  \par\needspace{6\baselineskip}\vspace{1em}\phantomsection\label{c:#1}%
+  \noindent{\sffamily\bfseries\color{Bleu}Exercice~\ref{e:#1}}\quad
+  {\scriptsize\sffamily\hyperref[e:#1]{\color{Gris}énoncé p.~\pageref{e:#1}}}\par\nobreak\vspace{0.2em}}%
+  {\hfill\textcolor{BleuClair}{$\square$}\par}
+\newcommand{\etape}[1]{\par\smallskip\noindent{\sffamily\bfseries\small\color{BleuMoyen}#1.}\ }
+\newenvironment{solution}{\par\noindent{\sffamily\bfseries\small\color{BleuMoyen}Solution.}\ }{\hfill\textcolor{BleuClair}{$\square$}\par}
+\newcommand{\chercher}{\par\smallskip\noindent{\color{Filet}\rule[0.5ex]{1.2cm}{0.4pt}}\
+  {\footnotesize\sffamily\itshape\color{Gris}laisser chercher l'étudiant avant de poursuivre}\par\smallskip}
+
+% ---------- Guide de séance ----------
+
+\newcommand{\marge}[1]{\leavevmode\marginpar{\raggedleft\scriptsize\sffamily\color{Gris}\textls[100]{\MakeUppercase{#1}}}\ignorespaces}
+\newcommand{\Etape}[4]{%
+  \subsection[Étape #1 --- #3 {\color{Gris}(#2)}]{#3}\label{etape:#1}%
+  \noindent{\small\sffamily\color{Gris}{\color{Ocre}\bfseries Étape #1}\quad·\quad #2\quad·\quad #4}\par\medskip}
+\newcommand{\question}[1]{\par\smallskip\noindent{\sffamily\bfseries\small\color{BleuMoyen}Question.}\ \textit{#1}\par\smallskip}
+\newcommand{\rappel}[1]{\par\smallskip\noindent\phantomsection\addcontentsline{rap}{rapentry}{#1}%
+  {\sffamily\bfseries\scriptsize\colorbox{Fond}{\color{Gris}\strut RAPPEL}}\ {\sffamily\small\color{Gris}#1.}\ }
+\newcommand{\pourquoi}{\par\noindent{\sffamily\bfseries\small\color{Ocre}Pourquoi ?}\ }
+
+% Ouverture de chapitre : \ouverture{objectifs}{prérequis}{durée}
+\newcommand{\ouverture}[3]{%
+  \begin{tcolorbox}[enhanced,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,left=12pt,right=12pt,top=10pt,bottom=10pt,
+     before skip=1.2em,after skip=1.6em]
+  \begin{minipage}[t]{0.56\linewidth}
+  {\sffamily\bfseries\small\color{Bleu}OBJECTIFS}\par\vspace{0.3em}\small #1
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}
+  {\sffamily\bfseries\small\color{Bleu}PRÉREQUIS}\par\vspace{0.3em}\small #2
+  \ifx\relax#3\relax\else\par\vspace{0.6em}{\sffamily\bfseries\small\color{Bleu}DURÉE}\par\vspace{0.2em}\small #3\fi
+  \end{minipage}
+  \end{tcolorbox}}
+% Fin de chapitre
+\newenvironment{essentiel}{\par\needspace{12\baselineskip}\vspace{1.5em}%
+  \begin{tcolorbox}[enhanced,unbreakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+   borderline north={1.4pt}{0pt}{Ocre},left=2pt,right=2pt,top=8pt,bottom=4pt]
+  {\sffamily\bfseries\color{Ocre}L'ESSENTIEL DU CHAPITRE}\par\medskip}{\end{tcolorbox}}
+
+% ---------- Notations ----------
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Mn}[1]{\mathcal{M}_{n}(#1)}
+\newcommand{\GLn}[1]{\mathrm{GL}_n(#1)}
+\newcommand{\LE}{\mathcal{L}(E)}
+\newcommand{\rg}{\operatorname{rg}}
+\newcommand{\vect}{\operatorname{Vect}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\sh}{\operatorname{sh}}
+\newcommand{\ch}{\operatorname{ch}}
+\renewcommand{\th}{\operatorname{th}}
+\DeclareMathOperator{\argsh}{argsh}
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+\newcommand{\ve}[1]{\vec{#1}}
+\newcommand{\ient}[2]{\llbracket #1,#2\rrbracket}
+\newcommand{\dt}[1]{\left|\begin{matrix}#1\end{matrix}\right|}
+\newcommand{\dis}{\displaystyle}
+
+% ---------- Figures ----------
+\pgfplotsset{trig format plots=rad}
+\pgfplotsset{courbe/.style={axis lines=middle,axis equal image,
+  axis line style={Gris,-{Stealth[length=5pt]}},
+  xlabel={$x$},ylabel={$y$},ticklabel style={font=\scriptsize\sffamily,color=Gris},
+  every axis x label/.style={at={(ticklabel* cs:1)},anchor=west,font=\small},
+  every axis y label/.style={at={(ticklabel* cs:1)},anchor=south,font=\small},
+  samples=300,smooth,width=0.6\linewidth}}
+\tikzset{arcetude/.style={Bleu,line width=1.25pt},
+         reste/.style={BleuClair,line width=1pt},
+         tgte/.style={Ocre,line width=0.9pt},
+         asy/.style={Gris,dashed,line width=0.6pt},
+         pt/.style={circle,fill=Ink,inner sep=1.2pt}}
+
+% ---------- Navigation ----------
+\makeatletter
+\newcommand*\l@rapentry{\@dottedtocline{1}{0em}{0em}}
+\newcommand*\l@metentry{\@dottedtocline{1}{0em}{0em}}
+\newcommand{\listemethodes}{\@starttoc{met}}
+\newcommand{\listerappels}{\@starttoc{rap}}
+\makeatother
+% onglets de chapitre sur le bord droit
+\usepackage{eso-pic}
+\newif\ifonglets \ongletsfalse
+\newcommand{\dessineronglet}{%
+  \edef\ongcol{\ifnum\value{section}=3 Ocre\else Bleu\fi}%
+  \edef\ongnum{\the\value{section}}%
+  \pgfmathsetmacro{\ongy}{3.2+2.3*(\ongnum-1)}%
+  \begin{tikzpicture}[remember picture,overlay]
+  \fill[\ongcol] ([xshift=-0.75cm,yshift=-\ongy cm]current page.north east)
+     rectangle ([yshift=-\ongy cm-1.9cm]current page.north east);
+  \node[text=white,font=\sffamily\bfseries\large] at ([xshift=-0.37cm,yshift=-\ongy cm-0.95cm]current page.north east)
+     {\ongnum};
+  \end{tikzpicture}}
+\AddToShipoutPictureBG{\ifonglets\ifnum\value{section}>0 \dessineronglet\fi\fi}
+% blocs de navigation et d'enseignement
+\definirbloc{commencer}{Gris}{Si vous commencez ici}
+\definirbloc{horsprogramme}{Brique}{Hors programme}
+\newcommand{\HP}{\,{\sffamily\bfseries\scriptsize\textcolor{Brique}{[HP]}}}
+\newcommand{\source}[1]{{\footnotesize\sffamily\color{Gris}\,(#1)}}
+\newcommand{\coupdepouce}[1]{\par\vspace{-0.2em}\noindent{\footnotesize\sffamily\color{Gris}%
+  \textbf{Coup de pouce} (à donner si l'étudiant bloque) : #1}\par}
+\newcommand{\pointarret}[1]{\par\vspace{1em}\noindent{\color{Filet}\rule[0.5ex]{\linewidth}{0.4pt}}\par\nobreak
+  \noindent{\footnotesize\sffamily\color{Ocre}\bfseries POINT D'ARRÊT POSSIBLE}\quad{\footnotesize\sffamily\color{Gris}#1}\par\vspace{0.6em}}
+\newcommand{\demarche}[1]{\noindent{\sffamily\bfseries\small\color{BleuMoyen}Démarche.}\ \textit{#1}\par\smallskip}
+
+% ---------- Corrigés : idées, astuces, pièges, à retenir ----------
+\newcommand{\choix}[1]{\par\noindent{\sffamily\bfseries\small\color{BleuMoyen}Choix de la méthode.}\ #1\par\smallskip}
+\newcommand{\gain}[1]{\par\noindent{\sffamily\bfseries\small\color{Ocre}Astuce.}\ #1\par}
+\newcommand{\piege}[1]{\par\noindent{\sffamily\bfseries\small\color{Brique}Piège.}\ #1\par}
+\newtcolorbox{retenirbox}{enhanced,breakable,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,
+  borderline west={2pt}{0pt}{Ocre},left=8pt,right=6pt,top=4pt,bottom=4pt,before skip=0.7em,after skip=0.5em}
+\newcommand{\retenir}[1]{\begin{retenirbox}{\sffamily\bfseries\footnotesize\color{Ocre}À RETENIR}\quad #1\end{retenirbox}}
+\newcommand{\TD}[1]{{\color{Ocre}\bfseries TD\,#1}\ ·\ }
+\newcommand{\q}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{Bleu}#1}\ }
+\providecommand{\iddots}{\mathinner{\mkern1mu\raise1pt\hbox{.}\mkern2mu\raise4pt\hbox{.}\mkern2mu\raise7pt\hbox{.}\mkern1mu}}
+
+\providecommand{\Ker}{\operatorname{Ker}}\renewcommand{\Im}{\operatorname{Im}}\providecommand{\tr}{\operatorname{tr}}\providecommand{\Sp}{\operatorname{Sp}}
+
+% ================================================================ TD : mise en page propre au livret d'exercices
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{Gris}TD · Dérivabilité · énoncés}
+\fancyhead[R]{\footnotesize\sffamily\scshape\color{Gris}Le Collé}
+\fancyfoot[C]{\small\sffamily\color{Ink}\thepage\,/\,\pageref{LastPage}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\sffamily\color{Ink}\thepage\,/\,\pageref{LastPage}}\renewcommand{\headrulewidth}{0pt}}
+\makeatletter
+\newcommand{\partie}[3]{% numéro, titre, description
+  \par\needspace{10\baselineskip}\vspace{1.4em}\phantomsection\label{partie:#1}\pdfbookmark[0]{Partie #1}{partie.#1}%
+  {\sffamily\small\color{Gris}\textls[200]{PARTIE #1}}\par\nobreak\vspace{0.1em}
+  {\sffamily\bfseries\LARGE\color{Ink}#2}\par\nobreak\vspace{0.3em}
+  {\color{Ocre}\rule{2.6cm}{1.2pt}}\par\nobreak\vspace{0.2em}
+  {\small\color{Gris}#3}\par\nobreak\vspace{0.6em}}
+\newcommand{\exercice}[7]{% numéro, difficulté, titre, origine, notions, identifiant, page du corrigé
+  \par\needspace{8\baselineskip}\vspace{1.1em}\phantomsection
+  \def\@currentlabel{#1}\label{e:#6}\pdfbookmark[1]{Exercice #1}{e.#6}%
+  \noindent{\sffamily\bfseries\large\color{Bleu}Exercice~#1}\quad\niveau{#2}\hfill{\footnotesize\sffamily\color{Gris}#4}\par\nobreak
+  \vspace{0.1em}\noindent{\sffamily\bfseries\color{Ink}#3}\par\nobreak
+  \vspace{0.1em}\noindent{\footnotesize\sffamily\color{Gris}Notions : #5.\hfill\mbox{corrigé p.~#7}\par}\nobreak
+  \vspace{0.35em}}
+\newcommand{\renvoi}[1]{\par\nopagebreak\vspace{0.2em}\noindent\hfill{\scriptsize\sffamily\color{Gris}#1}\par}
+\newcommand{\place}{\par\vspace{1.6cm plus 0.6cm minus 0.6cm}}
+\newcommand{\correction}[4]{% numéro, titre, identifiant, renvoi
+  \par\needspace{7\baselineskip}\vspace{1.3em}\phantomsection
+  \def\@currentlabel{#1}\label{e:#3}\pdfbookmark[1]{Exercice #1}{c.#3}%
+  {\color{Filet}\hrule height 0.4pt}\vspace{0.5em}
+  \noindent{\sffamily\bfseries\large\color{Bleu}Exercice~#1}\quad{\sffamily\bfseries\color{Ink}#2}\hfill{\scriptsize\sffamily\color{Gris}#4}\par\nobreak
+  \vspace{0.4em}}
+\newcommand{\sommaireligne}[3]{\noindent\hbox to 2.2em{\hfill\sffamily\color{Bleu}#1.}\enspace\begin{minipage}[t]{0.8\linewidth}\raggedright#2\end{minipage}\hfill\pageref{e:#3}\par}
+\makeatother
+\setlength{\parskip}{0.5em plus 0.15em minus 0.1em}
+
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\small\color{Gris}\textls[150]{LE COLLÉ · MATHÉMATIQUES PT · CHAPITRE 0.4}}\par\vspace{0.2em}
+{\sffamily\bfseries\fontsize{26}{30}\selectfont\color{Ink}TD --- Dérivabilité}\par\vspace{0.3em}
+{\sffamily\Large\color{BleuMoyen}Énoncés}\par\vspace{0.4em}
+{\color{Ocre}\rule{3.2cm}{1.4pt}}\par\vspace{0.8em}
+{\small Ce livret rassemble 29 exercices, classés en quatre parties, du plus direct au plus exigeant.
+Il reprend \textbf{tous les exercices du livret} (proposés à la fin de chaque partie du cours) et \textbf{tous les exercices du TD de la
+classe}, avec leurs énoncés d'origine et des corrigés rédigés par Le Collé. L'origine de chaque exercice est indiquée en haut à droite :
+\emph{« Livret, exercice~1.5 »} ou \emph{« TD de la classe, exercice~7 »}. La difficulté va de \niveau{1} à \niveau{5}.
+Les corrections sont dans un livret séparé, \texttt{TD\_derivabilite\_corrections.pdf} ; la page de chaque correction est indiquée en tête de l'énoncé.}
+
+\vspace{0.6em}{\sffamily\bfseries\color{Bleu}Sommaire}\par\vspace{0.2em}{\small\setlength{\parskip}{1.5pt}\setlength{\columnsep}{1.2cm}\begin{multicols}{2}\raggedcolumns
+\vspace{0.5em}\noindent\begin{minipage}[t]{0.86\linewidth}\raggedright\leavevmode\sffamily\bfseries\color{Ink}I. Applications directes du cours\end{minipage}\hfill\pageref{partie:I}\par\vspace{0.15em}
+\sommaireligne{1}{Limites de taux d'accroissement}{dvt-1}
+\sommaireligne{2}{Comparer $\pi^e$ et $e^\pi$}{dvt-2}
+\sommaireligne{3}{Recollement}{dvt-3}
+\sommaireligne{4}{Domaines et dérivées}{dvt-4}
+\sommaireligne{5}{Dérivabilité en un point}{dv-def}
+\sommaireligne{6}{Une équation par Rolle}{dvt-9}
+\sommaireligne{7}{Encadrements}{dvt-10}
+\sommaireligne{8}{Une dérivée $n$-ième}{dvt-18}
+\sommaireligne{9}{Dérivées successives usuelles}{dvt-19}
+\sommaireligne{10}{Une fonction de classe $\mathcal C^1$}{dvt-20}
+\sommaireligne{11}{Une dérivée $n$-ième}{dv-leibniz}
+\vspace{0.5em}\noindent\begin{minipage}[t]{0.86\linewidth}\raggedright\leavevmode\sffamily\bfseries\color{Ink}II. Exercices classiques et méthodes incontournables\end{minipage}\hfill\pageref{partie:II}\par\vspace{0.15em}
+\sommaireligne{12}{Tangentes d'une famille de courbes}{dvt-5}
+\sommaireligne{13}{Vrai ou faux}{dvt-6}
+\sommaireligne{14}{Dérivée d'une réciproque}{dvt-7}
+\sommaireligne{15}{Racines d'un polynôme et de sa dérivée}{dv-rolle}
+\sommaireligne{16}{Une suite de sommes}{dvt-11}
+\sommaireligne{17}{Inégalités par les accroissements finis}{dv-iaf}
+\sommaireligne{18}{Rolle à l'infini}{dvt-12}
+\sommaireligne{19}{Suite récurrente I}{dvt-13}
+\sommaireligne{20}{La suite $u_{n+1}=\cos u_n$}{dv-suite}
+\sommaireligne{21}{Accroissements finis généralisés}{dvt-14}
+\sommaireligne{22}{D'après Maths C 2021}{dvt-15}
+\sommaireligne{23}{Dérivées successives}{dvt-21}
+\sommaireligne{24}{Leibniz et somme binomiale}{dvt-22}
+\sommaireligne{25}{Dérivées de $\frac1{1+x^2}$}{dvt-23}
+\vspace{0.5em}\noindent\begin{minipage}[t]{0.86\linewidth}\raggedright\leavevmode\sffamily\bfseries\color{Ink}III. Exercices de synthèse et approfondissement\end{minipage}\hfill\pageref{partie:III}\par\vspace{0.15em}
+\sommaireligne{26}{Théorème de Darboux}{dvt-8}
+\sommaireligne{27}{Suite récurrente II}{dvt-16}
+\sommaireligne{28}{Une limite par le TAF}{dvt-17}
+\sommaireligne{29}{Une fonction $\mathcal C^\infty$ plate en $0$}{dvt-24}
+\end{multicols}}
+\clearpage
+\partie{I}{Applications directes du cours}{Taux d'accroissement, dérivées, Rolle, encadrements, dérivées successives.}
+\exercice{1}{1}{Limites de taux d'accroissement}{TD de la classe, exercice 1}{nombre dérivé}{dvt-1}{1}
+Soit $\alpha\in\R$. Déterminer :\par 1) $\lim_{x\to0}\frac{e^x-1}x$\quad 2) $\lim_{x\to0}\frac{\arcsin x}x$\quad 3) $\lim_{x\to0}\frac{\cos x-1}x$\quad
+4) $\lim_{x\to0}\frac{\arccos x-\frac\pi2}x$\quad 5) $\lim_{x\to0}\frac{\arctan x}x$\quad 6) $\lim_{x\to0}\frac{(1+x)^\alpha-1}x$.
+\place
+\exercice{2}{1}{Comparer $\pi^e$ et $e^\pi$}{TD de la classe, exercice 2}{étude de fonction}{dvt-2}{1}
+Soit $f(x)=e\ln x-x$ sur $\R_+^*$.\quad 1) Étudier les variations de $f$.\quad 2) En déduire une comparaison entre $\pi^e$ et $e^\pi$.
+\place
+\exercice{3}{1}{Recollement}{TD de la classe, exercice 3}{continuité, dérivabilité en un point}{dvt-3}{2}
+Pour $(a,b,c)\in\R^3$, soit $f(x)=\sqrt x$ si $x\in[0,1]$ et $f(x)=ax^2+bx+c$ si $x>1$. Déterminer les triplets pour lesquels $f$ est continue sur $\R_+$
+et dérivable sur $\R_+^*$.
+\place
+\exercice{4}{1}{Domaines et dérivées}{TD de la classe, exercice 4}{opérations, forme exponentielle}{dvt-4}{2}
+Ensemble de définition, de dérivabilité, et dérivée de :\quad 1) $\frac{\arctan x}{x^2+1}$\quad 2) $\frac1{(x+1)^2}$\quad 3) $\frac{\sin x}{(\cos x+2)^4}$\quad
+4) $x^x$\quad 5) $(\ch x)^x$\quad 6) $\ln|x|$.
+\place
+\exercice{5}{1}{Dérivabilité en un point}{Livret, exercice 1.1}{taux d'accroissement, classe $\mathcal C^1$}{dv-def}{2}
+Étudier la dérivabilité en $0$ de :\quad (a) $f(x)=x|x|$\quad (b) $g(x)=x\sin\frac1x$, $g(0)=0$\quad (c) $h(x)=x^2\sin\frac1x$, $h(0)=0$. Pour $h$, la dérivée
+est-elle continue en $0$ ?
+\place
+\exercice{6}{1}{Une équation par Rolle}{TD de la classe, exercice 9}{théorème de Rolle}{dvt-9}{2}
+Soit $(a,b,c)\in\R^3$. Montrer qu'il existe $x\in\,]0,1[$ tel que $4ax^3+3bx^2+2cx=a+b+c$.
+\place
+\exercice{7}{1}{Encadrements}{TD de la classe, exercice 10}{TAF}{dvt-10}{3}
+Montrer :\quad 1) $\forall x>0,\ \frac x{1+x}\leq\ln(1+x)\leq x$\quad 2) $\forall x\geq0,\ x\leq e^x-1\leq xe^x$\quad 3) $\forall x>0,\ \frac x{1+x^2}<\arctan x<x$\quad
+4) $\forall x\in\R,\ 0\leq\ch x-1\leq x\sh x$.
+\place
+\exercice{8}{1}{Une dérivée $n$-ième}{TD de la classe, exercice 18}{récurrence}{dvt-18}{3}
+Soit $f(x)=\frac1{1+x}$ sur $]-1,+\infty[$.\quad 1) Justifier que $f$ est $\mathcal C^\infty$ ; calculer $f'$, $f''$, $f'''$.\quad 2) Montrer que $f^{(n)}(x)=\frac{(-1)^nn!}{(1+x)^{n+1}}$.
+\place
+\exercice{9}{1}{Dérivées successives usuelles}{TD de la classe, exercice 19}{formulaire}{dvt-19}{3}
+Pour $\alpha\in\R$ et $a>0$, calculer les dérivées $n$-ièmes de :\quad 1) $x^\alpha$\quad 2) $a^x$\quad 3) $\sin x$\quad 4) $\cos x$\quad 5) $\frac1{x+a}$\quad 6) $\ln(3-2x)$.
+\place
+\exercice{10}{1}{Une fonction de classe $\mathcal C^1$}{TD de la classe, exercice 20}{taux d'accroissement, classe $\mathcal C^1$}{dvt-20}{3}
+Montrer que $f(x)=x^3\sin\frac1x$ ($x\neq0$), $f(0)=0$, est de classe $\mathcal C^1$ sur $\R$.
+\place
+\exercice{11}{1}{Une dérivée $n$-ième}{Livret, exercice 1.5}{Leibniz, éléments simples}{dv-leibniz}{4}
+Calculer la dérivée $n$-ième de $x\mapsto x^2e^x$, puis celle de $x\mapsto\frac1{x^2-1}$ (décomposer en éléments simples).
+\place
+\clearpage
+\partie{II}{Exercices classiques et méthodes incontournables}{Tangentes, vrai ou faux, réciproques, accroissements finis, suites récurrentes, Leibniz.}
+\exercice{12}{2}{Tangentes d'une famille de courbes}{TD de la classe, exercice 5}{tangente}{dvt-5}{4}
+Pour $\lambda\in\R$, $f_\lambda(x)=\frac{x+\lambda}{x^2+1}$.\quad 1) Montrer que les tangentes en $0$ aux courbes de $f_\lambda$ sont parallèles.\quad
+2) Montrer que les tangentes en $1$ sont concourantes.
+\place
+\exercice{13}{2}{Vrai ou faux}{TD de la classe, exercice 6}{extremum, parité, contre-exemples}{dvt-6}{4}
+Vrai ou faux ? 1) Si $f$ dérivable sur $\R$ est paire, $f'$ est impaire. 2) Si $f$ dérivable sur $\R$ a une dérivée paire, $f$ est impaire. 3) Si $f$ est
+dérivable sur $\R$, $f'$ est continue. 4) Sur $[a,b]$, si $f$ dérivable admet un maximum, sa dérivée s'y annule. 5) Si $f$ définie sur $\R$ admet un
+extremum en un point, sa courbe y a une tangente horizontale. 6) Si $f$ définie et dérivable sur $\R$ admet un extremum en un point, sa courbe y a une
+tangente horizontale.
+\place
+\exercice{14}{2}{Dérivée d'une réciproque}{TD de la classe, exercice 7}{théorème de la bijection, dérivée de la réciproque}{dvt-7}{4}
+Soit $f(x)=\frac1{\sin x}$ sur $I=\left[\frac\pi2,\pi\right[$.\quad 1) Montrer que $f$ est une bijection de $I$ sur un intervalle $J$ à préciser.\quad
+2) Montrer que $f^{-1}$ est dérivable sur $]1,+\infty[$ et calculer sa dérivée sans calculer $f^{-1}$.
+\place
+\exercice{15}{2}{Racines d'un polynôme et de sa dérivée}{Livret, exercice 1.2}{théorème de Rolle}{dv-rolle}{5}
+Soit $P$ un polynôme réel ayant $n\geq2$ racines réelles distinctes. Montrer que $P'$ a au moins $n-1$ racines réelles distinctes.
+\place
+\exercice{16}{2}{Une suite de sommes}{TD de la classe, exercice 11}{TAF, télescopage, encadrement}{dvt-11}{5}
+Soit $S_n=\sum_{k=n+1}^{2n}\frac1k$.\quad 1) Montrer : $\forall x>0$, $\frac1{1+x}<\ln(1+x)-\ln(x)<\frac1x$.\quad 2) En déduire, pour $k\in\ient{n+1}{2n}$ :
+$\ln(k+1)-\ln k\leq\frac1k\leq\ln k-\ln(k-1)$.\quad 3) En déduire que $(S_n)$ converge et donner sa limite.
+\place
+\exercice{17}{2}{Inégalités par les accroissements finis}{Livret, exercice 1.3}{TAF, télescopage}{dv-iaf}{5}
+Montrer que pour $0<a<b$ : $\dfrac{b-a}b<\ln b-\ln a<\dfrac{b-a}a$. En déduire que $\sum_{k=n+1}^{2n}\frac1k\to\ln2$.
+\place
+\exercice{18}{2}{Rolle à l'infini}{TD de la classe, exercice 12}{théorème de Rolle, changement de variable}{dvt-12}{5}
+Soit $f:[a,+\infty[\to\R$ dérivable telle que $\lim_{+\infty}f=f(a)$.\quad 1) Représenter une telle fonction.\quad 2) Soit $g(x)=f\left(\frac1x+a-1\right)$. (a) Montrer que
+$g$ est définie et dérivable sur $]0,1]$. (b) Montrer que $g$ se prolonge par continuité en $0$.\quad 3) En déduire $c\in\,]a,+\infty[$ tel que $f'(c)=0$.
+\place
+\exercice{19}{2}{Suite récurrente I}{TD de la classe, exercice 13}{intervalle stable, IAF}{dvt-13}{6}
+Soit $f(x)=4-\frac14\ln x$ sur $\R_+^*$, $u_0=\frac72$, $u_{n+1}=f(u_n)$. 1) $[3,4]$ est stable par $f$. 2) $(u_n)$ est bien définie. 3) $f$ a un unique point fixe
+$\ell\in[3,4]$. 4) $|u_{n+1}-\ell|\leq\frac1{12}|u_n-\ell|$. 5) $|u_n-\ell|\leq\left(\frac1{12}\right)^n|u_0-\ell|$. 6) Convergence et limite.
+\place
+\exercice{20}{2}{La suite $u_{n+1}=\cos u_n$}{Livret, exercice 1.4}{intervalle stable, point fixe, IAF}{dv-suite}{6}
+Soit $u_0\in[0,1]$ et $u_{n+1}=\cos(u_n)$. Montrer que $(u_n)$ converge vers l'unique solution $\ell\in[0,1]$ de $\cos x=x$.
+\place
+\exercice{21}{2}{Accroissements finis généralisés}{TD de la classe, exercice 14}{théorème de Rolle}{dvt-14}{6}
+Soient $f,g$ continues sur $[a,b]$, dérivables sur $]a,b[$. Montrer qu'il existe $c\in\,]a,b[$ tel que $\big(f(b)-f(a)\big)g'(c)=\big(g(b)-g(a)\big)f'(c)$.
+\place
+\exercice{22}{2}{D'après Maths C 2021}{TD de la classe, exercice 15}{dérivées successives, IAF}{dvt-15}{6}
+Soit $f(x)=e^{-x^2}$.\quad 1) Déterminer $f'$, $f''$, $f'''$.\quad 2) Justifier l'existence de $\max_{[0,1]}|f'|$ et $\max_\R|f'|$ et les déterminer.\quad 3) Énoncer l'IAF.\quad
+4) Soit $\varepsilon>0$ : trouver $\eta>0$ explicite tel que $|x-y|\leq\eta\Rightarrow|f(x)-f(y)|\leq\varepsilon$.
+\place
+\exercice{23}{2}{Dérivées successives}{TD de la classe, exercice 21}{Leibniz, forme exponentielle}{dvt-21}{7}
+Calculer les dérivées $n$-ièmes de :\quad 1) $x^2e^{-3x}$\quad 2) $\sin(x)e^{2x}$\quad 3) $\cos^2x$.
+\place
+\exercice{24}{2}{Leibniz et somme binomiale}{TD de la classe, exercice 22}{Leibniz, coefficients binomiaux}{dvt-22}{7}
+Soient $n\in\N$ et $(a,b)\in\R^2$.\quad 1) Calculer la dérivée $n$-ième de $f(x)=(x-a)^n(x-b)^n$.\quad 2) À l'aide du cas $a=b$, calculer $\sum_{k=0}^n\binom nk^2$.
+\place
+\exercice{25}{2}{Dérivées de $\frac1{1+x^2}$}{TD de la classe, exercice 23}{récurrence}{dvt-23}{7}
+Soit $f(x)=\frac1{1+x^2}$. Montrer que pour tout $n\in\N$, il existe un polynôme $P_n$ tel que $f^{(n)}(x)=\frac{P_n(x)}{(1+x^2)^{n+1}}$.
+\place
+\clearpage
+\partie{III}{Exercices de synthèse et approfondissement}{Théorème de Darboux, suite récurrente avec vitesse, limite par le TAF, une fonction plate.}
+\exercice{26}{3}{Théorème de Darboux}{TD de la classe, exercice 8}{bornes atteintes, extremum}{dvt-8}{7}
+Soit $f:I\to\R$ dérivable, $a<b$ dans $I$ et $y$ tel que $f'(a)<y<f'(b)$. Soit $\varphi(x)=f(x)-yx$ sur $[a,b]$.\quad 1) Montrer que $\varphi$ a un minimum global sur
+$[a,b]$.\quad 2) Montrer que ce minimum n'est atteint ni en $a$ ni en $b$.\quad 3) En déduire $c\in\,]a,b[$ tel que $y=f'(c)$.\quad 4) Que vient-on de montrer sur $f'(I)$ ?
+\place
+\exercice{27}{3}{Suite récurrente II}{TD de la classe, exercice 16}{IAF, vitesse de convergence}{dvt-16}{8}
+Soit $f(x)=e^{-x^2/2}$. 1) $[0,1]$ est stable par $f$. 2) Il existe un unique $\ell\in[0,1]$ tel que $f(\ell)=\ell$. 3) $|f'(x)|\leq\frac1{\sqrt e}$ sur $[0,1]$.
+4) Pour $u_0\in[0,1]$ et $u_{n+1}=f(u_n)$, montrer que $(u_n)$ converge et donner sa limite. 5) Trouver $N$ tel que $u_N$ approche $\ell$ à $10^{-4}$ près
+(on donne $\ln10\approx2{,}3$).
+\place
+\exercice{28}{3}{Une limite par le TAF}{TD de la classe, exercice 17}{TAF}{dvt-17}{8}
+Déterminer $\lim_{x\to+\infty}\left[(x+1)e^{\frac1{x+1}}-xe^{\frac1x}\right]$.
+\place
+\exercice{29}{3}{Une fonction $\mathcal C^\infty$ plate en $0$}{TD de la classe, exercice 24}{classe $\mathcal C^\infty$, croissances comparées}{dvt-24}{8}
+Soit $f(x)=e^{-1/x}$ si $x>0$, $f(x)=0$ sinon.\quad 1) Justifier que $f$ est $\mathcal C^\infty$ sur $]0,+\infty[$.\quad 2) Montrer que pour tout $n$, il existe un polynôme
+$P_n$ et un entier $q_n$ tels que $f^{(n)}(x)=\frac{P_n(x)}{x^{q_n}}e^{-1/x}$ pour $x>0$.\quad 3) En déduire que $f$ est $\mathcal C^\infty$ sur $\R$ et donner ses dérivées en $0$.
+\place
+\end{document}

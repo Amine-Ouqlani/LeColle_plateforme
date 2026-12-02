@@ -1,6 +1,142 @@
 /* Le Collé PT — sélection de 5 problèmes par chapitre (généré par outils/td/integrer_selection.py) */
 window.LC = window.LC || {};
 LC.selection = {
+ "derivabilite": {
+  "doc": "selection-derivabilite",
+  "problemes": [
+   {
+    "id": "dvt-11",
+    "num": 1,
+    "etape": "Mise en application",
+    "titre": "Une suite de sommes",
+    "difficulte": 2,
+    "duree": 25,
+    "origine": "TD de la classe, exercice 11 · TD complet, exercice 16",
+    "notions": [
+     "accroissements finis",
+     "télescopage",
+     "encadrement"
+    ],
+    "objectifs": "Encadrer $\\ln(x+1)-\\ln x$ par le TAF, puis en déduire la limite de $\\sum_{k=n+1}^{2n}\\frac1k$ : un lien direct avec les séries.",
+    "prerequis": [
+     "Égalité des accroissements finis",
+     "Sommes télescopiques"
+    ],
+    "indications": [
+     "1) TAF pour $\\ln$ sur $[x,x+1]$.",
+     "3) Sommer et télescoper ; $\\ln\\frac{2n+1}{n+1}\\to\\ln2$."
+    ],
+    "page": 2,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "dvt-12",
+    "num": 2,
+    "etape": "Méthodes classiques",
+    "titre": "Rolle à l'infini",
+    "difficulte": 2,
+    "duree": 25,
+    "origine": "TD de la classe, exercice 12 · TD complet, exercice 18",
+    "notions": [
+     "théorème de Rolle",
+     "changement de variable",
+     "prolongement par continuité"
+    ],
+    "objectifs": "Ramener $[a,+\\infty[$ à un segment pour appliquer Rolle.",
+    "prerequis": [
+     "Théorème de Rolle",
+     "Prolongement par continuité"
+    ],
+    "indications": [
+     "2) $\\frac1x+a-1\\geq a$ pour $x\\in ]0,1]$.",
+     "3) Comparer $g(0)$ et $g(1)$."
+    ],
+    "page": 3,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "dvt-16",
+    "num": 3,
+    "etape": "Approfondissement",
+    "titre": "Suite récurrente et vitesse de convergence",
+    "difficulte": 3,
+    "duree": 35,
+    "origine": "TD de la classe, exercice 16 · TD complet, exercice 27",
+    "notions": [
+     "intervalle stable",
+     "point fixe",
+     "IAF",
+     "vitesse de convergence"
+    ],
+    "objectifs": "Dérouler la méthode complète pour $u_{n+1}=f(u_n)$, jusqu'au rang garantissant une précision donnée.",
+    "prerequis": [
+     "Inégalité des accroissements finis",
+     "TVI"
+    ],
+    "indications": [
+     "3) Étudier $xe^{-x^2/2}$ sur $[0,1]$.",
+     "5) $e^{-N/2}\\leq10^{-4}$."
+    ],
+    "page": 4,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "dvt-8",
+    "num": 4,
+    "etape": "Problème de synthèse",
+    "titre": "Théorème de Darboux",
+    "difficulte": 3,
+    "duree": 30,
+    "origine": "TD de la classe, exercice 8 · TD complet, exercice 26",
+    "notions": [
+     "bornes atteintes",
+     "extremum intérieur",
+     "taux d'accroissement"
+    ],
+    "objectifs": "Montrer qu'une dérivée, même non continue, vérifie la propriété des valeurs intermédiaires.",
+    "prerequis": [
+     "Théorème des bornes atteintes",
+     "Condition nécessaire d'extremum"
+    ],
+    "indications": [
+     "2) Le signe de $\\varphi'(a)$ donne le signe du taux près de $a$.",
+     "3) Un minimum intérieur annule la dérivée."
+    ],
+    "page": 5,
+    "pageIndication": 7,
+    "pageCorrige": 9
+   },
+   {
+    "id": "dvt-24",
+    "num": 5,
+    "etape": "Niveau DS / concours",
+    "titre": "Une fonction $\\mathcal C^\\infty$ plate en $0$",
+    "difficulte": 3,
+    "duree": 40,
+    "origine": "TD de la classe, exercice 24 · TD complet, exercice 29",
+    "notions": [
+     "classe $\\mathcal C^\\infty$",
+     "récurrence",
+     "croissances comparées"
+    ],
+    "objectifs": "Construire une fonction non nulle dont toutes les dérivées en $0$ sont nulles : elle n'est pas développable en série entière.",
+    "prerequis": [
+     "Taux d'accroissement",
+     "Croissances comparées"
+    ],
+    "indications": [
+     "2) Dériver $P_nx^{-q_n}e^{-1/x}$ : $q_{n+1}=q_n+2$.",
+     "3) $u^me^{-u}\\to0$ avec $u=\\frac1x$ ; récurrence sur $n$."
+    ],
+    "page": 6,
+    "pageIndication": 7,
+    "pageCorrige": 9
+   }
+  ]
+ },
  "limites": {
   "doc": "selection-limites",
   "problemes": [

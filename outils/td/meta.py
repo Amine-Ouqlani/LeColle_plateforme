@@ -38,6 +38,19 @@ ED_PT = [
     ]
 
 CHAPITRES = {
+  'derivabilite': {
+    'num': '0.4', 'titre': 'Dérivabilité', 'court': 'Dérivabilité', 'livre': 'derivabilite', 'nouveau': True,
+    'parties': [
+      ('I', "Applications directes du cours",
+       "Taux d'accroissement, dérivées, Rolle, encadrements, dérivées successives.",
+       ['dvt-1', 'dvt-2', 'dvt-3', 'dvt-4', 'dv-def', 'dvt-9', 'dvt-10', 'dvt-18', 'dvt-19', 'dvt-20', 'dv-leibniz']),
+      ('II', "Exercices classiques et méthodes incontournables",
+       "Tangentes, vrai ou faux, réciproques, accroissements finis, suites récurrentes, Leibniz.",
+       ['dvt-5', 'dvt-6', 'dvt-7', 'dv-rolle', 'dvt-11', 'dv-iaf', 'dvt-12', 'dvt-13', 'dv-suite', 'dvt-14', 'dvt-15', 'dvt-21', 'dvt-22', 'dvt-23']),
+      ('III', "Exercices de synthèse et approfondissement",
+       "Théorème de Darboux, suite récurrente avec vitesse, limite par le TAF, une fonction plate.",
+       ['dvt-8', 'dvt-16', 'dvt-17', 'dvt-24']),
+    ]},
   'limites': {
     'num': '0.3', 'titre': 'Limites et continuité', 'court': 'Limites et continuité', 'livre': 'limites', 'nouveau': True,
     'parties': [
@@ -228,6 +241,35 @@ EXEMPLES = {
 # titre, notions, objectif, indication — pour les exercices absents de data/exercices.js
 META = {
   # ---- Relations de comparaison et DL (livret, et TD 14 de la classe : dlt-k)
+  'dv-def': ("Dérivabilité en un point", ["taux d'accroissement", "classe $\\mathcal C^1$"], "Étudier la dérivabilité en un point de raccord.", "Taux d'accroissement en $0$."),
+  'dv-rolle': ("Racines d'un polynôme et de sa dérivée", ["théorème de Rolle"], "Compter des racines avec Rolle.", "Rolle entre deux racines consécutives."),
+  'dv-iaf': ("Inégalités par les accroissements finis", ["TAF", "télescopage"], "Encadrer $\\ln b-\\ln a$.", "TAF pour $\\ln$ sur $[a,b]$."),
+  'dv-suite': ("La suite $u_{n+1}=\\cos u_n$", ["intervalle stable", "point fixe", "IAF"], "Montrer la convergence d'une suite récurrente.", "$|\\cos'|\\leq\\sin1<1$ sur $[0,1]$."),
+  'dv-leibniz': ("Une dérivée $n$-ième", ["Leibniz", "éléments simples"], "Calculer une dérivée $n$-ième.", "Seuls trois termes de Leibniz sont non nuls."),
+  'dvt-1': ("Limites de taux d'accroissement", ["nombre dérivé"], "Reconnaître un taux d'accroissement.", "La limite vaut $f'(0)$."),
+  'dvt-2': ("Comparer $\\pi^e$ et $e^\\pi$", ["étude de fonction"], "Comparer deux nombres par une étude de fonction.", "Maximum de $e\\ln x-x$ en $e$."),
+  'dvt-3': ("Recollement", ["continuité", "dérivabilité en un point"], "Raccorder deux formules.", "Continuité puis dérivées à gauche et à droite en $1$."),
+  'dvt-4': ("Domaines et dérivées", ["opérations", "forme exponentielle"], "Dériver des fonctions variées.", "$u^v=e^{v\\ln u}$."),
+  'dvt-5': ("Tangentes d'une famille de courbes", ["tangente"], "Étudier une famille de tangentes.", "Toutes les tangentes en $1$ passent par $(2,\\frac12)$."),
+  'dvt-6': ("Vrai ou faux", ["extremum", "parité", "contre-exemples"], "Tester ses connaissances sur la dérivée.", "Penser aux bords et à $|x|$."),
+  'dvt-7': ("Dérivée d'une réciproque", ["théorème de la bijection", "dérivée de la réciproque"], "Dériver $f^{-1}$ sans la calculer.", "$\\cos x=-\\sqrt{1-\\frac1{y^2}}$."),
+  'dvt-8': ("Théorème de Darboux", ["bornes atteintes", "extremum"], "Montrer qu'une dérivée a la propriété des valeurs intermédiaires.", "Minimum de $f(x)-yx$ à l'intérieur."),
+  'dvt-9': ("Une équation par Rolle", ["théorème de Rolle"], "Trouver une solution de $F'(x)=0$.", "$F(x)=ax^4+bx^3+cx^2-(a+b+c)x$."),
+  'dvt-10': ("Encadrements", ["TAF"], "Prouver des inégalités classiques.", "TAF entre $0$ et $x$."),
+  'dvt-11': ("Une suite de sommes", ["TAF", "télescopage", "encadrement"], "Montrer que $\\sum_{n+1}^{2n}\\frac1k\\to\\ln2$.", "TAF pour $\\ln$ sur $[x,x+1]$."),
+  'dvt-12': ("Rolle à l'infini", ["théorème de Rolle", "changement de variable"], "Étendre Rolle à $[a,+\\infty[$.", "$g(x)=f(\\frac1x+a-1)$ sur $[0,1]$."),
+  'dvt-13': ("Suite récurrente I", ["intervalle stable", "IAF"], "Étudier $u_{n+1}=4-\\frac14\\ln u_n$.", "$|f'|\\leq\\frac1{12}$ sur $[3,4]$."),
+  'dvt-14': ("Accroissements finis généralisés", ["théorème de Rolle"], "Démontrer la formule de Cauchy.", "Rolle pour $(f(b)-f(a))g-(g(b)-g(a))f$."),
+  'dvt-15': ("D'après Maths C 2021", ["dérivées successives", "IAF"], "Majorer $|f'|$ et en déduire une inégalité.", "Maximum de $2te^{-t^2}$ en $\\frac1{\\sqrt2}$."),
+  'dvt-16': ("Suite récurrente II", ["IAF", "vitesse de convergence"], "Estimer le rang pour une précision donnée.", "$e^{-N/2}\\leq10^{-4}$."),
+  'dvt-17': ("Une limite par le TAF", ["TAF"], "Calculer une limite par le TAF.", "$\\varphi(t)=te^{1/t}$ sur $[x,x+1]$."),
+  'dvt-18': ("Une dérivée $n$-ième", ["récurrence"], "Dériver $\\frac1{1+x}$ $n$ fois.", "Récurrence."),
+  'dvt-19': ("Dérivées successives usuelles", ["formulaire"], "Connaître les dérivées $n$-ièmes usuelles.", "$\\sin^{(n)}=\\sin(x+n\\frac\\pi2)$."),
+  'dvt-20': ("Une fonction de classe $\\mathcal C^1$", ["taux d'accroissement", "classe $\\mathcal C^1$"], "Montrer le caractère $\\mathcal C^1$ en $0$.", "Taux, puis limite de $f'$."),
+  'dvt-21': ("Dérivées successives", ["Leibniz", "forme exponentielle"], "Calculer des dérivées $n$-ièmes.", "$\\sin(x)e^{2x}=\\mathrm{Im}(e^{(2+i)x})$."),
+  'dvt-22': ("Leibniz et somme binomiale", ["Leibniz", "coefficients binomiaux"], "Obtenir $\\sum\\binom nk^2=\\binom{2n}n$.", "Comparer avec le cas $a=b$."),
+  'dvt-23': ("Dérivées de $\\frac1{1+x^2}$", ["récurrence"], "Montrer la forme des dérivées.", "$P_{n+1}=(1+X^2)P_n'-2(n+1)XP_n$."),
+  'dvt-24': ("Une fonction $\\mathcal C^\\infty$ plate en $0$", ["classe $\\mathcal C^\\infty$", "croissances comparées"], "Montrer que toutes les dérivées en $0$ sont nulles.", "$u^me^{-u}\\to0$."),
   'lc-lim': ("Lever une forme indéterminée", ["conjugué", "limites de référence", "forme exponentielle"], "Choisir la technique selon la forme.", "Conjugué ; $\\frac{\\sin u}u\\to1$ ; $u^v=e^{v\\ln u}$."),
   'lc-seq': ("Montrer qu'une limite n'existe pas", ["caractérisation séquentielle"], "Exhiber deux suites.", "Deux suites vers le point, images de limites différentes."),
   'lc-gend': ("Encadrement avec la partie entière", ["encadrement", "partie entière", "limites à gauche et à droite"], "Encadrer des deux côtés de $0$.", "Multiplier par $x<0$ renverse les inégalités."),

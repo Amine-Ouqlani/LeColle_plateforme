@@ -43,6 +43,22 @@ nouveau('bilan-limites', { titre: 'Exercice bilan — Limites et continuité', s
   fichier: 'docs/pt/bilans/bilan-limites.pdf', source: 'docs/pt/sources/exercices-bilan.tex',
   description: "Vrai ou faux sur les hypothèses des théorèmes, trois limites, une non-existence, un prolongement, une équation par le TVI, une bijection ; corrigé et grille de diagnostic." });
 ['livre-limites', 'presentation-limites', 'presentation-limites-statique', 'fiche-limites', 'bilan-limites'].forEach(i => { D[i].maj = '2026-12-02'; });
+nouveau('livre-derivabilite', { titre: 'Dérivabilité', sousTitre: 'Chapitre 0.4 · rappels de première année · livret : cours, méthodes, exercices corrigés', type: 'cours',
+  fichier: 'docs/pt/livres/livre-derivabilite.pdf', source: 'docs/pt/sources/livre-derivabilite.tex',
+  description: "Rappels de PTSI : nombre dérivé, opérations et dérivée d'une réciproque, extremums et théorème de Rolle, accroissements finis et monotonie, suites récurrentes, fonctions de classe C^n et formule de Leibniz. Exercices corrigés à la fin." });
+nouveau('presentation-derivabilite', { titre: 'Présentation — Dérivabilité', sousTitre: 'Chapitre 0.4 · Support de deux séances · 5 exercices intégrés', type: 'presentation',
+  fichier: 'docs/pt/presentations/presentation-derivabilite.pdf', source: 'docs/pt/sources/presentation-derivabilite.tex',
+  description: "Les sept parties du livret avec animations, et cinq exercices : recollement et classe C^1, Rolle, inégalités par le TAF, suite récurrente, Leibniz et somme binomiale." });
+nouveau('presentation-derivabilite-statique', { titre: 'Présentation — Dérivabilité (sans animations)', sousTitre: 'Une page par diapositive', type: 'presentation',
+  fichier: 'docs/pt/presentations/presentation-derivabilite-sans-animations.pdf', source: 'docs/pt/sources/presentation-derivabilite.tex',
+  description: "La même présentation, une page par diapositive : pour relire ou imprimer." });
+nouveau('fiche-derivabilite', { titre: 'Fiche de référence — Dérivabilité', sousTitre: 'Chapitre 0.4 · imprimable', type: 'fiche',
+  fichier: 'docs/pt/fiches/fiche-derivabilite.pdf', source: 'docs/pt/sources/fiche-derivabilite.tex',
+  description: "Nombre dérivé, opérations, Rolle, accroissements finis, suites récurrentes, classe C^n et Leibniz, choix de la méthode, pièges." });
+nouveau('bilan-derivabilite', { titre: 'Exercice bilan — Dérivabilité', sousTitre: 'Chapitre 0.4 · 20 min · énoncé, corrigé détaillé, notions évaluées', type: 'bilan',
+  fichier: 'docs/pt/bilans/bilan-derivabilite.pdf', source: 'docs/pt/sources/exercices-bilan.tex',
+  description: "Vrai ou faux sur les contre-exemples classiques, une dérivabilité en un point, une fonction constante par intervalles, une inégalité, une suite récurrente, une dérivée n-ième ; corrigé et grille de diagnostic." });
+['livre-derivabilite', 'presentation-derivabilite', 'presentation-derivabilite-statique', 'fiche-derivabilite', 'bilan-derivabilite'].forEach(i => { D[i].maj = '2026-12-02'; });
 nouveau('livre-suites', { titre: 'Nombres réels et suites numériques', sousTitre: 'Chapitre 0.2 · rappels de première année · livret : cours, méthodes, exercices corrigés', type: 'cours',
   fichier: 'docs/pt/livres/livre-suites.pdf', source: 'docs/pt/sources/livre-suites.tex',
   description: "Rappels de PTSI : bornes supérieure et inférieure, partie entière, suites usuelles (arithmético-géométriques, récurrentes linéaires d'ordre 2), limites et formes indéterminées, croissances comparées, encadrement, limite monotone, suites adjacentes et extraites, suites récurrentes et implicites, suites complexes. Exercices corrigés à la fin." });
@@ -173,7 +189,7 @@ D['presentation-red-statique'].titre = 'Présentation — Réduction (sans anima
 D['fiche-red'].titre = 'Fiche de référence — Réduction';
 D['fiche-red'].description = "Éléments propres, polynôme caractéristique, critères de diagonalisation, applications, trigonalisation, pièges ; synthèse « quelle méthode ? ».";
 D['livret-pt'].sousTitre = "Tous les cours : rappels de première année (chapitres 0.x), puis chapitres 1 à 8";
-D['livret-pt'].description = "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (calculs algébriques ; nombres réels et suites ; limites et continuité ; relations de comparaison et développements limités), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py).";
+D['livret-pt'].description = "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (calculs algébriques ; nombres réels et suites ; limites et continuité ; dérivabilité ; relations de comparaison et développements limités), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py).";
 D['presentations-pt'].sousTitre = 'Toutes les présentations (rappels de première année, chapitres 1 à 5, 7 et 8)';
 ['livret-pt', 'presentations-pt', 'presentations-pt-statique'].forEach(i => { D[i].maj = '2026-11-29'; });
 D['volume2'].sousTitre = D['volume2'].sousTitre.replace(/Chapitre \d/, 'Chapitre ' + num.metrique);

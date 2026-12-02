@@ -11,7 +11,7 @@
 window.LC = window.LC || {};
 
 LC.themes = [
-  ["calculs", "Calculs algébriques"], ["suites", "Nombres réels et suites"], ["limites", "Limites et continuité"], ["dl", "Comparaisons et développements limités"], ["al", "Algèbre linéaire"], ["determinants", "Déterminants"], ["red", "Réduction"],
+  ["calculs", "Calculs algébriques"], ["suites", "Nombres réels et suites"], ["limites", "Limites et continuité"], ["derivabilite", "Dérivabilité"], ["dl", "Comparaisons et développements limités"], ["al", "Algèbre linéaire"], ["determinants", "Déterminants"], ["red", "Réduction"],
   ["ed", "Équations différentielles"], ["courbes", "Courbes paramétrées"], ["metrique", "Propriétés métriques, enveloppes"],
   ["euclidien", "Espaces euclidiens"], ["proba", "Probabilités"], ["series", "Séries numériques"], ["se", "Séries entières"],
   ["integrales", "Intégrales généralisées et à paramètre"], ["analyse", "Fonctions, suites, développements limités"],

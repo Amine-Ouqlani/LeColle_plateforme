@@ -1,0 +1,449 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+% =====================================================================
+%  Le Collé — thème de présentation (même palette et mêmes notations que la fiche)
+% =====================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=0.92]{helvet}
+\usefonttheme{professionalfonts}
+\usepackage{amsmath,amssymb,mathrsfs,stmaryrd}
+\usepackage{microtype}
+\usepackage{booktabs,array,multicol}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,shapes.misc}
+\pgfplotsset{compat=1.17,trig format plots=rad}
+\usepackage{tkz-tab}
+
+% ---------- palette (identique à la fiche) ----------
+\definecolor{Ink}{HTML}{1C2533}\definecolor{Bleu}{HTML}{1F3A5F}\definecolor{BleuMoyen}{HTML}{4A6A8F}
+\definecolor{BleuClair}{HTML}{9DB2C9}\definecolor{Fond}{HTML}{F2F4F7}\definecolor{Ocre}{HTML}{B07A26}
+\definecolor{Brique}{HTML}{A23B2A}\definecolor{Gris}{HTML}{5E6672}\definecolor{Filet}{HTML}{C5CCD6}
+\definecolor{Vert}{HTML}{2E6B4F}
+
+% ---------- notations (identiques à la fiche) ----------
+\newcommand{\K}{\mathbb{K}}\newcommand{\R}{\mathbb{R}}\newcommand{\C}{\mathbb{C}}\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Mn}[1]{\mathcal{M}_{n}(#1)}\newcommand{\rg}{\operatorname{rg}}\newcommand{\vect}{\operatorname{Vect}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\Id}{\operatorname{Id}}\newcommand{\com}{\operatorname{com}}
+\newcommand{\vv}[1]{\overrightarrow{#1}}\newcommand{\ve}[1]{\vec{#1}}
+\newcommand{\dt}[1]{\left|\begin{matrix}#1\end{matrix}\right|}
+\DeclareRobustCommand{\HP}{{\sffamily\bfseries\scriptsize\textcolor{Brique}{[HP]}}}
+
+% ---------- réglages beamer ----------
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0.85cm,text margin right=0.85cm}
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{structure}{fg=Bleu}
+\setbeamercolor{alerted text}{fg=Brique}
+\setbeamerfont{alerted text}{series=\bfseries}
+\setbeamertemplate{itemize item}{\raisebox{0.15em}{\textcolor{Ocre}{\rule{0.38em}{0.38em}}}}
+\setbeamertemplate{itemize subitem}{\textcolor{BleuMoyen}{\scriptsize\textbullet}}
+\setbeamertemplate{enumerate item}{\textcolor{Bleu}{\sffamily\bfseries\insertenumlabel.}}
+\setlength{\leftmargini}{1.2em}
+\setbeamertemplate{blocks}[default]
+
+% numéro de la partie courante, rappelé dans le titre et le pied de page (renvoi à la fiche)
+\def\fichesec{}\def\chapnom{}
+\newcommand{\chapitre}[1]{\def\chapnom{#1}}
+
+\setbeamertemplate{frametitle}{%
+  \vskip0.28cm
+  \ifx\fichesec\empty\else
+    \tikz[baseline=(b.base)]\node[fill=Ocre,text=white,font=\sffamily\bfseries\scriptsize,inner sep=2.5pt,rounded corners=1pt](b){\fichesec};\hspace{0.45em}%
+  \fi
+  {\color{Bleu}\sffamily\bfseries\Large\insertframetitle}\par
+  \vskip0.06cm{\color{Filet}\rule{\linewidth}{0.5pt}}\vskip-0.2cm}
+
+\setbeamertemplate{footline}{%
+  \hbox to\paperwidth{%
+    \hspace*{0.85cm}{\scriptsize\sffamily\color{Gris}Le Collé\ \ \textcolor{Filet}{|}\ \ \chapnom}\hfill
+    {\scriptsize\sffamily\color{Gris}\ifx\fichesec\empty\else fiche \textbf{\color{Ocre}§\fichesec}\quad\fi\insertframenumber}\hspace*{0.85cm}}%
+  \vskip0.18cm
+  \hbox{\begin{tikzpicture}
+    \fill[Fond] (0,0) rectangle (\paperwidth,2.2pt);
+    \pgfmathsetmacro\prog{min(\insertframenumber/max(\inserttotalframenumber,1),1)}
+    \fill[Ocre] (0,0) rectangle ({\prog*\paperwidth},2.2pt);
+  \end{tikzpicture}}}
+
+% ---------- encadrés : même code couleur que la fiche ----------
+\tcbset{sb/.style={enhanced,arc=1pt,boxrule=0pt,left=6pt,right=6pt,top=3pt,bottom=3pt,before skip=0.14cm,after skip=0.14cm,
+  fontupper=\normalsize\raggedright}}
+\newcommand{\etiq}[2]{{\sffamily\bfseries\scriptsize\color{#1}\MakeUppercase{#2}}\par\vspace{2pt}}
+\newtcolorbox{DEF}[1][Définition]{sb,colback=white,borderline west={2pt}{0pt}{Bleu},before upper={\etiq{Bleu}{#1}}}
+\newtcolorbox{PROP}[1][Propriété]{sb,colback=Fond,borderline west={3pt}{0pt}{Bleu},before upper={\etiq{Bleu}{#1}}}
+\newtcolorbox{FORM}[1][Formule]{sb,colback=white,colframe=BleuMoyen,boxrule=0.6pt,before upper={\etiq{BleuMoyen}{#1}}}
+\newtcolorbox{METH}[1]{sb,colback=white,borderline north={1pt}{0pt}{Bleu},borderline south={1pt}{0pt}{Bleu},
+  before upper={{\sffamily\bfseries\scriptsize\colorbox{Bleu}{\color{white}MÉTHODE}\ \color{Bleu}#1}\par\vspace{3pt}}}
+\newtcolorbox{PIEGE}[1][Piège]{sb,colback=Brique!6,borderline west={2pt}{0pt}{Brique},before upper={\etiq{Brique}{#1}}}
+\newtcolorbox{ASTU}[1][Astuce]{sb,colback=Ocre!8,borderline west={2pt}{0pt}{Ocre},before upper={\etiq{Ocre}{#1}}}
+\newtcolorbox{HPBOX}{sb,colback=white,borderline west={2pt}{0pt}{Brique},before upper={\etiq{Brique}{Hors programme}}}
+\newtcolorbox{ATOI}[1][À toi]{sb,colback=Vert!6,borderline west={2pt}{0pt}{Vert},before upper={\etiq{Vert}{#1}}}
+\newtcolorbox{RETENIR}{sb,colback=Bleu!5,colframe=Bleu,boxrule=0.8pt,left=8pt,
+  before upper={\etiq{Bleu}{À retenir}}}
+\newtcolorbox{EX}[1][Exemple]{sb,colback=white,colframe=Filet,boxrule=0.5pt,before upper={\etiq{Gris}{#1}}}
+
+% complément pédagogique absent du livre : étiquette pointillée
+\DeclareRobustCommand{\ajout}{\tikz[baseline=(a.base)]\node[draw=Gris,dashed,text=Gris,font=\sffamily\scriptsize,inner sep=2pt,rounded corners=1pt](a){complément hors livre};}
+\DeclareRobustCommand{\livre}[1]{{\sffamily\scriptsize\color{Gris}[livre #1]}}
+\newcommand{\rep}[1]{\textcolor{Vert}{#1}}% réponse attendue de l'élève
+
+% ---------- styles de figures (identiques au livre) ----------
+\pgfplotsset{courbe/.style={axis lines=middle,axis equal image,
+  axis line style={Gris,-{Stealth[length=4pt]}},
+  xlabel={$x$},ylabel={$y$},ticklabel style={font=\scriptsize\sffamily,color=Gris},
+  every axis x label/.style={at={(ticklabel* cs:1)},anchor=west,font=\small},
+  every axis y label/.style={at={(ticklabel* cs:1)},anchor=south,font=\small},
+  samples=200,smooth}}
+\pgfplotsset{mini/.style={axis lines=middle,axis line style={Filet},xtick=\empty,ytick=\empty,width=3.9cm,height=3.9cm,
+  xmin=-1.15,xmax=1.15,ymin=-1.15,ymax=1.15,title style={font=\footnotesize\sffamily,yshift=-0.1cm},samples=100}}
+\tikzset{arcetude/.style={Bleu,line width=1.25pt},
+         reste/.style={BleuClair,line width=1pt},
+         tgte/.style={Ocre,line width=1pt},
+         asy/.style={Gris,dashed,line width=0.7pt},
+         pt/.style={circle,fill=Ink,inner sep=1.3pt},
+         >={Stealth[length=5pt]}}
+
+% ---------- diapositives de partie ----------
+% \partie{num}{titre}{question guide}{liste des parties du chapitre via \rm}
+\newcommand{\rmitem}[2]{\def\tmp{#1}%
+  \ifx\tmp\fichesec{\color{Bleu}\bfseries #1\quad #2}\else{\color{Gris!70}#1\quad #2}\fi\par\vspace{2pt}}
+\newcommand{\partie}[4]{%
+  \def\fichesec{#1}\section{#2}%
+  \begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[Bleu] (current page.north west) rectangle ([xshift=6.3cm]current page.south west);
+    \node[anchor=north west,text=white,font=\sffamily\bfseries\fontsize{40}{40}\selectfont] at ([xshift=0.8cm,yshift=-1.2cm]current page.north west) {#1};
+    \node[anchor=north west,text width=4.8cm,align=left,text=white,font=\sffamily\bfseries\Large] at ([xshift=0.8cm,yshift=-2.9cm]current page.north west) {\hyphenpenalty=10000\exhyphenpenalty=10000 #2\par};
+    \node[anchor=south west,text width=4.8cm,text=white!75!Bleu,font=\sffamily\scriptsize] at ([xshift=0.8cm,yshift=0.6cm]current page.south west) {\chapnom\\fiche \textbf{§#1}};
+  \end{tikzpicture}
+  \hspace*{5.5cm}\begin{minipage}{8.4cm}
+  {\sffamily\scriptsize\color{Ocre}\bfseries LA QUESTION}\par\vspace{2pt}
+  {\large #3}\par\vspace{0.7cm}
+  {\sffamily\scriptsize\color{Gris}\bfseries DANS CE CHAPITRE}\par\vspace{4pt}
+  {\sffamily\small #4}
+  \end{minipage}
+  \end{frame}}
+
+
+
+% ---------- exercices en séance : énoncé sur une diapositive, correction sur la suivante ----------
+\newcommand{\badgeexo}[1]{\tikz[baseline=(e.base)]\node[fill=Vert,text=white,font=\sffamily\bfseries\scriptsize,inner sep=2.5pt,rounded corners=1pt](e){EXERCICE #1};\hspace{0.4em}}
+\newcommand{\badgecor}[1]{\tikz[baseline=(e.base)]\node[draw=Vert,line width=0.8pt,text=Vert,font=\sffamily\bfseries\scriptsize,inner sep=2.2pt,rounded corners=1pt](e){CORRECTION #1};\hspace{0.4em}}
+\newtcolorbox{ENONCE}[1][]{sb,colback=Vert!6,borderline west={3pt}{0pt}{Vert},left=9pt,top=5pt,bottom=5pt,
+  before upper={{\sffamily\bfseries\scriptsize\color{Vert}À TOI\ifx\relax#1\relax\else\ \ ·\ \ \MakeUppercase{#1}\fi}\par\vspace{4pt}}}
+\newtcolorbox{INDICE}{sb,colback=white,colframe=Vert!60,boxrule=0.5pt,borderline={0.5pt}{0pt}{Vert!60,dashed},
+  before upper={\etiq{Vert}{Indice (si besoin)}}}
+\newtcolorbox{RAIS}[1][Le raisonnement]{sb,colback=Vert!5,borderline west={2pt}{0pt}{Vert},before upper={\etiq{Vert}{#1}}}
+\newtcolorbox{OUTIL}{sb,colback=Fond,borderline west={2pt}{0pt}{Bleu},before upper={\etiq{Bleu}{Propriété ou méthode utilisée}}}
+\newcommand{\etape}[1]{{\sffamily\bfseries\footnotesize\color{Vert}#1}\ }
+\newcommand{\objectif}[1]{\par\vspace{2pt}{\footnotesize\sffamily\color{Gris}Objectif : #1}}
+\newcommand{\Ker}{\operatorname{Ker}}\renewcommand{\Im}{\operatorname{Im}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GLn}[1]{\mathrm{GL}_n(#1)}
+\providecommand{\N}{\mathbb{N}}\providecommand{\ch}{\operatorname{ch}}\providecommand{\sh}{\operatorname{sh}}
+\providecommand{\ient}[2]{\llbracket #1,#2\rrbracket}
+\title{Le Collé --- Dérivabilité}
+\providecommand{\dis}{\displaystyle}
+\begin{document}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Bleu] (current page.north west) rectangle (current page.south east);
+  \node[anchor=north west,text=white!70!Bleu,font=\sffamily\scriptsize] at ([xshift=1cm,yshift=-1.2cm]current page.north west)
+    {LE COLLÉ\ \ ·\ \ MATHÉMATIQUES PT\ \ ·\ \ CHAPITRE 0.4\ \ ·\ \ RAPPELS DE PREMIÈRE ANNÉE};
+  \node[anchor=north west,text=white,font=\sffamily\bfseries\fontsize{26}{30}\selectfont,text width=13cm] at ([xshift=1cm,yshift=-2.1cm]current page.north west)
+    {Dérivabilité};
+  \fill[Ocre] ([xshift=1cm,yshift=-3.6cm]current page.north west) rectangle ([xshift=4cm,yshift=-3.65cm]current page.north west);
+  \node[anchor=north west,text=white!80!Bleu,font=\normalsize,text width=12.5cm] at ([xshift=1cm,yshift=-4cm]current page.north west)
+    {Présentation pour expliquer, avec cinq exercices à chercher en séance ;\\ le \textbf{livret} pour relire, la \textbf{fiche} pour réviser.
+     Mêmes parties (§1.1 à §1.7), mêmes notations.};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Plan : deux séances de 2 h}
+\begin{columns}[T]
+\column{0.58\textwidth}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l l r@{}}
+\multicolumn{3}{@{}l}{\sffamily\bfseries\color{Ocre}Séance 1 --- dériver}\\
+\textbf{\color{Bleu}1.1} & Nombre dérivé & \color{Vert}Ex.~1\\
+\textbf{\color{Bleu}1.2} & Opérations, réciproque & \\
+\textbf{\color{Bleu}1.3} & Extremums, Rolle & \color{Vert}Ex.~2\\[2pt]
+\multicolumn{3}{@{}l}{\sffamily\bfseries\color{Ocre}Séance 2 --- utiliser la dérivée}\\
+\textbf{\color{Bleu}1.4} & Accroissements finis & \color{Vert}Ex.~3\\
+\textbf{\color{Bleu}1.5} & Suites récurrentes & \color{Vert}Ex.~4\\
+\textbf{\color{Bleu}1.6} & Classe $\mathcal C^n$, Leibniz & \color{Vert}Ex.~5\\
+\textbf{\color{Bleu}1.7} & Synthèse &
+\end{tabular}
+\column{0.38\textwidth}
+\begin{ASTU}[Le fil du chapitre]
+\small Le signe de $f'$ donne la monotonie ; une borne sur $|f'|$ donne une \textbf{inégalité}.
+\end{ASTU}
+{\small\color{Gris}Sert partout en PT : études de fonctions, suites, équations différentielles, séries entières.}
+\end{columns}
+\end{frame}
+
+\chapitre{Chapitre 0.4 · Dérivabilité}
+\newcommand{\rmI}{\rmitem{1.1}{Nombre dérivé}\rmitem{1.2}{Opérations}\rmitem{1.3}{Rolle}
+  \rmitem{1.4}{TAF, IAF}\rmitem{1.5}{Suites}\rmitem{1.6}{Classe $\mathcal C^n$}\rmitem{1.7}{Synthèse}}
+
+\begin{frame}{Le problème : la pente en un point}
+\begin{columns}[T]
+\column{0.5\textwidth}
+Pente de la corde entre $a$ et $x$ : $\dfrac{f(x)-f(a)}{x-a}$.\\[6pt]
+\pause
+Quand $x\to a$, la corde devient la \textbf{tangente} ; sa pente est $f'(a)$.\\[6pt]
+\pause
+Accroissements finis : une corde a toujours une tangente parallèle.
+\column{0.46\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=6cm,height=4.4cm,axis lines=middle,xmin=-0.2,xmax=3.2,ymin=-0.2,ymax=3.2,
+  ticklabel style={font=\scriptsize\sffamily,color=Gris},xtick=\empty,ytick=\empty,samples=100]
+\addplot[Bleu,line width=1.2pt,domain=0:3] {0.3*x^2+0.2};
+\addplot[Ocre,domain=0:3] {0.3*(0.5+2.5)*(x-0.5)+0.3*0.25+0.2};
+\addplot[Vert,dashed,domain=0:3] {0.3*3*(x-1.5)+0.3*2.25+0.2};
+\addplot[only marks,mark size=1.5pt,Ocre] coordinates {(0.5,0.275) (2.5,2.075)};
+\end{axis}
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+\partie{1.1}{Nombre dérivé, fonction dérivée}{Quand une fonction est-elle dérivable en un point ?}{\rmI}
+
+\begin{frame}{Définition}
+\begin{DEF}[\livre{déf.~1.1}]
+$f'(a)=\lim\limits_{x\to a}\dfrac{f(x)-f(a)}{x-a}$, limite \textbf{finie}. Dérivable en $a$ $\iff$ dérivées à gauche et à droite égales.
+\end{DEF}
+\pause
+\begin{PROP}[\livre{prop.~1.2}]
+$f(a+h)=f(a)+f'(a)h+o(h)$ ;\ tangente $y=f(a)+f'(a)(x-a)$ ;\ dérivable $\Rightarrow$ continue.
+\end{PROP}
+\pause
+\begin{EX}[\livre{ex.~1.3}]
+$x|x|$ : taux $|x|\to0$, $f'(0)=0$.\quad $\sqrt x$ : taux $\frac1{\sqrt x}\to+\infty$, tangente verticale.\quad $\frac{\arcsin x}x\to\arcsin'(0)=1$.
+\end{EX}
+\end{frame}
+
+\begin{frame}{\badgeexo{1}Dérivable, de classe $\mathcal C^1$ ?}
+\begin{ENONCE}[10 min]
+1. Trouver $(a,b,c)$ pour que $f(x)=\sqrt x$ sur $[0,1]$, $ax^2+bx+c$ sur $]1,+\infty[$, soit continue sur $\R_+$ et dérivable sur $\R_+^*$.\\
+2. $g(x)=x^3\sin\frac1x$, $g(0)=0$ : montrer que $g$ est $\mathcal C^1$ sur $\R$.
+\objectif{dériver au raccord avec le taux d'accroissement.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+1. Continuité en $1$, puis égalité des dérivées à gauche et à droite.\quad 2. Taux en $0$, puis limite de $g'$.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{1}Dérivable, de classe $\mathcal C^1$ ?}
+\etape{1.} Continuité en $1$ : $a+b+c=1$. Dérivée à gauche $\frac1{2\sqrt1}=\frac12$, à droite $2a+b$ : $2a+b=\frac12$.\\
+Solutions : $\left(a,\ \frac12-2a,\ \frac12+a\right)$, $a\in\R$.\\[4pt]
+\pause
+\etape{2.} $\frac{g(x)}x=x^2\sin\frac1x\to0$ : $g'(0)=0$. Pour $x\neq0$, $g'(x)=3x^2\sin\frac1x-x\cos\frac1x\to0=g'(0)$ : $g'$ continue, $g\in\mathcal C^1(\R)$.
+\begin{RAIS}[À retenir]
+Au raccord, jamais la formule de dérivation : le taux d'accroissement.
+\end{RAIS}
+\end{frame}
+
+% =====================================================================
+\partie{1.2}{Opérations}{Comment dériver une composée, une réciproque ?}{\rmI}
+
+\begin{frame}{Composée et réciproque}
+\begin{PROP}[\livre{prop.~1.4}]
+$(fg)'=f'g+fg'$ ;\ $\left(\frac fg\right)'=\frac{f'g-fg'}{g^2}$ ;\ $(g\circ f)'=f'\cdot g'\circ f$.
+\end{PROP}
+\pause
+\begin{PROP}[Réciproque \livre{th.~1.5}]
+$(f^{-1})'(b)=\dfrac1{f'(f^{-1}(b))}$, si $f'(f^{-1}(b))\neq0$.
+\end{PROP}
+\pause
+\begin{EX}[\livre{ex.~1.6}]
+$\arctan'(y)=\frac1{1+\tan^2(\arctan y)}=\frac1{1+y^2}$ ;\quad $\arcsin'(y)=\frac1{\sqrt{1-y^2}}$ sur $]-1,1[$.
+\end{EX}
+\pause
+\begin{METH}{$u^v$ \livre{méth.~1.1}}
+$u^v=e^{v\ln u}$ :\ $(x^x)'=(\ln x+1)x^x$.
+\end{METH}
+\end{frame}
+
+% =====================================================================
+\partie{1.3}{Extremums et théorème de Rolle}{Que dit la dérivée en un maximum ?}{\rmI}
+
+\begin{frame}{Rolle}
+\begin{PROP}[\livre{prop.~1.7, th.~1.8}]
+Extremum en un point \textbf{intérieur} : $f'(a)=0$. Rolle : $f$ continue sur $[a,b]$, dérivable sur $]a,b[$, $f(a)=f(b)$ $\Rightarrow$ $f'(c)=0$.
+\end{PROP}
+\pause
+\begin{PIEGE}
+$x^3$ : $f'(0)=0$ sans extremum. $x$ sur $[0,1]$ : maximum en $1$, $f'(1)=1$. $|x|$ : minimum sans tangente.
+\end{PIEGE}
+\pause
+\begin{METH}{\livre{méth.~1.2}}
+Solution de $F'(x)=0$ : chercher une primitive $F$ égale en deux points.
+\end{METH}
+\end{frame}
+
+\begin{frame}{\badgeexo{2}Utiliser Rolle}
+\begin{ENONCE}[10 min]
+1. Montrer que $4ax^3+3bx^2+2cx=a+b+c$ a une solution dans $]0,1[$.\\
+2. $f$ dérivable sur $[a,+\infty[$ avec $\lim_{+\infty}f=f(a)$. Avec $g(x)=f\left(\frac1x+a-1\right)$ sur $]0,1]$, montrer qu'il existe $c>a$ tel que $f'(c)=0$.
+\objectif{fabriquer la fonction à laquelle appliquer Rolle.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+1. $F(x)=ax^4+bx^3+cx^2-(a+b+c)x$.\quad 2. Prolonger $g$ par continuité en $0$, comparer $g(0)$ et $g(1)$.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{2}Utiliser Rolle}
+\etape{1.} $F(0)=0=F(1)$, $F$ polynomiale : Rolle donne $x\in\,]0,1[$ avec $F'(x)=0$, c'est l'équation.\\[4pt]
+\pause
+\etape{2.} $\frac1x+a-1\geq a$ sur $]0,1]$ : $g$ est définie, dérivable, $g'(x)=-\frac1{x^2}f'\left(\frac1x+a-1\right)$. Quand $x\to0^+$, $\frac1x+a-1\to+\infty$ et $g\to f(a)$ :
+on pose $g(0)=f(a)$. Alors $g$ est continue sur $[0,1]$, dérivable sur $]0,1[$, $g(0)=f(a)=g(1)$. Rolle : $g'(x_0)=0$, donc $f'(c)=0$ avec $c=\frac1{x_0}+a-1>a$.
+\begin{RAIS}[À retenir]
+Le changement de variable $x\mapsto\frac1x$ ramène $+\infty$ en $0$, sur un segment.
+\end{RAIS}
+\end{frame}
+
+% =====================================================================
+\partie{1.4}{Accroissements finis et monotonie}{Comment transformer une borne sur $f'$ en inégalité ?}{\rmI}
+
+\begin{frame}{TAF, monotonie, IAF}
+\begin{PROP}[\livre{th.~1.10 à 1.12}]
+TAF : $f(b)-f(a)=f'(c)(b-a)$.\quad Sur un \textbf{intervalle} : $f'\geq0\iff f$ croissante.\quad IAF : $|f'|\leq k\Rightarrow|f(x)-f(y)|\leq k|x-y|$.
+\end{PROP}
+\pause
+\begin{PIEGE}
+$-\frac1x$ : $f'>0$ sur $\R^*$, mais $f(-1)=1>f(1)=-1$. Il faut un intervalle.
+\end{PIEGE}
+\pause
+\begin{METH}{Inégalité \livre{méth.~1.3}}
+TAF puis encadrer $f'(c)$ : $\ln(1+x)=\frac x{1+c}$, $c\in\,]0,x[$ $\Rightarrow$ $\frac x{1+x}<\ln(1+x)<x$.
+\end{METH}
+\end{frame}
+
+\begin{frame}{\badgeexo{3}Inégalités par le TAF}
+\begin{ENONCE}[10 min]
+Montrer :\quad (a) $\forall x\geq0$, $x\leq e^x-1\leq xe^x$\quad (b) $\forall x>0$, $\frac x{1+x^2}<\arctan x<x$\quad (c) $\forall x\in\R$, $0\leq\ch x-1\leq x\sh x$.
+\objectif{appliquer le TAF sur $[0,x]$ et encadrer $f'(c)$.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+TAF à $\exp$, $\arctan$, $\ch$ entre $0$ et $x$. Pour (c), $\sh c$ a le signe de $c$.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{3}Inégalités par le TAF}
+\etape{(a)} $e^x-1=xe^c$, $c\in\,]0,x[$, et $1\leq e^c\leq e^x$ ; on multiplie par $x\geq0$ ($x=0$ : égalité).\\[3pt]
+\pause
+\etape{(b)} $\arctan x=\frac x{1+c^2}$, $0<c<x$, et $\frac1{1+x^2}<\frac1{1+c^2}<1$.\\[3pt]
+\pause
+\etape{(c)} $\ch x-1=x\sh c$, $c$ entre $0$ et $x$ : $\sh c$ a le signe de $x$ et $|\sh c|\leq|\sh x|$, donc $0\leq x\sh c\leq x\sh x$.
+\begin{RAIS}[À retenir]
+Le point $c$ est inconnu : on n'utilise que $c\in\,]a,b[$, et la monotonie de $f'$.
+\end{RAIS}
+\end{frame}
+
+% =====================================================================
+\partie{1.5}{Application aux suites récurrentes}{Comment montrer que $u_{n+1}=f(u_n)$ converge ?}{\rmI}
+
+\begin{frame}{La méthode}
+\begin{METH}{\livre{méth.~1.4}}
+1. Intervalle $J$ \textbf{stable}, $u_0\in J$.\quad 2. Point fixe $\ell$ unique dans $J$.\quad 3. $|f'|\leq k<1$ sur $J$.\\
+IAF : $|u_{n+1}-\ell|\leq k|u_n-\ell|$, donc $|u_n-\ell|\leq k^n|u_0-\ell|\to0$.
+\end{METH}
+\pause
+\begin{EX}[\livre{ex.~1.14}]
+$u_{n+1}=4-\frac14\ln u_n$ : $[3,4]$ stable, $|f'|\leq\frac1{12}$, $|u_n-\ell|\leq\frac1{12^n}$.
+\end{EX}
+\end{frame}
+
+\begin{frame}{\badgeexo{4}Une suite récurrente}
+\begin{ENONCE}[12 min]
+$f(x)=e^{-x^2/2}$, $u_0\in[0,1]$, $u_{n+1}=f(u_n)$.\quad 1. $[0,1]$ est stable ; $f$ a un unique point fixe $\ell\in[0,1]$.\\
+2. $|f'(x)|\leq\frac1{\sqrt e}$ sur $[0,1]$. 3. $(u_n)$ converge vers $\ell$. 4. Un rang $N$ tel que $|u_N-\ell|\leq10^{-4}$ ($\ln10\approx2{,}3$).
+\objectif{dérouler la méthode jusqu'à la vitesse de convergence.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+2. Étudier $x e^{-x^2/2}$ sur $[0,1]$.\quad 4. $e^{-N/2}\leq10^{-4}$.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{4}Une suite récurrente}
+\etape{1.} $f$ décroissante sur $[0,1]$ : $f([0,1])=[e^{-1/2},1]\subset[0,1]$. $g=f-\mathrm{id}$ strictement décroissante, $g(0)=1$, $g(1)<0$ : $\ell$ unique.\\[3pt]
+\pause
+\etape{2.} $|f'(x)|=xe^{-x^2/2}$, de dérivée $(1-x^2)e^{-x^2/2}\geq0$ : maximum en $1$, $e^{-1/2}$.\\[3pt]
+\pause
+\etape{3--4.} $|u_n-\ell|\leq e^{-n/2}|u_0-\ell|\leq e^{-n/2}\to0$. $e^{-N/2}\leq10^{-4}\iff N\geq8\ln10\approx18{,}4$ : $N=19$.
+\begin{RAIS}[À retenir]
+$|u_0-\ell|\leq$ longueur de $J$ : la majoration est explicite.
+\end{RAIS}
+\end{frame}
+
+% =====================================================================
+\partie{1.6}{Fonctions de classe \texorpdfstring{$\mathcal C^n$}{Cn}}{Comment calculer une dérivée $n$-ième ?}{\rmI}
+
+\begin{frame}{Classe $\mathcal C^n$ et Leibniz}
+\begin{DEF}[\livre{déf.~1.15}]
+$\mathcal C^n$ : $n$ fois dérivable, $f^{(n)}$ continue.\quad Dérivable $\not\Rightarrow\mathcal C^1$ : $x^2\sin\frac1x$.
+\end{DEF}
+\pause
+\begin{FORM}[\livre{th.~1.16}]
+$(fg)^{(n)}=\sum_{k=0}^n\binom nkf^{(k)}g^{(n-k)}$\qquad $\sin^{(n)}(x)=\sin\left(x+n\frac\pi2\right)$\qquad $\left(\frac1{x+a}\right)^{(n)}=\frac{(-1)^nn!}{(x+a)^{n+1}}$
+\end{FORM}
+\pause
+\begin{EX}
+$(x^2e^x)^{(n)}=\big(x^2+2nx+n(n-1)\big)e^x$ : Leibniz, seuls trois termes.
+\end{EX}
+\end{frame}
+
+\begin{frame}{\badgeexo{5}Leibniz et une somme binomiale}
+\begin{ENONCE}[10 min]
+1. Calculer la dérivée $n$-ième de $f(x)=(x-a)^n(x-b)^n$.\quad 2. En prenant $a=b$, calculer $\dis\sum_{k=0}^n\binom nk^2$.
+\objectif{Leibniz, puis comparer deux calculs.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+$\left((x-a)^n\right)^{(k)}=\frac{n!}{(n-k)!}(x-a)^{n-k}$.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{5}Leibniz et une somme binomiale}
+\etape{1.} $f^{(n)}=\sum_k\binom nk\frac{n!}{(n-k)!}(x-a)^{n-k}\frac{n!}{k!}(x-b)^k=n!\sum_{k=0}^n\binom nk^2(x-a)^{n-k}(x-b)^k$.\\[4pt]
+\pause
+\etape{2.} $a=b$ : $f=(x-a)^{2n}$, $f^{(n)}=\frac{(2n)!}{n!}(x-a)^n$. On compare : $\boxed{\sum_{k=0}^n\binom nk^2=\binom{2n}n}$.
+\begin{RAIS}[À retenir]
+Calculer une même quantité de deux façons : une technique de concours.
+\end{RAIS}
+\end{frame}
+
+% =====================================================================
+\partie{1.7}{Synthèse}{Face à une question de dérivation, par quoi commencer ?}{\rmI}
+
+\begin{frame}{Quelle méthode ?}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.42\textwidth}p{0.52\textwidth}@{}}
+\toprule
+\textbf{On veut} & \textbf{Outil}\\\midrule
+dérivabilité en un point délicat & taux d'accroissement\\
+une dérivée & opérations, composée, réciproque, $e^{v\ln u}$\\
+une solution de $F'(x)=0$ & Rolle\\
+une inégalité & étude de fonction, ou TAF\\
+$u_{n+1}=f(u_n)$ & intervalle stable, point fixe, IAF\\
+monotonie & signe de $f'$ sur un intervalle\\
+une dérivée $n$-ième & formulaire, Leibniz, éléments simples\\
+\bottomrule
+\end{tabular}
+\pause
+\begin{RETENIR}
+Rolle et TAF : continue sur le segment, dérivable sur l'ouvert. Monotonie : sur un intervalle.
+\end{RETENIR}
+\end{frame}
+
+\end{document}

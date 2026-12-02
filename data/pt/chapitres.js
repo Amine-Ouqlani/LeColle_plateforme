@@ -642,6 +642,212 @@ LC.chapitres = [
     ]
   },
   {
+    "id": "derivabilite",
+    "num": "0.4",
+    "bilan": {
+      "doc": "bilan-derivabilite",
+      "corrige": 2,
+      "duree": 20
+    },
+    "titre": "Dérivabilité",
+    "accroche": "Nombre dérivé, théorème de Rolle et accroissements finis, signe de la dérivée et monotonie, suites récurrentes, fonctions de classe C^n et formule de Leibniz.",
+    "statut": "complet",
+    "td": {
+      "doc": "td-derivabilite",
+      "corrections": "td-derivabilite-corrections"
+    },
+    "prerequis": [
+      "Limites et continuité (chapitre 0.3).",
+      "Dérivées des fonctions usuelles.",
+      "Coefficients binomiaux (chapitre 0.1), récurrence."
+    ],
+    "cours": {
+      "doc": "livre-derivabilite",
+      "debut": 4,
+      "fin": 10,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Nombre dérivé, fonction dérivée",
+          "page": 4
+        },
+        {
+          "num": "1.2",
+          "titre": "Opérations sur les fonctions dérivables",
+          "page": 5
+        },
+        {
+          "num": "1.3",
+          "titre": "Extremums et théorème de Rolle",
+          "page": 5
+        },
+        {
+          "num": "1.4",
+          "titre": "Accroissements finis et monotonie",
+          "page": 6
+        },
+        {
+          "num": "1.5",
+          "titre": "Application aux suites récurrentes",
+          "page": 7
+        },
+        {
+          "num": "1.6",
+          "titre": "Fonctions de classe C^n",
+          "page": 8
+        },
+        {
+          "num": "1.7",
+          "titre": "Quelle méthode ? Synthèse",
+          "page": 9
+        }
+      ],
+      "corriges": {
+        "debut": 11,
+        "fin": 12
+      }
+    },
+    "fiche": {
+      "doc": "fiche-derivabilite",
+      "debut": 1,
+      "fin": 1,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Nombre dérivé, fonction dérivée",
+          "page": 1
+        },
+        {
+          "num": "1.2",
+          "titre": "Opérations",
+          "page": 1
+        },
+        {
+          "num": "1.3",
+          "titre": "Extremums, Rolle",
+          "page": 1
+        },
+        {
+          "num": "1.4",
+          "titre": "Accroissements finis, monotonie",
+          "page": 1
+        },
+        {
+          "num": "1.5",
+          "titre": "Suites récurrentes",
+          "page": 1
+        },
+        {
+          "num": "1.6",
+          "titre": "Classe C^n, Leibniz",
+          "page": 1
+        },
+        {
+          "num": "1.7",
+          "titre": "Quelle méthode ? Synthèse",
+          "page": 1
+        }
+      ]
+    },
+    "presentation": {
+      "doc": "presentation-derivabilite",
+      "debut": 1,
+      "fin": 54,
+      "statique": {
+        "doc": "presentation-derivabilite-statique",
+        "debut": 1,
+        "fin": 27
+      },
+      "exercices": 5,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Nombre dérivé",
+          "page": 6,
+          "pageStatique": 4
+        },
+        {
+          "num": "1.2",
+          "titre": "Opérations",
+          "page": 14,
+          "pageStatique": 8
+        },
+        {
+          "num": "1.3",
+          "titre": "Extremums, Rolle",
+          "page": 19,
+          "pageStatique": 10
+        },
+        {
+          "num": "1.4",
+          "titre": "Accroissements finis",
+          "page": 27,
+          "pageStatique": 14
+        },
+        {
+          "num": "1.5",
+          "titre": "Suites récurrentes",
+          "page": 36,
+          "pageStatique": 18
+        },
+        {
+          "num": "1.6",
+          "titre": "Classe C^n, Leibniz",
+          "page": 44,
+          "pageStatique": 22
+        },
+        {
+          "num": "1.7",
+          "titre": "Synthèse",
+          "page": 52,
+          "pageStatique": 26
+        }
+      ]
+    },
+    "erreurs": [
+      "Dériver une fonction par morceaux au raccord avec les formules, au lieu du taux d'accroissement.",
+      "Croire que $f'(a)=0$ implique un extremum ($x^3$ en $0$).",
+      "Écrire $f'(a)=0$ pour un extremum situé au bord de l'intervalle.",
+      "Appliquer le théorème de monotonie sur une réunion d'intervalles comme $\\R^*$.",
+      "Utiliser l'IAF sur une suite sans avoir vérifié que l'intervalle est stable.",
+      "Confondre dérivable et de classe $\\mathcal C^1$."
+    ],
+    "flash": [
+      {
+        "q": "Définition de $f'(a)$ ?",
+        "r": "La limite finie de $\\frac{f(x)-f(a)}{x-a}$ quand $x\\to a$."
+      },
+      {
+        "q": "Dérivée d'une réciproque ?",
+        "r": "$(f^{-1})'(b)=\\frac1{f'(f^{-1}(b))}$, si ce dénominateur est non nul."
+      },
+      {
+        "q": "Énoncé de Rolle ?",
+        "r": "$f$ continue sur $[a,b]$, dérivable sur $]a,b[$, $f(a)=f(b)$ : il existe $c\\in\\,]a,b[$ avec $f'(c)=0$."
+      },
+      {
+        "q": "Égalité des accroissements finis ?",
+        "r": "$f(b)-f(a)=f'(c)(b-a)$ pour un $c\\in\\,]a,b[$."
+      },
+      {
+        "q": "Inégalité des accroissements finis ?",
+        "r": "$|f'|\\leq k$ sur un intervalle $\\Rightarrow|f(x)-f(y)|\\leq k|x-y|$."
+      },
+      {
+        "q": "Les trois étapes pour $u_{n+1}=f(u_n)$ ?",
+        "r": "Intervalle stable ; point fixe unique ; $|f'|\\leq k<1$, d'où $|u_n-\\ell|\\leq k^n|u_0-\\ell|$."
+      },
+      {
+        "q": "Formule de Leibniz ?",
+        "r": "$(fg)^{(n)}=\\sum_{k=0}^n\\binom nkf^{(k)}g^{(n-k)}$."
+      },
+      {
+        "q": "$\\sin^{(n)}(x)$ ?",
+        "r": "$\\sin\\left(x+n\\frac\\pi2\\right)$."
+      }
+    ]
+  },
+  {
     "id": "dl",
     "num": "0.6",
     "bilan": {

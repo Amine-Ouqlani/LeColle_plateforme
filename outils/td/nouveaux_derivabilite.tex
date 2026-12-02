@@ -1,0 +1,297 @@
+% =====================================================================
+%  TD Dérivabilité (chapitre 0.4, rappels de PTSI)
+%  Exercices du TD 11 de la classe (énoncés repris, corrigés Le Collé).
+%  Identifiants dvt-1 à dvt-24 : numéro de l'exercice dans le TD de la classe.
+%  Dérivées et limites vérifiées par calcul formel (sympy).
+% =====================================================================
+
+\begin{exo}{dvt-1}{1}{limites de taux d'accroissement}
+Soit $\alpha\in\R$. Déterminer :\par 1) $\lim_{x\to0}\frac{e^x-1}x$\quad 2) $\lim_{x\to0}\frac{\arcsin x}x$\quad 3) $\lim_{x\to0}\frac{\cos x-1}x$\quad
+4) $\lim_{x\to0}\frac{\arccos x-\frac\pi2}x$\quad 5) $\lim_{x\to0}\frac{\arctan x}x$\quad 6) $\lim_{x\to0}\frac{(1+x)^\alpha-1}x$.
+\end{exo}
+
+\begin{corrige}{dvt-1}
+\choix{chaque quotient est le taux d'accroissement $\frac{f(x)-f(0)}{x-0}$ d'une fonction dérivable en $0$ ; sa limite est $f'(0)$.}
+\q{1)} $\exp'(0)=1$.\quad \q{2)} $\arcsin'(0)=\frac1{\sqrt{1-0}}=1$.\quad \q{3)} $\cos'(0)=-\sin0=0$.\quad \q{4)} $\arccos(0)=\frac\pi2$ et $\arccos'(0)=-1$ : limite $-1$.\quad
+\q{5)} $\arctan'(0)=1$.\quad \q{6)} $f(x)=(1+x)^\alpha$, $f'(0)=\alpha$ : limite $\alpha$.
+\end{corrige}
+
+\begin{exo}{dvt-2}{1}{comparer $\pi^e$ et $e^\pi$}
+Soit $f(x)=e\ln x-x$ sur $\R_+^*$.\quad 1) Étudier les variations de $f$.\quad 2) En déduire une comparaison entre $\pi^e$ et $e^\pi$.
+\end{exo}
+
+\begin{corrige}{dvt-2}
+\q{1)} $f'(x)=\frac ex-1=\frac{e-x}x$ : $f$ croît sur $]0,e]$, décroît sur $[e,+\infty[$, maximum $f(e)=e-e=0$. Donc $f(x)\leq0$, avec égalité seulement en $e$
+($f$ est strictement monotone de chaque côté).
+\q{2)} $f(\pi)<0$ : $e\ln\pi<\pi$, donc, par stricte croissance de $\exp$, $\pi^e=e^{e\ln\pi}<e^\pi$.
+\end{corrige}
+
+\begin{exo}{dvt-3}{1}{recollement}
+Pour $(a,b,c)\in\R^3$, soit $f(x)=\sqrt x$ si $x\in[0,1]$ et $f(x)=ax^2+bx+c$ si $x>1$. Déterminer les triplets pour lesquels $f$ est continue sur $\R_+$
+et dérivable sur $\R_+^*$.
+\end{exo}
+
+\begin{corrige}{dvt-3}
+Sur $]0,1[$ et $]1,+\infty[$, $f$ est dérivable (fonctions usuelles). Tout se joue en $1$.
+\q{Continuité.} $f(1)=1$ et $\lim_{1^+}f=a+b+c$ : il faut $a+b+c=1$.
+\q{Dérivabilité.} À gauche, le taux tend vers $\frac1{2\sqrt1}=\frac12$. À droite, si $a+b+c=1$, $\frac{f(x)-f(1)}{x-1}=\frac{(ax^2+bx+c)-(a+b+c)}{x-1}=a(x+1)+b\to2a+b$.
+Il faut $2a+b=\frac12$.
+\par Les triplets sont $\left(a,\ \frac12-2a,\ \frac12+a\right)$, $a\in\R$.
+\end{corrige}
+
+\begin{exo}{dvt-4}{1}{domaines et dérivées}
+Ensemble de définition, de dérivabilité, et dérivée de :\quad 1) $\frac{\arctan x}{x^2+1}$\quad 2) $\frac1{(x+1)^2}$\quad 3) $\frac{\sin x}{(\cos x+2)^4}$\quad
+4) $x^x$\quad 5) $(\ch x)^x$\quad 6) $\ln|x|$.
+\end{exo}
+
+\begin{corrige}{dvt-4}
+\q{1)} $\R$ ; $f'(x)=\frac{\frac1{1+x^2}(1+x^2)-2x\arctan x}{(1+x^2)^2}=\frac{1-2x\arctan x}{(1+x^2)^2}$.
+\q{2)} $\R\setminus\{-1\}$ ; $f'(x)=-\frac2{(x+1)^3}$.
+\q{3)} $\R$ ($\cos x+2\geq1$) ; $f'(x)=\frac{\cos x(\cos x+2)^4+4\sin^2x(\cos x+2)^3}{(\cos x+2)^8}=\frac{\cos x(\cos x+2)+4\sin^2x}{(\cos x+2)^5}$.
+\q{4)} $x^x=e^{x\ln x}$ : $\R_+^*$ ; $f'(x)=(\ln x+1)x^x$.
+\q{5)} $(\ch x)^x=e^{x\ln(\ch x)}$, $\ch x\geq1>0$ : $\R$ ; $f'(x)=\big(\ln(\ch x)+x\th x\big)(\ch x)^x$.
+\q{6)} $\R^*$ ; $f'(x)=\frac1x$ (sur $\R_-^*$, $\ln(-x)$ a pour dérivée $\frac{-1}{-x}=\frac1x$).
+\end{corrige}
+
+\begin{exo}{dvt-5}{2}{tangentes d'une famille de courbes}
+Pour $\lambda\in\R$, $f_\lambda(x)=\frac{x+\lambda}{x^2+1}$.\quad 1) Montrer que les tangentes en $0$ aux courbes de $f_\lambda$ sont parallèles.\quad
+2) Montrer que les tangentes en $1$ sont concourantes.
+\end{exo}
+
+\begin{corrige}{dvt-5}
+$f_\lambda'(x)=\frac{(x^2+1)-2x(x+\lambda)}{(x^2+1)^2}=\frac{1-x^2-2\lambda x}{(x^2+1)^2}$.
+\q{1)} $f_\lambda'(0)=1$ pour tout $\lambda$ : toutes les tangentes en $0$ ont la pente $1$, elles sont parallèles.
+\q{2)} $f_\lambda(1)=\frac{1+\lambda}2$ et $f_\lambda'(1)=-\frac\lambda2$ : tangente $y=\frac{1+\lambda}2-\frac\lambda2(x-1)=\frac{1+\lambda(2-x)}2$. En $x=2$, $y=\frac12$ quel que soit
+$\lambda$ : toutes les tangentes passent par le point $\left(2,\frac12\right)$.
+\end{corrige}
+
+\begin{exo}{dvt-6}{2}{vrai ou faux ?}
+Vrai ou faux ? 1) Si $f$ dérivable sur $\R$ est paire, $f'$ est impaire. 2) Si $f$ dérivable sur $\R$ a une dérivée paire, $f$ est impaire. 3) Si $f$ est
+dérivable sur $\R$, $f'$ est continue. 4) Sur $[a,b]$, si $f$ dérivable admet un maximum, sa dérivée s'y annule. 5) Si $f$ définie sur $\R$ admet un
+extremum en un point, sa courbe y a une tangente horizontale. 6) Si $f$ définie et dérivable sur $\R$ admet un extremum en un point, sa courbe y a une
+tangente horizontale.
+\end{exo}
+
+\begin{corrige}{dvt-6}
+\q{1)} Vrai : on dérive $f(-x)=f(x)$ : $-f'(-x)=f'(x)$.
+\q{2)} Faux : $f(x)=x+1$, $f'=1$ paire, $f$ non impaire ($f(0)\neq0$).
+\q{3)} Faux : $x^2\sin\frac1x$ prolongée par $0$ (exercice~\ref{e:dv-def}).
+\q{4)} Faux : $x\mapsto x$ sur $[0,1]$, maximum en $1$, $f'(1)=1$. Le maximum peut être au bord.
+\q{5)} Faux : $|x|$ a un minimum en $0$ mais pas de tangente.
+\q{6)} Vrai : tout point de $\R$ est intérieur, donc $f'=0$ en l'extremum (proposition~\ref{p:extremum}).
+\end{corrige}
+
+\begin{exo}{dvt-7}{2}{dérivée d'une réciproque}
+Soit $f(x)=\frac1{\sin x}$ sur $I=\left[\frac\pi2,\pi\right[$.\quad 1) Montrer que $f$ est une bijection de $I$ sur un intervalle $J$ à préciser.\quad
+2) Montrer que $f^{-1}$ est dérivable sur $]1,+\infty[$ et calculer sa dérivée sans calculer $f^{-1}$.
+\end{exo}
+
+\begin{corrige}{dvt-7}
+\q{1)} $f$ est continue, $f'(x)=-\frac{\cos x}{\sin^2x}>0$ sur $\left]\frac\pi2,\pi\right[$ ($\cos x<0$) : strictement croissante. $f\left(\frac\pi2\right)=1$ et
+$\sin x\to0^+$ en $\pi^-$, donc $f\to+\infty$. Théorème de la bijection : $J=[1,+\infty[$.
+\q{2)} Pour $y>1$, $x=f^{-1}(y)\in\left]\frac\pi2,\pi\right[$ et $f'(x)\neq0$ : $f^{-1}$ est dérivable en $y$ et $(f^{-1})'(y)=\frac1{f'(x)}$. Or $\sin x=\frac1y$ et,
+comme $\cos x<0$, $\cos x=-\sqrt{1-\frac1{y^2}}$. Donc $f'(x)=\sqrt{1-\frac1{y^2}}\cdot y^2=y\sqrt{y^2-1}$ et $(f^{-1})'(y)=\frac1{y\sqrt{y^2-1}}$.
+(En $y=1$, $f'\left(\frac\pi2\right)=0$ : $f^{-1}$ n'y est pas dérivable.)
+\end{corrige}
+
+\begin{exo}{dvt-8}{3}{théorème de Darboux}
+Soit $f:I\to\R$ dérivable, $a<b$ dans $I$ et $y$ tel que $f'(a)<y<f'(b)$. Soit $\varphi(x)=f(x)-yx$ sur $[a,b]$.\quad 1) Montrer que $\varphi$ a un minimum global sur
+$[a,b]$.\quad 2) Montrer que ce minimum n'est atteint ni en $a$ ni en $b$.\quad 3) En déduire $c\in\,]a,b[$ tel que $y=f'(c)$.\quad 4) Que vient-on de montrer sur $f'(I)$ ?
+\end{exo}
+
+\begin{corrige}{dvt-8}
+\q{1)} $\varphi$ est dérivable donc continue sur le segment $[a,b]$ : elle atteint son minimum.
+\q{2)} $\varphi'(a)=f'(a)-y<0$. Comme $\frac{\varphi(x)-\varphi(a)}{x-a}\to\varphi'(a)<0$, ce taux est $<0$ pour $x>a$ proche de $a$, donc $\varphi(x)<\varphi(a)$ : le
+minimum n'est pas en $a$. De même $\varphi'(b)>0$ donne $\varphi(x)<\varphi(b)$ pour $x<b$ proche de $b$.
+\q{3)} Le minimum est atteint en $c\in\,]a,b[$, point intérieur : $\varphi'(c)=0$, soit $f'(c)=y$.
+\q{4)} $f'(I)$ est un intervalle, même si $f'$ n'est pas continue : une dérivée vérifie la propriété des valeurs intermédiaires.
+\end{corrige}
+
+\begin{exo}{dvt-9}{1}{une équation par Rolle}
+Soit $(a,b,c)\in\R^3$. Montrer qu'il existe $x\in\,]0,1[$ tel que $4ax^3+3bx^2+2cx=a+b+c$.
+\end{exo}
+
+\begin{corrige}{dvt-9}
+C'est l'exemple~\ref{x:rolle}. $F(x)=ax^4+bx^3+cx^2-(a+b+c)x$ est polynomiale, $F(0)=0=F(1)$. Par Rolle, $F'(x)=0$ pour un $x\in\,]0,1[$, et
+$F'(x)=4ax^3+3bx^2+2cx-(a+b+c)$.
+\end{corrige}
+
+\begin{exo}{dvt-10}{1}{encadrements}
+Montrer :\quad 1) $\forall x>0,\ \frac x{1+x}\leq\ln(1+x)\leq x$\quad 2) $\forall x\geq0,\ x\leq e^x-1\leq xe^x$\quad 3) $\forall x>0,\ \frac x{1+x^2}<\arctan x<x$\quad
+4) $\forall x\in\R,\ 0\leq\ch x-1\leq x\sh x$.
+\end{exo}
+
+\begin{corrige}{dvt-10}
+On applique le TAF entre $0$ et $x$, puis on encadre la dérivée au point intermédiaire $c$.
+\q{1)} $\ln(1+x)=\frac x{1+c}$, $0<c<x$ : $\frac1{1+x}<\frac1{1+c}<1$.
+\q{2)} $e^x-1=xe^c$, $0<c<x$ (pour $x>0$) : $1<e^c<e^x$ ; pour $x=0$, égalités.
+\q{3)} $\arctan x=\frac x{1+c^2}$, $0<c<x$ : $\frac1{1+x^2}<\frac1{1+c^2}<1$.
+\q{4)} Pour $x\neq0$ : $\ch x-1=x\sh c$ avec $c$ strictement entre $0$ et $x$. $\sh c$ a le signe de $x$, donc $x\sh c\geq0$ ; $\sh$ est croissante et impaire,
+donc $|\sh c|\leq|\sh x|$, et $x\sh c\leq x\sh x$. Pour $x=0$, égalités.
+\end{corrige}
+
+\begin{exo}{dvt-11}{2}{une suite de sommes}
+Soit $S_n=\sum_{k=n+1}^{2n}\frac1k$.\quad 1) Montrer : $\forall x>0$, $\frac1{1+x}<\ln(1+x)-\ln(x)<\frac1x$.\quad 2) En déduire, pour $k\in\ient{n+1}{2n}$ :
+$\ln(k+1)-\ln k\leq\frac1k\leq\ln k-\ln(k-1)$.\quad 3) En déduire que $(S_n)$ converge et donner sa limite.
+\end{exo}
+
+\begin{corrige}{dvt-11}
+\q{1)} TAF pour $\ln$ sur $[x,x+1]$ : $\ln(x+1)-\ln x=\frac1c$ avec $x<c<x+1$, d'où l'encadrement.
+\q{2)} Avec $x=k$ : $\ln(k+1)-\ln k<\frac1k$. Avec $x=k-1\geq n\geq1$ : $\frac1k<\ln k-\ln(k-1)$.
+\q{3)} On somme pour $k$ de $n+1$ à $2n$ (télescopage) : $\ln(2n+1)-\ln(n+1)\leq S_n\leq\ln(2n)-\ln n=\ln2$. Or $\ln\frac{2n+1}{n+1}\to\ln2$ : par encadrement,
+$S_n\to\ln2$.
+\end{corrige}
+
+\begin{exo}{dvt-12}{2}{Rolle à l'infini}
+Soit $f:[a,+\infty[\to\R$ dérivable telle que $\lim_{+\infty}f=f(a)$.\quad 1) Représenter une telle fonction.\quad 2) Soit $g(x)=f\left(\frac1x+a-1\right)$. (a) Montrer que
+$g$ est définie et dérivable sur $]0,1]$. (b) Montrer que $g$ se prolonge par continuité en $0$.\quad 3) En déduire $c\in\,]a,+\infty[$ tel que $f'(c)=0$.
+\end{exo}
+
+\begin{corrige}{dvt-12}
+\q{1)} Par exemple une « bosse » : $f$ part de $f(a)$, monte, puis redescend vers $f(a)$ en $+\infty$ (comme $x\mapsto\frac{x-a}{1+(x-a)^2}$ avec $f(a)=0$). La
+tangente est horizontale au sommet.
+\q{2.(a)} Pour $x\in\,]0,1]$, $\frac1x\geq1$ donc $\frac1x+a-1\geq a$ : $g$ est définie. Composée de fonctions dérivables : $g'(x)=-\frac1{x^2}f'\left(\frac1x+a-1\right)$.
+\q{2.(b)} Quand $x\to0^+$, $\frac1x+a-1\to+\infty$, donc $g(x)\to f(a)$ : on pose $g(0)=f(a)$.
+\q{3)} $g$ est continue sur $[0,1]$, dérivable sur $]0,1[$, et $g(0)=f(a)=g(1)$. Par Rolle, $g'(x_0)=0$ pour un $x_0\in\,]0,1[$, donc
+$f'(c)=0$ avec $c=\frac1{x_0}+a-1>a$.
+\end{corrige}
+
+\begin{exo}{dvt-13}{2}{suite récurrente I}
+Soit $f(x)=4-\frac14\ln x$ sur $\R_+^*$, $u_0=\frac72$, $u_{n+1}=f(u_n)$. 1) $[3,4]$ est stable par $f$. 2) $(u_n)$ est bien définie. 3) $f$ a un unique point fixe
+$\ell\in[3,4]$. 4) $|u_{n+1}-\ell|\leq\frac1{12}|u_n-\ell|$. 5) $|u_n-\ell|\leq\left(\frac1{12}\right)^n|u_0-\ell|$. 6) Convergence et limite.
+\end{exo}
+
+\begin{corrige}{dvt-13}
+\q{1)} $f$ est décroissante, donc $f([3,4])=[f(4),f(3)]$. $f(3)=4-\frac{\ln3}4<4$ car $\ln3>0$ ; $f(4)=4-\frac{\ln4}4>3$ car $\ln4<4$. Donc $f([3,4])\subset[3,4]$.
+\q{2)} Par récurrence : $u_0\in[3,4]$, et si $u_n\in[3,4]$, $u_{n+1}=f(u_n)$ est défini et dans $[3,4]$.
+\q{3)} $g(x)=f(x)-x$ est continue, strictement décroissante, $g(3)=1-\frac{\ln3}4>0$, $g(4)=-\frac{\ln4}4<0$ : TVI et monotonie, un unique $\ell\in\,]3,4[$.
+\q{4)} $|f'(x)|=\frac1{4x}\leq\frac1{12}$ sur $[3,4]$. IAF : $|f(u_n)-f(\ell)|\leq\frac1{12}|u_n-\ell|$, avec $f(\ell)=\ell$.
+\q{5)} Récurrence immédiate.\quad \q{6)} $\left(\frac1{12}\right)^n\to0$ : $u_n\to\ell$, l'unique solution de $x=4-\frac14\ln x$ dans $[3,4]$.
+\end{corrige}
+
+\begin{exo}{dvt-14}{2}{accroissements finis généralisés}
+Soient $f,g$ continues sur $[a,b]$, dérivables sur $]a,b[$. Montrer qu'il existe $c\in\,]a,b[$ tel que $\big(f(b)-f(a)\big)g'(c)=\big(g(b)-g(a)\big)f'(c)$.
+\end{exo}
+
+\begin{corrige}{dvt-14}
+Soit $h(x)=\big(f(b)-f(a)\big)g(x)-\big(g(b)-g(a)\big)f(x)$, continue sur $[a,b]$, dérivable sur $]a,b[$. On calcule
+$h(a)=f(b)g(a)-g(b)f(a)$ et $h(b)=f(b)g(b)-f(a)g(b)-g(b)f(b)+g(a)f(b)=f(b)g(a)-g(b)f(a)$. Donc $h(a)=h(b)$ ; par Rolle, $h'(c)=0$ pour un $c\in\,]a,b[$,
+ce qui est l'égalité voulue.
+\end{corrige}
+
+\begin{exo}{dvt-15}{2}{d'après Maths C 2021}
+Soit $f(x)=e^{-x^2}$.\quad 1) Déterminer $f'$, $f''$, $f'''$.\quad 2) Justifier l'existence de $\max_{[0,1]}|f'|$ et $\max_\R|f'|$ et les déterminer.\quad 3) Énoncer l'IAF.\quad
+4) Soit $\varepsilon>0$ : trouver $\eta>0$ explicite tel que $|x-y|\leq\eta\Rightarrow|f(x)-f(y)|\leq\varepsilon$.
+\end{exo}
+
+\begin{corrige}{dvt-15}
+\q{1)} $f'(x)=-2xe^{-x^2}$, $f''(x)=(4x^2-2)e^{-x^2}$, $f'''(x)=(12x-8x^3)e^{-x^2}=-4x(2x^2-3)e^{-x^2}$.
+\q{2)} $|f'|$ est continue sur le segment $[0,1]$ : le maximum existe. $|f'|$ est paire ; sur $\R_+$, $h(t)=2te^{-t^2}$ a pour dérivée $(2-4t^2)e^{-t^2}$, positive
+sur $\left[0,\frac1{\sqrt2}\right]$ et négative après : $h$ a un maximum en $\frac1{\sqrt2}\in[0,1]$, égal à $\sqrt2e^{-1/2}=\sqrt{\frac2e}$. Ce maximum, atteint dans $[0,1]$,
+est aussi celui de $|f'|$ sur $\R$. Les deux valent $\sqrt{2/e}$.
+\q{3)} Si $f$ est dérivable sur un intervalle $I$ et $|f'|\leq M$ sur $I$, alors $|f(x)-f(y)|\leq M|x-y|$ pour $x,y\in I$.
+\q{4)} Avec $M=\sqrt{2/e}$, $\eta=\frac\varepsilon M=\varepsilon\sqrt{\frac e2}$ convient.
+\end{corrige}
+
+\begin{exo}{dvt-16}{3}{suite récurrente II}
+Soit $f(x)=e^{-x^2/2}$. 1) $[0,1]$ est stable par $f$. 2) Il existe un unique $\ell\in[0,1]$ tel que $f(\ell)=\ell$. 3) $|f'(x)|\leq\frac1{\sqrt e}$ sur $[0,1]$.
+4) Pour $u_0\in[0,1]$ et $u_{n+1}=f(u_n)$, montrer que $(u_n)$ converge et donner sa limite. 5) Trouver $N$ tel que $u_N$ approche $\ell$ à $10^{-4}$ près
+(on donne $\ln10\approx2{,}3$).
+\end{exo}
+
+\begin{corrige}{dvt-16}
+\q{1)} $f'(x)=-xe^{-x^2/2}\leq0$ sur $[0,1]$ : $f([0,1])=[f(1),f(0)]=[e^{-1/2},1]\subset[0,1]$.
+\q{2)} $g=f-\mathrm{id}$ est continue, strictement décroissante, $g(0)=1>0$, $g(1)=e^{-1/2}-1<0$ : un unique $\ell$.
+\q{3)} $|f'(x)|=xe^{-x^2/2}$, de dérivée $(1-x^2)e^{-x^2/2}\geq0$ sur $[0,1]$ : maximum $e^{-1/2}=\frac1{\sqrt e}$ en $1$.
+\q{4)} Par récurrence, $u_n\in[0,1]$. IAF : $|u_{n+1}-\ell|\leq k|u_n-\ell|$ avec $k=e^{-1/2}<1$, d'où $|u_n-\ell|\leq k^n|u_0-\ell|\leq k^n\to0$ : $u_n\to\ell$.
+\q{5)} $k^N\leq10^{-4}\iff\frac N2\geq4\ln10\approx9{,}2\iff N\geq18{,}4$. $N=19$ convient.
+\end{corrige}
+
+\begin{exo}{dvt-17}{3}{une limite par le TAF}
+Déterminer $\lim_{x\to+\infty}\left[(x+1)e^{\frac1{x+1}}-xe^{\frac1x}\right]$.
+\end{exo}
+
+\begin{corrige}{dvt-17}
+Soit $\varphi(t)=te^{1/t}$ sur $\R_+^*$ : $\varphi'(t)=e^{1/t}-\frac1te^{1/t}=e^{1/t}\left(1-\frac1t\right)$. Par le TAF sur $[x,x+1]$, l'expression vaut $\varphi'(c_x)$ avec
+$x<c_x<x+1$. Quand $x\to+\infty$, $c_x\to+\infty$ et $\varphi'(c_x)\to e^0\cdot1=1$. La limite est $1$.
+\end{corrige}
+
+\begin{exo}{dvt-18}{1}{une dérivée $n$-ième}
+Soit $f(x)=\frac1{1+x}$ sur $]-1,+\infty[$.\quad 1) Justifier que $f$ est $\mathcal C^\infty$ ; calculer $f'$, $f''$, $f'''$.\quad 2) Montrer que $f^{(n)}(x)=\frac{(-1)^nn!}{(1+x)^{n+1}}$.
+\end{exo}
+
+\begin{corrige}{dvt-18}
+\q{1)} Fonction rationnelle sans pôle sur l'intervalle : $\mathcal C^\infty$. $f'=-\frac1{(1+x)^2}$, $f''=\frac2{(1+x)^3}$, $f'''=-\frac6{(1+x)^4}$.
+\q{2)} Vrai pour $n=0$. Si $f^{(n)}=(-1)^nn!(1+x)^{-(n+1)}$, alors $f^{(n+1)}=(-1)^nn!\cdot\big(-(n+1)\big)(1+x)^{-(n+2)}=\frac{(-1)^{n+1}(n+1)!}{(1+x)^{n+2}}$.
+\end{corrige}
+
+\begin{exo}{dvt-19}{1}{dérivées successives usuelles}
+Pour $\alpha\in\R$ et $a>0$, calculer les dérivées $n$-ièmes de :\quad 1) $x^\alpha$\quad 2) $a^x$\quad 3) $\sin x$\quad 4) $\cos x$\quad 5) $\frac1{x+a}$\quad 6) $\ln(3-2x)$.
+\end{exo}
+
+\begin{corrige}{dvt-19}
+\q{1)} Sur $\R_+^*$ : $\alpha(\alpha-1)\cdots(\alpha-n+1)x^{\alpha-n}$.\quad \q{2)} $a^x=e^{x\ln a}$ : $(\ln a)^na^x$.\quad
+\q{3)} $\sin\left(x+n\frac\pi2\right)$ (récurrence : $\sin'(x)=\cos x=\sin\left(x+\frac\pi2\right)$).\quad \q{4)} $\cos\left(x+n\frac\pi2\right)$.\quad
+\q{5)} Sur $\R\setminus\{-a\}$ : $\frac{(-1)^nn!}{(x+a)^{n+1}}$.\quad
+\q{6)} Sur $\left]-\infty,\frac32\right[$, pour $n\geq1$ : $f'(x)=\frac{-2}{3-2x}$, puis par récurrence $f^{(n)}(x)=-\frac{2^n(n-1)!}{(3-2x)^n}$.
+\end{corrige}
+
+\begin{exo}{dvt-20}{1}{une fonction de classe $\mathcal C^1$}
+Montrer que $f(x)=x^3\sin\frac1x$ ($x\neq0$), $f(0)=0$, est de classe $\mathcal C^1$ sur $\R$.
+\end{exo}
+
+\begin{corrige}{dvt-20}
+C'est l'exemple~\ref{x:c1}. Sur $\R^*$, $f$ est $\mathcal C^1$ par opérations. En $0$ : $\frac{f(x)-f(0)}x=x^2\sin\frac1x\to0$, donc $f'(0)=0$. Pour $x\neq0$,
+$f'(x)=3x^2\sin\frac1x-x\cos\frac1x$, et $|f'(x)|\leq3x^2+|x|\to0=f'(0)$ : $f'$ est continue en $0$.
+\end{corrige}
+
+\begin{exo}{dvt-21}{2}{dérivées successives}
+Calculer les dérivées $n$-ièmes de :\quad 1) $x^2e^{-3x}$\quad 2) $\sin(x)e^{2x}$\quad 3) $\cos^2x$.
+\end{exo}
+
+\begin{corrige}{dvt-21}
+\q{1)} Leibniz :
+\[(x^2e^{-3x})^{(n)}=(-3)^nx^2e^{-3x}+n\cdot2x(-3)^{n-1}e^{-3x}+\binom n2\cdot2(-3)^{n-2}e^{-3x}=(-3)^{n-2}\big(9x^2-6nx+n(n-1)\big)e^{-3x}.\]
+\q{2)} $\sin(x)e^{2x}=\mathrm{Im}\left(e^{(2+i)x}\right)$, donc la dérivée $n$-ième est $\mathrm{Im}\left((2+i)^ne^{(2+i)x}\right)$. Avec $2+i=\sqrt5e^{i\theta}$, $\theta=\arctan\frac12$ :
+$\left(\sin(x)e^{2x}\right)^{(n)}=5^{n/2}e^{2x}\sin(x+n\theta)$.
+\q{3)} $\cos^2x=\frac{1+\cos2x}2$ ; pour $n\geq1$, la dérivée $n$-ième vaut $2^{n-1}\cos\left(2x+n\frac\pi2\right)$.
+\end{corrige}
+
+\begin{exo}{dvt-22}{2}{Leibniz et somme binomiale}
+Soient $n\in\N$ et $(a,b)\in\R^2$.\quad 1) Calculer la dérivée $n$-ième de $f(x)=(x-a)^n(x-b)^n$.\quad 2) À l'aide du cas $a=b$, calculer $\sum_{k=0}^n\binom nk^2$.
+\end{exo}
+
+\begin{corrige}{dvt-22}
+\q{1)} $\left((x-a)^n\right)^{(k)}=\frac{n!}{(n-k)!}(x-a)^{n-k}$ et $\left((x-b)^n\right)^{(n-k)}=\frac{n!}{k!}(x-b)^k$. Leibniz :
+$f^{(n)}=\sum_{k=0}^n\binom nk\frac{n!}{(n-k)!}\cdot\frac{n!}{k!}(x-a)^{n-k}(x-b)^k=n!\sum_{k=0}^n\binom nk^2(x-a)^{n-k}(x-b)^k$.
+\q{2)} Pour $a=b$ : $f=(x-a)^{2n}$ et $f^{(n)}=\frac{(2n)!}{n!}(x-a)^n$. La formule de 1) donne $n!\sum_k\binom nk^2(x-a)^n$. En identifiant :
+$\sum_{k=0}^n\binom nk^2=\frac{(2n)!}{(n!)^2}=\binom{2n}n$.
+\end{corrige}
+
+\begin{exo}{dvt-23}{2}{dérivées de $\frac1{1+x^2}$}
+Soit $f(x)=\frac1{1+x^2}$. Montrer que pour tout $n\in\N$, il existe un polynôme $P_n$ tel que $f^{(n)}(x)=\frac{P_n(x)}{(1+x^2)^{n+1}}$.
+\end{exo}
+
+\begin{corrige}{dvt-23}
+Récurrence. $n=0$ : $P_0=1$. Si $f^{(n)}=P_n(1+x^2)^{-(n+1)}$, alors
+$f^{(n+1)}=P_n'(1+x^2)^{-(n+1)}-(n+1)2xP_n(1+x^2)^{-(n+2)}=\frac{(1+x^2)P_n'-2(n+1)xP_n}{(1+x^2)^{n+2}}$, et
+$P_{n+1}=(1+X^2)P_n'-2(n+1)XP_n$ est un polynôme.
+\end{corrige}
+
+\begin{exo}{dvt-24}{3}{une fonction $\mathcal C^\infty$ plate en $0$}
+Soit $f(x)=e^{-1/x}$ si $x>0$, $f(x)=0$ sinon.\quad 1) Justifier que $f$ est $\mathcal C^\infty$ sur $]0,+\infty[$.\quad 2) Montrer que pour tout $n$, il existe un polynôme
+$P_n$ et un entier $q_n$ tels que $f^{(n)}(x)=\frac{P_n(x)}{x^{q_n}}e^{-1/x}$ pour $x>0$.\quad 3) En déduire que $f$ est $\mathcal C^\infty$ sur $\R$ et donner ses dérivées en $0$.
+\end{exo}
+
+\begin{corrige}{dvt-24}
+\q{1)} Composée de $x\mapsto-\frac1x$ et de $\exp$, $\mathcal C^\infty$ sur $]0,+\infty[$. (Sur $]-\infty,0[$, $f$ est nulle.)
+\q{2)} Récurrence : $P_0=1$, $q_0=0$. Si $f^{(n)}=P_nx^{-q_n}e^{-1/x}$, en dérivant :
+\[f^{(n+1)}=\left(\frac{P_n'}{x^{q_n}}-\frac{q_nP_n}{x^{q_n+1}}+\frac{P_n}{x^{q_n+2}}\right)e^{-1/x}=\frac{x^2P_n'-q_nxP_n+P_n}{x^{q_n+2}}e^{-1/x},\]
+donc $q_{n+1}=q_n+2$ et
+$P_{n+1}=X^2P_n'-q_nXP_n+P_n$.
+\q{3)} Pour $x>0$, avec $u=\frac1x\to+\infty$ quand $x\to0^+$ : $\frac{e^{-1/x}}{x^m}=u^me^{-u}\to0$ pour tout entier $m$ (croissances comparées). Montrons par
+récurrence que $f$ est $\mathcal C^n$ sur $\R$ avec $f^{(n)}(0)=0$. Pour $n=0$ : $f(x)\to0=f(0)$ des deux côtés. Si c'est vrai au rang $n$ : à droite,
+$\frac{f^{(n)}(x)-0}x=P_n(x)\frac{e^{-1/x}}{x^{q_n+1}}\to P_n(0)\cdot0=0$ ; à gauche le taux est nul. Donc $f^{(n+1)}(0)=0$. Et $f^{(n+1)}(x)\to0$ quand
+$x\to0^\pm$ (même argument) : $f^{(n+1)}$ est continue en $0$. Donc $f$ est $\mathcal C^\infty$ sur $\R$ et $f^{(n)}(0)=0$ pour tout $n$.
+\retenir{$f$ n'est pas nulle, mais toutes ses dérivées en $0$ sont nulles : sa série de Taylor en $0$ est nulle. Une fonction $\mathcal C^\infty$ n'est pas forcément DSE.}
+\end{corrige}

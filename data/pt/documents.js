@@ -12,17 +12,17 @@ LC.documents = {
     "sousTitre": "Tous les cours : rappels de première année (chapitres 0.x), puis chapitres 1 à 8",
     "type": "complet",
     "fichier": "docs/pt/livres/livret-complet-PT.pdf",
-    "pages": 225,
+    "pages": 237,
     "version": "v1",
     "maj": "2026-11-29",
-    "description": "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (calculs algébriques ; nombres réels et suites ; limites et continuité ; relations de comparaison et développements limités), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py)."
+    "description": "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (calculs algébriques ; nombres réels et suites ; limites et continuité ; dérivabilité ; relations de comparaison et développements limités), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py)."
   },
   "presentations-pt": {
     "titre": "Présentations complètes PT",
     "sousTitre": "Toutes les présentations (rappels de première année, chapitres 1 à 5, 7 et 8)",
     "type": "complet",
     "fichier": "docs/pt/presentations/presentations-completes-PT.pdf",
-    "pages": 887,
+    "pages": 941,
     "version": "v1",
     "maj": "2026-11-29",
     "description": "Les présentations de tous les chapitres réunies en un seul PDF, avec un sommaire et des signets. En séance, on utilise la présentation du chapitre."
@@ -32,7 +32,7 @@ LC.documents = {
     "sousTitre": "Une page par diapositive, pour réviser ou imprimer",
     "type": "complet",
     "fichier": "docs/pt/presentations/presentations-completes-PT-sans-animations.pdf",
-    "pages": 415,
+    "pages": 442,
     "version": "v1",
     "maj": "2026-11-29",
     "description": "La même présentation complète, chaque diapositive dans son état final."
@@ -204,6 +204,62 @@ LC.documents = {
     "version": "v1",
     "maj": "2026-12-02",
     "description": "Vrai ou faux sur les hypothèses des théorèmes, trois limites, une non-existence, un prolongement, une équation par le TVI, une bijection ; corrigé et grille de diagnostic."
+  },
+  /* ---- Chapitre 0.4 — Dérivabilité ---- */
+  "livre-derivabilite": {
+    "titre": "Dérivabilité",
+    "sousTitre": "Chapitre 0.4 · rappels de première année · livret : cours, méthodes, exercices corrigés",
+    "type": "cours",
+    "fichier": "docs/pt/livres/livre-derivabilite.pdf",
+    "source": "docs/pt/sources/livre-derivabilite.tex",
+    "pages": 12,
+    "version": "v1",
+    "maj": "2026-12-02",
+    "description": "Rappels de PTSI : nombre dérivé, opérations et dérivée d'une réciproque, extremums et théorème de Rolle, accroissements finis et monotonie, suites récurrentes, fonctions de classe C^n et formule de Leibniz. Exercices corrigés à la fin."
+  },
+  "presentation-derivabilite": {
+    "titre": "Présentation — Dérivabilité",
+    "sousTitre": "Chapitre 0.4 · Support de deux séances · 5 exercices intégrés",
+    "type": "presentation",
+    "fichier": "docs/pt/presentations/presentation-derivabilite.pdf",
+    "source": "docs/pt/sources/presentation-derivabilite.tex",
+    "pages": 54,
+    "version": "v1",
+    "maj": "2026-12-02",
+    "description": "Les sept parties du livret avec animations, et cinq exercices : recollement et classe C^1, Rolle, inégalités par le TAF, suite récurrente, Leibniz et somme binomiale."
+  },
+  "presentation-derivabilite-statique": {
+    "titre": "Présentation — Dérivabilité (sans animations)",
+    "sousTitre": "Une page par diapositive",
+    "type": "presentation",
+    "fichier": "docs/pt/presentations/presentation-derivabilite-sans-animations.pdf",
+    "source": "docs/pt/sources/presentation-derivabilite.tex",
+    "pages": 27,
+    "version": "v1",
+    "maj": "2026-12-02",
+    "description": "La même présentation, une page par diapositive : pour relire ou imprimer."
+  },
+  "fiche-derivabilite": {
+    "titre": "Fiche de référence — Dérivabilité",
+    "sousTitre": "Chapitre 0.4 · imprimable",
+    "type": "fiche",
+    "fichier": "docs/pt/fiches/fiche-derivabilite.pdf",
+    "source": "docs/pt/sources/fiche-derivabilite.tex",
+    "pages": 1,
+    "version": "v1",
+    "maj": "2026-12-02",
+    "description": "Nombre dérivé, opérations, Rolle, accroissements finis, suites récurrentes, classe C^n et Leibniz, choix de la méthode, pièges."
+  },
+  "bilan-derivabilite": {
+    "titre": "Exercice bilan — Dérivabilité",
+    "sousTitre": "Chapitre 0.4 · 20 min · énoncé, corrigé détaillé, notions évaluées",
+    "type": "bilan",
+    "fichier": "docs/pt/bilans/bilan-derivabilite.pdf",
+    "source": "docs/pt/sources/exercices-bilan.tex",
+    "pages": 2,
+    "version": "v1",
+    "maj": "2026-12-02",
+    "description": "Vrai ou faux sur les contre-exemples classiques, une dérivabilité en un point, une fonction constante par intervalles, une inégalité, une suite récurrente, une dérivée n-ième ; corrigé et grille de diagnostic."
   },
   /* ---- Chapitre 0.6 — Relations de comparaison et développements limités ---- */
   "livre-dl": {
@@ -865,6 +921,17 @@ LC.documents = {
     "maj": "2026-11-06",
     "description": "Les cinq problèmes à travailler en séance après le cours, de la mise en application au niveau DS et concours, avec indications et corrections détaillées."
   },
+  "selection-derivabilite": {
+    "titre": "Sélection — Dérivabilité",
+    "sousTitre": "5 problèmes après le cours : énoncés, indications, corrections",
+    "type": "selection",
+    "fichier": "docs/pt/selection/Selection_derivabilite.pdf",
+    "source": "docs/pt/sources/selection/Selection_derivabilite.tex",
+    "pages": 9,
+    "version": "v1",
+    "maj": "2026-11-06",
+    "description": "Les cinq problèmes à travailler en séance après le cours, de la mise en application au niveau DS et concours, avec indications et corrections détaillées."
+  },
   "selection-dl": {
     "titre": "Sélection — Relations de comparaison et DL",
     "sousTitre": "5 problèmes après le cours : énoncés, indications, corrections",
@@ -965,6 +1032,28 @@ LC.documents = {
     "description": "Les cinq problèmes à travailler en séance après le cours, de la mise en application au niveau DS et concours, avec indications et corrections détaillées."
   },
   /* ---- TD (générés par td/build_td.py) ---- */
+  "td-derivabilite": {
+    "titre": "TD — Dérivabilité",
+    "sousTitre": "Chapitre 0.4 · 29 exercices · énoncés",
+    "type": "td",
+    "fichier": "docs/pt/td/TD_derivabilite.pdf",
+    "source": "docs/pt/sources/td/TD_derivabilite.tex",
+    "pages": 9,
+    "version": "v1",
+    "maj": "2026-11-07",
+    "description": "Tous les exercices du livret (fin de chaque partie du cours) et tous les exercices du TD de la classe, en quatre parties de difficulté croissante. Sans les corrections."
+  },
+  "td-derivabilite-corrections": {
+    "titre": "TD — Dérivabilité : corrections",
+    "sousTitre": "Chapitre 0.4 · corrections détaillées",
+    "type": "td",
+    "fichier": "docs/pt/td/TD_derivabilite_corrections.pdf",
+    "source": "docs/pt/sources/td/TD_derivabilite_corrections.tex",
+    "pages": 8,
+    "version": "v1",
+    "maj": "2026-11-07",
+    "description": "Les corrections détaillées des 29 exercices du TD, dans le même ordre et avec les mêmes numéros."
+  },
   "td-limites": {
     "titre": "TD — Limites et continuité",
     "sousTitre": "Chapitre 0.3 · 29 exercices · énoncés",
