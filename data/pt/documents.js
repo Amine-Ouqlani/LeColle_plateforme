@@ -12,17 +12,17 @@ LC.documents = {
     "sousTitre": "Tous les cours : rappels de première année (chapitres 0.x), puis chapitres 1 à 8",
     "type": "complet",
     "fichier": "docs/pt/livres/livret-complet-PT.pdf",
-    "pages": 213,
+    "pages": 225,
     "version": "v1",
     "maj": "2026-11-29",
-    "description": "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (calculs algébriques ; nombres réels et suites ; relations de comparaison et développements limités), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py)."
+    "description": "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (calculs algébriques ; nombres réels et suites ; limites et continuité ; relations de comparaison et développements limités), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py)."
   },
   "presentations-pt": {
     "titre": "Présentations complètes PT",
     "sousTitre": "Toutes les présentations (rappels de première année, chapitres 1 à 5, 7 et 8)",
     "type": "complet",
     "fichier": "docs/pt/presentations/presentations-completes-PT.pdf",
-    "pages": 832,
+    "pages": 887,
     "version": "v1",
     "maj": "2026-11-29",
     "description": "Les présentations de tous les chapitres réunies en un seul PDF, avec un sommaire et des signets. En séance, on utilise la présentation du chapitre."
@@ -32,7 +32,7 @@ LC.documents = {
     "sousTitre": "Une page par diapositive, pour réviser ou imprimer",
     "type": "complet",
     "fichier": "docs/pt/presentations/presentations-completes-PT-sans-animations.pdf",
-    "pages": 388,
+    "pages": 415,
     "version": "v1",
     "maj": "2026-11-29",
     "description": "La même présentation complète, chaque diapositive dans son état final."
@@ -148,6 +148,62 @@ LC.documents = {
     "version": "v1",
     "maj": "2026-11-29",
     "description": "Vrai ou faux sur les pièges du chapitre (limite monotone, inégalités, $1^\\infty$, suites récurrentes), une borne supérieure, quatre limites, deux suites récurrentes ; corrigé et grille de diagnostic."
+  },
+  /* ---- Chapitre 0.3 — Limites et continuité ---- */
+  "livre-limites": {
+    "titre": "Limites et continuité",
+    "sousTitre": "Chapitre 0.3 · rappels de première année · livret : cours, méthodes, exercices corrigés",
+    "type": "cours",
+    "fichier": "docs/pt/livres/livre-limites.pdf",
+    "source": "docs/pt/sources/livre-limites.tex",
+    "pages": 12,
+    "version": "v1",
+    "maj": "2026-12-02",
+    "description": "Rappels de PTSI : définition de la limite, règles de calcul, caractérisation séquentielle, encadrement et limite monotone, continuité et prolongement, théorème des valeurs intermédiaires, bornes atteintes, théorème de la bijection et fonctions réciproques. Exercices corrigés à la fin."
+  },
+  "presentation-limites": {
+    "titre": "Présentation — Limites et continuité",
+    "sousTitre": "Chapitre 0.3 · Support de deux séances · 5 exercices intégrés",
+    "type": "presentation",
+    "fichier": "docs/pt/presentations/presentation-limites.pdf",
+    "source": "docs/pt/sources/presentation-limites.tex",
+    "pages": 55,
+    "version": "v1",
+    "maj": "2026-12-02",
+    "description": "Les sept parties du livret avec animations, et cinq exercices : formes indéterminées, existence ou non d'une limite, prolongements, TVI, une bijection de R sur ]-1,1[."
+  },
+  "presentation-limites-statique": {
+    "titre": "Présentation — Limites et continuité (sans animations)",
+    "sousTitre": "Une page par diapositive",
+    "type": "presentation",
+    "fichier": "docs/pt/presentations/presentation-limites-sans-animations.pdf",
+    "source": "docs/pt/sources/presentation-limites.tex",
+    "pages": 27,
+    "version": "v1",
+    "maj": "2026-12-02",
+    "description": "La même présentation, une page par diapositive : pour relire ou imprimer."
+  },
+  "fiche-limites": {
+    "titre": "Fiche de référence — Limites et continuité",
+    "sousTitre": "Chapitre 0.3 · imprimable",
+    "type": "fiche",
+    "fichier": "docs/pt/fiches/fiche-limites.pdf",
+    "source": "docs/pt/sources/fiche-limites.tex",
+    "pages": 2,
+    "version": "v1",
+    "maj": "2026-12-02",
+    "description": "Définitions, règles de calcul, limites de référence, théorèmes d'existence, continuité, TVI, bornes atteintes, bijection, choix de la méthode, pièges."
+  },
+  "bilan-limites": {
+    "titre": "Exercice bilan — Limites et continuité",
+    "sousTitre": "Chapitre 0.3 · 20 min · énoncé, corrigé détaillé, notions évaluées",
+    "type": "bilan",
+    "fichier": "docs/pt/bilans/bilan-limites.pdf",
+    "source": "docs/pt/sources/exercices-bilan.tex",
+    "pages": 2,
+    "version": "v1",
+    "maj": "2026-12-02",
+    "description": "Vrai ou faux sur les hypothèses des théorèmes, trois limites, une non-existence, un prolongement, une équation par le TVI, une bijection ; corrigé et grille de diagnostic."
   },
   /* ---- Chapitre 0.6 — Relations de comparaison et développements limités ---- */
   "livre-dl": {
@@ -798,6 +854,17 @@ LC.documents = {
     "maj": "2026-11-29",
     "description": "Les cinq problèmes à travailler en séance après le cours, de la mise en application au niveau DS et concours, avec indications et corrections détaillées."
   },
+  "selection-limites": {
+    "titre": "Sélection — Limites et continuité",
+    "sousTitre": "5 problèmes après le cours : énoncés, indications, corrections",
+    "type": "selection",
+    "fichier": "docs/pt/selection/Selection_limites.pdf",
+    "source": "docs/pt/sources/selection/Selection_limites.tex",
+    "pages": 9,
+    "version": "v1",
+    "maj": "2026-11-06",
+    "description": "Les cinq problèmes à travailler en séance après le cours, de la mise en application au niveau DS et concours, avec indications et corrections détaillées."
+  },
   "selection-dl": {
     "titre": "Sélection — Relations de comparaison et DL",
     "sousTitre": "5 problèmes après le cours : énoncés, indications, corrections",
@@ -898,6 +965,28 @@ LC.documents = {
     "description": "Les cinq problèmes à travailler en séance après le cours, de la mise en application au niveau DS et concours, avec indications et corrections détaillées."
   },
   /* ---- TD (générés par td/build_td.py) ---- */
+  "td-limites": {
+    "titre": "TD — Limites et continuité",
+    "sousTitre": "Chapitre 0.3 · 29 exercices · énoncés",
+    "type": "td",
+    "fichier": "docs/pt/td/TD_limites.pdf",
+    "source": "docs/pt/sources/td/TD_limites.tex",
+    "pages": 9,
+    "version": "v1",
+    "maj": "2026-11-07",
+    "description": "Tous les exercices du livret (fin de chaque partie du cours) et tous les exercices du TD de la classe, en quatre parties de difficulté croissante. Sans les corrections."
+  },
+  "td-limites-corrections": {
+    "titre": "TD — Limites et continuité : corrections",
+    "sousTitre": "Chapitre 0.3 · corrections détaillées",
+    "type": "td",
+    "fichier": "docs/pt/td/TD_limites_corrections.pdf",
+    "source": "docs/pt/sources/td/TD_limites_corrections.tex",
+    "pages": 8,
+    "version": "v1",
+    "maj": "2026-11-07",
+    "description": "Les corrections détaillées des 29 exercices du TD, dans le même ordre et avec les mêmes numéros."
+  },
   "td-calculs": {
     "titre": "TD — Calculs algébriques",
     "sousTitre": "Chapitre 0.1 · 25 exercices · énoncés",

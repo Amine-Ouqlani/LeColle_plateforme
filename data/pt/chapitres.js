@@ -435,6 +435,213 @@ LC.chapitres = [
     ]
   },
   {
+    "id": "limites",
+    "num": "0.3",
+    "bilan": {
+      "doc": "bilan-limites",
+      "corrige": 2,
+      "duree": 20
+    },
+    "titre": "Limites et continuité",
+    "accroche": "Calculer une limite, montrer qu'il n'y en a pas, prolonger une fonction par continuité, puis les trois grands théorèmes : valeurs intermédiaires, bornes atteintes, bijection.",
+    "statut": "complet",
+    "td": {
+      "doc": "td-limites",
+      "corrections": "td-limites-corrections"
+    },
+    "prerequis": [
+      "Nombres réels et suites (chapitre 0.2) : limites de suites.",
+      "Fonctions usuelles et leurs limites aux bornes.",
+      "Croissances comparées."
+    ],
+    "cours": {
+      "doc": "livre-limites",
+      "debut": 4,
+      "fin": 10,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Limite d'une fonction : définitions",
+          "page": 4
+        },
+        {
+          "num": "1.2",
+          "titre": "Propriétés et règles de calcul",
+          "page": 5
+        },
+        {
+          "num": "1.3",
+          "titre": "Théorèmes d'existence de limite",
+          "page": 6
+        },
+        {
+          "num": "1.4",
+          "titre": "Continuité en un point, prolongement",
+          "page": 7
+        },
+        {
+          "num": "1.5",
+          "titre": "Valeurs intermédiaires et bornes atteintes",
+          "page": 8
+        },
+        {
+          "num": "1.6",
+          "titre": "Théorème de la bijection et fonctions réciproques",
+          "page": 9
+        },
+        {
+          "num": "1.7",
+          "titre": "Quelle méthode ? Synthèse",
+          "page": 9
+        }
+      ],
+      "corriges": {
+        "debut": 11,
+        "fin": 12
+      }
+    },
+    "fiche": {
+      "doc": "fiche-limites",
+      "debut": 1,
+      "fin": 2,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Limite : définitions",
+          "page": 1
+        },
+        {
+          "num": "1.2",
+          "titre": "Propriétés et règles de calcul",
+          "page": 1
+        },
+        {
+          "num": "1.3",
+          "titre": "Théorèmes d'existence",
+          "page": 1
+        },
+        {
+          "num": "1.4",
+          "titre": "Continuité, prolongement",
+          "page": 1
+        },
+        {
+          "num": "1.5",
+          "titre": "TVI et bornes atteintes",
+          "page": 1
+        },
+        {
+          "num": "1.6",
+          "titre": "Théorème de la bijection",
+          "page": 2
+        },
+        {
+          "num": "1.7",
+          "titre": "Quelle méthode ? Synthèse",
+          "page": 2
+        }
+      ]
+    },
+    "presentation": {
+      "doc": "presentation-limites",
+      "debut": 1,
+      "fin": 55,
+      "statique": {
+        "doc": "presentation-limites-statique",
+        "debut": 1,
+        "fin": 27
+      },
+      "exercices": 5,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Limite : définitions",
+          "page": 6,
+          "pageStatique": 4
+        },
+        {
+          "num": "1.2",
+          "titre": "Propriétés et règles de calcul",
+          "page": 9,
+          "pageStatique": 6
+        },
+        {
+          "num": "1.3",
+          "titre": "Théorèmes d'existence",
+          "page": 23,
+          "pageStatique": 12
+        },
+        {
+          "num": "1.4",
+          "titre": "Continuité, prolongement",
+          "page": 27,
+          "pageStatique": 14
+        },
+        {
+          "num": "1.5",
+          "titre": "TVI et bornes atteintes",
+          "page": 36,
+          "pageStatique": 18
+        },
+        {
+          "num": "1.6",
+          "titre": "Théorème de la bijection",
+          "page": 45,
+          "pageStatique": 22
+        },
+        {
+          "num": "1.7",
+          "titre": "Synthèse",
+          "page": 53,
+          "pageStatique": 26
+        }
+      ]
+    },
+    "erreurs": [
+      "Garder une inégalité stricte en passant à la limite : $e^{-x}>0$ mais sa limite en $+\\infty$ est $0$.",
+      "Conclure à une limite avec un encadrement dont les deux bornes ont des limites différentes.",
+      "Multiplier une inégalité par un nombre négatif sans en changer le sens.",
+      "Pour une fonction par morceaux, ne regarder qu'un côté du point de raccord.",
+      "Appliquer le théorème des bornes atteintes sur un intervalle qui n'est pas un segment.",
+      "Oublier la continuité dans le TVI ou le théorème de la bijection, ou déduire l'unicité du TVI seul.",
+      "Laisser une puissance $u^v$ sans l'écrire $e^{v\\ln u}$."
+    ],
+    "flash": [
+      {
+        "q": "Définition de $f(x)\\to\\ell$ en $a$ ?",
+        "r": "$\\forall\\varepsilon>0,\\ \\exists\\eta>0,\\ |x-a|\\leq\\eta\\Rightarrow|f(x)-\\ell|\\leq\\varepsilon$."
+      },
+      {
+        "q": "Comment montrer qu'une fonction n'a pas de limite en $a$ ?",
+        "r": "Deux suites qui tendent vers $a$, dont les images ont des limites différentes."
+      },
+      {
+        "q": "$\\lim_{x\\to0}\\frac{\\sin x}x$, $\\frac{\\ln(1+x)}x$, $\\frac{e^x-1}x$ ?",
+        "r": "$1$ pour les trois."
+      },
+      {
+        "q": "Quand peut-on prolonger $f$ par continuité en $a$ ?",
+        "r": "Quand $f$ a une limite finie en $a$."
+      },
+      {
+        "q": "Énoncé du TVI ?",
+        "r": "$f$ continue sur un intervalle : tout réel entre $f(a)$ et $f(b)$ est atteint entre $a$ et $b$."
+      },
+      {
+        "q": "Théorème des bornes atteintes ?",
+        "r": "$f$ continue sur un segment est bornée et atteint son minimum et son maximum."
+      },
+      {
+        "q": "Théorème de la bijection ?",
+        "r": "$f$ continue strictement monotone sur un intervalle $I$ : bijection sur $f(I)$, réciproque continue de même monotonie."
+      },
+      {
+        "q": "Intervalles de $\\arccos$ ?",
+        "r": "$\\arccos:[-1,1]\\to[0,\\pi]$."
+      }
+    ]
+  },
+  {
     "id": "dl",
     "num": "0.6",
     "bilan": {

@@ -1,0 +1,281 @@
+% =====================================================================
+%  TD Limites et continuité (chapitre 0.3, rappels de PTSI)
+%  Exercices du TD 10 de la classe (énoncés repris, corrigés Le Collé).
+%  Identifiants lit-1 à lit-23 : numéro de l'exercice dans le TD de la classe.
+%  Limites vérifiées par calcul formel (sympy).
+% =====================================================================
+
+\begin{exo}{lit-1}{1}{limites directes}
+Calculer, si elles existent :\par
+1) $\lim_{x\to-2}\frac1{x^3}$\quad 2) $\lim_{x\to0^+}\frac1{x^3}$\quad 3) $\lim_{x\to0^-}\frac1{x^3}$\quad 4) $\lim_{x\to0^+}\frac9{x\sqrt x}$\quad
+5) $\lim_{x\to-\infty}\left(-2x^5+\frac6x+13\right)$\quad 6) $\lim_{x\to1}\sqrt{x^2+x+1}$\quad 7) $\lim_{x\to+\infty}\sqrt{x^2+x+1}$\quad
+8) $\lim_{x\to3^+}\frac{-2x-5}{\sqrt{x-3}}$\quad 9) $\lim_{x\to0^+}\frac1{x^2}\left(1+\sqrt x\right)$.
+\end{exo}
+
+\begin{corrige}{lit-1}
+Aucune forme indéterminée : opérations et composition.
+\q{1)} $-\frac18$.\quad \q{2)} $x^3\to0^+$ : $+\infty$.\quad \q{3)} $x^3\to0^-$ : $-\infty$.\quad \q{4)} $x\sqrt x\to0^+$ : $+\infty$.\quad
+\q{5)} $-2x^5\to+\infty$, $\frac6x\to0$ : $+\infty$.\quad \q{6)} Continuité : $\sqrt3$.\quad \q{7)} $x^2+x+1\to+\infty$ : $+\infty$.\quad
+\q{8)} Numérateur $\to-11$, dénominateur $\to0^+$ : $-\infty$.\quad \q{9)} $\frac1{x^2}\to+\infty$ et $1+\sqrt x\to1$ : $+\infty$.
+\piege{en un point où le dénominateur tend vers $0$, le signe du dénominateur décide du signe de l'infini : regarder à gauche et à droite.}
+\end{corrige}
+
+\begin{exo}{lit-2}{1}{formes indéterminées}
+Soit $n\in\N$. Calculer, si elles existent :
+\begin{gather*}
+\text{1) }\lim_{x\to1}\frac{x^3+5x^2-4x-2}{x^2+x-2}\quad\text{2) }\lim_{x\to0^-}\frac{x^2+3|x|}x\quad\text{3) }\lim_{x\to0^+}x^4\ln x\\
+\text{4) }\lim_{x\to1}\frac{1-x^n}{1-x}\quad\text{5) }\lim_{x\to1}\frac{\sqrt{x^4+3x^2+5}-3}{x^2-1}\quad\text{6) }\lim_{x\to\frac\pi4}\frac{\sin x-\cos x}{\sin4x}\\
+\text{7) }\lim_{x\to+\infty}\big(\ln(1+e^x)-x+\pi\big)\quad\text{8) }\lim_{x\to+\infty}\frac{e^x-x^4}{x^{12}+1}\quad\text{9) }\lim_{x\to-\infty}\frac{e^x-x^4}{x^{12}+1}\\
+\text{10) }\lim_{x\to+\infty}\frac{x^2+3|x|}x\quad\text{11) }\lim_{x\to0^+}\frac{x^2+3|x|}x\quad\text{12) }\lim_{x\to+\infty}\arccos\left(-\frac{e^x}{e^x+1}\right)\\
+\text{13) }\lim_{x\to+\infty}\arctan\left(\frac{e^x-e^{-x}}{e^x+e^{-x}}\right)\quad\text{14) }\lim_{x\to+\infty}\frac{e^{\sqrt{\ln x}}}x\quad\text{15) }\lim_{x\to1}\frac{x-1}{\sqrt x-1}
+\end{gather*}
+\end{exo}
+
+\begin{corrige}{lit-2}
+\q{1)} $1$ annule numérateur et dénominateur : $x^3+5x^2-4x-2=(x-1)(x^2+6x+2)$ et $x^2+x-2=(x-1)(x+2)$. Après simplification : $\frac{9}{3}=3$.
+\q{2)} Pour $x<0$, $|x|=-x$ : $\frac{x^2-3x}x=x-3\to-3$.\quad \q{3)} Croissances comparées : $0$.
+\q{4)} $\frac{1-x^n}{1-x}=\sum_{k=0}^{n-1}x^k\to n$ (somme géométrique, $x\neq1$).
+\q{5)} Conjugué : $\frac{x^4+3x^2-4}{(x^2-1)(\sqrt{x^4+3x^2+5}+3)}$ et $x^4+3x^2-4=(x^2-1)(x^2+4)$ : $\frac{x^2+4}{\sqrt{x^4+3x^2+5}+3}\to\frac56$.
+\q{6)} $h=x-\frac\pi4\to0$ : $\sin x-\cos x=\sqrt2\sin h$ et $\sin4x=\sin(\pi+4h)=-\sin4h$. Donc $\frac{\sqrt2\sin h}{-\sin4h}=-\frac{\sqrt2}4\cdot\frac{\sin h}h\cdot\frac{4h}{\sin4h}\to-\frac{\sqrt2}4$.
+\q{7)} $\ln(1+e^x)=x+\ln(1+e^{-x})$, donc l'expression vaut $\ln(1+e^{-x})+\pi\to\pi$.
+\q{8)} $\frac{e^x}{x^{12}}\cdot\frac{1-x^4e^{-x}}{1+x^{-12}}$ : croissances comparées, $+\infty$.\quad
+\q{9)} $e^x\to0$ : $\frac{-x^4}{x^{12}}\cdot\frac{1-e^x/x^4}{1+x^{-12}}\to0$.
+\q{10)} $x>0$ : $x+3\to+\infty$.\quad \q{11)} $x>0$ : $x+3\to3$.
+\q{12)} $-\frac{e^x}{e^x+1}=-\frac1{1+e^{-x}}\to-1$ et $\arccos$ est continue en $-1$ : $\arccos(-1)=\pi$.
+\q{13)} $\frac{1-e^{-2x}}{1+e^{-2x}}\to1$ et $\arctan$ continue : $\frac\pi4$.
+\q{14)} $\exp\left(\sqrt{\ln x}-\ln x\right)$ ; avec $u=\ln x\to+\infty$, $\sqrt u-u=\sqrt u(1-\sqrt u)\to-\infty$ : $0$.
+\q{15)} $x-1=(\sqrt x-1)(\sqrt x+1)$ : $\sqrt x+1\to2$.
+\end{corrige}
+
+\begin{exo}{lit-3}{1}{encadrements}
+Calculer, si elles existent :\quad 1) $\lim_{x\to+\infty}\frac{\lfloor x\rfloor}x$\quad 2) $\lim_{x\to+\infty}\left\lfloor\frac1x\right\rfloor$\quad 3) $\lim_{x\to+\infty}x\cos x$\quad
+4) $\lim_{x\to0}x\sin\frac1x$.
+\end{exo}
+
+\begin{corrige}{lit-3}
+\q{1)} Pour $x>0$ : $x-1<\lfloor x\rfloor\leq x$, donc $1-\frac1x<\frac{\lfloor x\rfloor}x\leq1$ ; gendarmes : $1$.
+\q{2)} Pour $x>1$, $0<\frac1x<1$, donc $\left\lfloor\frac1x\right\rfloor=0$ : limite $0$.
+\q{3)} $x_n=2n\pi\to+\infty$ : $x_n\cos x_n=2n\pi\to+\infty$ ; $y_n=\frac\pi2+2n\pi$ : $y_n\cos y_n=0$. Pas de limite.
+\q{4)} $\left|x\sin\frac1x\right|\leq|x|\to0$ : limite $0$.
+\end{corrige}
+
+\begin{exo}{lit-4}{2}{une limite de référence}
+1) Montrer que $\forall x>-1,\ \frac x{1+x}\leq\ln(1+x)\leq x$.\quad 2) En déduire $\lim_{x\to0}\frac{\ln(1+x)}x$.\quad
+3) En déduire $\lim_{x\to+\infty}\left(1+\frac1x\right)^x$ et $\lim_{x\to0^+}(1+x)^{\ln x}$.
+\end{exo}
+
+\begin{corrige}{lit-4}
+\q{1)} Soit $h(x)=x-\ln(1+x)$ : $h'(x)=1-\frac1{1+x}=\frac x{1+x}$, du signe de $x$ ; $h$ a un minimum en $0$, $h(0)=0$, donc $h\geq0$.
+Soit $g(x)=\ln(1+x)-\frac x{1+x}$ : $g'(x)=\frac1{1+x}-\frac1{(1+x)^2}=\frac x{(1+x)^2}$, minimum en $0$, $g(0)=0$, donc $g\geq0$.
+\q{2)} Pour $x>0$, on divise par $x>0$ : $\frac1{1+x}\leq\frac{\ln(1+x)}x\leq1$. Pour $-1<x<0$, on divise par $x<0$ (inégalités renversées) :
+$1\leq\frac{\ln(1+x)}x\leq\frac1{1+x}$. Dans les deux cas, encadrement entre $1$ et $\frac1{1+x}\to1$ : $\frac{\ln(1+x)}x\to1$.
+\q{3)} $\left(1+\frac1x\right)^x=\exp\left(\frac{\ln(1+u)}u\right)$ avec $u=\frac1x\to0^+$ : limite $e$.
+$(1+x)^{\ln x}=\exp\big(\ln x\ln(1+x)\big)$ et $\ln x\ln(1+x)=(x\ln x)\cdot\frac{\ln(1+x)}x\to0\times1=0$ : limite $1$.
+\end{corrige}
+
+\begin{exo}{lit-5}{2}{revenir à la définition}
+Démontrer avec la définition de la limite :\quad 1) $\lim_{x\to0^+}\frac1{\sqrt x}=+\infty$\quad 2) $\lim_{x\to+\infty}\ln(e^x+1)=+\infty$\quad
+3) $\lim_{x\to-\infty}\ln(e^x+1)=0$\quad 4) $\lim_{x\to1^-}\frac1{x-1}=-\infty$ et $\lim_{x\to1^+}\frac1{x-1}=+\infty$.
+\end{exo}
+
+\begin{corrige}{lit-5}
+\q{1)} Soit $M>0$ et $\eta=\frac1{M^2}$. Pour $0<x\leq\eta$ : $\sqrt x\leq\frac1M$, donc $\frac1{\sqrt x}\geq M$.
+\q{2)} Soit $M\in\R$. Pour $x\geq M$ : $\ln(e^x+1)\geq\ln(e^x)=x\geq M$.
+\q{3)} Soit $\varepsilon>0$ et $A=\ln(e^\varepsilon-1)$. Pour $x\leq A$ : $e^x\leq e^\varepsilon-1$, donc $0<\ln(1+e^x)\leq\varepsilon$.
+\q{4)} Soit $M>0$ et $\eta=\frac1M$. Pour $1-\eta\leq x<1$ : $-\frac1M\leq x-1<0$, donc $\frac1{x-1}\leq-M$. Pour $1<x\leq1+\eta$ : $0<x-1\leq\frac1M$, donc $\frac1{x-1}\geq M$.
+\end{corrige}
+
+\begin{exo}{lit-6}{2}{non-existence de limite}
+Montrer que $f:x\mapsto\cos(\ln x)$, définie sur $\R_+^*$, n'a pas de limite en $+\infty$.
+\end{exo}
+
+\begin{corrige}{lit-6}
+$x_n=e^{2n\pi}\to+\infty$ et $f(x_n)=\cos(2n\pi)=1$ ; $y_n=e^{\pi+2n\pi}\to+\infty$ et $f(y_n)=-1$. Si $f$ avait une limite $\ell$ en $+\infty$, la
+caractérisation séquentielle donnerait $\ell=1$ et $\ell=-1$. Donc $f$ n'a pas de limite en $+\infty$.
+\end{corrige}
+
+\begin{exo}{lit-7}{2}{fonction périodique}
+Montrer qu'une fonction $f:\R\to\R$ périodique admettant une limite finie en $+\infty$ est constante.
+\end{exo}
+
+\begin{corrige}{lit-7}
+Soit $T>0$ une période et $\ell$ la limite. Fixons $x\in\R$. La suite $x_n=x+nT$ tend vers $+\infty$, donc $f(x_n)\to\ell$ (caractérisation
+séquentielle). Mais $f(x_n)=f(x)$ pour tout $n$ : la suite est constante, sa limite est $f(x)$. Par unicité, $f(x)=\ell$. Donc $f$ est constante.
+\end{corrige}
+
+\begin{exo}{lit-8}{3}{contre-exemples}
+Donner un exemple explicite de : 1) une fonction ayant une limite finie en un point $a$ sans être définie en $a$ ; 2) une fonction non bornée
+au voisinage de $+\infty$ qui ne tend ni vers $+\infty$ ni vers $-\infty$ ; 3) une fonction strictement positive sur $\R$ qui tend vers $0$ en $+\infty$ ;
+4) une fonction strictement croissante sur $\R$ dont la limite en $+\infty$ n'est pas $+\infty$ ; 5) une fonction qui tend vers $+\infty$ en $+\infty$
+sans être croissante.
+\end{exo}
+
+\begin{corrige}{lit-8}
+\q{1)} $\frac{\sin x}x$ en $0$, de limite $1$.\quad
+\q{2)} $x\sin x$ : $f\left(\frac\pi2+2n\pi\right)=\frac\pi2+2n\pi\to+\infty$ (non bornée), mais $f(n\pi)=0$ (ne tend pas vers l'infini).\quad
+\q{3)} $e^{-x}$.\quad \q{4)} $\arctan$, de limite $\frac\pi2$.\quad
+\q{5)} $x+2\sin x$ : $f(x)\geq x-2\to+\infty$, mais $f'(x)=1+2\cos x<0$ quand $\cos x<-\frac12$, par exemple en $\pi$ : $f$ n'est pas croissante.
+\end{corrige}
+
+\begin{exo}{lit-9}{1}{fonctions définies par morceaux}
+Étudier la continuité sur $\R$ de $f(x)=\cos\frac1x$ si $x\neq0$, $f(0)=1$, et de $g(x)=e^{-1/x^2}$ si $x>0$, $g(x)=0$ si $x\leq0$.
+\end{exo}
+
+\begin{corrige}{lit-9}
+C'est l'exemple~\ref{x:morceaux}. \q{$f$.} Continue sur $\R^*$ par composition ; pas continue en $0$ : avec $x_n=\frac1{2n\pi}$ et
+$y_n=\frac1{(2n+1)\pi}$, $f(x_n)=1$ et $f(y_n)=-1$, donc $f$ n'a pas de limite en $0$.
+\q{$g$.} Continue sur $]-\infty,0[$ (constante) et sur $]0,+\infty[$ (composition). En $0$ : à gauche $0$ ; à droite $-\frac1{x^2}\to-\infty$ donc
+$e^{-1/x^2}\to0=g(0)$. $g$ est continue sur $\R$.
+\end{corrige}
+
+\begin{exo}{lit-10}{2}{prolongement par continuité}
+Ces fonctions sont-elles prolongeables par continuité au point indiqué ?\quad 1) $\frac x{1+e^{1/x}}$ en $0$\quad 2) $\frac1{x-3}-\frac1{x^2-2x-3}$ en $-1$\quad
+3) $x^2\ln x$ en $0$\quad 4) $\frac{\sqrt{3x^2+1}-2}{x-1}$ en $1$.
+\end{exo}
+
+\begin{corrige}{lit-10}
+\q{1)} En $0^+$ : $e^{1/x}\to+\infty$, $f(x)\to0$. En $0^-$ : $e^{1/x}\to0$, $f(x)\to\frac01=0$. Limite $0$ : prolongeable par $0$.
+\q{2)} $x^2-2x-3=(x-3)(x+1)$, donc $f(x)=\frac{(x+1)-1}{(x-3)(x+1)}=\frac x{(x-3)(x+1)}$. En $-1$, le numérateur tend vers $-1$ et le dénominateur vers $0$ :
+$|f|\to+\infty$. Non prolongeable.
+\q{3)} Croissances comparées : $x^2\ln x\to0$ en $0^+$. Prolongeable par $0$.
+\q{4)} Conjugué : $\frac{3x^2-3}{(x-1)(\sqrt{3x^2+1}+2)}=\frac{3(x+1)}{\sqrt{3x^2+1}+2}\to\frac64=\frac32$. Prolongeable par $\frac32$.
+\end{corrige}
+
+\begin{exo}{lit-11}{3}{équation fonctionnelle et continuité}
+Soit $f:\R\to\R$ continue en $0$ et en $1$, telle que $\forall x\in\R,\ f(x^2)=f(x)$.\quad 1) Vérifier que $f$ est paire.\quad
+2) Soient $x\in\,]0,1[$ et $n\in\N$ : simplifier $f\left(x^{2^n}\right)$ et $f\left(x^{1/2^n}\right)$.\quad 3) En déduire que $f(x)=f(0)=f(1)$ pour $x\in\,]0,1[$.\quad
+4) Montrer que $f$ est constante sur $\R_+$, puis sur $\R$.
+\end{exo}
+
+\begin{corrige}{lit-11}
+\q{1)} $f(-x)=f\big((-x)^2\big)=f(x^2)=f(x)$.
+\q{2)} Par récurrence : $f\left(x^{2^{n+1}}\right)=f\left(\left(x^{2^n}\right)^2\right)=f\left(x^{2^n}\right)=\dots=f(x)$. Avec $y=x^{1/2^n}$ : $f(x)=f\left(y^{2^n}\right)=f(y)$, donc
+$f\left(x^{1/2^n}\right)=f(x)$.
+\q{3)} Pour $x\in\,]0,1[$ : $x^{2^n}\to0$ et $f$ est continue en $0$, donc $f(x)=f\left(x^{2^n}\right)\to f(0)$ ; la suite est constante, d'où $f(x)=f(0)$.
+De même $x^{1/2^n}=\exp\left(\frac{\ln x}{2^n}\right)\to1$ et $f$ continue en $1$ : $f(x)=f(1)$.
+\q{4)} Pour $x>1$, $x^{1/2^n}\to1$, donc $f(x)=f(1)$. Avec 3., $f(0)=f(1)$ ; donc $f$ vaut $f(0)$ sur $\R_+$, et sur $\R$ par parité.
+\end{corrige}
+
+\begin{exo}{lit-12}{1}{fonctions circulaires réciproques}
+Justifier l'existence des fonctions $\arcsin$, $\arccos$ et $\arctan$, en précisant les intervalles de départ et d'arrivée.
+\end{exo}
+
+\begin{corrige}{lit-12}
+C'est l'exemple~\ref{x:arc}, avec le théorème de la bijection.
+\q{$\arcsin$.} $\sin$ est continue sur $\left[-\frac\pi2,\frac\pi2\right]$ et $\sin'=\cos>0$ sur $\left]-\frac\pi2,\frac\pi2\right[$ : strictement croissante. Image
+$[\sin(-\frac\pi2),\sin\frac\pi2]=[-1,1]$. Réciproque $\arcsin:[-1,1]\to\left[-\frac\pi2,\frac\pi2\right]$, continue, strictement croissante.
+\q{$\arccos$.} $\cos$ continue, $\cos'=-\sin<0$ sur $]0,\pi[$ : strictement décroissante sur $[0,\pi]$, image $[-1,1]$. $\arccos:[-1,1]\to[0,\pi]$.
+\q{$\arctan$.} $\tan$ continue, $\tan'=1+\tan^2>0$ sur $\left]-\frac\pi2,\frac\pi2\right[$, limites $-\infty$ et $+\infty$ aux bornes : image $\R$.
+$\arctan:\R\to\left]-\frac\pi2,\frac\pi2\right[$.
+\end{corrige}
+
+\begin{exo}{lit-13}{1}{une équation}
+Montrer que $f:x\mapsto e^{-x}-x^2$ s'annule au moins une fois sur $\R$.
+\end{exo}
+
+\begin{corrige}{lit-13}
+$f$ est continue sur $\R$, $f(0)=1>0$ et $f(1)=\frac1e-1<0$. Par le TVI, $f$ s'annule sur $]0,1[$.
+\end{corrige}
+
+\begin{exo}{lit-14}{1}{point fixe I}
+Soit $f$ continue sur $[a,b]$, à valeurs dans $[a,b]$. Montrer qu'il existe $c\in[a,b]$ tel que $f(c)=c$.
+\end{exo}
+
+\begin{corrige}{lit-14}
+$g(x)=f(x)-x$ est continue sur $[a,b]$. Comme $f(a)\in[a,b]$, $g(a)=f(a)-a\geq0$ ; comme $f(b)\in[a,b]$, $g(b)=f(b)-b\leq0$. Par le TVI, il existe
+$c\in[a,b]$ avec $g(c)=0$, soit $f(c)=c$.
+\end{corrige}
+
+\begin{exo}{lit-15}{1}{composition et fonctions bornées}
+Soient $f:\R\to\R$ bornée et $g:\R\to\R$ continue. Montrer que $g\circ f$ et $f\circ g$ sont bornées.
+\end{exo}
+
+\begin{corrige}{lit-15}
+\q{$f\circ g$.} Pour tout $x$, $f(g(x))$ est une valeur de $f$, donc $|f(g(x))|\leq M$ si $|f|\leq M$.
+\q{$g\circ f$.} Si $|f|\leq M$, $f(x)\in[-M,M]$ pour tout $x$. $g$ est continue sur le segment $[-M,M]$, donc bornée sur ce segment (bornes
+atteintes) : $|g(y)|\leq K$ pour $y\in[-M,M]$. Donc $|g(f(x))|\leq K$.
+\end{corrige}
+
+\begin{exo}{lit-16}{1}{contre-exemples II}
+Donner un exemple explicite : 1) d'une fonction continue sur $[0,1[$ non bornée ; 2) d'une fonction définie sur $[0,1]$, bornée, qui n'atteint pas
+sa borne supérieure ; 3) d'une fonction continue sur $\R_+$, bornée, qui n'atteint pas sa borne supérieure.
+\end{exo}
+
+\begin{corrige}{lit-16}
+\q{1)} $\frac1{1-x}$.\quad \q{2)} $f(x)=x$ sur $[0,1[$ et $f(1)=0$ : borne supérieure $1$, non atteinte (non continue en $1$).\quad
+\q{3)} $\frac x{1+x}$ : borne supérieure $1$, non atteinte car $\frac x{1+x}<1$.
+\end{corrige}
+
+\begin{exo}{lit-17}{1}{bijection I}
+Soit $f(x)=\frac{2x^2}{1+x}$ sur $[1,+\infty[$.\quad 1) Montrer que $f$ réalise une bijection de $[1,+\infty[$ sur un intervalle $J$ à déterminer.\quad
+2) Dresser le tableau de variations de $f^{-1}$.
+\end{exo}
+
+\begin{corrige}{lit-17}
+\q{1)} $f$ est continue et dérivable, $f'(x)=\frac{4x(1+x)-2x^2}{(1+x)^2}=\frac{2x(x+2)}{(1+x)^2}>0$ : strictement croissante. $f(1)=1$ et
+$f(x)=\frac{2x}{1+1/x}\to+\infty$. Par le théorème de la bijection, $f:[1,+\infty[\to J=[1,+\infty[$ est bijective.
+\q{2)} $f^{-1}:[1,+\infty[\to[1,+\infty[$ est continue, strictement croissante, $f^{-1}(1)=1$ et $f^{-1}(y)\to+\infty$ quand $y\to+\infty$. En résolvant
+$2x^2-yx-y=0$ (racine positive) : $f^{-1}(y)=\frac{y+\sqrt{y^2+8y}}4$.
+\end{corrige}
+
+\begin{exo}{lit-18}{2}{bijection II}
+Soit $f(x)=\frac x{1+|x|}$ sur $\R$.\quad 1) Montrer que $f$ réalise une bijection de $\R$ sur $]-1,1[$.\quad 2) Exprimer $f^{-1}(y)$ pour $y\in\,]-1,1[$.
+\end{exo}
+
+\begin{corrige}{lit-18}
+\q{1)} $f$ est impaire et continue. Sur $\R_+$, $f(x)=1-\frac1{1+x}$ est strictement croissante, $f(0)=0$, $f(x)\to1$. Par imparité, $f$ est
+strictement croissante sur $\R$ et $f(x)\to-1$ en $-\infty$. Théorème de la bijection : $f:\R\to]-1,1[$ est bijective.
+\q{2)} Si $y\in[0,1[$, l'antécédent $x$ est positif : $y=\frac x{1+x}\iff x=\frac y{1-y}$. Si $y\in\,]-1,0[$, $x<0$ : $y=\frac x{1-x}\iff x=\frac y{1+y}$.
+Donc $f^{-1}(y)=\frac y{1-|y|}$.
+\end{corrige}
+
+\begin{exo}{lit-19}{2}{point fixe II}
+Soit $f:\R\to\R$ continue telle qu'il existe $d$ réel vérifiant $f(f(d))=d$. Montrer qu'il existe $c$ tel que $f(c)=c$.
+\end{exo}
+
+\begin{corrige}{lit-19}
+Posons $e=f(d)$, de sorte que $f(e)=d$, et $g(x)=f(x)-x$, continue. $g(d)=e-d$ et $g(e)=d-e=-g(d)$ : $g(d)$ et $g(e)$ sont de signes opposés
+(ou nuls). Par le TVI sur l'intervalle d'extrémités $d$ et $e$, $g$ s'annule en un $c$ : $f(c)=c$.
+\end{corrige}
+
+\begin{exo}{lit-20}{2}{fonction continue et périodique}
+Montrer qu'une fonction périodique et continue sur $\R$ est bornée et atteint ses bornes.
+\end{exo}
+
+\begin{corrige}{lit-20}
+Soit $T>0$ une période. Sur le segment $[0,T]$, $f$ est continue : elle est bornée et atteint ses bornes, $m=f(c)$ et $M=f(c')$. Pour $x\in\R$,
+avec $k=\left\lfloor\frac xT\right\rfloor$, $x-kT\in[0,T[$ et $f(x)=f(x-kT)\in[m,M]$. Donc $m$ et $M$ sont le minimum et le maximum de $f$ sur $\R$, atteints en $c$ et $c'$.
+\end{corrige}
+
+\begin{exo}{lit-21}{2}{fonction continue de limite infinie}
+Soit $f:\R\to\R$ continue telle que $\lim_{-\infty}f=\lim_{+\infty}f=+\infty$. Montrer que $f$ est minorée et atteint son minimum.
+\end{exo}
+
+\begin{corrige}{lit-21}
+Comme $f\to+\infty$ en $\pm\infty$, il existe $B>0$ tel que $f(x)>f(0)$ pour $|x|>B$. Sur le segment $[-B,B]$, $f$ est continue : elle atteint un minimum
+$m=f(x_0)$, et $m\leq f(0)$ car $0\in[-B,B]$. Pour $|x|>B$, $f(x)>f(0)\geq m$. Donc $f(x)\geq m$ pour tout $x\in\R$ : $f$ est minorée et atteint son
+minimum en $x_0$.
+\end{corrige}
+
+\begin{exo}{lit-22}{2}{d'après EPITA 2026}
+Montrer que $f(x)=\frac{e^x-e^{-x}}{e^x+e^{-x}}$ réalise une bijection de $\R$ sur un intervalle $J$ à préciser.
+\end{exo}
+
+\begin{corrige}{lit-22}
+$f$ est continue et dérivable sur $\R$, $f'(x)=\frac{(e^x+e^{-x})^2-(e^x-e^{-x})^2}{(e^x+e^{-x})^2}=\frac4{(e^x+e^{-x})^2}>0$ : strictement croissante.
+$f(x)=\frac{1-e^{-2x}}{1+e^{-2x}}\to1$ en $+\infty$ et $f(x)=\frac{e^{2x}-1}{e^{2x}+1}\to-1$ en $-\infty$. Par le théorème de la bijection, $f$ est une
+bijection de $\R$ sur $J=]-1,1[$.
+\end{corrige}
+
+\begin{exo}{lit-23}{3}{théorème des cordes universelles}
+Soient $n\in\N^*$ et $f:[0,1]\to\R$ continue telle que $f(0)=f(1)$. Soit $g(x)=f\left(x+\frac1n\right)-f(x)$ sur $\left[0,1-\frac1n\right]$.\quad
+1) Calculer $\sum_{k=0}^{n-1}g\left(\frac kn\right)$.\quad 2) En déduire qu'il existe $\alpha_n\in\left[0,1-\frac1n\right]$ tel que $f\left(\alpha_n+\frac1n\right)=f(\alpha_n)$.
+\end{exo}
+
+\begin{corrige}{lit-23}
+\q{1)} Télescopage : $\sum_{k=0}^{n-1}\left(f\left(\frac{k+1}n\right)-f\left(\frac kn\right)\right)=f(1)-f(0)=0$.
+\q{2)} $g$ est continue sur $\left[0,1-\frac1n\right]$. Les $n$ nombres $g\left(\frac kn\right)$, $0\leq k\leq n-1$, ont une somme nulle : ils ne peuvent pas être
+tous strictement positifs, ni tous strictement négatifs. Il existe donc $i$ et $j$ avec $g\left(\frac in\right)\leq0\leq g\left(\frac jn\right)$. Par le TVI
+sur l'intervalle d'extrémités $\frac in$ et $\frac jn$ (contenu dans $\left[0,1-\frac1n\right]$), $g$ s'annule en un $\alpha_n$ : $f\left(\alpha_n+\frac1n\right)=f(\alpha_n)$.
+\retenir{une somme nulle de réels contient un terme $\geq0$ et un terme $\leq0$ : c'est souvent ce qui déclenche le TVI.}
+\end{corrige}

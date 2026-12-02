@@ -1,6 +1,141 @@
 /* Le Collé PT — sélection de 5 problèmes par chapitre (généré par outils/td/integrer_selection.py) */
 window.LC = window.LC || {};
 LC.selection = {
+ "limites": {
+  "doc": "selection-limites",
+  "problemes": [
+   {
+    "id": "lit-4",
+    "num": 1,
+    "etape": "Mise en application",
+    "titre": "Une limite de référence",
+    "difficulte": 2,
+    "duree": 25,
+    "origine": "TD de la classe, exercice 4 · TD complet, exercice 12",
+    "notions": [
+     "étude de fonction",
+     "encadrement",
+     "forme exponentielle"
+    ],
+    "objectifs": "Démontrer $\\frac{\\ln(1+x)}x\\to1$ par un encadrement, puis s'en servir pour deux limites en forme $1^\\infty$ et $0\\times\\infty$.",
+    "prerequis": [
+     "Dérivation",
+     "Théorème d'encadrement",
+     "Forme exponentielle $u^v=e^{v\\ln u}$"
+    ],
+    "indications": [
+     "1) Étudier $x-\\ln(1+x)$ et $\\ln(1+x)-\\frac x{1+x}$ : minimum en $0$.",
+     "2) Diviser par $x$ en distinguant $x>0$ et $x<0$.",
+     "3) Écrire chaque puissance sous forme exponentielle."
+    ],
+    "page": 2,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "lit-19",
+    "num": 2,
+    "etape": "Méthodes classiques",
+    "titre": "Point fixe II",
+    "difficulte": 2,
+    "duree": 20,
+    "origine": "TD de la classe, exercice 19 · TD complet, exercice 23",
+    "notions": [
+     "TVI",
+     "fonction auxiliaire"
+    ],
+    "objectifs": "Construire la bonne fonction auxiliaire pour appliquer le TVI : le réflexe des questions d'existence.",
+    "prerequis": [
+     "Théorème des valeurs intermédiaires"
+    ],
+    "indications": [
+     "Poser $e=f(d)$ et $g(x)=f(x)-x$.",
+     "Comparer $g(d)$ et $g(e)$."
+    ],
+    "page": 3,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "lit-21",
+    "num": 3,
+    "etape": "Approfondissement",
+    "titre": "Minimum d'une fonction continue",
+    "difficulte": 2,
+    "duree": 25,
+    "origine": "TD de la classe, exercice 21 · TD complet, exercice 25",
+    "notions": [
+     "bornes atteintes",
+     "limites infinies"
+    ],
+    "objectifs": "Se ramener à un segment pour appliquer le théorème des bornes atteintes, sur une fonction définie sur $\\R$.",
+    "prerequis": [
+     "Théorème des bornes atteintes",
+     "Définition d'une limite infinie"
+    ],
+    "indications": [
+     "Trouver $B$ tel que $f(x)>f(0)$ pour $|x|>B$.",
+     "Le minimum sur $[-B,B]$ est inférieur à $f(0)$."
+    ],
+    "page": 4,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "lit-11",
+    "num": 4,
+    "etape": "Problème de synthèse",
+    "titre": "Équation fonctionnelle et continuité",
+    "difficulte": 3,
+    "duree": 35,
+    "origine": "TD de la classe, exercice 11 · TD complet, exercice 28",
+    "notions": [
+     "continuité",
+     "suites",
+     "parité",
+     "récurrence"
+    ],
+    "objectifs": "Utiliser la continuité en un point avec des suites bien choisies pour montrer qu'une fonction est constante.",
+    "prerequis": [
+     "Caractérisation séquentielle de la continuité",
+     "Limites de $x^{2^n}$ et $x^{1/2^n}$"
+    ],
+    "indications": [
+     "2) Récurrence sur $n$ ; pour $x^{1/2^n}$, poser $y=x^{1/2^n}$.",
+     "3) $x^{2^n}\\to0$ et $x^{1/2^n}\\to1$ pour $x\\in ]0,1[$."
+    ],
+    "page": 5,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "lit-23",
+    "num": 5,
+    "etape": "Niveau DS / concours",
+    "titre": "Théorème des cordes universelles",
+    "difficulte": 3,
+    "duree": 40,
+    "origine": "TD de la classe, exercice 23 · TD complet, exercice 29",
+    "notions": [
+     "TVI",
+     "télescopage",
+     "raisonnement par l'absurde"
+    ],
+    "objectifs": "Un classique des oraux : trouver une corde horizontale de longueur $\\frac1n$ sur le graphe d'une fonction continue.",
+    "prerequis": [
+     "TVI",
+     "Somme télescopique"
+    ],
+    "indications": [
+     "1) Télescopage.",
+     "2) Une somme nulle a un terme $\\geq0$ et un terme $\\leq0$ ; TVI entre les deux points."
+    ],
+    "page": 6,
+    "pageIndication": 7,
+    "pageCorrige": 9
+   }
+  ]
+ },
  "calculs": {
   "doc": "selection-calculs",
   "problemes": [

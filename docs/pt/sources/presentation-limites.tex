@@ -1,0 +1,465 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+% =====================================================================
+%  Le Collé — thème de présentation (même palette et mêmes notations que la fiche)
+% =====================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=0.92]{helvet}
+\usefonttheme{professionalfonts}
+\usepackage{amsmath,amssymb,mathrsfs,stmaryrd}
+\usepackage{microtype}
+\usepackage{booktabs,array,multicol}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,shapes.misc}
+\pgfplotsset{compat=1.17,trig format plots=rad}
+\usepackage{tkz-tab}
+
+% ---------- palette (identique à la fiche) ----------
+\definecolor{Ink}{HTML}{1C2533}\definecolor{Bleu}{HTML}{1F3A5F}\definecolor{BleuMoyen}{HTML}{4A6A8F}
+\definecolor{BleuClair}{HTML}{9DB2C9}\definecolor{Fond}{HTML}{F2F4F7}\definecolor{Ocre}{HTML}{B07A26}
+\definecolor{Brique}{HTML}{A23B2A}\definecolor{Gris}{HTML}{5E6672}\definecolor{Filet}{HTML}{C5CCD6}
+\definecolor{Vert}{HTML}{2E6B4F}
+
+% ---------- notations (identiques à la fiche) ----------
+\newcommand{\K}{\mathbb{K}}\newcommand{\R}{\mathbb{R}}\newcommand{\C}{\mathbb{C}}\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Mn}[1]{\mathcal{M}_{n}(#1)}\newcommand{\rg}{\operatorname{rg}}\newcommand{\vect}{\operatorname{Vect}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\Id}{\operatorname{Id}}\newcommand{\com}{\operatorname{com}}
+\newcommand{\vv}[1]{\overrightarrow{#1}}\newcommand{\ve}[1]{\vec{#1}}
+\newcommand{\dt}[1]{\left|\begin{matrix}#1\end{matrix}\right|}
+\DeclareRobustCommand{\HP}{{\sffamily\bfseries\scriptsize\textcolor{Brique}{[HP]}}}
+
+% ---------- réglages beamer ----------
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0.85cm,text margin right=0.85cm}
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{structure}{fg=Bleu}
+\setbeamercolor{alerted text}{fg=Brique}
+\setbeamerfont{alerted text}{series=\bfseries}
+\setbeamertemplate{itemize item}{\raisebox{0.15em}{\textcolor{Ocre}{\rule{0.38em}{0.38em}}}}
+\setbeamertemplate{itemize subitem}{\textcolor{BleuMoyen}{\scriptsize\textbullet}}
+\setbeamertemplate{enumerate item}{\textcolor{Bleu}{\sffamily\bfseries\insertenumlabel.}}
+\setlength{\leftmargini}{1.2em}
+\setbeamertemplate{blocks}[default]
+
+% numéro de la partie courante, rappelé dans le titre et le pied de page (renvoi à la fiche)
+\def\fichesec{}\def\chapnom{}
+\newcommand{\chapitre}[1]{\def\chapnom{#1}}
+
+\setbeamertemplate{frametitle}{%
+  \vskip0.28cm
+  \ifx\fichesec\empty\else
+    \tikz[baseline=(b.base)]\node[fill=Ocre,text=white,font=\sffamily\bfseries\scriptsize,inner sep=2.5pt,rounded corners=1pt](b){\fichesec};\hspace{0.45em}%
+  \fi
+  {\color{Bleu}\sffamily\bfseries\Large\insertframetitle}\par
+  \vskip0.06cm{\color{Filet}\rule{\linewidth}{0.5pt}}\vskip-0.2cm}
+
+\setbeamertemplate{footline}{%
+  \hbox to\paperwidth{%
+    \hspace*{0.85cm}{\scriptsize\sffamily\color{Gris}Le Collé\ \ \textcolor{Filet}{|}\ \ \chapnom}\hfill
+    {\scriptsize\sffamily\color{Gris}\ifx\fichesec\empty\else fiche \textbf{\color{Ocre}§\fichesec}\quad\fi\insertframenumber}\hspace*{0.85cm}}%
+  \vskip0.18cm
+  \hbox{\begin{tikzpicture}
+    \fill[Fond] (0,0) rectangle (\paperwidth,2.2pt);
+    \pgfmathsetmacro\prog{min(\insertframenumber/max(\inserttotalframenumber,1),1)}
+    \fill[Ocre] (0,0) rectangle ({\prog*\paperwidth},2.2pt);
+  \end{tikzpicture}}}
+
+% ---------- encadrés : même code couleur que la fiche ----------
+\tcbset{sb/.style={enhanced,arc=1pt,boxrule=0pt,left=6pt,right=6pt,top=3pt,bottom=3pt,before skip=0.14cm,after skip=0.14cm,
+  fontupper=\normalsize\raggedright}}
+\newcommand{\etiq}[2]{{\sffamily\bfseries\scriptsize\color{#1}\MakeUppercase{#2}}\par\vspace{2pt}}
+\newtcolorbox{DEF}[1][Définition]{sb,colback=white,borderline west={2pt}{0pt}{Bleu},before upper={\etiq{Bleu}{#1}}}
+\newtcolorbox{PROP}[1][Propriété]{sb,colback=Fond,borderline west={3pt}{0pt}{Bleu},before upper={\etiq{Bleu}{#1}}}
+\newtcolorbox{FORM}[1][Formule]{sb,colback=white,colframe=BleuMoyen,boxrule=0.6pt,before upper={\etiq{BleuMoyen}{#1}}}
+\newtcolorbox{METH}[1]{sb,colback=white,borderline north={1pt}{0pt}{Bleu},borderline south={1pt}{0pt}{Bleu},
+  before upper={{\sffamily\bfseries\scriptsize\colorbox{Bleu}{\color{white}MÉTHODE}\ \color{Bleu}#1}\par\vspace{3pt}}}
+\newtcolorbox{PIEGE}[1][Piège]{sb,colback=Brique!6,borderline west={2pt}{0pt}{Brique},before upper={\etiq{Brique}{#1}}}
+\newtcolorbox{ASTU}[1][Astuce]{sb,colback=Ocre!8,borderline west={2pt}{0pt}{Ocre},before upper={\etiq{Ocre}{#1}}}
+\newtcolorbox{HPBOX}{sb,colback=white,borderline west={2pt}{0pt}{Brique},before upper={\etiq{Brique}{Hors programme}}}
+\newtcolorbox{ATOI}[1][À toi]{sb,colback=Vert!6,borderline west={2pt}{0pt}{Vert},before upper={\etiq{Vert}{#1}}}
+\newtcolorbox{RETENIR}{sb,colback=Bleu!5,colframe=Bleu,boxrule=0.8pt,left=8pt,
+  before upper={\etiq{Bleu}{À retenir}}}
+\newtcolorbox{EX}[1][Exemple]{sb,colback=white,colframe=Filet,boxrule=0.5pt,before upper={\etiq{Gris}{#1}}}
+
+% complément pédagogique absent du livre : étiquette pointillée
+\DeclareRobustCommand{\ajout}{\tikz[baseline=(a.base)]\node[draw=Gris,dashed,text=Gris,font=\sffamily\scriptsize,inner sep=2pt,rounded corners=1pt](a){complément hors livre};}
+\DeclareRobustCommand{\livre}[1]{{\sffamily\scriptsize\color{Gris}[livre #1]}}
+\newcommand{\rep}[1]{\textcolor{Vert}{#1}}% réponse attendue de l'élève
+
+% ---------- styles de figures (identiques au livre) ----------
+\pgfplotsset{courbe/.style={axis lines=middle,axis equal image,
+  axis line style={Gris,-{Stealth[length=4pt]}},
+  xlabel={$x$},ylabel={$y$},ticklabel style={font=\scriptsize\sffamily,color=Gris},
+  every axis x label/.style={at={(ticklabel* cs:1)},anchor=west,font=\small},
+  every axis y label/.style={at={(ticklabel* cs:1)},anchor=south,font=\small},
+  samples=200,smooth}}
+\pgfplotsset{mini/.style={axis lines=middle,axis line style={Filet},xtick=\empty,ytick=\empty,width=3.9cm,height=3.9cm,
+  xmin=-1.15,xmax=1.15,ymin=-1.15,ymax=1.15,title style={font=\footnotesize\sffamily,yshift=-0.1cm},samples=100}}
+\tikzset{arcetude/.style={Bleu,line width=1.25pt},
+         reste/.style={BleuClair,line width=1pt},
+         tgte/.style={Ocre,line width=1pt},
+         asy/.style={Gris,dashed,line width=0.7pt},
+         pt/.style={circle,fill=Ink,inner sep=1.3pt},
+         >={Stealth[length=5pt]}}
+
+% ---------- diapositives de partie ----------
+% \partie{num}{titre}{question guide}{liste des parties du chapitre via \rm}
+\newcommand{\rmitem}[2]{\def\tmp{#1}%
+  \ifx\tmp\fichesec{\color{Bleu}\bfseries #1\quad #2}\else{\color{Gris!70}#1\quad #2}\fi\par\vspace{2pt}}
+\newcommand{\partie}[4]{%
+  \def\fichesec{#1}\section{#2}%
+  \begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[Bleu] (current page.north west) rectangle ([xshift=6.3cm]current page.south west);
+    \node[anchor=north west,text=white,font=\sffamily\bfseries\fontsize{40}{40}\selectfont] at ([xshift=0.8cm,yshift=-1.2cm]current page.north west) {#1};
+    \node[anchor=north west,text width=4.8cm,align=left,text=white,font=\sffamily\bfseries\Large] at ([xshift=0.8cm,yshift=-2.9cm]current page.north west) {\hyphenpenalty=10000\exhyphenpenalty=10000 #2\par};
+    \node[anchor=south west,text width=4.8cm,text=white!75!Bleu,font=\sffamily\scriptsize] at ([xshift=0.8cm,yshift=0.6cm]current page.south west) {\chapnom\\fiche \textbf{§#1}};
+  \end{tikzpicture}
+  \hspace*{5.5cm}\begin{minipage}{8.4cm}
+  {\sffamily\scriptsize\color{Ocre}\bfseries LA QUESTION}\par\vspace{2pt}
+  {\large #3}\par\vspace{0.7cm}
+  {\sffamily\scriptsize\color{Gris}\bfseries DANS CE CHAPITRE}\par\vspace{4pt}
+  {\sffamily\small #4}
+  \end{minipage}
+  \end{frame}}
+
+
+
+% ---------- exercices en séance : énoncé sur une diapositive, correction sur la suivante ----------
+\newcommand{\badgeexo}[1]{\tikz[baseline=(e.base)]\node[fill=Vert,text=white,font=\sffamily\bfseries\scriptsize,inner sep=2.5pt,rounded corners=1pt](e){EXERCICE #1};\hspace{0.4em}}
+\newcommand{\badgecor}[1]{\tikz[baseline=(e.base)]\node[draw=Vert,line width=0.8pt,text=Vert,font=\sffamily\bfseries\scriptsize,inner sep=2.2pt,rounded corners=1pt](e){CORRECTION #1};\hspace{0.4em}}
+\newtcolorbox{ENONCE}[1][]{sb,colback=Vert!6,borderline west={3pt}{0pt}{Vert},left=9pt,top=5pt,bottom=5pt,
+  before upper={{\sffamily\bfseries\scriptsize\color{Vert}À TOI\ifx\relax#1\relax\else\ \ ·\ \ \MakeUppercase{#1}\fi}\par\vspace{4pt}}}
+\newtcolorbox{INDICE}{sb,colback=white,colframe=Vert!60,boxrule=0.5pt,borderline={0.5pt}{0pt}{Vert!60,dashed},
+  before upper={\etiq{Vert}{Indice (si besoin)}}}
+\newtcolorbox{RAIS}[1][Le raisonnement]{sb,colback=Vert!5,borderline west={2pt}{0pt}{Vert},before upper={\etiq{Vert}{#1}}}
+\newtcolorbox{OUTIL}{sb,colback=Fond,borderline west={2pt}{0pt}{Bleu},before upper={\etiq{Bleu}{Propriété ou méthode utilisée}}}
+\newcommand{\etape}[1]{{\sffamily\bfseries\footnotesize\color{Vert}#1}\ }
+\newcommand{\objectif}[1]{\par\vspace{2pt}{\footnotesize\sffamily\color{Gris}Objectif : #1}}
+\newcommand{\Ker}{\operatorname{Ker}}\renewcommand{\Im}{\operatorname{Im}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GLn}[1]{\mathrm{GL}_n(#1)}
+\providecommand{\N}{\mathbb{N}}\providecommand{\ch}{\operatorname{ch}}\providecommand{\sh}{\operatorname{sh}}
+\providecommand{\ient}[2]{\llbracket #1,#2\rrbracket}
+\title{Le Collé --- Limites et continuité}
+\providecommand{\dis}{\displaystyle}
+\begin{document}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Bleu] (current page.north west) rectangle (current page.south east);
+  \node[anchor=north west,text=white!70!Bleu,font=\sffamily\scriptsize] at ([xshift=1cm,yshift=-1.2cm]current page.north west)
+    {LE COLLÉ\ \ ·\ \ MATHÉMATIQUES PT\ \ ·\ \ CHAPITRE 0.3\ \ ·\ \ RAPPELS DE PREMIÈRE ANNÉE};
+  \node[anchor=north west,text=white,font=\sffamily\bfseries\fontsize{26}{30}\selectfont,text width=13cm] at ([xshift=1cm,yshift=-2.1cm]current page.north west)
+    {Limites et continuité};
+  \fill[Ocre] ([xshift=1cm,yshift=-3.6cm]current page.north west) rectangle ([xshift=4cm,yshift=-3.65cm]current page.north west);
+  \node[anchor=north west,text=white!80!Bleu,font=\normalsize,text width=12.5cm] at ([xshift=1cm,yshift=-4cm]current page.north west)
+    {Présentation pour expliquer, avec cinq exercices à chercher en séance ;\\ le \textbf{livret} pour relire, la \textbf{fiche} pour réviser.
+     Mêmes parties (§1.1 à §1.7), mêmes notations.};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Plan : deux séances de 2 h}
+\begin{columns}[T]
+\column{0.58\textwidth}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l l r@{}}
+\multicolumn{3}{@{}l}{\sffamily\bfseries\color{Ocre}Séance 1 --- limites}\\
+\textbf{\color{Bleu}1.1} & Définitions & \\
+\textbf{\color{Bleu}1.2} & Règles de calcul & \color{Vert}Ex.~1, 2\\
+\textbf{\color{Bleu}1.3} & Théorèmes d'existence & \\[2pt]
+\multicolumn{3}{@{}l}{\sffamily\bfseries\color{Ocre}Séance 2 --- continuité}\\
+\textbf{\color{Bleu}1.4} & Continuité, prolongement & \color{Vert}Ex.~3\\
+\textbf{\color{Bleu}1.5} & TVI, bornes atteintes & \color{Vert}Ex.~4\\
+\textbf{\color{Bleu}1.6} & Bijection & \color{Vert}Ex.~5\\
+\textbf{\color{Bleu}1.7} & Synthèse &
+\end{tabular}
+\column{0.38\textwidth}
+\begin{ASTU}[Le fil du chapitre]
+\small Calculer des limites, puis utiliser la continuité pour \textbf{prouver l'existence} : d'une solution, d'un maximum, d'une réciproque.
+\end{ASTU}
+{\small\color{Gris}Sert partout en PT : intégrales, séries, équations, suites implicites.}
+\end{columns}
+\end{frame}
+
+\chapitre{Chapitre 0.3 · Limites et continuité}
+\newcommand{\rmI}{\rmitem{1.1}{Définitions}\rmitem{1.2}{Calculs}\rmitem{1.3}{Existence}
+  \rmitem{1.4}{Continuité}\rmitem{1.5}{TVI, bornes}\rmitem{1.6}{Bijection}\rmitem{1.7}{Synthèse}}
+
+\begin{frame}{Le problème : « s'approcher » sans arriver}
+\begin{columns}[T]
+\column{0.5\textwidth}
+$f(x)=\dfrac{\sin x}x$ n'est pas définie en $0$.\\[6pt]
+\pause
+Mais pour $x$ proche de $0$, $f(x)$ est aussi proche de $1$ qu'on veut : c'est la \textbf{limite}.\\[6pt]
+\pause
+On peut alors poser $f(0)=1$ : la fonction devient \textbf{continue}.
+\column{0.46\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=6cm,height=4.4cm,axis lines=middle,xmin=-9,xmax=9,ymin=-0.4,ymax=1.25,
+  ticklabel style={font=\scriptsize\sffamily,color=Gris},xtick=\empty,ytick={1},samples=200]
+\addplot[Bleu,line width=1.2pt,domain=-9:-0.01] {sin(x)/x};
+\addplot[Bleu,line width=1.2pt,domain=0.01:9] {sin(x)/x};
+\addplot[only marks,mark=o,mark size=2pt,Ocre] coordinates {(0,1)};
+\end{axis}
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+\partie{1.1}{Limite : définitions}{Que veut dire « $f(x)$ tend vers $\ell$ » ?}{\rmI}
+
+\begin{frame}{Définition}
+\begin{DEF}[\livre{déf.~1.2}]
+$f\xrightarrow[x\to a]{}\ell$ : $\forall\varepsilon>0,\ \exists\eta>0,\ \forall x\in D,\ |x-a|\leq\eta\Rightarrow|f(x)-\ell|\leq\varepsilon$.
+\end{DEF}
+\pause
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{PROP}[\livre{prop.~1.3}]
+\small Limite unique ; si $a\in D$, la limite est $f(a)$.\\ Limite en $a$ $\iff$ gauche $=$ droite.
+\end{PROP}
+\column{0.46\textwidth}
+\begin{METH}{\livre{méth.~1.1}}
+\small $\frac1{\sqrt x}\geq M\iff x\leq\frac1{M^2}$ : $\eta=\frac1{M^2}$, donc $\frac1{\sqrt x}\xrightarrow[0^+]{}+\infty$.
+\end{METH}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+\partie{1.2}{Propriétés et règles de calcul}{Comment calculer une limite en pratique ?}{\rmI}
+
+\begin{frame}{Opérations, suites, formes indéterminées}
+\begin{PROP}[\livre{prop.~1.5, 1.6, th.~1.7}]
+Opérations et composition comme pour les suites. \textbf{Séquentielle} : $f\to\ell$ $\iff$ $f(x_n)\to\ell$ pour toute suite $x_n\to a$.
+\end{PROP}
+\pause
+\begin{METH}{Formes indéterminées \livre{méth.~1.3}}
+Factoriser (dominant ou $x-a$) ;\ conjugué ;\ $u^v=e^{v\ln u}$ ;\ croissances comparées ;\ $\frac{\sin x}x$, $\frac{\ln(1+x)}x$, $\frac{e^x-1}x\to1$.
+\end{METH}
+\pause
+\begin{METH}{Pas de limite \livre{méth.~1.2}}
+Deux suites vers $a$, images de limites différentes. $\cos(\ln x)$ : $e^{2n\pi}\mapsto1$, $e^{(2n+1)\pi}\mapsto-1$.
+\end{METH}
+\end{frame}
+
+\begin{frame}{\badgeexo{1}Formes indéterminées}
+\begin{ENONCE}[10 min]
+(a) $\dis\lim_{x\to1}\frac{x^3+5x^2-4x-2}{x^2+x-2}$\quad (b) $\dis\lim_{x\to1}\frac{\sqrt{x^4+3x^2+5}-3}{x^2-1}$\quad (c) $\dis\lim_{x\to\pi/4}\frac{\sin x-\cos x}{\sin4x}$\quad
+(d) $\dis\lim_{x\to+\infty}\frac{e^{\sqrt{\ln x}}}x$
+\objectif{choisir la bonne technique selon la forme.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+(a) Factoriser par $x-1$.\quad (b) Conjugué.\quad (c) $h=x-\frac\pi4$ ; $\sin x-\cos x=\sqrt2\sin\left(x-\frac\pi4\right)$.\quad (d) Tout écrire comme une exponentielle.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{1}Formes indéterminées}
+\etape{(a)} $\frac{(x-1)(x^2+6x+2)}{(x-1)(x+2)}\to\frac93=3$.\qquad
+\etape{(b)} $\frac{(x^2-1)(x^2+4)}{(x^2-1)(\sqrt{\cdots}+3)}\to\frac56$.\\[4pt]
+\pause
+\etape{(c)} $\sin4x=\sin(\pi+4h)=-\sin4h$ : $\frac{\sqrt2\sin h}{-\sin4h}=-\frac{\sqrt2}4\cdot\frac{\sin h}h\cdot\frac{4h}{\sin4h}\to-\frac{\sqrt2}4$.\\[4pt]
+\pause
+\etape{(d)} $\frac{e^{\sqrt{\ln x}}}x=\exp\left(\sqrt{\ln x}-\ln x\right)$ ; avec $u=\ln x\to+\infty$, $\sqrt u-u\to-\infty$ : limite $0$.
+\begin{RAIS}[À retenir]
+Repérer la forme avant de calculer : elle dicte la technique.
+\end{RAIS}
+\end{frame}
+
+\begin{frame}{\badgeexo{2}Exister ou non}
+\begin{ENONCE}[8 min]
+(a) $\dis\lim_{x\to+\infty}\frac{\lfloor x\rfloor}x$\qquad (b) $\dis\lim_{x\to0}x\sin\frac1x$\qquad (c) $x\mapsto x\cos x$ en $+\infty$\qquad (d) $\dis\lim_{x\to+\infty}\arctan\left(\frac{e^x-e^{-x}}{e^x+e^{-x}}\right)$
+\objectif{encadrer, ou exhiber deux suites.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+(a) $x-1<\lfloor x\rfloor\leq x$.\quad (b) Bornée fois $\to0$.\quad (c) $x_n=2n\pi$, $y_n=\frac\pi2+2n\pi$.\quad (d) Diviser par $e^x$, puis composer.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{2}Exister ou non}
+\etape{(a)} $1-\frac1x<\frac{\lfloor x\rfloor}x\leq1$ : limite $1$ (gendarmes).\qquad
+\etape{(b)} $\left|x\sin\frac1x\right|\leq|x|\to0$ : limite $0$.\\[4pt]
+\pause
+\etape{(c)} $f(2n\pi)=2n\pi\to+\infty$ et $f\left(\frac\pi2+2n\pi\right)=0$ : pas de limite.\\[4pt]
+\pause
+\etape{(d)} $\frac{1-e^{-2x}}{1+e^{-2x}}\to1$ et $\arctan$ est continue en $1$ : limite $\arctan1=\frac\pi4$.
+\begin{RAIS}[À retenir]
+Un encadrement donne une limite seulement si les deux bornes ont \emph{la même} limite.
+\end{RAIS}
+\end{frame}
+
+% =====================================================================
+\partie{1.3}{Théorèmes d'existence de limite}{Comment obtenir une limite sans la calculer directement ?}{\rmI}
+
+\begin{frame}{Encadrement, comparaison, monotonie}
+\begin{PROP}[\livre{th.~1.10, 1.11}]
+$f\leq g$ $\Rightarrow$ $\ell\leq\ell'$ (si les limites existent ; inégalités \alert{larges}).\\
+Gendarmes ;\ $|f-\ell|\leq g\to0$ ;\ bornée $\times$ ($\to0$) $\to0$ ;\ $f\geq g\to+\infty\Rightarrow f\to+\infty$.
+\end{PROP}
+\pause
+\begin{PROP}[Limite monotone \livre{th.~1.12}]
+$f$ croissante sur $]a,b[$ : limite en $b^-$, finie si $f$ majorée, $+\infty$ sinon.
+\end{PROP}
+\pause
+\begin{PIEGE}
+$e^{-x}>0$, mais $\lim_{+\infty}e^{-x}=0$ : une inégalité stricte devient large.
+\end{PIEGE}
+\end{frame}
+
+% =====================================================================
+\partie{1.4}{Continuité en un point, prolongement}{Quand peut-on « boucher le trou » d'une fonction ?}{\rmI}
+
+\begin{frame}{Continuité, prolongement, fonctions par morceaux}
+\begin{DEF}[\livre{déf.~1.14, 1.16}]
+Continue en $a$ : $f(x)\to f(a)$. Si $a\notin D$ et $f\to\ell\in\R$ : prolongement par continuité $\tilde f(a)=\ell$.
+\end{DEF}
+\pause
+\begin{METH}{Par morceaux \livre{méth.~1.4}}
+Formules usuelles : continuité par opérations. Au raccord : limite à gauche \textbf{et} à droite, comparées à $f(a)$.
+\end{METH}
+\pause
+\begin{EX}
+$g(x)=e^{-1/x^2}$ ($x>0$), $0$ ($x\leq0$) : $e^{-1/x^2}\to0$ en $0^+$, continue sur $\R$.\quad $\cos\frac1x$ prolongée par $1$ : non continue en $0$.
+\end{EX}
+\end{frame}
+
+\begin{frame}{\badgeexo{3}Prolongements par continuité}
+\begin{ENONCE}[8 min]
+Prolongeables par continuité au point indiqué ?\quad (a) $\dfrac x{1+e^{1/x}}$ en $0$\quad (b) $\dfrac1{x-3}-\dfrac1{x^2-2x-3}$ en $-1$\quad
+(c) $x^2\ln x$ en $0$\quad (d) $\dfrac{\sqrt{3x^2+1}-2}{x-1}$ en $1$
+\objectif{calculer la limite, à gauche et à droite si besoin.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+(a) Distinguer $0^+$ et $0^-$.\quad (b) $x^2-2x-3=(x-3)(x+1)$.\quad (d) Conjugué.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{3}Prolongements par continuité}
+\etape{(a)} $0^+$ : $e^{1/x}\to+\infty$, $f\to0$ ; $0^-$ : $e^{1/x}\to0$, $f\to\frac01=0$. Prolongeable par $0$.\\[4pt]
+\pause
+\etape{(b)} $f(x)=\frac{(x+1)-1}{(x-3)(x+1)}=\frac x{(x-3)(x+1)}\to\pm\infty$ : \alert{non} prolongeable.\\[4pt]
+\pause
+\etape{(c)} Croissances comparées : $\to0$, prolongeable par $0$.\qquad
+\etape{(d)} $\frac{3(x+1)}{\sqrt{3x^2+1}+2}\to\frac64=\frac32$ : prolongeable par $\frac32$.
+\begin{RAIS}[À retenir]
+Prolonger, c'est trouver une limite \textbf{finie} ; une limite infinie ou deux limites latérales différentes l'interdisent.
+\end{RAIS}
+\end{frame}
+
+% =====================================================================
+\partie{1.5}{Valeurs intermédiaires et bornes atteintes}{Que garantit la continuité sur un intervalle ?}{\rmI}
+
+\begin{frame}{Les deux théorèmes}
+\begin{PROP}[TVI \livre{th.~1.18}]
+$f$ continue sur un intervalle : tout réel entre $f(a)$ et $f(b)$ est atteint entre $a$ et $b$.
+\end{PROP}
+\pause
+\begin{PROP}[Bornes atteintes \livre{th.~1.19}]
+$f$ continue sur un \textbf{segment} $[a,b]$ : bornée, atteint son minimum et son maximum.
+\end{PROP}
+\pause
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{METH}{\livre{méth.~1.5}}
+\small Équation $g(x)=0$ : deux signes opposés + TVI ; unicité : stricte monotonie.
+\end{METH}
+\column{0.46\textwidth}
+\begin{PIEGE}
+\small $\frac1{1-x}$ sur $[0,1[$ : continue, non bornée. Pas de segment, pas de théorème.
+\end{PIEGE}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\badgeexo{4}Utiliser le TVI}
+\begin{ENONCE}[10 min]
+1. Montrer que $e^{-x}-x^2$ s'annule sur $\R$.\quad 2. $f:\R\to\R$ continue, avec $d$ tel que $f(f(d))=d$. Montrer que $f$ a un point fixe.\\
+3. $f:\R\to\R$ continue, $T$-périodique : montrer que $f$ est bornée et atteint ses bornes.
+\objectif{construire la bonne fonction auxiliaire.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+2. $g(x)=f(x)-x$ en $d$ et en $f(d)$.\quad 3. Se ramener au segment $[0,T]$.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{4}Utiliser le TVI}
+\etape{1.} $g(0)=1>0$, $g(1)=\frac1e-1<0$, $g$ continue : TVI, zéro dans $]0,1[$.\\[4pt]
+\pause
+\etape{2.} $e=f(d)$ : $g(d)=e-d$ et $g(e)=f(e)-e=d-e=-g(d)$. Signes opposés (ou nuls) : TVI entre $d$ et $e$.\\[4pt]
+\pause
+\etape{3.} Sur $[0,T]$, bornes atteintes : $m=f(c)$, $M=f(c')$. Pour $x\in\R$, $x-kT\in[0,T]$ avec $k=\lfloor x/T\rfloor$, et $f(x)=f(x-kT)\in[m,M]$.
+\begin{RAIS}[À retenir]
+Le TVI s'applique à une fonction bien choisie : $f-\mathrm{id}$ pour un point fixe, $f-g$ pour une égalité.
+\end{RAIS}
+\end{frame}
+
+% =====================================================================
+\partie{1.6}{Théorème de la bijection}{Quand une fonction a-t-elle une réciproque continue ?}{\rmI}
+
+\begin{frame}{Bijection et réciproques}
+\begin{PROP}[\livre{th.~1.21}]
+$f$ continue, strictement monotone sur un intervalle $I$ : bijection de $I$ sur $f(I)$, bornes = limites aux bornes. $f^{-1}$ continue, même monotonie.
+\end{PROP}
+\pause
+\begin{METH}{\livre{méth.~1.7}}
+Continuité ;\ stricte monotonie ($f'>0$) ;\ limites aux bornes ;\ conclure sur $f$ et $f^{-1}$.
+\end{METH}
+\pause
+\begin{EX}[\livre{ex.~1.22}]
+$\arcsin:[-1,1]\to[-\frac\pi2,\frac\pi2]$ ;\ $\arccos:[-1,1]\to[0,\pi]$ ;\ $\arctan:\R\to]-\frac\pi2,\frac\pi2[$.
+\end{EX}
+\end{frame}
+
+\begin{frame}{\badgeexo{5}Une bijection de $\R$ sur $]-1,1[$}
+\begin{ENONCE}[10 min]
+$f(x)=\dfrac x{1+|x|}$.\quad 1. Montrer que $f$ est une bijection de $\R$ sur $]-1,1[$.\quad 2. Exprimer $f^{-1}(y)$ pour $y\in\,]-1,1[$.
+\objectif{appliquer le théorème de la bijection et inverser.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+$f$ est impaire ; sur $\R_+$, $f(x)=1-\frac1{1+x}$. Pour l'inverse, séparer $y\geq0$ et $y<0$.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{5}Une bijection de $\R$ sur $]-1,1[$}
+\etape{1.} Sur $\R_+$, $f(x)=1-\frac1{1+x}$ : continue, strictement croissante, $f(0)=0$, $f\to1$. $f$ impaire : strictement croissante sur $\R$,
+$f\to-1$ en $-\infty$. Théorème de la bijection : $f:\R\to]-1,1[$ bijective.\\[4pt]
+\pause
+\etape{2.} $y\geq0$ : $y=\frac x{1+x}\iff x=\frac y{1-y}$ ;\ $y<0$ : $y=\frac x{1-x}\iff x=\frac y{1+y}$. Donc $\boxed{f^{-1}(y)=\dfrac y{1-|y|}}$.
+\begin{RAIS}[À retenir]
+L'expression de $f^{-1}$ ressemble à celle de $f$ : vérifier sur $f^{-1}(f(x))=x$.
+\end{RAIS}
+\end{frame}
+
+% =====================================================================
+\partie{1.7}{Synthèse}{Face à une question de limite ou de continuité, par quoi commencer ?}{\rmI}
+
+\begin{frame}{Quelle méthode ?}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.42\textwidth}p{0.52\textwidth}@{}}
+\toprule
+\textbf{On veut} & \textbf{Outil}\\\midrule
+une limite sans F.I. & opérations, composition\\
+lever une F.I. & factoriser, conjugué, $e^{v\ln u}$, référence\\
+une limite avec $\lfloor\ \rfloor$, $\sin$, $\cos$ & encadrement\\
+montrer qu'il n'y a pas de limite & deux suites\\
+continuité par morceaux, prolongement & limites à gauche et à droite\\
+une solution d'une équation & TVI, puis monotonie pour l'unicité\\
+un minimum, un maximum & bornes atteintes sur un segment\\
+une réciproque & théorème de la bijection\\
+\bottomrule
+\end{tabular}
+\pause
+\begin{RETENIR}
+Toujours vérifier les hypothèses : continuité, intervalle, segment, stricte monotonie.
+\end{RETENIR}
+\end{frame}
+
+\end{document}

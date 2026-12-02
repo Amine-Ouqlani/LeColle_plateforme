@@ -29,7 +29,7 @@ for cid, ch in CHAPITRES.items():
     for suffixe, cle, titre, sous, desc in [
         ('', f'td-{cid}', f"TD — {ch['titre']}", f"Chapitre {ch['num']} · {n} exercices · énoncés",
          ("Tous les exercices du livret (fin de chaque partie du cours) et tous les exercices du TD de la classe, en quatre parties de difficulté croissante. Sans les corrections."
-          if cid in ('se', 'suites', 'dl', 'calculs') else
+          if cid in ('se', 'suites', 'dl', 'calculs', 'limites') else
           "Tous les exercices du livret (fin de chaque partie du cours), complétés par des exercices complémentaires, en quatre parties de difficulté croissante. Sans les corrections."
           if ch.get('nouveau') else
           f"Tous les exercices du livret pour ce chapitre (TD de la classe, exercices d'entraînement, exemples du cours), complétés par des exercices complémentaires, en quatre parties de difficulté croissante. Sans les corrections.")),

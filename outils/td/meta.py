@@ -38,6 +38,19 @@ ED_PT = [
     ]
 
 CHAPITRES = {
+  'limites': {
+    'num': '0.3', 'titre': 'Limites et continuité', 'court': 'Limites et continuité', 'livre': 'limites', 'nouveau': True,
+    'parties': [
+      ('I', "Applications directes du cours",
+       "Limites directes et formes indéterminées, encadrements, continuité par morceaux, réciproques, TVI.",
+       ['lit-1', 'lit-2', 'lit-3', 'lc-lim', 'lit-9', 'lit-12', 'lit-13', 'lit-14', 'lit-15', 'lit-16', 'lit-17']),
+      ('II', "Exercices classiques et méthodes incontournables",
+       "Limite de référence, définition de la limite, non-existence, prolongements, bijections, points fixes, bornes atteintes.",
+       ['lit-4', 'lit-5', 'lit-6', 'lc-seq', 'lc-gend', 'lit-7', 'lit-10', 'lc-prol', 'lc-tvi', 'lc-bij', 'lit-18', 'lit-19', 'lit-20', 'lit-21', 'lit-22']),
+      ('III', "Exercices de synthèse et approfondissement",
+       "Contre-exemples, équation fonctionnelle, théorème des cordes universelles.",
+       ['lit-8', 'lit-11', 'lit-23']),
+    ]},
   'calculs': {
     'num': '0.1', 'titre': 'Calculs algébriques', 'court': 'Calculs algébriques', 'livre': 'calculs', 'nouveau': True,
     'parties': [
@@ -215,6 +228,35 @@ EXEMPLES = {
 # titre, notions, objectif, indication — pour les exercices absents de data/exercices.js
 META = {
   # ---- Relations de comparaison et DL (livret, et TD 14 de la classe : dlt-k)
+  'lc-lim': ("Lever une forme indéterminée", ["conjugué", "limites de référence", "forme exponentielle"], "Choisir la technique selon la forme.", "Conjugué ; $\\frac{\\sin u}u\\to1$ ; $u^v=e^{v\\ln u}$."),
+  'lc-seq': ("Montrer qu'une limite n'existe pas", ["caractérisation séquentielle"], "Exhiber deux suites.", "Deux suites vers le point, images de limites différentes."),
+  'lc-gend': ("Encadrement avec la partie entière", ["encadrement", "partie entière", "limites à gauche et à droite"], "Encadrer des deux côtés de $0$.", "Multiplier par $x<0$ renverse les inégalités."),
+  'lc-prol': ("Prolongements par continuité", ["prolongement", "limites de référence"], "Décider si une limite finie existe.", "$1-\\cos x=2\\sin^2\\frac x2$."),
+  'lc-tvi': ("Une équation polynomiale", ["TVI", "stricte monotonie"], "Existence et unicité d'une solution.", "TVI sur $[0,1]$, puis monotonie."),
+  'lc-bij': ("Une bijection de $\\R$ sur $\\R$", ["théorème de la bijection"], "Appliquer le théorème de la bijection.", "$f'=1+e^x>0$ ; limites en $\\pm\\infty$."),
+  'lit-1': ("Limites directes", ["opérations", "signe du dénominateur"], "Calculer des limites sans forme indéterminée.", "Regarder le signe de ce qui tend vers $0$."),
+  'lit-2': ("Quinze formes indéterminées", ["factorisation", "conjugué", "croissances comparées"], "Lever les formes indéterminées classiques.", "Factoriser par $x-1$, conjugué, $h=x-\\frac\\pi4$."),
+  'lit-3': ("Encadrements", ["partie entière", "encadrement", "deux suites"], "Encadrer ou montrer la non-existence.", "$x-1<\\lfloor x\\rfloor\\leq x$."),
+  'lit-4': ("Une limite de référence", ["inégalités", "encadrement", "forme exponentielle"], "Obtenir $\\frac{\\ln(1+x)}x\\to1$.", "Étudier $x-\\ln(1+x)$ et $\\ln(1+x)-\\frac x{1+x}$."),
+  'lit-5': ("Revenir à la définition", ["définition de la limite"], "Écrire une preuve avec $\\varepsilon$ et $\\eta$.", "Résoudre l'inégalité voulue pour trouver $\\eta$."),
+  'lit-6': ("Non-existence de limite", ["caractérisation séquentielle"], "Montrer que $\\cos(\\ln x)$ n'a pas de limite.", "$e^{2n\\pi}$ et $e^{\\pi+2n\\pi}$."),
+  'lit-7': ("Fonction périodique", ["caractérisation séquentielle", "périodicité"], "Montrer qu'une fonction est constante.", "Suite $x+nT$."),
+  'lit-8': ("Contre-exemples", ["limites", "monotonie"], "Construire des contre-exemples.", "$x\\sin x$, $x+2\\sin x$, $\\arctan$."),
+  'lit-9': ("Fonctions définies par morceaux", ["continuité", "deux suites"], "Étudier la continuité au raccord.", "Limites à gauche et à droite en $0$."),
+  'lit-10': ("Prolongement par continuité", ["prolongement", "conjugué"], "Décider si on peut prolonger.", "$x^2-2x-3=(x-3)(x+1)$."),
+  'lit-11': ("Équation fonctionnelle et continuité", ["continuité", "suites", "parité"], "Montrer qu'une fonction est constante.", "$x^{2^n}\\to0$ et $x^{1/2^n}\\to1$."),
+  'lit-12': ("Fonctions circulaires réciproques", ["théorème de la bijection"], "Justifier $\\arcsin$, $\\arccos$, $\\arctan$.", "Stricte monotonie sur le bon intervalle."),
+  'lit-13': ("Une équation", ["TVI"], "Montrer qu'une fonction s'annule.", "Valeurs en $0$ et $1$."),
+  'lit-14': ("Point fixe I", ["TVI"], "Trouver un point fixe.", "$g(x)=f(x)-x$."),
+  'lit-15': ("Composition et fonctions bornées", ["bornes atteintes"], "Montrer qu'une composée est bornée.", "$g$ est bornée sur un segment."),
+  'lit-16': ("Contre-exemples II", ["bornes atteintes"], "Voir pourquoi chaque hypothèse compte.", "Intervalle non fermé, fonction discontinue."),
+  'lit-17': ("Bijection I", ["théorème de la bijection", "réciproque"], "Étudier une bijection et sa réciproque.", "$f'(x)=\\frac{2x(x+2)}{(1+x)^2}$."),
+  'lit-18': ("Bijection II", ["théorème de la bijection", "imparité"], "Inverser $\\frac x{1+|x|}$.", "Séparer $y\\geq0$ et $y<0$."),
+  'lit-19': ("Point fixe II", ["TVI"], "Trouver un point fixe à partir de $f(f(d))=d$.", "$g=f-\\mathrm{id}$ en $d$ et en $f(d)$."),
+  'lit-20': ("Fonction continue et périodique", ["bornes atteintes", "périodicité"], "Ramener l'étude à un segment.", "Étudier $f$ sur $[0,T]$."),
+  'lit-21': ("Fonction continue de limite infinie", ["bornes atteintes"], "Montrer qu'un minimum existe.", "Se ramener à un segment $[-B,B]$."),
+  'lit-22': ("D'après EPITA 2026", ["théorème de la bijection"], "Bijection de $\\R$ sur $]-1,1[$.", "$f'=\\frac4{(e^x+e^{-x})^2}$."),
+  'lit-23': ("Théorème des cordes universelles", ["TVI", "télescopage"], "Trouver une corde horizontale de longueur $\\frac1n$.", "Une somme nulle a un terme $\\geq0$ et un terme $\\leq0$."),
   'ca-sigma': ("Écrire avec $\\sum$, télescoper", ["symbole $\\sum$", "changement d'indice", "télescopage"], "Écrire une somme et la calculer par télescopage.", "Logarithme d'un quotient ; décomposer $\\frac1{k^2-1}$."),
   'ca-ref': ("Sommes usuelles", ["linéarité", "sommes de référence", "somme géométrique"], "Ramener une somme à une formule de référence.", "Développer, sortir les constantes, compter les termes."),
   'ca-double': ("Sommes doubles", ["somme triangulaire", "permutation des sommes", "minimum"], "Choisir l'ordre de sommation.", "Sommer d'abord sur l'indice qui rend la somme intérieure simple."),

@@ -105,6 +105,7 @@ qui est acquis et ce qu'il faut revoir. Justifier chaque réponse en citant la p
 \textbf{Chapitre} & \textbf{Exercice bilan} & \textbf{Durée}\\\midrule
 0.1 & Calculs algébriques & 20 min\\
 0.2 & Nombres réels et suites numériques & 20 min\\
+0.3 & Limites et continuité & 20 min\\
 0.6 & Relations de comparaison et DL & 20 min\\
 1 & Algèbre linéaire & 13 min\\
 2 & Déterminants & 13 min\\
@@ -303,6 +304,97 @@ formes indéterminées) et le §1.4 (limite monotone, suites extraites), puis le
 Question 2 & Bornes : §1.1, méthode~1.1 et exemple~1.5.\\
 Question 3 & Limites : §1.3, méthode~1.7, croissances comparées (théorème~1.31) et exemple~1.32 ; puis le TD, exercices 6 à 8.\\
 Partie C & Suites récurrentes : méthode~1.3 (arithmético-géométrique) et méthode~1.10 (plan d'étude) ; TD, exercices 16 à 18.\\
+\end{tabularx}
+\fi
+\fi
+\ifnum\numexpr\CHAP*(\CHAP-12)\relax=0
+% ======================================================================
+%  CHAPITRE 0.3 — LIMITES ET CONTINUITÉ (rappels de première année ; \CHAP = 12)
+% ======================================================================
+\bilan{0.3}{Limites et continuité}{20 min}
+
+\partie{Partie A --- Cours}
+\begin{enumerate}
+\item \emph{Vrai ou faux ?} Justifier par une preuve courte ou un contre-exemple.
+  \begin{enumerate}
+  \item Si $f$ est définie en $a$ et admet une limite en $a$, cette limite vaut $f(a)$.
+  \item Si $f(x)>0$ pour tout $x\in\R$ et $f(x)\to\ell$ en $+\infty$, alors $\ell>0$.
+  \item Une fonction continue sur $]0,1]$ est bornée.
+  \item Si $f$ est continue sur $[a,b]$ et $f(a)f(b)<0$, alors $f$ s'annule une seule fois sur $[a,b]$.
+  \item Une fonction continue et strictement croissante sur $\R$ réalise une bijection de $\R$ sur $\R$.
+  \item Si $|f(x)|\leq x^2$ pour tout $x$ réel, alors $f$ est continue en $0$.
+  \end{enumerate}
+\end{enumerate}
+
+\partie{Partie B --- Limites}
+\begin{enumerate}\setcounter{enumi}{1}
+\item Calculer :\quad (a) $\lim_{x\to+\infty}\left(\sqrt{x^2+3x}-x\right)$\qquad (b) $\lim_{x\to0}\dfrac{e^{2x}-1}{\sin x}$\qquad (c) $\lim_{x\to0^+}x^{\sqrt x}$.
+\item Montrer que $x\mapsto\sin\left(\frac1{x^2}\right)$ n'a pas de limite en $0$.
+\item La fonction $x\mapsto\dfrac{\sqrt{1+x}-1}x$ est-elle prolongeable par continuité en $0$ ?
+\end{enumerate}
+
+\partie{Partie C --- Théorèmes sur un intervalle}
+\begin{enumerate}\setcounter{enumi}{4}
+\item Montrer que l'équation $x^3+2x-2=0$ a une unique solution réelle, et qu'elle appartient à $]0,1[$.
+\item Soit $f(x)=x-\frac1x$ sur $]0,+\infty[$. Montrer que $f$ réalise une bijection de $]0,+\infty[$ sur un intervalle $J$ à préciser, et donner $f^{-1}(0)$.
+\end{enumerate}
+
+\ifprof
+\corrige
+\q{1.a)} \emph{Vrai.} C'est la convention du programme : si $a\in D$, la seule limite possible en $a$ est $f(a)$ \prop{prop.~1.3}.
+
+\q{1.b)} \emph{Faux.} $e^{-x}>0$ et $e^{-x}\to0$ : par passage à la limite, on obtient seulement $\ell\geq0$ \prop{th.~1.10}.
+
+\q{1.c)} \emph{Faux.} $x\mapsto\frac1x$ est continue sur $]0,1]$ et non bornée : $]0,1]$ n'est pas un segment \prop{th.~1.19}.
+
+\q{1.d)} \emph{Faux.} $f(x)=x^3-\frac x4$ sur $[-1,1]$ : $f(-1)=-\frac34<0<\frac34=f(1)$, et $f$ s'annule en $-\frac12$, $0$ et $\frac12$. Le TVI donne l'existence, pas
+l'unicité \prop{th.~1.18}.
+
+\q{1.e)} \emph{Faux.} $\arctan$ est continue et strictement croissante sur $\R$, mais son image est $\left]-\frac\pi2,\frac\pi2\right[$ : l'image est donnée par les
+limites aux bornes \prop{th.~1.21}.
+
+\q{1.f)} \emph{Vrai.} En $x=0$ : $|f(0)|\leq0$, donc $f(0)=0$. Et $|f(x)-0|\leq x^2\to0$, donc $f(x)\to0=f(0)$ \prop{th.~1.11}.
+
+\q{2.a)} Conjugué : $\frac{3x}{\sqrt{x^2+3x}+x}=\frac3{\sqrt{1+3/x}+1}\to\frac32$.
+
+\q{2.b)} $\frac{e^{2x}-1}{2x}\cdot\frac x{\sin x}\cdot2\to1\cdot1\cdot2=2$.
+
+\q{2.c)} $x^{\sqrt x}=\exp(\sqrt x\ln x)$ et $\sqrt x\ln x\to0$ (croissances comparées) : limite $1$.
+
+\q{3.} $x_n=\frac1{\sqrt{\pi/2+2n\pi}}\to0$ donne $\sin\frac1{x_n^2}=1$ ; $y_n=\frac1{\sqrt{n\pi}}\to0$ donne $0$. Deux limites différentes : pas de limite
+\prop{méth.~1.2}.
+
+\q{4.} Conjugué : $\frac{\sqrt{1+x}-1}x=\frac1{\sqrt{1+x}+1}\to\frac12$. Limite finie : prolongeable par $\frac12$ \prop{déf.~1.16}.
+
+\q{5.} $g(x)=x^3+2x-2$ est continue, strictement croissante (somme de fonctions strictement croissantes). $g(0)=-2<0<1=g(1)$ : TVI, une solution
+dans $]0,1[$ ; stricte monotonie : unique \prop{méth.~1.5}.
+
+\q{6.} $f$ est continue, $f'(x)=1+\frac1{x^2}>0$ : strictement croissante. $f(x)\to-\infty$ en $0^+$ et $f(x)\to+\infty$ en $+\infty$. Théorème de la
+bijection : $f:]0,+\infty[\to\R$ bijective. $f(1)=0$, donc $f^{-1}(0)=1$ \prop{th.~1.21}.
+
+\begin{GRILLE}
+\begin{tabularx}{\linewidth}{QNN}
+\entete
+1.a & Limite en un point de $D$. & « Faux » : convention mal connue.\\
+1.b & Passage à la limite. & « Vrai » : l'inégalité stricte est gardée.\\
+1.c & Bornes atteintes. & « Vrai » : segment oublié.\\
+1.d & TVI : existence seulement. & « Vrai » : confusion avec la bijection.\\
+1.e & Image par la bijection. & « Vrai » : limites aux bornes oubliées.\\
+1.f & Encadrement, continuité. & Valeur $f(0)$ non justifiée.\\\midrule
+2 & Formes indéterminées. & Conjugué non fait ; $u^v$ non écrit en exponentielle.\\
+3 & Caractérisation séquentielle. & Suites qui ne tendent pas vers $0$.\\
+4 & Prolongement. & Limite non calculée, ou « $\frac00$ » laissé.\\\midrule
+5 & TVI, monotonie. & Unicité oubliée.\\
+6 & Théorème de la bijection. & Continuité ou limites aux bornes oubliées.\\
+\bottomrule
+\end{tabularx}
+\end{GRILLE}
+
+\partie{Lecture du diagnostic : quoi reprendre}
+\begin{tabularx}{\linewidth}{>{\leavevmode\sffamily\bfseries\footnotesize\color{Bleu}}p{2.2cm}>{\raggedright\arraybackslash\footnotesize}X}
+Partie A & Relire les énoncés exacts des théorèmes du §1.3 et du §1.5, avec leurs hypothèses, et les contre-exemples de l'encadré du §1.5.\\
+Questions 2 à 4 & Formes indéterminées : méthode~1.3 ; non-existence : méthode~1.2 ; TD, exercices 1 à 4, 14, 15, 18 et 19.\\
+Partie C & TVI et bijection : méthodes~1.5 et~1.7 ; TD, exercices 7, 11, 20 à 22 et 26.\\
 \end{tabularx}
 \fi
 \fi

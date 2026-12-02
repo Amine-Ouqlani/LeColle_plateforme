@@ -1,0 +1,529 @@
+\documentclass[a4paper,11pt]{article}
+
+% ============================================================
+%  Le Collé — Séance 1 : Déterminants, courbes paramétrées
+%  © 2026 Ahmed Amine Ouqlani
+% ============================================================
+
+% ---------- Polices ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}          % texte et mathématiques : Palatino
+\usepackage[scaled=0.88]{helvet}   % titres et repères : linéale
+\linespread{1.07}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,stmaryrd}
+\usepackage{microtype}
+
+% ---------- Mise en page ----------
+\usepackage[a4paper,top=2.3cm,bottom=2.3cm,left=2.4cm,right=2.4cm,
+            headheight=14pt,headsep=0.8cm,footskip=1.1cm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em plus 0.15em minus 0.1em}
+\raggedbottom
+\emergencystretch=1.5em
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+
+% ---------- Couleurs : un bleu de nuit, un ocre, des gris ----------
+\usepackage{xcolor}
+\definecolor{Ink}{HTML}{1C2533}
+\definecolor{Bleu}{HTML}{1F3A5F}
+\definecolor{BleuMoyen}{HTML}{4A6A8F}
+\definecolor{BleuClair}{HTML}{9DB2C9}
+\definecolor{Fond}{HTML}{F2F4F7}
+\definecolor{Ocre}{HTML}{B07A26}
+\definecolor{Brique}{HTML}{A23B2A}
+\definecolor{Gris}{HTML}{5E6672}
+\definecolor{Filet}{HTML}{C5CCD6}
+
+% ---------- Packages ----------
+\usepackage{enumitem}
+\setlist{itemsep=0.25em,topsep=0.35em,parsep=0pt}
+\setlist[itemize]{label=\textcolor{BleuMoyen}{\small\textbullet},leftmargin=1.4em}
+\setlist[enumerate]{leftmargin=1.8em,label=\textsf{\small\color{Bleu}\arabic*.}}
+\usepackage{booktabs,array,multicol}
+\usepackage{needspace,float}
+\usepackage[font=small,labelfont={sf,color=Bleu},labelsep=period,skip=6pt]{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.markings}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{tkz-tab}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec,titletoc}
+\usepackage{fancyhdr,lastpage,etoolbox}
+\usepackage[colorlinks=true,linkcolor=Bleu,urlcolor=Bleu,citecolor=Bleu,
+            pdftitle={Le Collé — TD Limites et continuité (corrections)},pdfauthor={Ahmed Amine Ouqlani}]{hyperref}
+
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+% ---------- Titres ----------
+% Chapitres (sections) : grand numéro, titre en linéale, filet ocre
+\titleformat{\section}[display]
+  {\normalfont\sffamily\color{Ink}}
+  {{\small\color{Gris}\textls[200]{\MakeUppercase{Chapitre}}}\\[-0.2em]%
+   {\fontsize{64}{64}\selectfont\color{BleuClair}\thesection}}
+  {0.4em}
+  {\fontsize{25}{30}\selectfont\bfseries}
+  [\vspace{0.5em}{\color{Ocre}\rule{3.2cm}{1.4pt}}]
+\titlespacing*{\section}{0pt}{0pt}{1.6em}
+\titleformat{name=\section,numberless}[display]
+  {\normalfont\sffamily\color{Ink}}{}{0pt}{\fontsize{25}{30}\selectfont\bfseries}
+  [\vspace{0.5em}{\color{Ocre}\rule{3.2cm}{1.4pt}}]
+\titlespacing*{name=\section,numberless}{0pt}{0pt}{1.6em}
+
+\titleformat{\subsection}
+  {\needspace{5\baselineskip}\normalfont\sffamily\Large\bfseries\color{Ink}}
+  {\color{Bleu}\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{1.8em}{0.5em}
+\titleformat{\subsubsection}
+  {\needspace{5\baselineskip}\normalfont\sffamily\large\bfseries\color{Ink}}
+  {\color{Bleu}\thesubsubsection}{0.7em}{}
+\titlespacing*{\subsubsection}{0pt}{1.6em}{0.4em}
+\titleformat{\paragraph}[runin]{\normalfont\sffamily\bfseries\color{Ink}}{}{0pt}{}[.]
+\titlespacing*{\paragraph}{0pt}{0.9em}{0.6em}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+% ---------- Table des matières ----------
+\titlecontents{section}[0pt]{\addvspace{0.7em}\sffamily\bfseries\color{Ink}}
+  {\makebox[2.2em][l]{\color{Bleu}\thecontentslabel}}{}{\hfill\contentspage}[\addvspace{0.2em}]
+\titlecontents{subsection}[2.2em]{\small\linespread{1}\selectfont}
+  {\makebox[2.6em][l]{\color{Gris}\thecontentslabel}}{}{\titlerule*[0.7pc]{.}\contentspage}
+
+% ---------- En-têtes et pieds de page ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad#1}{}}
+\fancyhead[L]{\footnotesize\sffamily\color{Gris}\leftmark}
+\fancyhead[R]{\footnotesize\sffamily\scshape\color{Gris}Le Collé}
+\fancyfoot[C]{\small\sffamily\color{Ink}\thepage}
+\fancyfoot[L]{\scriptsize\sffamily\hyperlink{toc}{\color{Filet}sommaire}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{Filet}\hrule height\headrulewidth width\headwidth}}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\sffamily\color{Ink}\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- Énoncés ----------
+\newtheoremstyle{enonce}{0pt}{0pt}{}{}{\sffamily\bfseries\color{Bleu}}{.}{0.5em}
+  {\thmname{#1}\thmnumber{~#2}\thmnote{\ \normalfont\sffamily\color{Ink}(#3)}}
+\newtheoremstyle{exemple}{0.9em}{0.9em}{}{}{\sffamily\bfseries\color{BleuMoyen}}{.}{0.5em}
+  {\thmname{#1}\thmnumber{~#2}\thmnote{\ \normalfont\sffamily\color{Ink}(#3)}}
+\newtheoremstyle{remarque}{0.7em}{0.7em}{}{}{\sffamily\itshape}{.}{0.5em}{\thmname{#1}\thmnote{\ (#3)}}
+\theoremstyle{enonce}
+\newtheorem{definition}{Définition}[section]
+\newtheorem{theoreme}[definition]{Théorème}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{corollaire}[definition]{Corollaire}
+\theoremstyle{exemple}
+\newtheorem{exemple}[definition]{Exemple}
+\theoremstyle{remarque}
+\newtheorem*{remarque}{Remarque}
+
+\tcbset{
+  defi/.style={enhanced,breakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+     borderline west={1.2pt}{0pt}{Bleu},left=11pt,right=4pt,top=3pt,bottom=3pt,
+     before skip=1.1em,after skip=1.1em},
+  thm/.style={enhanced,breakable,colback=Fond,colframe=Fond,boxrule=0pt,arc=0pt,
+     borderline west={2.4pt}{0pt}{Bleu},left=11pt,right=8pt,top=6pt,bottom=6pt,
+     before skip=1.2em,after skip=1.2em}}
+\tcolorboxenvironment{definition}{defi}
+\tcolorboxenvironment{theoreme}{thm}
+\tcolorboxenvironment{proposition}{thm}
+\tcolorboxenvironment{corollaire}{thm}
+
+\renewcommand{\proofname}{Démonstration}
+\renewcommand{\qedsymbol}{\textcolor{BleuClair}{$\blacksquare$}}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont
+  \topsep0.5em\relax\trivlist\item[\hskip\labelsep\sffamily\itshape\color{Gris}#1.]\ignorespaces}
+  {\popQED\endtrivlist\@endpefalse}
+\makeatother
+
+% ---------- Méthode : filets haut et bas, titre en bandeau ----------
+\makeatletter\newcommand{\methlabelfix}{\protected@edef\@currentlabel{\thetcbcounter}}\makeatother
+\newtcolorbox[auto counter,number within=section]{methode}[2][]{%
+  enhanced,unbreakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+  borderline north={0.9pt}{0pt}{Bleu},borderline south={0.9pt}{0pt}{Bleu},
+  left=4pt,right=4pt,top=8pt,bottom=8pt,before skip=1.4em,after skip=1.4em,
+  before upper={\methlabelfix\phantomsection\addcontentsline{met}{metentry}{\protect\makebox[2.6em][l]{\thetcbcounter}#2}%
+     {\sffamily\bfseries\small\color{white}\colorbox{Bleu}{\strut\ MÉTHODE~\thetcbcounter\ }}%
+     \ \ {\sffamily\bfseries\color{Bleu}#2}\par\smallskip},#1}
+
+% ---------- Repères pédagogiques : un filet de couleur, un mot-clé ----------
+\newcommand{\definirbloc}[3]{% nom, couleur, libellé
+  \newtcolorbox{#1}[1][]{enhanced,breakable,blanker,
+    borderline west={1.4pt}{0pt}{#2},left=10pt,right=2pt,top=1pt,bottom=1pt,
+    before skip=1em,after skip=1em,
+    before upper={{\sffamily\bfseries\footnotesize\color{#2}\textls[120]{\MakeUppercase{#3}}}\quad},##1}}
+\definirbloc{reflexe}{Bleu}{Réflexe}
+\definirbloc{astuce}{Ocre}{Astuce}
+\definirbloc{attention}{Brique}{Attention}
+\definirbloc{enpratique}{BleuMoyen}{En pratique}
+\definirbloc{plusloin}{Gris}{Pour aller plus loin}
+\definirbloc{strategie}{Bleu}{Stratégie}
+\definirbloc{lecture}{BleuMoyen}{Lire le schéma}
+% compatibilité avec les parties reprises
+\newenvironment{garde}{\begin{attention}}{\end{attention}}
+\newenvironment{complementHP}{\begin{plusloin}}{\end{plusloin}}
+\newenvironment{interpretation}{\begin{enpratique}}{\end{enpratique}}
+
+% ---------- Exercices, corrigés ----------
+\newcounter{exo}[section]
+\renewcommand{\theexo}{\thesection.\arabic{exo}}
+\newcommand{\niveau}[1]{{\color{Ocre}\footnotesize
+  \ifcase#1\or$\bullet\circ\circ\circ\circ$\or$\bullet\bullet\circ\circ\circ$\or$\bullet\bullet\bullet\circ\circ$%
+  \or$\bullet\bullet\bullet\bullet\circ$\or$\bullet\bullet\bullet\bullet\bullet$\fi}}
+\newcommand{\serie}[1]{\par\needspace{8\baselineskip}\vspace{1.5em}%
+  \noindent{\sffamily\bfseries\color{Bleu}#1}\par\nobreak\vspace{-0.4em}%
+  \noindent{\color{Filet}\rule{\linewidth}{0.4pt}}\par\nobreak\vspace{0.1em}}
+\newenvironment{exo}[3]{%
+  \par\needspace{5\baselineskip}\vspace{0.75em}\refstepcounter{exo}\label{e:#1}%
+  \def\exolab{#1}%
+  \noindent{\sffamily\bfseries\color{Bleu}Exercice~\theexo}\quad\niveau{#2}%
+  \hfill{\footnotesize\sffamily\color{Gris}#3}\par\nobreak\vspace{0.15em}}%
+  {\par\nopagebreak\noindent\hfill{\scriptsize\sffamily\hyperref[c:\exolab]{\color{Gris}corrigé p.~\pageref{c:\exolab}}}\par}
+\newenvironment{corrige}[1]{%
+  \par\needspace{6\baselineskip}\vspace{1em}\phantomsection\label{c:#1}%
+  \noindent{\sffamily\bfseries\color{Bleu}Exercice~\ref{e:#1}}\quad
+  {\scriptsize\sffamily\hyperref[e:#1]{\color{Gris}énoncé p.~\pageref{e:#1}}}\par\nobreak\vspace{0.2em}}%
+  {\hfill\textcolor{BleuClair}{$\square$}\par}
+\newcommand{\etape}[1]{\par\smallskip\noindent{\sffamily\bfseries\small\color{BleuMoyen}#1.}\ }
+\newenvironment{solution}{\par\noindent{\sffamily\bfseries\small\color{BleuMoyen}Solution.}\ }{\hfill\textcolor{BleuClair}{$\square$}\par}
+\newcommand{\chercher}{\par\smallskip\noindent{\color{Filet}\rule[0.5ex]{1.2cm}{0.4pt}}\
+  {\footnotesize\sffamily\itshape\color{Gris}laisser chercher l'étudiant avant de poursuivre}\par\smallskip}
+
+% ---------- Guide de séance ----------
+
+\newcommand{\marge}[1]{\leavevmode\marginpar{\raggedleft\scriptsize\sffamily\color{Gris}\textls[100]{\MakeUppercase{#1}}}\ignorespaces}
+\newcommand{\Etape}[4]{%
+  \subsection[Étape #1 --- #3 {\color{Gris}(#2)}]{#3}\label{etape:#1}%
+  \noindent{\small\sffamily\color{Gris}{\color{Ocre}\bfseries Étape #1}\quad·\quad #2\quad·\quad #4}\par\medskip}
+\newcommand{\question}[1]{\par\smallskip\noindent{\sffamily\bfseries\small\color{BleuMoyen}Question.}\ \textit{#1}\par\smallskip}
+\newcommand{\rappel}[1]{\par\smallskip\noindent\phantomsection\addcontentsline{rap}{rapentry}{#1}%
+  {\sffamily\bfseries\scriptsize\colorbox{Fond}{\color{Gris}\strut RAPPEL}}\ {\sffamily\small\color{Gris}#1.}\ }
+\newcommand{\pourquoi}{\par\noindent{\sffamily\bfseries\small\color{Ocre}Pourquoi ?}\ }
+
+% Ouverture de chapitre : \ouverture{objectifs}{prérequis}{durée}
+\newcommand{\ouverture}[3]{%
+  \begin{tcolorbox}[enhanced,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,left=12pt,right=12pt,top=10pt,bottom=10pt,
+     before skip=1.2em,after skip=1.6em]
+  \begin{minipage}[t]{0.56\linewidth}
+  {\sffamily\bfseries\small\color{Bleu}OBJECTIFS}\par\vspace{0.3em}\small #1
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}
+  {\sffamily\bfseries\small\color{Bleu}PRÉREQUIS}\par\vspace{0.3em}\small #2
+  \ifx\relax#3\relax\else\par\vspace{0.6em}{\sffamily\bfseries\small\color{Bleu}DURÉE}\par\vspace{0.2em}\small #3\fi
+  \end{minipage}
+  \end{tcolorbox}}
+% Fin de chapitre
+\newenvironment{essentiel}{\par\needspace{12\baselineskip}\vspace{1.5em}%
+  \begin{tcolorbox}[enhanced,unbreakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+   borderline north={1.4pt}{0pt}{Ocre},left=2pt,right=2pt,top=8pt,bottom=4pt]
+  {\sffamily\bfseries\color{Ocre}L'ESSENTIEL DU CHAPITRE}\par\medskip}{\end{tcolorbox}}
+
+% ---------- Notations ----------
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Mn}[1]{\mathcal{M}_{n}(#1)}
+\newcommand{\GLn}[1]{\mathrm{GL}_n(#1)}
+\newcommand{\LE}{\mathcal{L}(E)}
+\newcommand{\rg}{\operatorname{rg}}
+\newcommand{\vect}{\operatorname{Vect}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\sh}{\operatorname{sh}}
+\newcommand{\ch}{\operatorname{ch}}
+\renewcommand{\th}{\operatorname{th}}
+\DeclareMathOperator{\argsh}{argsh}
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+\newcommand{\ve}[1]{\vec{#1}}
+\newcommand{\ient}[2]{\llbracket #1,#2\rrbracket}
+\newcommand{\dt}[1]{\left|\begin{matrix}#1\end{matrix}\right|}
+\newcommand{\dis}{\displaystyle}
+
+% ---------- Figures ----------
+\pgfplotsset{trig format plots=rad}
+\pgfplotsset{courbe/.style={axis lines=middle,axis equal image,
+  axis line style={Gris,-{Stealth[length=5pt]}},
+  xlabel={$x$},ylabel={$y$},ticklabel style={font=\scriptsize\sffamily,color=Gris},
+  every axis x label/.style={at={(ticklabel* cs:1)},anchor=west,font=\small},
+  every axis y label/.style={at={(ticklabel* cs:1)},anchor=south,font=\small},
+  samples=300,smooth,width=0.6\linewidth}}
+\tikzset{arcetude/.style={Bleu,line width=1.25pt},
+         reste/.style={BleuClair,line width=1pt},
+         tgte/.style={Ocre,line width=0.9pt},
+         asy/.style={Gris,dashed,line width=0.6pt},
+         pt/.style={circle,fill=Ink,inner sep=1.2pt}}
+
+% ---------- Navigation ----------
+\makeatletter
+\newcommand*\l@rapentry{\@dottedtocline{1}{0em}{0em}}
+\newcommand*\l@metentry{\@dottedtocline{1}{0em}{0em}}
+\newcommand{\listemethodes}{\@starttoc{met}}
+\newcommand{\listerappels}{\@starttoc{rap}}
+\makeatother
+% onglets de chapitre sur le bord droit
+\usepackage{eso-pic}
+\newif\ifonglets \ongletsfalse
+\newcommand{\dessineronglet}{%
+  \edef\ongcol{\ifnum\value{section}=3 Ocre\else Bleu\fi}%
+  \edef\ongnum{\the\value{section}}%
+  \pgfmathsetmacro{\ongy}{3.2+2.3*(\ongnum-1)}%
+  \begin{tikzpicture}[remember picture,overlay]
+  \fill[\ongcol] ([xshift=-0.75cm,yshift=-\ongy cm]current page.north east)
+     rectangle ([yshift=-\ongy cm-1.9cm]current page.north east);
+  \node[text=white,font=\sffamily\bfseries\large] at ([xshift=-0.37cm,yshift=-\ongy cm-0.95cm]current page.north east)
+     {\ongnum};
+  \end{tikzpicture}}
+\AddToShipoutPictureBG{\ifonglets\ifnum\value{section}>0 \dessineronglet\fi\fi}
+% blocs de navigation et d'enseignement
+\definirbloc{commencer}{Gris}{Si vous commencez ici}
+\definirbloc{horsprogramme}{Brique}{Hors programme}
+\newcommand{\HP}{\,{\sffamily\bfseries\scriptsize\textcolor{Brique}{[HP]}}}
+\newcommand{\source}[1]{{\footnotesize\sffamily\color{Gris}\,(#1)}}
+\newcommand{\coupdepouce}[1]{\par\vspace{-0.2em}\noindent{\footnotesize\sffamily\color{Gris}%
+  \textbf{Coup de pouce} (à donner si l'étudiant bloque) : #1}\par}
+\newcommand{\pointarret}[1]{\par\vspace{1em}\noindent{\color{Filet}\rule[0.5ex]{\linewidth}{0.4pt}}\par\nobreak
+  \noindent{\footnotesize\sffamily\color{Ocre}\bfseries POINT D'ARRÊT POSSIBLE}\quad{\footnotesize\sffamily\color{Gris}#1}\par\vspace{0.6em}}
+\newcommand{\demarche}[1]{\noindent{\sffamily\bfseries\small\color{BleuMoyen}Démarche.}\ \textit{#1}\par\smallskip}
+
+% ---------- Corrigés : idées, astuces, pièges, à retenir ----------
+\newcommand{\choix}[1]{\par\noindent{\sffamily\bfseries\small\color{BleuMoyen}Choix de la méthode.}\ #1\par\smallskip}
+\newcommand{\gain}[1]{\par\noindent{\sffamily\bfseries\small\color{Ocre}Astuce.}\ #1\par}
+\newcommand{\piege}[1]{\par\noindent{\sffamily\bfseries\small\color{Brique}Piège.}\ #1\par}
+\newtcolorbox{retenirbox}{enhanced,breakable,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,
+  borderline west={2pt}{0pt}{Ocre},left=8pt,right=6pt,top=4pt,bottom=4pt,before skip=0.7em,after skip=0.5em}
+\newcommand{\retenir}[1]{\begin{retenirbox}{\sffamily\bfseries\footnotesize\color{Ocre}À RETENIR}\quad #1\end{retenirbox}}
+\newcommand{\TD}[1]{{\color{Ocre}\bfseries TD\,#1}\ ·\ }
+\newcommand{\q}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{Bleu}#1}\ }
+\providecommand{\iddots}{\mathinner{\mkern1mu\raise1pt\hbox{.}\mkern2mu\raise4pt\hbox{.}\mkern2mu\raise7pt\hbox{.}\mkern1mu}}
+
+\providecommand{\Ker}{\operatorname{Ker}}\renewcommand{\Im}{\operatorname{Im}}\providecommand{\tr}{\operatorname{tr}}\providecommand{\Sp}{\operatorname{Sp}}
+
+% ================================================================ TD : mise en page propre au livret d'exercices
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{Gris}TD · Limites et continuité · corrections}
+\fancyhead[R]{\footnotesize\sffamily\scshape\color{Gris}Le Collé}
+\fancyfoot[C]{\small\sffamily\color{Ink}\thepage\,/\,\pageref{LastPage}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\sffamily\color{Ink}\thepage\,/\,\pageref{LastPage}}\renewcommand{\headrulewidth}{0pt}}
+\makeatletter
+\newcommand{\partie}[3]{% numéro, titre, description
+  \par\needspace{10\baselineskip}\vspace{1.4em}\phantomsection\label{partie:#1}\pdfbookmark[0]{Partie #1}{partie.#1}%
+  {\sffamily\small\color{Gris}\textls[200]{PARTIE #1}}\par\nobreak\vspace{0.1em}
+  {\sffamily\bfseries\LARGE\color{Ink}#2}\par\nobreak\vspace{0.3em}
+  {\color{Ocre}\rule{2.6cm}{1.2pt}}\par\nobreak\vspace{0.2em}
+  {\small\color{Gris}#3}\par\nobreak\vspace{0.6em}}
+\newcommand{\exercice}[7]{% numéro, difficulté, titre, origine, notions, identifiant, page du corrigé
+  \par\needspace{8\baselineskip}\vspace{1.1em}\phantomsection
+  \def\@currentlabel{#1}\label{e:#6}\pdfbookmark[1]{Exercice #1}{e.#6}%
+  \noindent{\sffamily\bfseries\large\color{Bleu}Exercice~#1}\quad\niveau{#2}\hfill{\footnotesize\sffamily\color{Gris}#4}\par\nobreak
+  \vspace{0.1em}\noindent{\sffamily\bfseries\color{Ink}#3}\par\nobreak
+  \vspace{0.1em}\noindent{\footnotesize\sffamily\color{Gris}Notions : #5.\hfill\mbox{corrigé p.~#7}\par}\nobreak
+  \vspace{0.35em}}
+\newcommand{\renvoi}[1]{\par\nopagebreak\vspace{0.2em}\noindent\hfill{\scriptsize\sffamily\color{Gris}#1}\par}
+\newcommand{\place}{\par\vspace{1.6cm plus 0.6cm minus 0.6cm}}
+\newcommand{\correction}[4]{% numéro, titre, identifiant, renvoi
+  \par\needspace{7\baselineskip}\vspace{1.3em}\phantomsection
+  \def\@currentlabel{#1}\label{e:#3}\pdfbookmark[1]{Exercice #1}{c.#3}%
+  {\color{Filet}\hrule height 0.4pt}\vspace{0.5em}
+  \noindent{\sffamily\bfseries\large\color{Bleu}Exercice~#1}\quad{\sffamily\bfseries\color{Ink}#2}\hfill{\scriptsize\sffamily\color{Gris}#4}\par\nobreak
+  \vspace{0.4em}}
+\newcommand{\sommaireligne}[3]{\noindent\hbox to 2.2em{\hfill\sffamily\color{Bleu}#1.}\enspace\begin{minipage}[t]{0.8\linewidth}\raggedright#2\end{minipage}\hfill\pageref{e:#3}\par}
+\makeatother
+\setlength{\parskip}{0.5em plus 0.15em minus 0.1em}
+
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\small\color{Gris}\textls[150]{LE COLLÉ · MATHÉMATIQUES PT · CHAPITRE 0.3}}\par\vspace{0.2em}
+{\sffamily\bfseries\fontsize{26}{30}\selectfont\color{Ink}TD --- Limites et continuité}\par\vspace{0.3em}
+{\sffamily\Large\color{BleuMoyen}Corrections}\par\vspace{0.4em}
+{\color{Ocre}\rule{3.2cm}{1.4pt}}\par\vspace{0.8em}
+{\small Corrections détaillées des 29 exercices du TD, dans le même ordre et avec les mêmes numéros.
+Chaque correction commence par le choix de la méthode, puis détaille les calculs ; les encadrés « À retenir » résument ce qui
+resservira. Les renvois « méthode~1.3 du livret » désignent le cours.
+\textbf{Chercher d'abord l'exercice} avant d'ouvrir sa correction.}
+
+\partie{I}{Applications directes du cours}{}
+\correction{1}{Limites directes}{lit-1}{énoncé : TD, p.~2}
+Aucune forme indéterminée : opérations et composition.
+\q{1)} $-\frac18$.\quad \q{2)} $x^3\to0^+$ : $+\infty$.\quad \q{3)} $x^3\to0^-$ : $-\infty$.\quad \q{4)} $x\sqrt x\to0^+$ : $+\infty$.\quad
+\q{5)} $-2x^5\to+\infty$, $\frac6x\to0$ : $+\infty$.\quad \q{6)} Continuité : $\sqrt3$.\quad \q{7)} $x^2+x+1\to+\infty$ : $+\infty$.\quad
+\q{8)} Numérateur $\to-11$, dénominateur $\to0^+$ : $-\infty$.\quad \q{9)} $\frac1{x^2}\to+\infty$ et $1+\sqrt x\to1$ : $+\infty$.
+\piege{en un point où le dénominateur tend vers $0$, le signe du dénominateur décide du signe de l'infini : regarder à gauche et à droite.}
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\correction{2}{Quinze formes indéterminées}{lit-2}{énoncé : TD, p.~2}
+\q{1)} $1$ annule numérateur et dénominateur : $x^3+5x^2-4x-2=(x-1)(x^2+6x+2)$ et $x^2+x-2=(x-1)(x+2)$. Après simplification : $\frac{9}{3}=3$.
+\q{2)} Pour $x<0$, $|x|=-x$ : $\frac{x^2-3x}x=x-3\to-3$.\quad \q{3)} Croissances comparées : $0$.
+\q{4)} $\frac{1-x^n}{1-x}=\sum_{k=0}^{n-1}x^k\to n$ (somme géométrique, $x\neq1$).
+\q{5)} Conjugué : $\frac{x^4+3x^2-4}{(x^2-1)(\sqrt{x^4+3x^2+5}+3)}$ et $x^4+3x^2-4=(x^2-1)(x^2+4)$ : $\frac{x^2+4}{\sqrt{x^4+3x^2+5}+3}\to\frac56$.
+\q{6)} $h=x-\frac\pi4\to0$ : $\sin x-\cos x=\sqrt2\sin h$ et $\sin4x=\sin(\pi+4h)=-\sin4h$. Donc $\frac{\sqrt2\sin h}{-\sin4h}=-\frac{\sqrt2}4\cdot\frac{\sin h}h\cdot\frac{4h}{\sin4h}\to-\frac{\sqrt2}4$.
+\q{7)} $\ln(1+e^x)=x+\ln(1+e^{-x})$, donc l'expression vaut $\ln(1+e^{-x})+\pi\to\pi$.
+\q{8)} $\frac{e^x}{x^{12}}\cdot\frac{1-x^4e^{-x}}{1+x^{-12}}$ : croissances comparées, $+\infty$.\quad
+\q{9)} $e^x\to0$ : $\frac{-x^4}{x^{12}}\cdot\frac{1-e^x/x^4}{1+x^{-12}}\to0$.
+\q{10)} $x>0$ : $x+3\to+\infty$.\quad \q{11)} $x>0$ : $x+3\to3$.
+\q{12)} $-\frac{e^x}{e^x+1}=-\frac1{1+e^{-x}}\to-1$ et $\arccos$ est continue en $-1$ : $\arccos(-1)=\pi$.
+\q{13)} $\frac{1-e^{-2x}}{1+e^{-2x}}\to1$ et $\arctan$ continue : $\frac\pi4$.
+\q{14)} $\exp\left(\sqrt{\ln x}-\ln x\right)$ ; avec $u=\ln x\to+\infty$, $\sqrt u-u=\sqrt u(1-\sqrt u)\to-\infty$ : $0$.
+\q{15)} $x-1=(\sqrt x-1)(\sqrt x+1)$ : $\sqrt x+1\to2$.
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\correction{3}{Encadrements}{lit-3}{énoncé : TD, p.~2}
+\q{1)} Pour $x>0$ : $x-1<\lfloor x\rfloor\leq x$, donc $1-\frac1x<\frac{\lfloor x\rfloor}x\leq1$ ; gendarmes : $1$.
+\q{2)} Pour $x>1$, $0<\frac1x<1$, donc $\left\lfloor\frac1x\right\rfloor=0$ : limite $0$.
+\q{3)} $x_n=2n\pi\to+\infty$ : $x_n\cos x_n=2n\pi\to+\infty$ ; $y_n=\frac\pi2+2n\pi$ : $y_n\cos y_n=0$. Pas de limite.
+\q{4)} $\left|x\sin\frac1x\right|\leq|x|\to0$ : limite $0$.
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\correction{4}{Lever une forme indéterminée}{lc-lim}{énoncé : TD, p.~3}
+\q{(a)} Forme $\infty-\infty$ ; conjugué : $\sqrt{x^2+x}-x=\dfrac x{\sqrt{x^2+x}+x}=\dfrac1{\sqrt{1+\frac1x}+1}\to\dfrac12$ (pour $x>0$, $\sqrt{x^2+x}=x\sqrt{1+\frac1x}$).
+\q{(b)} $\dfrac{\sin3x}{\tan2x}=\dfrac{\sin3x}{3x}\cdot\dfrac{2x}{\sin2x}\cdot\cos2x\cdot\dfrac32\to1\cdot1\cdot1\cdot\dfrac32=\dfrac32$.
+\q{(c)} $x^{1/x}=\exp\left(\frac{\ln x}x\right)$ et $\frac{\ln x}x\to0$ (croissances comparées) ; par continuité de $\exp$, la limite est $e^0=1$.
+\q{(d)} $x^x=\exp(x\ln x)$ et $x\ln x\to0$ en $0^+$ : la limite est $1$.
+\retenir{une puissance dont l'exposant varie s'écrit toujours sous forme exponentielle avant tout calcul.}
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\correction{5}{Fonctions définies par morceaux}{lit-9}{énoncé : TD, p.~3}
+C'est l'exemple~1.17 du livret. \q{$f$.} Continue sur $\R^*$ par composition ; pas continue en $0$ : avec $x_n=\frac1{2n\pi}$ et
+$y_n=\frac1{(2n+1)\pi}$, $f(x_n)=1$ et $f(y_n)=-1$, donc $f$ n'a pas de limite en $0$.
+\q{$g$.} Continue sur $]-\infty,0[$ (constante) et sur $]0,+\infty[$ (composition). En $0$ : à gauche $0$ ; à droite $-\frac1{x^2}\to-\infty$ donc
+$e^{-1/x^2}\to0=g(0)$. $g$ est continue sur $\R$.
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\correction{6}{Fonctions circulaires réciproques}{lit-12}{énoncé : TD, p.~3}
+C'est l'exemple~1.22 du livret, avec le théorème de la bijection.
+\q{$\arcsin$.} $\sin$ est continue sur $\left[-\frac\pi2,\frac\pi2\right]$ et $\sin'=\cos>0$ sur $\left]-\frac\pi2,\frac\pi2\right[$ : strictement croissante. Image
+$[\sin(-\frac\pi2),\sin\frac\pi2]=[-1,1]$. Réciproque $\arcsin:[-1,1]\to\left[-\frac\pi2,\frac\pi2\right]$, continue, strictement croissante.
+\q{$\arccos$.} $\cos$ continue, $\cos'=-\sin<0$ sur $]0,\pi[$ : strictement décroissante sur $[0,\pi]$, image $[-1,1]$. $\arccos:[-1,1]\to[0,\pi]$.
+\q{$\arctan$.} $\tan$ continue, $\tan'=1+\tan^2>0$ sur $\left]-\frac\pi2,\frac\pi2\right[$, limites $-\infty$ et $+\infty$ aux bornes : image $\R$.
+$\arctan:\R\to\left]-\frac\pi2,\frac\pi2\right[$.
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\correction{7}{Une équation}{lit-13}{énoncé : TD, p.~3}
+$f$ est continue sur $\R$, $f(0)=1>0$ et $f(1)=\frac1e-1<0$. Par le TVI, $f$ s'annule sur $]0,1[$.
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\correction{8}{Point fixe I}{lit-14}{énoncé : TD, p.~3}
+$g(x)=f(x)-x$ est continue sur $[a,b]$. Comme $f(a)\in[a,b]$, $g(a)=f(a)-a\geq0$ ; comme $f(b)\in[a,b]$, $g(b)=f(b)-b\leq0$. Par le TVI, il existe
+$c\in[a,b]$ avec $g(c)=0$, soit $f(c)=c$.
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\correction{9}{Composition et fonctions bornées}{lit-15}{énoncé : TD, p.~4}
+\q{$f\circ g$.} Pour tout $x$, $f(g(x))$ est une valeur de $f$, donc $|f(g(x))|\leq M$ si $|f|\leq M$.
+\q{$g\circ f$.} Si $|f|\leq M$, $f(x)\in[-M,M]$ pour tout $x$. $g$ est continue sur le segment $[-M,M]$, donc bornée sur ce segment (bornes
+atteintes) : $|g(y)|\leq K$ pour $y\in[-M,M]$. Donc $|g(f(x))|\leq K$.
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\correction{10}{Contre-exemples II}{lit-16}{énoncé : TD, p.~4}
+\q{1)} $\frac1{1-x}$.\quad \q{2)} $f(x)=x$ sur $[0,1[$ et $f(1)=0$ : borne supérieure $1$, non atteinte (non continue en $1$).\quad
+\q{3)} $\frac x{1+x}$ : borne supérieure $1$, non atteinte car $\frac x{1+x}<1$.
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\correction{11}{Bijection I}{lit-17}{énoncé : TD, p.~4}
+\q{1)} $f$ est continue et dérivable, $f'(x)=\frac{4x(1+x)-2x^2}{(1+x)^2}=\frac{2x(x+2)}{(1+x)^2}>0$ : strictement croissante. $f(1)=1$ et
+$f(x)=\frac{2x}{1+1/x}\to+\infty$. Par le théorème de la bijection, $f:[1,+\infty[\to J=[1,+\infty[$ est bijective.
+\q{2)} $f^{-1}:[1,+\infty[\to[1,+\infty[$ est continue, strictement croissante, $f^{-1}(1)=1$ et $f^{-1}(y)\to+\infty$ quand $y\to+\infty$. En résolvant
+$2x^2-yx-y=0$ (racine positive) : $f^{-1}(y)=\frac{y+\sqrt{y^2+8y}}4$.
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\partie{II}{Exercices classiques et méthodes incontournables}{}
+\correction{12}{Une limite de référence}{lit-4}{énoncé : TD, p.~5}
+\q{1)} Soit $h(x)=x-\ln(1+x)$ : $h'(x)=1-\frac1{1+x}=\frac x{1+x}$, du signe de $x$ ; $h$ a un minimum en $0$, $h(0)=0$, donc $h\geq0$.
+Soit $g(x)=\ln(1+x)-\frac x{1+x}$ : $g'(x)=\frac1{1+x}-\frac1{(1+x)^2}=\frac x{(1+x)^2}$, minimum en $0$, $g(0)=0$, donc $g\geq0$.
+\q{2)} Pour $x>0$, on divise par $x>0$ : $\frac1{1+x}\leq\frac{\ln(1+x)}x\leq1$. Pour $-1<x<0$, on divise par $x<0$ (inégalités renversées) :
+$1\leq\frac{\ln(1+x)}x\leq\frac1{1+x}$. Dans les deux cas, encadrement entre $1$ et $\frac1{1+x}\to1$ : $\frac{\ln(1+x)}x\to1$.
+\q{3)} $\left(1+\frac1x\right)^x=\exp\left(\frac{\ln(1+u)}u\right)$ avec $u=\frac1x\to0^+$ : limite $e$.
+$(1+x)^{\ln x}=\exp\big(\ln x\ln(1+x)\big)$ et $\ln x\ln(1+x)=(x\ln x)\cdot\frac{\ln(1+x)}x\to0\times1=0$ : limite $1$.
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\correction{13}{Revenir à la définition}{lit-5}{énoncé : TD, p.~5}
+\q{1)} Soit $M>0$ et $\eta=\frac1{M^2}$. Pour $0<x\leq\eta$ : $\sqrt x\leq\frac1M$, donc $\frac1{\sqrt x}\geq M$.
+\q{2)} Soit $M\in\R$. Pour $x\geq M$ : $\ln(e^x+1)\geq\ln(e^x)=x\geq M$.
+\q{3)} Soit $\varepsilon>0$ et $A=\ln(e^\varepsilon-1)$. Pour $x\leq A$ : $e^x\leq e^\varepsilon-1$, donc $0<\ln(1+e^x)\leq\varepsilon$.
+\q{4)} Soit $M>0$ et $\eta=\frac1M$. Pour $1-\eta\leq x<1$ : $-\frac1M\leq x-1<0$, donc $\frac1{x-1}\leq-M$. Pour $1<x\leq1+\eta$ : $0<x-1\leq\frac1M$, donc $\frac1{x-1}\geq M$.
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\correction{14}{Non-existence de limite}{lit-6}{énoncé : TD, p.~5}
+$x_n=e^{2n\pi}\to+\infty$ et $f(x_n)=\cos(2n\pi)=1$ ; $y_n=e^{\pi+2n\pi}\to+\infty$ et $f(y_n)=-1$. Si $f$ avait une limite $\ell$ en $+\infty$, la
+caractérisation séquentielle donnerait $\ell=1$ et $\ell=-1$. Donc $f$ n'a pas de limite en $+\infty$.
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\correction{15}{Montrer qu'une limite n'existe pas}{lc-seq}{énoncé : TD, p.~5}
+\q{1.} $x_n=\frac1{\pi/2+2n\pi}\to0$ et $\sin\frac1{x_n}=1$ ; $y_n=\frac1{n\pi}\to0$ et $\sin\frac1{y_n}=0$. Les deux limites diffèrent : par la caractérisation
+séquentielle, pas de limite en $0$.
+\q{2.} $x_n=n\to+\infty$ donne $x_n-\lfloor x_n\rfloor=0$ ; $y_n=n+\frac12\to+\infty$ donne $\frac12$. Pas de limite en $+\infty$.
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\correction{16}{Encadrement avec la partie entière}{lc-gend}{énoncé : TD, p.~6}
+Pour tout réel $u$, $u-1<\lfloor u\rfloor\leq u$ ; avec $u=\frac1x$ : $\frac1x-1<\left\lfloor\frac1x\right\rfloor\leq\frac1x$.
+\q{$x>0$.} On multiplie par $x>0$ : $1-x<x\left\lfloor\frac1x\right\rfloor\leq1$. Les deux bornes tendent vers $1$ quand $x\to0^+$.
+\q{$x<0$.} On multiplie par $x<0$, ce qui \emph{renverse} les inégalités : $1\leq x\left\lfloor\frac1x\right\rfloor<1-x$. Les bornes tendent vers $1$ quand $x\to0^-$.
+\par Par encadrement, les limites à droite et à gauche valent $1$ ; elles sont égales, donc $x\left\lfloor\frac1x\right\rfloor\to1$ en $0$.
+\piege{multiplier une inégalité par un nombre négatif change son sens.}
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\correction{17}{Fonction périodique}{lit-7}{énoncé : TD, p.~6}
+Soit $T>0$ une période et $\ell$ la limite. Fixons $x\in\R$. La suite $x_n=x+nT$ tend vers $+\infty$, donc $f(x_n)\to\ell$ (caractérisation
+séquentielle). Mais $f(x_n)=f(x)$ pour tout $n$ : la suite est constante, sa limite est $f(x)$. Par unicité, $f(x)=\ell$. Donc $f$ est constante.
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\correction{18}{Prolongement par continuité}{lit-10}{énoncé : TD, p.~6}
+\q{1)} En $0^+$ : $e^{1/x}\to+\infty$, $f(x)\to0$. En $0^-$ : $e^{1/x}\to0$, $f(x)\to\frac01=0$. Limite $0$ : prolongeable par $0$.
+\q{2)} $x^2-2x-3=(x-3)(x+1)$, donc $f(x)=\frac{(x+1)-1}{(x-3)(x+1)}=\frac x{(x-3)(x+1)}$. En $-1$, le numérateur tend vers $-1$ et le dénominateur vers $0$ :
+$|f|\to+\infty$. Non prolongeable.
+\q{3)} Croissances comparées : $x^2\ln x\to0$ en $0^+$. Prolongeable par $0$.
+\q{4)} Conjugué : $\frac{3x^2-3}{(x-1)(\sqrt{3x^2+1}+2)}=\frac{3(x+1)}{\sqrt{3x^2+1}+2}\to\frac64=\frac32$. Prolongeable par $\frac32$.
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\correction{19}{Prolongements par continuité}{lc-prol}{énoncé : TD, p.~6}
+\q{(a)} $1-\cos x=2\sin^2\frac x2$, donc $\frac{1-\cos x}{x^2}=\frac12\left(\frac{\sin(x/2)}{x/2}\right)^2\to\frac12$ : prolongeable par $\frac12$.
+\q{(b)} $|x\ln|x||=|x|\,|\ln|x||\to0$ (croissances comparées) : prolongeable par $0$.
+\q{(c)} $-\frac1{|x|}\to-\infty$, donc $e^{-1/|x|}\to0$ : prolongeable par $0$.
+\q{(d)} $\frac{|x|}x=1$ si $x>0$ et $-1$ si $x<0$ : limites à droite et à gauche différentes, pas de limite en $0$, pas de prolongement par continuité.
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\correction{20}{Une équation polynomiale}{lc-tvi}{énoncé : TD, p.~6}
+Soit $g(x)=x^5+x-1$. $g$ est continue sur $\R$ (polynôme) et strictement croissante (somme de deux fonctions strictement croissantes).
+\q{Existence.} $g(0)=-1<0$ et $g(1)=1>0$ : par le TVI, $g$ s'annule en un point $c\in\,]0,1[$.
+\q{Unicité.} Une fonction strictement croissante s'annule au plus une fois : $c$ est l'unique solution réelle.
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\correction{21}{Une bijection de $\R$ sur $\R$}{lc-bij}{énoncé : TD, p.~7}
+$f$ est continue sur $\R$, dérivable, $f'(x)=1+e^x>0$ : strictement croissante. En $+\infty$, $f(x)\to+\infty$ (somme) ; en $-\infty$, $e^x\to0$ et
+$x\to-\infty$, donc $f(x)\to-\infty$. Par le théorème de la bijection, $f$ est une bijection de $\R$ sur $]-\infty,+\infty[=\R$.
+\par $f(0)=0+1=1$, donc $f^{-1}(1)=0$. $f^{-1}$ est continue et strictement croissante sur $\R$, à valeurs dans $\R$ ; strictement croissante et
+bijective de $\R$ sur $\R$, elle tend vers $+\infty$ en $+\infty$ et vers $-\infty$ en $-\infty$ (sinon elle serait majorée ou minorée, et ne
+pourrait pas atteindre toutes les valeurs réelles).
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\correction{22}{Bijection II}{lit-18}{énoncé : TD, p.~7}
+\q{1)} $f$ est impaire et continue. Sur $\R_+$, $f(x)=1-\frac1{1+x}$ est strictement croissante, $f(0)=0$, $f(x)\to1$. Par imparité, $f$ est
+strictement croissante sur $\R$ et $f(x)\to-1$ en $-\infty$. Théorème de la bijection : $f:\R\to]-1,1[$ est bijective.
+\q{2)} Si $y\in[0,1[$, l'antécédent $x$ est positif : $y=\frac x{1+x}\iff x=\frac y{1-y}$. Si $y\in\,]-1,0[$, $x<0$ : $y=\frac x{1-x}\iff x=\frac y{1+y}$.
+Donc $f^{-1}(y)=\frac y{1-|y|}$.
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\correction{23}{Point fixe II}{lit-19}{énoncé : TD, p.~7}
+Posons $e=f(d)$, de sorte que $f(e)=d$, et $g(x)=f(x)-x$, continue. $g(d)=e-d$ et $g(e)=d-e=-g(d)$ : $g(d)$ et $g(e)$ sont de signes opposés
+(ou nuls). Par le TVI sur l'intervalle d'extrémités $d$ et $e$, $g$ s'annule en un $c$ : $f(c)=c$.
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\correction{24}{Fonction continue et périodique}{lit-20}{énoncé : TD, p.~7}
+Soit $T>0$ une période. Sur le segment $[0,T]$, $f$ est continue : elle est bornée et atteint ses bornes, $m=f(c)$ et $M=f(c')$. Pour $x\in\R$,
+avec $k=\left\lfloor\frac xT\right\rfloor$, $x-kT\in[0,T[$ et $f(x)=f(x-kT)\in[m,M]$. Donc $m$ et $M$ sont le minimum et le maximum de $f$ sur $\R$, atteints en $c$ et $c'$.
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\correction{25}{Fonction continue de limite infinie}{lit-21}{énoncé : TD, p.~7}
+Comme $f\to+\infty$ en $\pm\infty$, il existe $B>0$ tel que $f(x)>f(0)$ pour $|x|>B$. Sur le segment $[-B,B]$, $f$ est continue : elle atteint un minimum
+$m=f(x_0)$, et $m\leq f(0)$ car $0\in[-B,B]$. Pour $|x|>B$, $f(x)>f(0)\geq m$. Donc $f(x)\geq m$ pour tout $x\in\R$ : $f$ est minorée et atteint son
+minimum en $x_0$.
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\correction{26}{D'après EPITA 2026}{lit-22}{énoncé : TD, p.~8}
+$f$ est continue et dérivable sur $\R$, $f'(x)=\frac{(e^x+e^{-x})^2-(e^x-e^{-x})^2}{(e^x+e^{-x})^2}=\frac4{(e^x+e^{-x})^2}>0$ : strictement croissante.
+$f(x)=\frac{1-e^{-2x}}{1+e^{-2x}}\to1$ en $+\infty$ et $f(x)=\frac{e^{2x}-1}{e^{2x}+1}\to-1$ en $-\infty$. Par le théorème de la bijection, $f$ est une
+bijection de $\R$ sur $J=]-1,1[$.
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\partie{III}{Exercices de synthèse et approfondissement}{}
+\correction{27}{Contre-exemples}{lit-8}{énoncé : TD, p.~9}
+\q{1)} $\frac{\sin x}x$ en $0$, de limite $1$.\quad
+\q{2)} $x\sin x$ : $f\left(\frac\pi2+2n\pi\right)=\frac\pi2+2n\pi\to+\infty$ (non bornée), mais $f(n\pi)=0$ (ne tend pas vers l'infini).\quad
+\q{3)} $e^{-x}$.\quad \q{4)} $\arctan$, de limite $\frac\pi2$.\quad
+\q{5)} $x+2\sin x$ : $f(x)\geq x-2\to+\infty$, mais $f'(x)=1+2\cos x<0$ quand $\cos x<-\frac12$, par exemple en $\pi$ : $f$ n'est pas croissante.
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\correction{28}{Équation fonctionnelle et continuité}{lit-11}{énoncé : TD, p.~9}
+\q{1)} $f(-x)=f\big((-x)^2\big)=f(x^2)=f(x)$.
+\q{2)} Par récurrence : $f\left(x^{2^{n+1}}\right)=f\left(\left(x^{2^n}\right)^2\right)=f\left(x^{2^n}\right)=\dots=f(x)$. Avec $y=x^{1/2^n}$ : $f(x)=f\left(y^{2^n}\right)=f(y)$, donc
+$f\left(x^{1/2^n}\right)=f(x)$.
+\q{3)} Pour $x\in\,]0,1[$ : $x^{2^n}\to0$ et $f$ est continue en $0$, donc $f(x)=f\left(x^{2^n}\right)\to f(0)$ ; la suite est constante, d'où $f(x)=f(0)$.
+De même $x^{1/2^n}=\exp\left(\frac{\ln x}{2^n}\right)\to1$ et $f$ continue en $1$ : $f(x)=f(1)$.
+\q{4)} Pour $x>1$, $x^{1/2^n}\to1$, donc $f(x)=f(1)$. Avec 3., $f(0)=f(1)$ ; donc $f$ vaut $f(0)$ sur $\R_+$, et sur $\R$ par parité.
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\correction{29}{Théorème des cordes universelles}{lit-23}{énoncé : TD, p.~9}
+\q{1)} Télescopage : $\sum_{k=0}^{n-1}\left(f\left(\frac{k+1}n\right)-f\left(\frac kn\right)\right)=f(1)-f(0)=0$.
+\q{2)} $g$ est continue sur $\left[0,1-\frac1n\right]$. Les $n$ nombres $g\left(\frac kn\right)$, $0\leq k\leq n-1$, ont une somme nulle : ils ne peuvent pas être
+tous strictement positifs, ni tous strictement négatifs. Il existe donc $i$ et $j$ avec $g\left(\frac in\right)\leq0\leq g\left(\frac jn\right)$. Par le TVI
+sur l'intervalle d'extrémités $\frac in$ et $\frac jn$ (contenu dans $\left[0,1-\frac1n\right]$), $g$ s'annule en un $\alpha_n$ : $f\left(\alpha_n+\frac1n\right)=f(\alpha_n)$.
+\retenir{une somme nulle de réels contient un terme $\geq0$ et un terme $\leq0$ : c'est souvent ce qui déclenche le TVI.}
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\end{document}

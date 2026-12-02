@@ -27,6 +27,22 @@ nouveau('bilan-calculs', { titre: 'Exercice bilan — Calculs algébriques', sou
   fichier: 'docs/pt/bilans/bilan-calculs.pdf', source: 'docs/pt/sources/exercices-bilan.tex',
   description: "Vrai ou faux sur les pièges du symbole somme (nombre de termes, somme géométrique, produit, somme triangulaire), trois sommes, une somme double et un produit, deux sommes binomiales, un système à paramètre ; corrigé et grille de diagnostic." });
 ['livre-calculs', 'presentation-calculs', 'presentation-calculs-statique', 'fiche-calculs', 'bilan-calculs'].forEach(i => { D[i].maj = '2026-11-29'; });
+nouveau('livre-limites', { titre: 'Limites et continuité', sousTitre: 'Chapitre 0.3 · rappels de première année · livret : cours, méthodes, exercices corrigés', type: 'cours',
+  fichier: 'docs/pt/livres/livre-limites.pdf', source: 'docs/pt/sources/livre-limites.tex',
+  description: "Rappels de PTSI : définition de la limite, règles de calcul, caractérisation séquentielle, encadrement et limite monotone, continuité et prolongement, théorème des valeurs intermédiaires, bornes atteintes, théorème de la bijection et fonctions réciproques. Exercices corrigés à la fin." });
+nouveau('presentation-limites', { titre: 'Présentation — Limites et continuité', sousTitre: 'Chapitre 0.3 · Support de deux séances · 5 exercices intégrés', type: 'presentation',
+  fichier: 'docs/pt/presentations/presentation-limites.pdf', source: 'docs/pt/sources/presentation-limites.tex',
+  description: "Les sept parties du livret avec animations, et cinq exercices : formes indéterminées, existence ou non d'une limite, prolongements, TVI, une bijection de R sur ]-1,1[." });
+nouveau('presentation-limites-statique', { titre: 'Présentation — Limites et continuité (sans animations)', sousTitre: 'Une page par diapositive', type: 'presentation',
+  fichier: 'docs/pt/presentations/presentation-limites-sans-animations.pdf', source: 'docs/pt/sources/presentation-limites.tex',
+  description: "La même présentation, une page par diapositive : pour relire ou imprimer." });
+nouveau('fiche-limites', { titre: 'Fiche de référence — Limites et continuité', sousTitre: 'Chapitre 0.3 · imprimable', type: 'fiche',
+  fichier: 'docs/pt/fiches/fiche-limites.pdf', source: 'docs/pt/sources/fiche-limites.tex',
+  description: "Définitions, règles de calcul, limites de référence, théorèmes d'existence, continuité, TVI, bornes atteintes, bijection, choix de la méthode, pièges." });
+nouveau('bilan-limites', { titre: 'Exercice bilan — Limites et continuité', sousTitre: 'Chapitre 0.3 · 20 min · énoncé, corrigé détaillé, notions évaluées', type: 'bilan',
+  fichier: 'docs/pt/bilans/bilan-limites.pdf', source: 'docs/pt/sources/exercices-bilan.tex',
+  description: "Vrai ou faux sur les hypothèses des théorèmes, trois limites, une non-existence, un prolongement, une équation par le TVI, une bijection ; corrigé et grille de diagnostic." });
+['livre-limites', 'presentation-limites', 'presentation-limites-statique', 'fiche-limites', 'bilan-limites'].forEach(i => { D[i].maj = '2026-12-02'; });
 nouveau('livre-suites', { titre: 'Nombres réels et suites numériques', sousTitre: 'Chapitre 0.2 · rappels de première année · livret : cours, méthodes, exercices corrigés', type: 'cours',
   fichier: 'docs/pt/livres/livre-suites.pdf', source: 'docs/pt/sources/livre-suites.tex',
   description: "Rappels de PTSI : bornes supérieure et inférieure, partie entière, suites usuelles (arithmético-géométriques, récurrentes linéaires d'ordre 2), limites et formes indéterminées, croissances comparées, encadrement, limite monotone, suites adjacentes et extraites, suites récurrentes et implicites, suites complexes. Exercices corrigés à la fin." });
@@ -157,7 +173,7 @@ D['presentation-red-statique'].titre = 'Présentation — Réduction (sans anima
 D['fiche-red'].titre = 'Fiche de référence — Réduction';
 D['fiche-red'].description = "Éléments propres, polynôme caractéristique, critères de diagonalisation, applications, trigonalisation, pièges ; synthèse « quelle méthode ? ».";
 D['livret-pt'].sousTitre = "Tous les cours : rappels de première année (chapitres 0.x), puis chapitres 1 à 8";
-D['livret-pt'].description = "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (calculs algébriques ; nombres réels et suites ; relations de comparaison et développements limités), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py).";
+D['livret-pt'].description = "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (calculs algébriques ; nombres réels et suites ; limites et continuité ; relations de comparaison et développements limités), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py).";
 D['presentations-pt'].sousTitre = 'Toutes les présentations (rappels de première année, chapitres 1 à 5, 7 et 8)';
 ['livret-pt', 'presentations-pt', 'presentations-pt-statique'].forEach(i => { D[i].maj = '2026-11-29'; });
 D['volume2'].sousTitre = D['volume2'].sousTitre.replace(/Chapitre \d/, 'Chapitre ' + num.metrique);

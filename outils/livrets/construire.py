@@ -30,6 +30,8 @@ CHAPITRES = [
          livret='livre-calculs', presentation='presentation-calculs', fiche='fiche-calculs'),
     dict(num='0.2', id='suites', titre='Nombres réels et suites numériques',
          livret='livre-suites', presentation='presentation-suites', fiche='fiche-suites'),
+    dict(num='0.3', id='limites', titre='Limites et continuité',
+         livret='livre-limites', presentation='presentation-limites', fiche='fiche-limites'),
     dict(num='0.6', id='dl', titre='Comparaisons et développements limités',
          livret='livre-dl', presentation='presentation-dl', fiche='fiche-dl'),
     dict(num=1, id='al', titre='Algèbre linéaire',
