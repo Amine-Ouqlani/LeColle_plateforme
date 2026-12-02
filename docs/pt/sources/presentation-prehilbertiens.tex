@@ -1,0 +1,513 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+% =====================================================================
+%  Le Collé — thème de présentation (même palette et mêmes notations que la fiche)
+% =====================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=0.92]{helvet}
+\usefonttheme{professionalfonts}
+\usepackage{amsmath,amssymb,mathrsfs,stmaryrd}
+\usepackage{microtype}
+\usepackage{booktabs,array,multicol}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,shapes.misc}
+\pgfplotsset{compat=1.17,trig format plots=rad}
+\usepackage{tkz-tab}
+
+% ---------- palette (identique à la fiche) ----------
+\definecolor{Ink}{HTML}{1C2533}\definecolor{Bleu}{HTML}{1F3A5F}\definecolor{BleuMoyen}{HTML}{4A6A8F}
+\definecolor{BleuClair}{HTML}{9DB2C9}\definecolor{Fond}{HTML}{F2F4F7}\definecolor{Ocre}{HTML}{B07A26}
+\definecolor{Brique}{HTML}{A23B2A}\definecolor{Gris}{HTML}{5E6672}\definecolor{Filet}{HTML}{C5CCD6}
+\definecolor{Vert}{HTML}{2E6B4F}
+
+% ---------- notations (identiques à la fiche) ----------
+\newcommand{\K}{\mathbb{K}}\newcommand{\R}{\mathbb{R}}\newcommand{\C}{\mathbb{C}}\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Mn}[1]{\mathcal{M}_{n}(#1)}\newcommand{\rg}{\operatorname{rg}}\newcommand{\vect}{\operatorname{Vect}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\Id}{\operatorname{Id}}\newcommand{\com}{\operatorname{com}}
+\newcommand{\vv}[1]{\overrightarrow{#1}}\newcommand{\ve}[1]{\vec{#1}}
+\newcommand{\dt}[1]{\left|\begin{matrix}#1\end{matrix}\right|}
+\DeclareRobustCommand{\HP}{{\sffamily\bfseries\scriptsize\textcolor{Brique}{[HP]}}}
+
+% ---------- réglages beamer ----------
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0.85cm,text margin right=0.85cm}
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{structure}{fg=Bleu}
+\setbeamercolor{alerted text}{fg=Brique}
+\setbeamerfont{alerted text}{series=\bfseries}
+\setbeamertemplate{itemize item}{\raisebox{0.15em}{\textcolor{Ocre}{\rule{0.38em}{0.38em}}}}
+\setbeamertemplate{itemize subitem}{\textcolor{BleuMoyen}{\scriptsize\textbullet}}
+\setbeamertemplate{enumerate item}{\textcolor{Bleu}{\sffamily\bfseries\insertenumlabel.}}
+\setlength{\leftmargini}{1.2em}
+\setbeamertemplate{blocks}[default]
+
+% numéro de la partie courante, rappelé dans le titre et le pied de page (renvoi à la fiche)
+\def\fichesec{}\def\chapnom{}
+\newcommand{\chapitre}[1]{\def\chapnom{#1}}
+
+\setbeamertemplate{frametitle}{%
+  \vskip0.28cm
+  \ifx\fichesec\empty\else
+    \tikz[baseline=(b.base)]\node[fill=Ocre,text=white,font=\sffamily\bfseries\scriptsize,inner sep=2.5pt,rounded corners=1pt](b){\fichesec};\hspace{0.45em}%
+  \fi
+  {\color{Bleu}\sffamily\bfseries\Large\insertframetitle}\par
+  \vskip0.06cm{\color{Filet}\rule{\linewidth}{0.5pt}}\vskip-0.2cm}
+
+\setbeamertemplate{footline}{%
+  \hbox to\paperwidth{%
+    \hspace*{0.85cm}{\scriptsize\sffamily\color{Gris}Le Collé\ \ \textcolor{Filet}{|}\ \ \chapnom}\hfill
+    {\scriptsize\sffamily\color{Gris}\ifx\fichesec\empty\else fiche \textbf{\color{Ocre}§\fichesec}\quad\fi\insertframenumber}\hspace*{0.85cm}}%
+  \vskip0.18cm
+  \hbox{\begin{tikzpicture}
+    \fill[Fond] (0,0) rectangle (\paperwidth,2.2pt);
+    \pgfmathsetmacro\prog{min(\insertframenumber/max(\inserttotalframenumber,1),1)}
+    \fill[Ocre] (0,0) rectangle ({\prog*\paperwidth},2.2pt);
+  \end{tikzpicture}}}
+
+% ---------- encadrés : même code couleur que la fiche ----------
+\tcbset{sb/.style={enhanced,arc=1pt,boxrule=0pt,left=6pt,right=6pt,top=3pt,bottom=3pt,before skip=0.14cm,after skip=0.14cm,
+  fontupper=\normalsize\raggedright}}
+\newcommand{\etiq}[2]{{\sffamily\bfseries\scriptsize\color{#1}\MakeUppercase{#2}}\par\vspace{2pt}}
+\newtcolorbox{DEF}[1][Définition]{sb,colback=white,borderline west={2pt}{0pt}{Bleu},before upper={\etiq{Bleu}{#1}}}
+\newtcolorbox{PROP}[1][Propriété]{sb,colback=Fond,borderline west={3pt}{0pt}{Bleu},before upper={\etiq{Bleu}{#1}}}
+\newtcolorbox{FORM}[1][Formule]{sb,colback=white,colframe=BleuMoyen,boxrule=0.6pt,before upper={\etiq{BleuMoyen}{#1}}}
+\newtcolorbox{METH}[1]{sb,colback=white,borderline north={1pt}{0pt}{Bleu},borderline south={1pt}{0pt}{Bleu},
+  before upper={{\sffamily\bfseries\scriptsize\colorbox{Bleu}{\color{white}MÉTHODE}\ \color{Bleu}#1}\par\vspace{3pt}}}
+\newtcolorbox{PIEGE}[1][Piège]{sb,colback=Brique!6,borderline west={2pt}{0pt}{Brique},before upper={\etiq{Brique}{#1}}}
+\newtcolorbox{ASTU}[1][Astuce]{sb,colback=Ocre!8,borderline west={2pt}{0pt}{Ocre},before upper={\etiq{Ocre}{#1}}}
+\newtcolorbox{HPBOX}{sb,colback=white,borderline west={2pt}{0pt}{Brique},before upper={\etiq{Brique}{Hors programme}}}
+\newtcolorbox{ATOI}[1][À toi]{sb,colback=Vert!6,borderline west={2pt}{0pt}{Vert},before upper={\etiq{Vert}{#1}}}
+\newtcolorbox{RETENIR}{sb,colback=Bleu!5,colframe=Bleu,boxrule=0.8pt,left=8pt,
+  before upper={\etiq{Bleu}{À retenir}}}
+\newtcolorbox{EX}[1][Exemple]{sb,colback=white,colframe=Filet,boxrule=0.5pt,before upper={\etiq{Gris}{#1}}}
+
+% complément pédagogique absent du livre : étiquette pointillée
+\DeclareRobustCommand{\ajout}{\tikz[baseline=(a.base)]\node[draw=Gris,dashed,text=Gris,font=\sffamily\scriptsize,inner sep=2pt,rounded corners=1pt](a){complément hors livre};}
+\DeclareRobustCommand{\livre}[1]{{\sffamily\scriptsize\color{Gris}[livre #1]}}
+\newcommand{\rep}[1]{\textcolor{Vert}{#1}}% réponse attendue de l'élève
+
+% ---------- styles de figures (identiques au livre) ----------
+\pgfplotsset{courbe/.style={axis lines=middle,axis equal image,
+  axis line style={Gris,-{Stealth[length=4pt]}},
+  xlabel={$x$},ylabel={$y$},ticklabel style={font=\scriptsize\sffamily,color=Gris},
+  every axis x label/.style={at={(ticklabel* cs:1)},anchor=west,font=\small},
+  every axis y label/.style={at={(ticklabel* cs:1)},anchor=south,font=\small},
+  samples=200,smooth}}
+\pgfplotsset{mini/.style={axis lines=middle,axis line style={Filet},xtick=\empty,ytick=\empty,width=3.9cm,height=3.9cm,
+  xmin=-1.15,xmax=1.15,ymin=-1.15,ymax=1.15,title style={font=\footnotesize\sffamily,yshift=-0.1cm},samples=100}}
+\tikzset{arcetude/.style={Bleu,line width=1.25pt},
+         reste/.style={BleuClair,line width=1pt},
+         tgte/.style={Ocre,line width=1pt},
+         asy/.style={Gris,dashed,line width=0.7pt},
+         pt/.style={circle,fill=Ink,inner sep=1.3pt},
+         >={Stealth[length=5pt]}}
+
+% ---------- diapositives de partie ----------
+% \partie{num}{titre}{question guide}{liste des parties du chapitre via \rm}
+\newcommand{\rmitem}[2]{\def\tmp{#1}%
+  \ifx\tmp\fichesec{\color{Bleu}\bfseries #1\quad #2}\else{\color{Gris!70}#1\quad #2}\fi\par\vspace{2pt}}
+\newcommand{\partie}[4]{%
+  \def\fichesec{#1}\section{#2}%
+  \begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[Bleu] (current page.north west) rectangle ([xshift=6.3cm]current page.south west);
+    \node[anchor=north west,text=white,font=\sffamily\bfseries\fontsize{40}{40}\selectfont] at ([xshift=0.8cm,yshift=-1.2cm]current page.north west) {#1};
+    \node[anchor=north west,text width=4.8cm,align=left,text=white,font=\sffamily\bfseries\Large] at ([xshift=0.8cm,yshift=-2.9cm]current page.north west) {\hyphenpenalty=10000\exhyphenpenalty=10000 #2\par};
+    \node[anchor=south west,text width=4.8cm,text=white!75!Bleu,font=\sffamily\scriptsize] at ([xshift=0.8cm,yshift=0.6cm]current page.south west) {\chapnom\\fiche \textbf{§#1}};
+  \end{tikzpicture}
+  \hspace*{5.5cm}\begin{minipage}{8.4cm}
+  {\sffamily\scriptsize\color{Ocre}\bfseries LA QUESTION}\par\vspace{2pt}
+  {\large #3}\par\vspace{0.7cm}
+  {\sffamily\scriptsize\color{Gris}\bfseries DANS CE CHAPITRE}\par\vspace{4pt}
+  {\sffamily\small #4}
+  \end{minipage}
+  \end{frame}}
+
+
+
+% ---------- exercices en séance : énoncé sur une diapositive, correction sur la suivante ----------
+\newcommand{\badgeexo}[1]{\tikz[baseline=(e.base)]\node[fill=Vert,text=white,font=\sffamily\bfseries\scriptsize,inner sep=2.5pt,rounded corners=1pt](e){EXERCICE #1};\hspace{0.4em}}
+\newcommand{\badgecor}[1]{\tikz[baseline=(e.base)]\node[draw=Vert,line width=0.8pt,text=Vert,font=\sffamily\bfseries\scriptsize,inner sep=2.2pt,rounded corners=1pt](e){CORRECTION #1};\hspace{0.4em}}
+\newtcolorbox{ENONCE}[1][]{sb,colback=Vert!6,borderline west={3pt}{0pt}{Vert},left=9pt,top=5pt,bottom=5pt,
+  before upper={{\sffamily\bfseries\scriptsize\color{Vert}À TOI\ifx\relax#1\relax\else\ \ ·\ \ \MakeUppercase{#1}\fi}\par\vspace{4pt}}}
+\newtcolorbox{INDICE}{sb,colback=white,colframe=Vert!60,boxrule=0.5pt,borderline={0.5pt}{0pt}{Vert!60,dashed},
+  before upper={\etiq{Vert}{Indice (si besoin)}}}
+\newtcolorbox{RAIS}[1][Le raisonnement]{sb,colback=Vert!5,borderline west={2pt}{0pt}{Vert},before upper={\etiq{Vert}{#1}}}
+\newtcolorbox{OUTIL}{sb,colback=Fond,borderline west={2pt}{0pt}{Bleu},before upper={\etiq{Bleu}{Propriété ou méthode utilisée}}}
+\newcommand{\etape}[1]{{\sffamily\bfseries\footnotesize\color{Vert}#1}\ }
+\newcommand{\objectif}[1]{\par\vspace{2pt}{\footnotesize\sffamily\color{Gris}Objectif : #1}}
+\newcommand{\Ker}{\operatorname{Ker}}\renewcommand{\Im}{\operatorname{Im}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GLn}[1]{\mathrm{GL}_n(#1)}
+\providecommand{\N}{\mathbb{N}}\providecommand{\ch}{\operatorname{ch}}\providecommand{\sh}{\operatorname{sh}}
+\providecommand{\ient}[2]{\llbracket #1,#2\rrbracket}
+\title{Le Collé --- Espaces préhilbertiens}
+\providecommand{\dis}{\displaystyle}
+\begin{document}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Bleu] (current page.north west) rectangle (current page.south east);
+  \node[anchor=north west,text=white!70!Bleu,font=\sffamily\scriptsize] at ([xshift=1cm,yshift=-1.2cm]current page.north west)
+    {LE COLLÉ\ \ ·\ \ MATHÉMATIQUES PT\ \ ·\ \ CHAPITRE 9};
+  \node[anchor=north west,text=white,font=\sffamily\bfseries\fontsize{26}{30}\selectfont,text width=13cm] at ([xshift=1cm,yshift=-2.1cm]current page.north west)
+    {Espaces préhilbertiens};
+  \fill[Ocre] ([xshift=1cm,yshift=-4.6cm]current page.north west) rectangle ([xshift=4cm,yshift=-4.65cm]current page.north west);
+  \node[anchor=north west,text=white!80!Bleu,font=\normalsize,text width=12.5cm] at ([xshift=1cm,yshift=-5cm]current page.north west)
+    {Présentation pour expliquer, avec cinq exercices à chercher en séance ;\\ le \textbf{livret} pour relire, la \textbf{fiche} pour réviser.
+     Mêmes parties (§1.1 à §1.7), mêmes notations.};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Plan : deux séances de 2 h}
+\begin{columns}[T]
+\column{0.58\textwidth}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l l r@{}}
+\multicolumn{3}{@{}l}{\sffamily\bfseries\color{Ocre}Séance 1 --- mesurer}\\
+\textbf{\color{Bleu}1.1} & Produit scalaire & \color{Vert}Ex.~1\\
+\textbf{\color{Bleu}1.2} & Norme, Cauchy-Schwarz & \color{Vert}Ex.~2\\
+\textbf{\color{Bleu}1.3} & Orthogonalité, Gram-Schmidt & \color{Vert}Ex.~3\\
+\textbf{\color{Bleu}1.4} & Bases orthonormées & \\[2pt]
+\multicolumn{3}{@{}l}{\sffamily\bfseries\color{Ocre}Séance 2 --- projeter}\\
+\textbf{\color{Bleu}1.5} & Orthogonal d'un sous-espace & \\
+\textbf{\color{Bleu}1.6} & Projection orthogonale, distance & \color{Vert}Ex.~4, 5\\
+\textbf{\color{Bleu}1.7} & Synthèse &
+\end{tabular}
+\column{0.38\textwidth}
+\begin{ASTU}[Le fil du chapitre]
+\small Garder les trois propriétés du produit scalaire de $\R^3$ : on peut alors parler de \textbf{longueur}, d'\textbf{angle droit} et de
+\textbf{distance} pour des fonctions, des polynômes, des matrices.
+\end{ASTU}
+{\small\color{Gris}Sert ensuite : chapitre 10 (isométries), moindres carrés, séries de Fourier.}
+\end{columns}
+\end{frame}
+
+\chapitre{Chapitre 9 · Espaces préhilbertiens}
+\newcommand{\rmI}{\rmitem{1.1}{Produit scalaire}\rmitem{1.2}{Norme, Cauchy-Schwarz}\rmitem{1.3}{Gram-Schmidt}
+  \rmitem{1.4}{Bases orthonormées}\rmitem{1.5}{Orthogonal}\rmitem{1.6}{Projection, distance}\rmitem{1.7}{Synthèse}}
+
+% =====================================================================
+\partie{1.1}{Produit scalaire}{Que faut-il garder du produit scalaire de $\R^3$ ?}{\rmI}
+
+\begin{frame}{Définition}
+\begin{DEF}[\livre{déf.~1.1}]
+$(x|y)$ \textbf{bilinéaire}, \textbf{symétrique}, \textbf{définie positive} : $(x|x)\geq0$ et $(x|x)=0\iff x=0$.\\
+Espace \textbf{préhilbertien} : $E$ muni d'un produit scalaire ; \textbf{euclidien} s'il est de dimension finie.
+\end{DEF}
+\pause
+\begin{PROP}[Les quatre exemples usuels \livre{prop.~1.2}]
+$\sum_{k=1}^nx_ky_k={}^tXY$\quad·\quad $\int_a^bf(t)g(t)\,dt$\quad·\quad $\int_0^1P(t)Q(t)\,dt$\quad·\quad $\operatorname{tr}({}^tAB)=\sum_{i,j}a_{ij}b_{ij}$
+\end{PROP}
+\pause
+\begin{METH}{Montrer qu'on a un produit scalaire \livre{méth.~1.1}}
+Bien définie\ $\to$\ symétrique\ $\to$\ linéaire à gauche\ $\to$\ positive\ $\to$\ \alert{définie} : supposer $(x|x)=0$, montrer $x=0$.
+\end{METH}
+\end{frame}
+
+\begin{frame}{L'étape « définie »}
+\begin{EX}[\livre{ex.~1.3}]
+Sur $\R_n[X]$, $(P|Q)=\sum_{k=0}^nP(k)Q(k)$. Si $(P|P)=0$ : $P(0)=\cdots=P(n)=0$, donc $n+1$ racines pour un degré $\leq n$ : $P=0$.
+\end{EX}
+\pause
+\begin{EX}[Sur $\mathcal C^0({[a,b]})$]
+$\int_a^bf^2=0$ avec $f^2$ \textbf{continue} et \textbf{positive} sur un \textbf{segment} : $f^2=0$, donc $f=0$.
+\end{EX}
+\pause
+\begin{PIEGE}
+Sur $\R[X]$ entier, $\sum_{k=0}^nP(k)Q(k)$ n'est pas défini : $P=X(X-1)\cdots(X-n)$ donne $(P|P)=0$.
+\end{PIEGE}
+\end{frame}
+
+\begin{frame}{\badgeexo{1}Un produit scalaire sur $\R_2[X]$}
+\begin{ENONCE}[8 min]
+1. Montrer que $(P|Q)=P(0)Q(0)+P(1)Q(1)+P(2)Q(2)$ est un produit scalaire sur $\R_2[X]$.\\[3pt]
+2. Est-ce encore le cas sur $\R_3[X]$ ?
+\objectif{dérouler les cinq points, et savoir où sert le degré.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+2. Chercher un polynôme non nul de degré $3$ qui s'annule en $0$, $1$, $2$.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{1}Un produit scalaire sur $\R_2[X]$}
+\etape{1.} Réel, symétrique ; linéaire à gauche car $P\mapsto P(k)$ est linéaire. $(P|P)=P(0)^2+P(1)^2+P(2)^2\geq0$.\\[4pt]
+\pause
+Si $(P|P)=0$ : somme de carrés nulle, chaque terme est nul, $P(0)=P(1)=P(2)=0$ ; $\deg P\leq2$ avec $3$ racines : $P=0$.\\[4pt]
+\pause
+\etape{2.} Non : $P=X(X-1)(X-2)\neq0$ et $(P|P)=0$.
+\begin{RAIS}[À retenir]
+« Définie » : autant de conditions que la dimension de l'espace.
+\end{RAIS}
+\end{frame}
+
+% =====================================================================
+\partie{1.2}{Norme, inégalité de Cauchy-Schwarz}{Comment comparer $(x|y)$ aux longueurs de $x$ et $y$ ?}{\rmI}
+
+\begin{frame}{Norme et identités}
+\begin{DEF}[\livre{déf.~1.4}]
+$\|x\|=\sqrt{(x|x)}$,\quad $d(x,y)=\|x-y\|$. $\frac y{\|y\|}$ est unitaire.
+\end{DEF}
+\pause
+\begin{FORM}[\livre{prop.~1.5}]
+$\|x\pm y\|^2=\|x\|^2\pm2(x|y)+\|y\|^2$\qquad $\|x+y\|^2+\|x-y\|^2=2\|x\|^2+2\|y\|^2$\qquad $(x|y)=\frac14\left(\|x+y\|^2-\|x-y\|^2\right)$
+\end{FORM}
+\pause
+\begin{PROP}[Cauchy-Schwarz \livre{th.~1.6}]
+$|(x|y)|\leq\|x\|\,\|y\|$, égalité $\iff$ $x$, $y$ colinéaires. \quad Conséquence : $\|x+y\|\leq\|x\|+\|y\|$ \livre{th.~1.7}.
+\end{PROP}
+\end{frame}
+
+\begin{frame}{Pourquoi Cauchy-Schwarz est vrai}
+$P(\lambda)=\|\lambda x+y\|^2=\lambda^2\|x\|^2+2\lambda(x|y)+\|y\|^2\geq0$ pour tout $\lambda$.\\[4pt]
+\pause
+Un trinôme qui ne change pas de signe a un discriminant $\leq0$ : $4(x|y)^2-4\|x\|^2\|y\|^2\leq0$.\\[4pt]
+\pause
+\begin{EX}[\livre{ex.~1.8}]
+$\left(\sum a_kb_k\right)^2\leq\sum a_k^2\sum b_k^2$\qquad $\left(\int_a^bfg\right)^2\leq\int_a^bf^2\int_a^bg^2$\qquad $\left(\int_a^bf\right)^2\leq(b-a)\int_a^bf^2$
+\end{EX}
+\pause
+\begin{METH}{\livre{méth.~1.2}}
+Reconnaître un produit scalaire à gauche ; lire les deux vecteurs sur le membre de droite.
+\end{METH}
+\end{frame}
+
+\begin{frame}{\badgeexo{2}Deux inégalités}
+\begin{ENONCE}[8 min]
+1. Montrer que $\dis\left(\sum_{k=1}^n\sqrt k\right)^2\leq\frac{n^2(n+1)}2$.\\[4pt]
+2. Soit $f$ de classe $\mathcal C^1$ sur $[0,1]$ avec $f(0)=0$. Montrer que $f(1)^2\leq\dis\int_0^1f'(t)^2\,dt$.
+\objectif{choisir les deux vecteurs.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+1. $\sqrt k=\sqrt k\times1$.\quad 2. $f(1)=\int_0^1f'(t)\times1\,dt$.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{2}Deux inégalités}
+\etape{1.} Dans $\R^n$ avec $(\sqrt1,\dots,\sqrt n)$ et $(1,\dots,1)$ : $\left(\sum\sqrt k\right)^2\leq\sum k\times\sum1=\frac{n(n+1)}2\times n$.\\[4pt]
+\pause
+\etape{2.} $f(1)=f(1)-f(0)=\int_0^1f'\times1$. Cauchy-Schwarz dans $\mathcal C^0([0,1])$ : $f(1)^2\leq\int_0^1f'^2\times\int_0^11=\int_0^1f'^2$.
+\begin{RAIS}[À retenir]
+Le vecteur $(1,\dots,1)$ ou la fonction $1$ : la moitié des applications de Cauchy-Schwarz.
+\end{RAIS}
+\end{frame}
+
+% =====================================================================
+\partie{1.3}{Orthogonalité, procédé de Gram-Schmidt}{Comment fabriquer des vecteurs deux à deux orthogonaux ?}{\rmI}
+
+\begin{frame}{Familles orthogonales}
+\begin{DEF}[\livre{déf.~1.9}]
+$x\perp y$ si $(x|y)=0$. Famille \textbf{orthonormée} : $(e_i|e_j)=\delta_{ij}$.
+\end{DEF}
+\pause
+\begin{PROP}[\livre{th.~1.11, 1.12}]
+Pythagore : $x\perp y\iff\|x+y\|^2=\|x\|^2+\|y\|^2$.\\
+Une famille orthogonale de vecteurs \textbf{non nuls} est \textbf{libre}.
+\end{PROP}
+\pause
+\begin{EX}[\livre{ex.~1.10}]
+Avec $(f|g)=\int_0^{2\pi}fg$ : $(\cos|\sin)=\left[\frac{\sin^2}2\right]_0^{2\pi}=0$.
+\end{EX}
+\end{frame}
+
+\begin{frame}{Gram-Schmidt}
+\begin{columns}[T]
+\column{0.55\textwidth}
+\begin{METH}{\livre{th.~1.13, méth.~1.3}}
+$\varepsilon_1=\frac{u_1}{\|u_1\|}$ ;\\[2pt]
+$e_k=u_k-\sum_{j<k}(u_k|\varepsilon_j)\varepsilon_j$,\quad $\varepsilon_k=\frac{e_k}{\|e_k\|}$.\\[2pt]
+$\vect(\varepsilon_1,\dots,\varepsilon_k)=\vect(u_1,\dots,u_k)$.
+\end{METH}
+\pause
+\begin{ASTU}
+Multiplier $e_k$ par un réel pour chasser les fractions avant de normaliser.
+\end{ASTU}
+\column{0.4\textwidth}
+\begin{tikzpicture}[scale=1.15]
+\draw[->,Bleu,thick] (0,0)--(2.4,0) node[below]{$\varepsilon_1$};
+\draw[->,Ink,thick] (0,0)--(1.5,1.6) node[above]{$u_2$};
+\draw[dashed,Gris] (1.5,1.6)--(1.5,0);
+\draw[->,Ocre,thick] (0,0)--(1.5,0) node[below,font=\scriptsize]{$(u_2|\varepsilon_1)\varepsilon_1$};
+\draw[->,Vert,thick] (0,0)--(0,1.6) node[left]{$e_2$};
+\draw (0.15,0)--(0.15,0.15)--(0,0.15);
+\end{tikzpicture}
+\end{columns}
+\pause
+\begin{EX}[\livre{ex.~1.14}]
+$(1,X,X^2)$ avec $\int_0^1PQ$ donne $1$, $\sqrt3(2X-1)$, $\sqrt5(6X^2-6X+1)$.
+\end{EX}
+\end{frame}
+
+\begin{frame}{\badgeexo{3}Orthonormaliser dans $\R^3$}
+\begin{ENONCE}[10 min]
+Orthonormaliser, pour le produit scalaire canonique, la famille $u_1=(1,1,0)$, $u_2=(1,0,1)$, $u_3=(0,1,1)$.
+\objectif{appliquer Gram-Schmidt sans erreur de calcul.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+$(u_2|\varepsilon_1)=\frac1{\sqrt2}$ ; on peut prendre $2e_2$ ; contrôler chaque orthogonalité.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{3}Orthonormaliser dans $\R^3$}
+\etape{$\varepsilon_1$} $\frac1{\sqrt2}(1,1,0)$.\\[3pt]
+\pause
+\etape{$\varepsilon_2$} $e_2=u_2-\frac12(1,1,0)=\left(\frac12,-\frac12,1\right)$ ; $2e_2=(1,-1,2)$, $\varepsilon_2=\frac1{\sqrt6}(1,-1,2)$.\\[3pt]
+\pause
+\etape{$\varepsilon_3$} $e_3=u_3-\frac12(1,1,0)-\frac16(1,-1,2)=\left(-\frac23,\frac23,\frac23\right)$, $\varepsilon_3=\frac1{\sqrt3}(-1,1,1)$.
+\begin{RAIS}[À retenir]
+On retire les composantes sur les $\varepsilon_j$ (déjà normés), pas sur les $u_j$.
+\end{RAIS}
+\end{frame}
+
+% =====================================================================
+\partie{1.4}{Bases orthonormées en dimension finie}{Pourquoi travailler dans une base orthonormée ?}{\rmI}
+
+\begin{frame}{Tout devient simple}
+\begin{PROP}[\livre{th.~1.15, 1.16}]
+Tout espace euclidien a une base orthonormée $(\varepsilon_k)$, et alors :\\[2pt]
+$x=\sum(x|\varepsilon_k)\varepsilon_k$\quad·\quad $(x|y)={}^tXY=\sum x_ky_k$\quad·\quad $\|x\|^2=\sum x_k^2$\quad·\quad $a_{ij}=(\varepsilon_i|f(\varepsilon_j))$
+\end{PROP}
+\pause
+\begin{PIEGE}
+$(x|y)=\sum x_ky_k$ est \textbf{faux} avec des coordonnées dans une base non orthonormée.
+\end{PIEGE}
+\end{frame}
+
+% =====================================================================
+\partie{1.5}{Orthogonal d'un sous-espace}{Quels vecteurs sont orthogonaux à tout un sous-espace ?}{\rmI}
+
+\begin{frame}{$F^\perp$}
+\begin{DEF}[\livre{déf.~1.17, prop.~1.18}]
+$F^\perp=\{x\,:\,\forall y\in F,\ (x|y)=0\}$ : sous-espace ; il suffit de tester une famille génératrice de $F$.
+\end{DEF}
+\pause
+\begin{PROP}[\livre{th.~1.19}]
+$F$ de dimension finie : $E=F\oplus F^\perp$. Euclidien : $\dim F^\perp=\dim E-\dim F$, $(F^\perp)^\perp=F$.
+\end{PROP}
+\pause
+\begin{METH}{\livre{méth.~1.4}}
+Dans $\R^n$ : les coefficients des équations de $F$ engendrent $F^\perp$. Plan $ax+by+cz=0$ : normale $(a,b,c)$.
+\end{METH}
+\pause
+\begin{PIEGE}
+$\vect(1,1,1)$ et $\vect(-1,-1,2)$ sont orthogonales, mais $\vect(1,1,1)^\perp$ est un \textbf{plan} \livre{ex.~1.20}.
+\end{PIEGE}
+\end{frame}
+
+% =====================================================================
+\partie{1.6}{Projection orthogonale, distance}{Quel est le point de $F$ le plus proche de $x$ ?}{\rmI}
+
+\begin{frame}{Projeté orthogonal}
+\begin{columns}[T]
+\column{0.6\textwidth}
+\begin{PROP}[\livre{th.~1.23}]
+$p_F(x)\in F$ et $x-p_F(x)\in F^\perp$.\\
+$(\varepsilon_k)$ b.o.n. de $F$ : $p_F(x)=\sum(x|\varepsilon_k)\varepsilon_k$.
+\end{PROP}
+\pause
+\begin{FORM}[Droite, hyperplan \livre{méth.~1.5}]
+$p_{\vect u}(x)=\frac{(x|u)}{\|u\|^2}u$\qquad $p_{u^\perp}(x)=x-\frac{(x|u)}{\|u\|^2}u$
+\end{FORM}
+\column{0.36\textwidth}
+\begin{tikzpicture}[scale=1]
+\fill[Fond] (-0.4,-0.6)--(3,-0.6)--(3.6,0.6)--(0.2,0.6)--cycle;
+\node[Gris,font=\scriptsize] at (3.1,-0.4){$F$};
+\draw[->,Ink,thick] (0.6,0)--(2.2,1.9) node[above]{$x$};
+\draw[->,Bleu,thick] (0.6,0)--(2.2,0) node[below]{$p_F(x)$};
+\draw[->,Ocre,thick] (2.2,0)--(2.2,1.9);
+\node[Ocre,font=\scriptsize,right] at (2.2,1){$\in F^\perp$};
+\draw (2.05,0)--(2.05,0.15)--(2.2,0.15);
+\end{tikzpicture}
+\end{columns}
+\pause
+\begin{EX}[\livre{ex.~1.24}]
+Sur $x+y+z=0$ : $A=I_3-\frac13J=\frac13\begin{pmatrix}2&-1&-1\\-1&2&-1\\-1&-1&2\end{pmatrix}$ ; contrôles $A^2=A$, ${}^tA=A$, $\operatorname{tr}A=2$.
+\end{EX}
+\end{frame}
+
+\begin{frame}{Distance et minimisation}
+\begin{PROP}[\livre{th.~1.26}]
+$d(x,F)=\inf_{u\in F}\|x-u\|=\|x-p_F(x)\|$, atteinte en $p_F(x)$ seulement ;\quad $\|x\|^2=\|p_F(x)\|^2+d(x,F)^2$.
+\end{PROP}
+\pause
+\begin{METH}{\livre{méth.~1.6}}
+$\inf\int(f-g)^2$ : reconnaître $d(f,F)^2$ ; trouver $p_F(f)$ par $(f-p_F(f)|g_i)=0$ ; conclure par $(f-p_F(f)|f)$.
+\end{METH}
+\pause
+\begin{EX}[\livre{ex.~1.28}]
+$\inf_{a,b}\int_0^1(t^2-at-b)^2dt$ : $p=t-\frac16$, $\inf=\frac1{180}$.
+\end{EX}
+\end{frame}
+
+\begin{frame}{\badgeexo{4}Projeter sur une droite et sur un plan}
+\begin{ENONCE}[10 min]
+Dans $\R^3$ canonique, $u=(1,2,2)$, $D=\vect(u)$, $P=D^\perp$.\\[3pt]
+1. Matrice dans la base canonique de $p_D$, puis de $p_P$.\quad 2. Distance de $x=(1,1,1)$ à $P$, puis à $D$.
+\objectif{formules droite / hyperplan ; $p_P=\Id-p_D$.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+$\|u\|^2=9$ ; la matrice de $p_D$ est $\frac19u\,{}^tu$.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{4}Projeter sur une droite et sur un plan}
+\etape{1.} $p_D(x)=\frac{(x|u)}9u$ : $\frac19\begin{pmatrix}1&2&2\\2&4&4\\2&4&4\end{pmatrix}$ ;\quad $p_P=\Id-p_D$ : $\frac19\begin{pmatrix}8&-2&-2\\-2&5&-4\\-2&-4&5\end{pmatrix}$.\\[4pt]
+\pause
+\etape{2.} $d(x,P)=\|p_D(x)\|=\frac{|(x|u)|}{\|u\|}=\frac53$.\quad $d(x,D)^2=\|x\|^2-d(x,P)^2=3-\frac{25}9=\frac29$ : $d(x,D)=\frac{\sqrt2}3$.
+\begin{RAIS}[À retenir]
+Pythagore : $\|x\|^2=d(x,D)^2+d(x,D^\perp)^2$.
+\end{RAIS}
+\end{frame}
+
+\begin{frame}{\badgeexo{5}Une minimisation}
+\begin{ENONCE}[12 min]
+Calculer $m=\dis\inf_{(a,b)\in\R^2}\int_{-1}^1(t^2-at-b)^2\,dt$.
+\objectif{reconnaître une distance au carré, puis projeter.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+$(f|g)=\int_{-1}^1fg$, $F=\R_1[X]$. Conditions $(t^2-p|1)=0$ et $(t^2-p|t)=0$ ; parité.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{5}Une minimisation}
+\etape{1.} $m=d(t^2,F)^2$ avec $F=\R_1[X]$ dans $\mathcal C^0([-1,1])$, $(f|g)=\int_{-1}^1fg$.\\[4pt]
+\pause
+\etape{2.} $p=at+b$ : $(t^2-p|t)=-\frac23a=0$ (imparité) et $(t^2-p|1)=\frac23-2b=0$ : $p=\frac13$.\\[4pt]
+\pause
+\etape{3.} $m=(t^2-\frac13|t^2)=\int_{-1}^1\left(t^4-\frac{t^2}3\right)dt=\frac25-\frac29=\frac8{45}$.
+\begin{RAIS}[À retenir]
+Un $\inf$ de carrés est une distance au carré : on ne dérive pas par rapport à $a$ et $b$, on projette.
+\end{RAIS}
+\end{frame}
+
+% =====================================================================
+\partie{1.7}{Synthèse}{Face à un exercice, par quoi commencer ?}{\rmI}
+
+\begin{frame}{Quelle méthode ?}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.42\textwidth}p{0.52\textwidth}@{}}
+\toprule
+\textbf{On veut} & \textbf{Outil}\\\midrule
+un produit scalaire & 5 points, « défini » en dernier\\
+une inégalité $\sum a_kb_k$, $\int fg$ & Cauchy-Schwarz\\
+une base orthonormée & Gram-Schmidt\\
+$F^\perp$ & équations $(x|f_i)=0$, dimension\\
+$p_F(x)$ & b.o.n. de $F$, ou système, ou $\Id-p_{F^\perp}$\\
+$d(x,F)$, $\inf$ de carrés & $\|x-p_F(x)\|$\\
+\bottomrule
+\end{tabular}
+\pause
+\begin{RETENIR}
+Toujours contrôler : orthogonalité des vecteurs trouvés, dimensions, $A^2=A$ pour une projection.
+\end{RETENIR}
+\end{frame}
+
+\end{document}

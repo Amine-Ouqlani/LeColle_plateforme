@@ -1,6 +1,286 @@
 /* Le Collé PT — sélection de 5 problèmes par chapitre (généré par outils/td/integrer_selection.py) */
 window.LC = window.LC || {};
 LC.selection = {
+ "isometries": {
+  "doc": "selection-isometries",
+  "problemes": [
+   {
+    "id": "ist-2",
+    "num": 1,
+    "etape": "Mise en application",
+    "titre": "Symétries orthogonales de $\\R^3$",
+    "difficulte": 2,
+    "duree": 25,
+    "origine": "TD de la classe, exercice 2 · TD complet, exercice 3",
+    "notions": [
+     "symétrie orthogonale",
+     "réflexion",
+     "projection",
+     "base orthonormée adaptée"
+    ],
+    "objectifs": "Écrire la matrice d'une symétrie orthogonale de trois manières : par la projection, par la formule, par une base adaptée.",
+    "prerequis": [
+     "Projection sur un hyperplan",
+     "Produit vectoriel",
+     "Changement de base orthonormée"
+    ],
+    "indications": [
+     "1a) $F$ est une droite : la diriger par un produit vectoriel.",
+     "2b) $s=2p-\\Id$.",
+     "2c) Dans une base adaptée, la matrice est $\\operatorname{diag}(-1,1,1)$ ; revenir avec $PD {}^tP$."
+    ],
+    "page": 2,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "ist-6",
+    "num": 2,
+    "etape": "Méthodes classiques",
+    "titre": "Nature de six matrices",
+    "difficulte": 3,
+    "duree": 40,
+    "origine": "TD de la classe, exercice 6 · TD complet, exercice 8",
+    "notions": [
+     "classification",
+     "axe et angle",
+     "réflexion",
+     "retournement"
+    ],
+    "objectifs": "S'entraîner à la méthode d'étude d'une isométrie sur six cas qui couvrent tout le tableau de synthèse.",
+    "prerequis": [
+     "Matrices orthogonales",
+     "Méthode d'étude d'une rotation"
+    ],
+    "indications": [
+     "Commencer par $\\det$ et la symétrie de la matrice.",
+     "Matrice symétrique : la trace donne la nature ($1$ réflexion, $-1$ retournement).",
+     "Rotation : $\\cos\\theta$ par la trace, signe de $\\sin\\theta$ par $[u,v,f(v)]$."
+    ],
+    "page": 3,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "ist-7",
+    "num": 3,
+    "etape": "Approfondissement",
+    "titre": "Écrire deux rotations",
+    "difficulte": 3,
+    "duree": 30,
+    "origine": "TD de la classe, exercice 7 · TD complet, exercice 12",
+    "notions": [
+     "formule de la rotation",
+     "produit vectoriel"
+    ],
+    "objectifs": "Écrire la matrice d'une rotation d'axe et d'angle donnés, et la contrôler.",
+    "prerequis": [
+     "Produit vectoriel",
+     "Rotations de l'espace"
+    ],
+    "indications": [
+     "Normaliser le vecteur directeur de l'axe.",
+     "$K$ est la matrice de $x\\mapsto\\omega\\wedge x$ ; contrôler avec la trace."
+    ],
+    "page": 4,
+    "pageIndication": 7,
+    "pageCorrige": 9
+   },
+   {
+    "id": "ist-11",
+    "num": 4,
+    "etape": "Problème de synthèse",
+    "titre": "La formule de la rotation",
+    "difficulte": 3,
+    "duree": 30,
+    "origine": "TD de la classe, exercice 11 · TD complet, exercice 17",
+    "notions": [
+     "rotation",
+     "base orthonormée directe",
+     "produit vectoriel"
+    ],
+    "objectifs": "Démontrer la formule qui donne l'image d'un vecteur par une rotation, outil commun en mécanique.",
+    "prerequis": [
+     "Rotations de l'espace",
+     "Produit vectoriel"
+    ],
+    "indications": [
+     "1) $y=x-(x|\\omega)\\omega\\in\\omega^\\perp$.",
+     "1) $\\omega\\wedge y=\\omega\\wedge x$ car $\\omega\\wedge\\omega=0$."
+    ],
+    "page": 5,
+    "pageIndication": 7,
+    "pageCorrige": 9
+   },
+   {
+    "id": "ist-10",
+    "num": 5,
+    "etape": "Niveau DS / concours",
+    "titre": "Rotations et produit vectoriel",
+    "difficulte": 4,
+    "duree": 40,
+    "origine": "TD de la classe, exercice 10 · TD complet, exercice 19",
+    "notions": [
+     "produit mixte",
+     "produit vectoriel",
+     "caractérisation des rotations"
+    ],
+    "objectifs": "Caractériser les rotations par la conservation du produit vectoriel, dans l'esprit des épreuves écrites.",
+    "prerequis": [
+     "Produit mixte",
+     "Isométries positives"
+    ],
+    "indications": [
+     "Sens direct : calculer $(f(u)\\wedge f(v) | f(w))$.",
+     "Réciproque : images $a_i$ d'une base orthonormée directe ; montrer qu'elles sont orthogonales, puis de norme $1$."
+    ],
+    "page": 6,
+    "pageIndication": 7,
+    "pageCorrige": 9
+   }
+  ]
+ },
+ "prehilbert": {
+  "doc": "selection-prehilbert",
+  "problemes": [
+   {
+    "id": "pht-4",
+    "num": 1,
+    "etape": "Mise en application",
+    "titre": "Un sous-espace de $\\R^4$",
+    "difficulte": 3,
+    "duree": 30,
+    "origine": "TD de la classe, exercice 4 · TD complet, exercice 9",
+    "notions": [
+     "Gram-Schmidt",
+     "matrice de projection",
+     "orthogonal",
+     "distance"
+    ],
+    "objectifs": "Enchaîner les trois calculs de base du chapitre sur un même sous-espace : base orthonormée, matrice de la projection, distance.",
+    "prerequis": [
+     "Résolution d'un système",
+     "Gram-Schmidt",
+     "Projection sur un sous-espace"
+    ],
+    "indications": [
+     "1) Exprimer $x$ et $y$ en fonction de $z$ et $t$ ; deux vecteurs suffisent.",
+     "2) La matrice est $\\varepsilon_1{}^t\\varepsilon_1+\\varepsilon_2{}^t\\varepsilon_2$.",
+     "3) $d(u,F)=\\|p_{F^\\perp}(u)\\|$ et $F^\\perp$ est engendré par les coefficients des équations."
+    ],
+    "page": 2,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "pht-8",
+    "num": 2,
+    "etape": "Méthodes classiques",
+    "titre": "Approcher $e^{-t}$ par une fonction affine",
+    "difficulte": 2,
+    "duree": 25,
+    "origine": "TD de la classe, exercice 8 · TD complet, exercice 12",
+    "notions": [
+     "minimisation",
+     "projection orthogonale",
+     "intégration par parties"
+    ],
+    "objectifs": "Reconnaître une distance au carré dans un problème de minimisation et la calculer par projection.",
+    "prerequis": [
+     "Produit scalaire intégral",
+     "Caractérisation du projeté orthogonal"
+    ],
+    "indications": [
+     "3) Écrire $(\\varphi-at-b | 1)=0$ et $(\\varphi-at-b | t)=0$.",
+     "4) $I=(\\varphi-p | \\varphi)$ évite de développer un carré."
+    ],
+    "page": 3,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "pht-10",
+    "num": 3,
+    "etape": "Approfondissement",
+    "titre": "Matrices symétriques et antisymétriques",
+    "difficulte": 2,
+    "duree": 25,
+    "origine": "TD de la classe, exercice 10 · TD complet, exercice 14",
+    "notions": [
+     "produit scalaire $\\operatorname{tr}({}^tAB)$",
+     "supplémentaire orthogonal",
+     "projection"
+    ],
+    "objectifs": "Utiliser une somme directe orthogonale pour obtenir sans calcul une projection et une distance.",
+    "prerequis": [
+     "Trace et transposée",
+     "Sommes directes"
+    ],
+    "indications": [
+     "2) $\\operatorname{tr}(M)=\\operatorname{tr}({}^tM)$ pour l'orthogonalité.",
+     "3) Une décomposition $A=S+N$ avec $S\\in\\mathcal S_n$, $N\\in\\mathcal S_n^\\perp$ donne directement les projections."
+    ],
+    "page": 4,
+    "pageIndication": 7,
+    "pageCorrige": 9
+   },
+   {
+    "id": "pht-14",
+    "num": 4,
+    "etape": "Problème de synthèse",
+    "titre": "Résolution approchée d'un système",
+    "difficulte": 3,
+    "duree": 35,
+    "origine": "TD de la classe, exercice 14 · TD complet, exercice 17",
+    "notions": [
+     "projection sur une image",
+     "équations normales",
+     "moindres carrés"
+    ],
+    "objectifs": "Comprendre la « solution au sens des moindres carrés » d'un système sans solution, et la calculer.",
+    "prerequis": [
+     "Distance à un sous-espace",
+     "Produit matriciel ${}^tXY$"
+    ],
+    "indications": [
+     "2a) L'ensemble des $f(x)$ est le sous-espace $\\operatorname{Im}f$.",
+     "2c) ${}^tX {}^tAAX=\\|AX\\|^2$."
+    ],
+    "page": 5,
+    "pageIndication": 7,
+    "pageCorrige": 9
+   },
+   {
+    "id": "pht-12",
+    "num": 5,
+    "etape": "Niveau DS / concours",
+    "titre": "Polynômes de Legendre",
+    "difficulte": 4,
+    "duree": 45,
+    "origine": "TD de la classe, exercice 12 · TD complet, exercice 19",
+    "notions": [
+     "base orthogonale",
+     "intégrations par parties répétées",
+     "formule de Leibniz",
+     "distance"
+    ],
+    "objectifs": "Construire une base orthogonale classique et s'en servir pour un calcul de distance, dans l'esprit des épreuves écrites.",
+    "prerequis": [
+     "Racines multiples",
+     "Intégration par parties",
+     "Formule de Leibniz"
+    ],
+    "indications": [
+     "1b) $\\pm1$ sont racines d'ordre $k$ de $U_k$ : les crochets des IPP sont nuls.",
+     "3) $J_k=\\int_{-1}^1(1-t^2)^kdt$ vérifie $J_k=\\frac{2k}{2k+1}J_{k-1}$.",
+     "4) Le polynôme unitaire orthogonal à $\\R_{n-1}[X]$ est $\\frac{n!}{(2n)!}P_n$."
+    ],
+    "page": 6,
+    "pageIndication": 7,
+    "pageCorrige": 9
+   }
+  ]
+ },
  "primitives": {
   "doc": "selection-primitives",
   "problemes": [

@@ -2718,5 +2718,417 @@ LC.chapitres = [
         "r": "Dériver $\\frac1{1-x}$ : $\\frac x{(1-x)^2}$ pour $|x|<1$."
       }
     ]
+  },
+  {
+    "id": "prehilbert",
+    "num": 9,
+    "bilan": {
+      "doc": "bilan-prehilbert",
+      "corrige": 2,
+      "duree": 20
+    },
+    "titre": "Espaces préhilbertiens",
+    "accroche": "Mesurer des longueurs et des angles droits dans un espace vectoriel quelconque (vecteurs, fonctions, polynômes, matrices) : produit scalaire, Cauchy-Schwarz, Gram-Schmidt, puis la projection orthogonale, qui donne le point d'un sous-espace le plus proche d'un vecteur.",
+    "statut": "complet",
+    "td": {
+      "doc": "td-prehilbert",
+      "corrections": "td-prehilbert-corrections"
+    },
+    "prerequis": [
+      "Algèbre linéaire (chapitre 1) : sous-espaces, sommes directes, projecteurs, dimension.",
+      "Intégrale sur un segment : linéarité, positivité, fonction continue positive d'intégrale nulle.",
+      "Polynômes : un polynôme de degré au plus n qui a n+1 racines est nul."
+    ],
+    "cours": {
+      "doc": "livre-prehilbert",
+      "debut": 4,
+      "fin": 12,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Produit scalaire",
+          "page": 4
+        },
+        {
+          "num": "1.2",
+          "titre": "Norme, inégalité de Cauchy-Schwarz",
+          "page": 5
+        },
+        {
+          "num": "1.3",
+          "titre": "Orthogonalité, procédé de Gram-Schmidt",
+          "page": 6
+        },
+        {
+          "num": "1.4",
+          "titre": "Bases orthonormées en dimension finie",
+          "page": 8
+        },
+        {
+          "num": "1.5",
+          "titre": "Orthogonal d'un sous-espace",
+          "page": 8
+        },
+        {
+          "num": "1.6",
+          "titre": "Projection orthogonale, distance",
+          "page": 9
+        },
+        {
+          "num": "1.7",
+          "titre": "Quelle méthode ? Synthèse",
+          "page": 11
+        }
+      ],
+      "corriges": {
+        "debut": 13,
+        "fin": 14
+      }
+    },
+    "fiche": {
+      "doc": "fiche-prehilbert",
+      "debut": 1,
+      "fin": 2,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Produit scalaire",
+          "page": 1
+        },
+        {
+          "num": "1.2",
+          "titre": "Norme, inégalité de Cauchy-Schwarz",
+          "page": 1
+        },
+        {
+          "num": "1.3",
+          "titre": "Orthogonalité, procédé de Gram-Schmidt",
+          "page": 1
+        },
+        {
+          "num": "1.4",
+          "titre": "Bases orthonormées en dimension finie",
+          "page": 1
+        },
+        {
+          "num": "1.5",
+          "titre": "Orthogonal d'un sous-espace",
+          "page": 1
+        },
+        {
+          "num": "1.6",
+          "titre": "Projection orthogonale, distance",
+          "page": 1
+        },
+        {
+          "num": "1.7",
+          "titre": "Quelle méthode ? Synthèse",
+          "page": 2
+        }
+      ]
+    },
+    "presentation": {
+      "doc": "presentation-prehilbert",
+      "debut": 1,
+      "fin": 65,
+      "statique": {
+        "doc": "presentation-prehilbert-statique",
+        "debut": 1,
+        "fin": 30
+      },
+      "exercices": 5,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Produit scalaire",
+          "page": 3,
+          "pageStatique": 3
+        },
+        {
+          "num": "1.2",
+          "titre": "Norme, inégalité de Cauchy-Schwarz",
+          "page": 15,
+          "pageStatique": 8
+        },
+        {
+          "num": "1.3",
+          "titre": "Orthogonalité, procédé de Gram-Schmidt",
+          "page": 27,
+          "pageStatique": 13
+        },
+        {
+          "num": "1.4",
+          "titre": "Bases orthonormées en dimension finie",
+          "page": 39,
+          "pageStatique": 18
+        },
+        {
+          "num": "1.5",
+          "titre": "Orthogonal d'un sous-espace",
+          "page": 42,
+          "pageStatique": 20
+        },
+        {
+          "num": "1.6",
+          "titre": "Projection orthogonale, distance",
+          "page": 47,
+          "pageStatique": 22
+        },
+        {
+          "num": "1.7",
+          "titre": "Synthèse",
+          "page": 63,
+          "pageStatique": 29
+        }
+      ]
+    },
+    "erreurs": [
+      "Oublier de prouver le caractère défini d'un produit scalaire, ou le justifier par « une somme de carrés est nulle » sans conclure.",
+      "Calculer $(x|y)=\\sum x_ky_k$ avec des coordonnées dans une base qui n'est pas orthonormée.",
+      "Écrire $p_F(x)=\\sum(x|f_k)f_k$ avec une base $(f_k)$ non orthonormée.",
+      "Dans Gram-Schmidt, retirer les composantes sur les $u_j$ au lieu des $\\varepsilon_j$, ou oublier de normaliser.",
+      "Croire que deux sous-espaces orthogonaux sont l'orthogonal l'un de l'autre, sans contrôler les dimensions.",
+      "Minimiser une intégrale de carré en dérivant au hasard, au lieu de reconnaître une distance et de projeter."
+    ],
+    "flash": [
+      {
+        "q": "Quelles sont les trois propriétés d'un produit scalaire ?",
+        "r": "Bilinéaire, symétrique, défini positif : $(x|x)\\geq0$ et $(x|x)=0\\iff x=0$."
+      },
+      {
+        "q": "Inégalité de Cauchy-Schwarz et cas d'égalité ?",
+        "r": "$|(x|y)|\\leq\\|x\\|\\|y\\|$, avec égalité si et seulement si $x$ et $y$ sont colinéaires."
+      },
+      {
+        "q": "Identité de polarisation ?",
+        "r": "$(x|y)=\\frac14\\left(\\|x+y\\|^2-\\|x-y\\|^2\\right)$."
+      },
+      {
+        "q": "Étape $k$ de Gram-Schmidt ?",
+        "r": "$e_k=u_k-\\sum_{j<k}(u_k|\\varepsilon_j)\\varepsilon_j$, puis $\\varepsilon_k=\\frac{e_k}{\\|e_k\\|}$."
+      },
+      {
+        "q": "Coordonnées de $x$ dans une base orthonormée ?",
+        "r": "$x=\\sum(x|\\varepsilon_k)\\varepsilon_k$."
+      },
+      {
+        "q": "Si $F$ est de dimension finie, que vaut $F\\oplus F^\\perp$ ?",
+        "r": "$E$ tout entier ; en dimension finie, $\\dim F^\\perp=\\dim E-\\dim F$."
+      },
+      {
+        "q": "Projection sur un hyperplan de vecteur normal $n$ ?",
+        "r": "$p(x)=x-\\frac{(x|n)}{\\|n\\|^2}n$ ; distance $\\frac{|(x|n)|}{\\|n\\|}$."
+      },
+      {
+        "q": "Comment calculer $\\inf\\int_0^1(f-at-b)^2$ ?",
+        "r": "C'est $d(f,\\R_1[X])^2=\\|f-p(f)\\|^2$, avec $(f-p(f)|1)=(f-p(f)|t)=0$."
+      }
+    ]
+  },
+  {
+    "id": "isometries",
+    "num": 10,
+    "bilan": {
+      "doc": "bilan-isometries",
+      "corrige": 2,
+      "duree": 20
+    },
+    "titre": "Isométries d'un espace euclidien",
+    "accroche": "Les transformations qui conservent les longueurs : matrices orthogonales, symétries orthogonales et réflexions, puis la classification des isométries du plan et des rotations de l'espace, avec leur axe et leur angle.",
+    "statut": "complet",
+    "td": {
+      "doc": "td-isometries",
+      "corrections": "td-isometries-corrections"
+    },
+    "prerequis": [
+      "Espaces préhilbertiens (chapitre 9) : bases orthonormées, orthogonal, projection orthogonale.",
+      "Déterminants (chapitre 2) : déterminant d'un produit, d'une transposée.",
+      "Réduction (chapitre 3) : valeurs propres, sous-espaces propres, polynôme caractéristique."
+    ],
+    "cours": {
+      "doc": "livre-isometries",
+      "debut": 4,
+      "fin": 12,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Matrices orthogonales",
+          "page": 4
+        },
+        {
+          "num": "1.2",
+          "titre": "Isométries vectorielles",
+          "page": 5
+        },
+        {
+          "num": "1.3",
+          "titre": "Symétries orthogonales, réflexions",
+          "page": 6
+        },
+        {
+          "num": "1.4",
+          "titre": "Orientation, produit mixte, produit vectoriel",
+          "page": 7
+        },
+        {
+          "num": "1.5",
+          "titre": "Isométries du plan",
+          "page": 8
+        },
+        {
+          "num": "1.6",
+          "titre": "Isométries de l'espace",
+          "page": 9
+        },
+        {
+          "num": "1.7",
+          "titre": "Quelle méthode ? Synthèse",
+          "page": 11
+        }
+      ],
+      "corriges": {
+        "debut": 13,
+        "fin": 14
+      }
+    },
+    "fiche": {
+      "doc": "fiche-isometries",
+      "debut": 1,
+      "fin": 2,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Matrices orthogonales",
+          "page": 1
+        },
+        {
+          "num": "1.2",
+          "titre": "Isométries vectorielles",
+          "page": 1
+        },
+        {
+          "num": "1.3",
+          "titre": "Symétries orthogonales, réflexions",
+          "page": 1
+        },
+        {
+          "num": "1.4",
+          "titre": "Orientation, produit mixte, produit vectoriel",
+          "page": 1
+        },
+        {
+          "num": "1.5",
+          "titre": "Isométries du plan",
+          "page": 1
+        },
+        {
+          "num": "1.6",
+          "titre": "Isométries de l'espace",
+          "page": 1
+        },
+        {
+          "num": "1.7",
+          "titre": "Quelle méthode ? Synthèse",
+          "page": 2
+        }
+      ]
+    },
+    "presentation": {
+      "doc": "presentation-isometries",
+      "debut": 1,
+      "fin": 60,
+      "statique": {
+        "doc": "presentation-isometries-statique",
+        "debut": 1,
+        "fin": 29
+      },
+      "exercices": 5,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Matrices orthogonales",
+          "page": 3,
+          "pageStatique": 3
+        },
+        {
+          "num": "1.2",
+          "titre": "Isométries vectorielles",
+          "page": 13,
+          "pageStatique": 7
+        },
+        {
+          "num": "1.3",
+          "titre": "Symétries orthogonales, réflexions",
+          "page": 18,
+          "pageStatique": 9
+        },
+        {
+          "num": "1.4",
+          "titre": "Orientation, produit mixte, produit vectoriel",
+          "page": 28,
+          "pageStatique": 14
+        },
+        {
+          "num": "1.5",
+          "titre": "Isométries du plan",
+          "page": 32,
+          "pageStatique": 16
+        },
+        {
+          "num": "1.6",
+          "titre": "Isométries de l'espace",
+          "page": 40,
+          "pageStatique": 20
+        },
+        {
+          "num": "1.7",
+          "titre": "Synthèse",
+          "page": 58,
+          "pageStatique": 28
+        }
+      ]
+    },
+    "erreurs": [
+      "Conclure qu'une matrice est orthogonale parce que son déterminant vaut $\\pm1$.",
+      "Donner l'angle d'une rotation de l'espace avec la trace seule : $\\cos\\theta$ ne donne $\\theta$ qu'au signe près.",
+      "Oublier que changer le vecteur qui oriente l'axe change le signe de l'angle.",
+      "Écrire $PRP$ ou ${}^tPRP$ au lieu de $PR\\,{}^tP$, ou construire une base qui n'est pas orthonormée directe.",
+      "Pour une réflexion, confondre le plan de réflexion ($E_1$) et sa normale ($E_{-1}$).",
+      "Étudier une isométrie de déterminant $-1$ de l'espace comme une rotation, au lieu d'étudier $-f$."
+    ],
+    "flash": [
+      {
+        "q": "Qu'est-ce qu'une matrice orthogonale ?",
+        "r": "${}^tMM=I_n$ : ses colonnes forment une base orthonormée ; $M^{-1}={}^tM$ et $\\det M=\\pm1$."
+      },
+      {
+        "q": "Quatre caractérisations d'une isométrie ?",
+        "r": "Conserve la norme, conserve le produit scalaire, envoie une b.o.n. sur une b.o.n., matrice orthogonale en b.o.n."
+      },
+      {
+        "q": "Quand une symétrie est-elle orthogonale ?",
+        "r": "Quand c'est une isométrie, ou quand sa matrice dans une b.o.n. est symétrique."
+      },
+      {
+        "q": "Matrice de la réflexion par rapport à $n^\\perp$ ?",
+        "r": "$I_n-\\frac2{\\|n\\|^2}n\\,{}^tn$."
+      },
+      {
+        "q": "Isométries négatives du plan ?",
+        "r": "Les réflexions : matrices $\\begin{pmatrix}\\cos\\theta&\\sin\\theta\\\\\\sin\\theta&-\\cos\\theta\\end{pmatrix}$, axe $\\vect(\\cos\\frac\\theta2,\\sin\\frac\\theta2)$."
+      },
+      {
+        "q": "Axe et angle d'une rotation de l'espace ?",
+        "r": "Axe $\\Ker(f-\\Id)$ ; $\\operatorname{tr}=1+2\\cos\\theta$ ; signe de $\\sin\\theta$ : celui de $[u,v,f(v)]$."
+      },
+      {
+        "q": "Que faire si $\\det A=-1$ dans l'espace ?",
+        "r": "Étudier $-A$, qui est une rotation."
+      },
+      {
+        "q": "Matrice d'une rotation d'axe et d'angle donnés ?",
+        "r": "$PR\\,{}^tP$, avec $P$ la matrice d'une b.o.n. directe $(u_1,v,w)$, ou $\\cos\\theta\\,x+\\sin\\theta\\,u_1\\wedge x+(1-\\cos\\theta)(x|u_1)u_1$."
+      }
+    ]
   }
 ];

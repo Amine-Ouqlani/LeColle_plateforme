@@ -1,0 +1,208 @@
+% =====================================================================
+%  TD Isométries d'un espace euclidien (chapitre 10)
+%  Exercices du TD 11 de la classe (énoncés repris, corrigés Le Collé).
+%  Identifiants ist-1 à ist-14 : numéro de l'exercice dans le TD de la classe.
+%  Matrices, axes et angles vérifiés par calcul formel (sympy).
+% =====================================================================
+
+\begin{exo}{ist-1}{1}{une famille d'endomorphismes du plan}
+Soit $E=\R^2$ euclidien canonique et $\vec\varepsilon=\frac1{\sqrt2}(1,1)$. Pour $\alpha\in\R$, on pose $\varphi_\alpha(x)=x+\alpha(x|\vec\varepsilon)\vec\varepsilon$.
+\q{1.} Montrer que $\|\varphi_\alpha(x)\|^2=\|x\|^2+\alpha(x|\vec\varepsilon)^2(\alpha+2)$ pour tout $x\in\R^2$.
+\q{2.} En déduire une condition nécessaire et suffisante sur $\alpha$ pour que $\varphi_\alpha\in\mathrm O(\R^2)$.
+\q{3.} Déterminer la matrice de $\varphi_{-2}$ dans la base canonique.
+\end{exo}
+
+\begin{corrige}{ist-1}
+\q{1.} Avec $t=(x|\vec\varepsilon)$ et $\|\vec\varepsilon\|=1$ : $\|x+\alpha t\vec\varepsilon\|^2=\|x\|^2+2\alpha t(x|\vec\varepsilon)+\alpha^2t^2=\|x\|^2+\alpha t^2(\alpha+2)$.
+\q{2.} $\varphi_\alpha$ est une isométrie si et seulement si $\alpha(\alpha+2)(x|\vec\varepsilon)^2=0$ pour tout $x$ ; avec $x=\vec\varepsilon$, cela équivaut à $\alpha(\alpha+2)=0$ :
+$\alpha\in\{0,-2\}$.
+\q{3.} $\varphi_{-2}(x)=x-2(x|\vec\varepsilon)\vec\varepsilon$ est la réflexion par rapport à $\vec\varepsilon^\perp=\vect\big((1,-1)\big)$ (méthode~\ref{m:symetrie}), de matrice
+$I_2-2\vec\varepsilon\,{}^t\vec\varepsilon=\begin{pmatrix}0&-1\\-1&0\end{pmatrix}$.
+\end{corrige}
+
+\begin{exo}{ist-2}{2}{symétries orthogonales de $\R^3$}
+$\R^3$ est muni de son produit scalaire usuel.
+\q{1.} Soit $F$ défini par $x-y+z=0$ et $x+y+2z=0$. (a) Déterminer $F^\perp$. (b) Déterminer la matrice dans la base canonique de la symétrie orthogonale $s$ par
+rapport à $F$.
+\q{2.} Soit $s$ la réflexion par rapport au plan $\Pi:x+2y+z=0$. (a) Déterminer la projection orthogonale sur $\Pi$ de tout $u\in\R^3$. (b) En déduire la matrice de $s$.
+(c) Autre méthode : déterminer une base orthonormée adaptée à $\R^3=\Pi^\perp\oplus\Pi$ et retrouver la matrice de $s$.
+\end{exo}
+
+\begin{corrige}{ist-2}
+\q{1.(a)} $F$ est l'intersection de deux plans, de normales $(1,-1,1)$ et $(1,1,2)$ : c'est la droite dirigée par $(1,-1,1)\wedge(1,1,2)=(-3,-1,2)$, soit $u=(3,1,-2)$.
+$F^\perp=\vect\big((1,-1,1),(1,1,2)\big)$ est le plan d'équation $3x+y-2z=0$.
+\q{1.(b)} Symétrie par rapport à la droite $\vect(u)$, $\|u\|^2=14$ : $\frac17u\,{}^tu-I_3=\frac17\begin{pmatrix}2&3&-6\\3&-6&-2\\-6&-2&-3\end{pmatrix}$ (trace $-1$ : retournement).
+\q{2.(a)} $n=(1,2,1)$, $\|n\|^2=6$ : $p(u)=u-\frac{(u|n)}6n$, de matrice $\frac16\begin{pmatrix}5&-2&-1\\-2&2&-2\\-1&-2&5\end{pmatrix}$.
+\q{2.(b)} $s=2p-\Id$ : $\frac13\begin{pmatrix}2&-2&-1\\-2&-1&-2\\-1&-2&2\end{pmatrix}$.
+\q{2.(c)} $\varepsilon_1=\frac1{\sqrt6}(1,2,1)$ dirige $\Pi^\perp$ ; $\varepsilon_2=\frac1{\sqrt2}(1,0,-1)\in\Pi$ ; $\varepsilon_3=\frac1{\sqrt3}(-1,1,-1)$ (proportionnel à $\varepsilon_1\wedge\varepsilon_2$).
+Dans $\mathcal B'=(\varepsilon_1,\varepsilon_2,\varepsilon_3)$, $s$ a pour matrice $D=\operatorname{diag}(-1,1,1)$ ; avec $P$ la matrice de passage (orthogonale), la matrice cherchée est
+$PD\,{}^tP=I_3-2\varepsilon_1{}^t\varepsilon_1$, et on retrouve 2.(b).
+\end{corrige}
+
+\begin{exo}{ist-3}{1}{projection sur un hyperplan de $\R^4$}
+On munit $\R^4$ de son produit scalaire canonique. Soit $p$ la projection orthogonale sur $F=\{(x,y,z,t)\,:\,x-y-z+t=0\}$. Déterminer la matrice de $p$ dans la
+base canonique, puis la distance de $(1,0,1,1)$ à $F$.
+\end{exo}
+
+\begin{corrige}{ist-3}
+$n=(1,-1,-1,1)$, $\|n\|^2=4$ : $p=\Id-\frac14n\,{}^tn$, de matrice
+\[\frac14\begin{pmatrix}3&1&1&-1\\1&3&-1&1\\1&-1&3&1\\-1&1&1&3\end{pmatrix}.\]
+$d\big((1,0,1,1),F\big)=\frac{|(x|n)|}{\|n\|}=\frac{|1-0-1+1|}2=\frac12$.
+\end{corrige}
+
+\begin{exo}{ist-4}{1}{symétrie par rapport à une droite}
+$\R^3$ est muni de son produit scalaire usuel. Soit $s$ la symétrie orthogonale par rapport à $F=\{(x,y,z)\,:\,x+2y-z=0,\ 2x-y=0\}$. Déterminer la matrice de $s$
+dans la base canonique.
+\end{exo}
+
+\begin{corrige}{ist-4}
+$F$ est dirigée par $(1,2,-1)\wedge(2,-1,0)=(-1,-2,-5)$ (exemple~\ref{x:pv}), soit $u=(1,2,5)$, $\|u\|^2=30$. Donc
+\[S=\frac1{15}u\,{}^tu-I_3=\frac1{15}\begin{pmatrix}-14&2&5\\2&-11&10\\5&10&10\end{pmatrix}.\]
+Contrôles : $S$ symétrique, $\operatorname{tr}S=-1$, $Su=u$.
+\end{corrige}
+
+\begin{exo}{ist-5}{2}{composer des rotations et des réflexions}
+Soit $E$ un espace euclidien orienté de dimension $2$.
+\q{1.} Que peut-on dire de la composée de deux rotations ?\quad \q{2.} de deux réflexions ?\quad \q{3.} d'une rotation et d'une réflexion ?
+\q{4.} Montrer que toute rotation est la composée de deux réflexions.
+\q{5.} Montrer que le résultat précédent reste vrai si $\dim E=3$.
+\end{exo}
+
+\begin{corrige}{ist-5}
+\q{1.} $R_\alpha R_\beta=R_{\alpha+\beta}$ : une rotation, d'angle la somme des angles.
+\q{2.} et \q{3.} Par multiplicativité du déterminant : deux réflexions donnent une isométrie positive, donc une rotation ; une rotation et une réflexion donnent une
+isométrie négative du plan, donc une réflexion.
+\q{4.} Exercice~\ref{e:is-plan} : la réflexion d'axe $\vect(\cos\alpha,\sin\alpha)$ composée avec celle d'axe $\vect(1,0)$ est $R_{2\alpha}$. Pour obtenir $R_\theta$, prendre $\alpha=\frac\theta2$.
+\q{5.} Soit $r$ la rotation d'axe $D=\vect(u)$ et d'angle $\theta$. Soient $s_1$, $s_2$ les réflexions par rapport aux plans contenant $D$ dont les traces dans $D^\perp$
+font un angle $\frac\theta2$. Elles fixent $D$, laissent $D^\perp$ stable, et leurs restrictions à $D^\perp$ sont deux réflexions du plan dont la composée est la rotation d'angle
+$\theta$ (question 4). Donc $s_2\circ s_1$ coïncide avec $r$ sur $D$ et sur $D^\perp$ : $s_2\circ s_1=r$.
+\end{corrige}
+
+\begin{exo}{ist-6}{3}{nature de six matrices}
+Déterminer la nature géométrique et les éléments caractéristiques des endomorphismes canoniquement associés aux matrices :
+\[A=\frac1{25}\begin{pmatrix}-7&24\\24&7\end{pmatrix},\quad B=\frac1{16}\begin{pmatrix}-11&9&3\sqrt6\\9&13&-\sqrt6\\3\sqrt6&-\sqrt6&14\end{pmatrix},\quad C=\frac19\begin{pmatrix}-1&4&-8\\4&-7&-4\\-8&-4&-1\end{pmatrix},\]
+\[D=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix},\quad E=\frac14\begin{pmatrix}-2&-\sqrt6&\sqrt6\\\sqrt6&1&3\\-\sqrt6&3&1\end{pmatrix},\quad F=\frac17\begin{pmatrix}-2&6&-3\\6&3&2\\-3&2&6\end{pmatrix}.\]
+Pour $F$, on pourra montrer que l'endomorphisme est la composée d'une rotation et d'une réflexion.
+\end{exo}
+
+\begin{corrige}{ist-6}
+\choix{méthode~\ref{m:etude} : orthogonale, déterminant, symétrique ou non, puis éléments propres.}
+Les six matrices sont orthogonales (colonnes unitaires et orthogonales, à vérifier).
+\q{$A$} Symétrique, $\det A=-1$ : réflexion. $AX=X$ : $-32x+24y=0$, axe $\vect\big((3,4)\big)$.
+\q{$B$} Symétrique, $\det B=-1$, $\operatorname{tr}B=1$ : réflexion. $BX=-X$ donne la normale $n=(3\sqrt6,-\sqrt6,-2)$ : réflexion par rapport au plan
+$3\sqrt6\,x-\sqrt6\,y-2z=0$.
+\q{$C$} Symétrique, $\det C=1$, $\operatorname{tr}C=-1$ : retournement. $CX=X$ : axe $\vect\big((2,1,-2)\big)$.
+\q{$D$} $\det D=1$, non symétrique : rotation. Axe : $x=y=z$, $u=(1,1,1)$. $\operatorname{tr}D=0$ : $\cos\theta=-\frac12$. $v=(1,-1,0)$, $Dv=(0,1,-1)$,
+$[u,v,Dv]=3>0$ : rotation d'axe orienté par $(1,1,1)$ et d'angle $\frac{2\pi}3$ (elle permute les vecteurs de la base canonique).
+\q{$E$} $\det E=1$ : rotation. $EX=X$ : axe $u=(0,1,1)$. $\operatorname{tr}E=0$ : $\cos\theta=-\frac12$. $v=(1,0,0)$, $Ev=\frac14(-2,\sqrt6,-\sqrt6)$,
+$[u,v,Ev]=\frac{\sqrt6}2>0$ : angle $\frac{2\pi}3$, axe orienté par $(0,1,1)$.
+\q{$F$} Symétrique, $\det F=-1$. Alors $-F$ est symétrique orthogonale de déterminant $1$ et de trace $-1$ : c'est le retournement $r$ d'axe $\vect\big((3,-2,1)\big)$
+($FX=-X$). Donc $F=-r$ : sur l'axe, $F$ vaut $-\Id$ ; sur le plan orthogonal, $F$ vaut $\Id$. C'est la réflexion par rapport au plan $3x-2y+z=0$, c'est-à-dire
+la composée $r_\theta\circ s$ du tableau de synthèse avec $\theta=0$.
+\end{corrige}
+
+\begin{exo}{ist-7}{3}{écrire deux rotations}
+$\R^3$ est orienté par sa base canonique $(\vec i,\vec j,\vec k)$.
+\q{1.} Déterminer la matrice de la rotation d'axe orienté par $\vec i-2\vec j$ et d'angle $\frac\pi6$.
+\q{2.} Déterminer la matrice de la rotation d'axe orienté par $\vec i+\vec j+\vec k$ et d'angle $\frac\pi4$.
+\end{exo}
+
+\begin{corrige}{ist-7}
+\choix{la formule $f(x)=\cos\theta\,x+\sin\theta\,\omega\wedge x+(1-\cos\theta)(x|\omega)\omega$, $\omega$ unitaire (méthode~\ref{m:ecrire}, exercice~\ref{e:ist-11}).
+Matriciellement : $\cos\theta\,I_3+\sin\theta\,K+(1-\cos\theta)\,\omega\,{}^t\omega$ où $K$ est la matrice de $x\mapsto\omega\wedge x$.}
+\q{1.} $\omega=\frac1{\sqrt5}(1,-2,0)$, $\cos\theta=\frac{\sqrt3}2$, $\sin\theta=\frac12$ :
+\[\frac1{10}\begin{pmatrix}2+4\sqrt3&-4+2\sqrt3&-2\sqrt5\\-4+2\sqrt3&8+\sqrt3&-\sqrt5\\2\sqrt5&\sqrt5&5\sqrt3\end{pmatrix}.\]
+\q{2.} $\omega=\frac1{\sqrt3}(1,1,1)$, $\cos\theta=\sin\theta=\frac{\sqrt2}2$ :
+\[\frac16\begin{pmatrix}2+2\sqrt2&2-\sqrt2-\sqrt6&2-\sqrt2+\sqrt6\\2-\sqrt2+\sqrt6&2+2\sqrt2&2-\sqrt2-\sqrt6\\2-\sqrt2-\sqrt6&2-\sqrt2+\sqrt6&2+2\sqrt2\end{pmatrix}.\]
+Contrôles : traces $1+\sqrt3$ et $1+\sqrt2$, soit $1+2\cos\theta$ ; l'axe est fixe.
+\end{corrige}
+
+\begin{exo}{ist-8}{2}{une matrice à deux paramètres}
+Soient $(a,b)\in\R^2$ et $A=\begin{pmatrix}a&b&b\\b&a&b\\b&b&a\end{pmatrix}$.
+\q{1.} Pour quelles valeurs de $a$ et $b$ a-t-on $A\in\mathrm O_3(\R)$ ?
+\q{2.} Préciser alors la nature et les éléments caractéristiques de l'endomorphisme associé.
+\end{exo}
+
+\begin{corrige}{ist-8}
+\q{1.} Colonnes unitaires : $a^2+2b^2=1$ ; orthogonales : $2ab+b^2=b(2a+b)=0$. Si $b=0$ : $a=\pm1$. Si $b=-2a$ : $9a^2=1$. Solutions : $(\pm1,0)$, $\left(\frac13,-\frac23\right)$,
+$\left(-\frac13,\frac23\right)$.
+\q{2.} $(\pm1,0)$ : $\pm\Id$. Les deux autres matrices sont symétriques : symétries orthogonales. Pour $\left(\frac13,-\frac23\right)$, $\operatorname{tr}A=1$ : réflexion, et
+$A(1,1,1)=-(1,1,1)$ : réflexion par rapport au plan $x+y+z=0$. Pour $\left(-\frac13,\frac23\right)$, $\operatorname{tr}A=-1$ : retournement d'axe $\vect\big((1,1,1)\big)$.
+\end{corrige}
+
+\begin{exo}{ist-9}{2}{une perturbation de l'identité}
+Soit $E$ euclidien et $a\in E$ unitaire. Pour $\alpha\in\R$, on pose $\varphi_\alpha(x)=x+\alpha(x|a)a$. À quelle(s) condition(s) $\varphi_\alpha$ est-il orthogonal ?
+Caractériser alors géométriquement $\varphi_\alpha$.
+\end{exo}
+
+\begin{corrige}{ist-9}
+Comme à l'exercice~\ref{e:ist-1} : $\|\varphi_\alpha(x)\|^2=\|x\|^2+\alpha(\alpha+2)(x|a)^2$ ; avec $x=a$, $\varphi_\alpha$ est orthogonal si et seulement si $\alpha\in\{0,-2\}$.
+$\varphi_0=\Id$ et $\varphi_{-2}(x)=x-2(x|a)a$ est la réflexion par rapport à l'hyperplan $a^\perp$.
+\end{corrige}
+
+\begin{exo}{ist-10}{4}{rotations et produit vectoriel}
+Soit $E$ euclidien orienté de dimension $3$ et $f\in\mathcal L(E)$ non nul. Montrer que $f$ est une rotation si et seulement si $f(u)\wedge f(v)=f(u\wedge v)$ pour tous $u,v\in E$.
+\end{exo}
+
+\begin{corrige}{ist-10}
+\etape{Sens direct} Pour $u,v,w$ : $(f(u)\wedge f(v)\,|\,f(w))=[f(u),f(v),f(w)]=\det f\,[u,v,w]=(u\wedge v\,|\,w)=(f(u\wedge v)\,|\,f(w))$, la dernière égalité car $f$ conserve le
+produit scalaire. Comme $f$ est surjective, $f(w)$ décrit $E$ : $f(u)\wedge f(v)-f(u\wedge v)$ est orthogonal à tout vecteur, donc nul.
+\etape{Réciproque} Soit $(e_1,e_2,e_3)$ une base orthonormée directe et $a_i=f(e_i)$. L'hypothèse donne $a_3=a_1\wedge a_2$, $a_1=a_2\wedge a_3$, $a_2=a_3\wedge a_1$.
+Chaque $a_i$ est donc orthogonal aux deux autres. Si l'un des $a_i$ est nul, les relations donnent $a_1=a_2=a_3=0$, donc $f=0$ : exclu. Pour des vecteurs orthogonaux,
+$\|x\wedge y\|=\|x\|\|y\|$ : $\|a_3\|=\|a_1\|\|a_2\|$, $\|a_1\|=\|a_2\|\|a_3\|$, $\|a_2\|=\|a_3\|\|a_1\|$. En multipliant, $\|a_1\|\|a_2\|\|a_3\|=1$, puis
+$\|a_3\|^2=\|a_1\|\|a_2\|\|a_3\|=1$, et de même pour les autres. Donc $(a_1,a_2,a_3)$ est orthonormée, directe car $a_3=a_1\wedge a_2$ : $f$ envoie une b.o.n.d. sur une b.o.n.d.,
+c'est une isométrie positive, donc une rotation.
+\end{corrige}
+
+\begin{exo}{ist-11}{3}{la formule de la rotation}
+Soit $E$ euclidien orienté de dimension $3$.
+\q{1.} Soit $r$ la rotation d'axe dirigé et orienté par $\omega$ unitaire, d'angle $\theta$. Montrer que pour tout $x\in E$ :
+$r(x)=\cos\theta\,x+\sin\theta\,\omega\wedge x+(1-\cos\theta)(x|\omega)\omega$. On pourra écrire $x=\alpha\omega+y$ avec $y\in\omega^\perp$ et, si $y\neq0$, utiliser la base
+orthonormée directe $\left(\omega,\frac y{\|y\|},\omega\wedge\frac y{\|y\|}\right)$.
+\q{2.} En déduire la matrice dans une base orthonormée directe $(\vec i,\vec j,\vec k)$ de la rotation d'axe orienté par $\vec i+\vec j+\vec k$ et d'angle $\frac\pi4$.
+\end{exo}
+
+\begin{corrige}{ist-11}
+\q{1.} $\alpha=(x|\omega)$ et $y=x-(x|\omega)\omega$. Si $y=0$, $r(x)=x$ et la formule donne $\cos\theta\,x+0+(1-\cos\theta)x=x$. Sinon, dans la b.o.n.d. $(\omega,v,w)$ avec
+$v=\frac y{\|y\|}$, $w=\omega\wedge v$ : $r(\omega)=\omega$ et $r(v)=\cos\theta\,v+\sin\theta\,w$. Donc $r(x)=\alpha\omega+\|y\|(\cos\theta\,v+\sin\theta\,w)=\alpha\omega+\cos\theta\,y+\sin\theta\,\omega\wedge y$.
+Or $\omega\wedge y=\omega\wedge x$ (car $\omega\wedge\omega=0$) et $\cos\theta\,y=\cos\theta\,x-\cos\theta\,\alpha\omega$ : on obtient la formule.
+\q{2.} C'est la question 2 de l'exercice~\ref{e:ist-7}.
+\end{corrige}
+
+\begin{exo}{ist-12}{2}{conjuguer une réflexion}
+Soient $E$ euclidien, $u\in E$ non nul, $g\in\mathrm O(E)$ et $s$ la réflexion par rapport à l'hyperplan $u^\perp$. Décrire $g\circ s\circ g^{-1}$.
+\end{exo}
+
+\begin{corrige}{ist-12}
+$g\circ s\circ g^{-1}\big(g(u)\big)=g(s(u))=-g(u)$. Pour $y\in g(u)^\perp$, $z=g^{-1}(y)$ vérifie $(z|u)=(g(z)|g(u))=(y|g(u))=0$, donc $s(z)=z$ et $g\circ s\circ g^{-1}(y)=y$.
+Comme $E=\vect(g(u))\oplus g(u)^\perp$, $g\circ s\circ g^{-1}$ est la réflexion par rapport à l'hyperplan $g(u)^\perp$.
+\retenir{conjuguer par une isométrie transporte les éléments géométriques : même nature, éléments images par $g$.}
+\end{corrige}
+
+\begin{exo}{ist-13}{4}{un théorème ergodique}
+Soit $E$ euclidien de dimension $n\geq2$ et $f\in\mathrm O(E)$. Pour $N\in\N^*$, on pose $p_N=\frac1N\sum_{k=0}^{N-1}f^k$.
+\q{1.} Montrer que $\Ker(f-\Id)$ et $\operatorname{Im}(f-\Id)$ sont supplémentaires dans $E$.
+\q{2.} Calculer $p_N(x)$ pour $x\in\Ker(f-\Id)$, puis étudier $p_N(x)$ pour $x\in\operatorname{Im}(f-\Id)$.
+\q{3.} Soit $p$ la projection orthogonale sur $\Ker(f-\Id)$. Montrer que $\|p(x)-p_N(x)\|\to0$ pour tout $x\in E$.
+\end{exo}
+
+\begin{corrige}{ist-13}
+\q{1.} Soit $x\in\Ker(f-\Id)$ et $y=f(z)-z$. Alors $(x|y)=(x|f(z))-(x|z)=(f(x)|f(z))-(x|z)=0$. Les deux sous-espaces sont orthogonaux, donc en somme directe, et la
+somme de leurs dimensions vaut $n$ (théorème du rang) : ils sont supplémentaires (et même $\operatorname{Im}(f-\Id)=\Ker(f-\Id)^\perp$).
+\q{2.} Si $f(x)=x$, $p_N(x)=x$. Si $x=f(z)-z$, la somme télescope : $p_N(x)=\frac1N\big(f^N(z)-z\big)$, donc $\|p_N(x)\|\leq\frac2N\|z\|\to0$.
+\q{3.} $x=x_1+x_2$ avec $x_1\in\Ker(f-\Id)$, $x_2\in\operatorname{Im}(f-\Id)=\Ker(f-\Id)^\perp$, donc $p(x)=x_1$ et $p_N(x)-p(x)=p_N(x_2)\to0$.
+\end{corrige}
+
+\begin{exo}{ist-14}{1}{question de cours : $\mathrm O_2(\R)$}
+\q{1.} Montrer que si $A\in\mathrm O_2(\R)$, il existe $(\theta,\theta')$ tel que $A=\begin{pmatrix}\cos\theta&\cos\theta'\\\sin\theta&\sin\theta'\end{pmatrix}$ avec $\theta'=\theta\pm\frac\pi2\ [2\pi]$.
+\q{2.} Préciser lorsque $A\in\mathrm O_2^+(\R)$.\quad \q{3.} Montrer que les matrices de $\mathrm O_2^+(\R)$ commutent deux à deux.
+\q{4.} Calculer $\chi_A$ pour $A\in\mathrm O_2^+(\R)$ ; que dire du spectre ?\quad \q{5.} Même question pour $B\in\mathrm O_2(\R)$ de déterminant $-1$.
+\end{exo}
+
+\begin{corrige}{ist-14}
+\q{1.} Les colonnes sont unitaires : $(\cos\theta,\sin\theta)$ et $(\cos\theta',\sin\theta')$ ; orthogonales : $\cos(\theta'-\theta)=0$, d'où $\theta'=\theta\pm\frac\pi2$.
+\q{2.} $\det A=\sin(\theta'-\theta)=1$ impose $\theta'=\theta+\frac\pi2$ : $A=R_\theta$.
+\q{3.} $R_\alpha R_\beta=R_{\alpha+\beta}=R_\beta R_\alpha$ (formules d'addition).
+\q{4.} $\chi_{R_\theta}=X^2-2\cos\theta\,X+1$, de racines $e^{\pm i\theta}$ : le spectre réel est vide si $\theta\notin\pi\Z$, $\{1\}$ si $R_\theta=I_2$, $\{-1\}$ si $R_\theta=-I_2$.
+\q{5.} $B=\begin{pmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta\end{pmatrix}$ : $\operatorname{tr}B=0$, $\det B=-1$, $\chi_B=X^2-1$, spectre $\{-1,1\}$ : $B$ est une réflexion.
+\end{corrige}

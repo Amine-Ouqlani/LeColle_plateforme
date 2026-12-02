@@ -54,6 +54,10 @@ CHAPITRES = [
          livret='livre-series', presentation='presentation-series', fiche='fiche-series'),
     dict(num=8, id='se', titre='Séries entières',
          livret='livre-series-entieres', presentation='presentation-series-entieres', fiche='fiche-series-entieres'),
+    dict(num=9, id='prehilbert', titre='Espaces préhilbertiens',
+         livret='livre-prehilbertiens', presentation='presentation-prehilbertiens', fiche='fiche-prehilbertiens'),
+    dict(num=10, id='isometries', titre="Isométries d'un espace euclidien",
+         livret='livre-isometries', presentation='presentation-isometries', fiche='fiche-isometries'),
 ]
 LIVRET_PT = 'docs/pt/livres/livret-complet-PT.pdf'
 PRES_PT = 'docs/pt/presentations/presentations-completes-PT.pdf'
@@ -170,9 +174,10 @@ COULEURS = r'''\definecolor{Ink}{HTML}{1C2533}\definecolor{Bleu}{HTML}{1F3A5F}\d
 
 def couverture_livret(debuts):
     lignes = '\n'.join(
-        r'{\color{BleuClair}\sffamily\bfseries\Huge ' + str(c['num']) + r'} & {\sffamily\bfseries\Large\color{Ink}' + c['titre'] +
+        r'{\color{BleuClair}\sffamily\bfseries' + (r'\Huge ' if len(CHAPITRES) <= 14 else r'\LARGE ') + str(c['num']) + r'} & {\sffamily\bfseries' + (r'\Large' if len(CHAPITRES) <= 14 else r'\large') + r'\color{Ink}' + c['titre'] +
         r'}\newline{\small\color{Gris}livret ' + 'du chapitre' +
-        r' · ' + str(npages(os.path.join(BUILD, c['livret'] + '.pdf'))) + r' pages} & {\sffamily\Large\color{Bleu}' + str(d) + r'}\\[0.9cm]'
+        r' · ' + str(npages(os.path.join(BUILD, c['livret'] + '.pdf'))) + r' pages} & {\sffamily\Large\color{Bleu}' + str(d) + r'}\\['
+        + ('0.9cm' if len(CHAPITRES) <= 14 else '0.1cm') + ']'
         for c, d in zip(CHAPITRES, debuts))
     tex = r'''\documentclass[a4paper,11pt]{article}
 \usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage[sc]{mathpazo}\usepackage[scaled=0.9]{helvet}
@@ -199,13 +204,13 @@ def couverture_livret(debuts):
 \end{tikzpicture}
 \clearpage
 {\sffamily\bfseries\fontsize{28}{32}\selectfont\color{Ink}Sommaire}\par\vspace{0.3em}
-{\color{Ocre}\rule{3.2cm}{1.4pt}}\par\vspace{1.4cm}
+{\color{Ocre}\rule{3.2cm}{1.4pt}}\par\vspace{''' + ('1.4cm' if len(CHAPITRES) <= 14 else '0.5cm') + r'''}
 \begin{tabular}{@{}p{1.4cm}p{10.6cm}r@{}}
 & {\footnotesize\sffamily\color{Gris}CHAPITRE} & {\footnotesize\sffamily\color{Gris}PAGE DU PDF}\\[0.4cm]
 ''' + lignes + r'''
 \end{tabular}
 \vfill
-{\small\color{Gris}Les numéros de page ci-dessus sont ceux du fichier PDF (les signets du lecteur PDF mènent à chaque chapitre et à
+{''' + (r'\small' if len(CHAPITRES) <= 14 else r'\footnotesize') + r'''\color{Gris}Les numéros de page ci-dessus sont ceux du fichier PDF (les signets du lecteur PDF mènent à chaque chapitre et à
 chacune de ses parties). Le livret de chaque chapitre se télécharge aussi séparément, depuis la page du chapitre sur le site.\par}
 \end{document}
 '''

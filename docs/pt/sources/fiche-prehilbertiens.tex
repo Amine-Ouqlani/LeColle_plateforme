@@ -1,0 +1,219 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=0.88]{helvet}
+\usepackage{amsmath,amssymb,mathrsfs,stmaryrd}
+\usepackage{microtype}
+\usepackage[a4paper,top=1.5cm,bottom=1.5cm,left=1.4cm,right=1.4cm,headheight=12pt,headsep=0.4cm,footskip=0.7cm]{geometry}
+\usepackage{xcolor}
+\definecolor{Ink}{HTML}{1C2533}\definecolor{Bleu}{HTML}{1F3A5F}\definecolor{BleuMoyen}{HTML}{4A6A8F}
+\definecolor{BleuClair}{HTML}{9DB2C9}\definecolor{Fond}{HTML}{F2F4F7}\definecolor{Ocre}{HTML}{B07A26}
+\definecolor{Brique}{HTML}{A23B2A}\definecolor{Gris}{HTML}{5E6672}\definecolor{Filet}{HTML}{C5CCD6}
+\usepackage{multicol,enumitem,booktabs,array,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.17,trig format plots=rad}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=Bleu,bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
+
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.25em}
+\setlength{\columnsep}{0.55cm}\setlength{\columnseprule}{0.3pt}\renewcommand{\columnseprulecolor}{\color{Filet}}
+\setlist{itemsep=0.05em,topsep=0.15em,parsep=0pt,leftmargin=1.1em}
+\setlist[itemize]{label=\textcolor{BleuMoyen}{\scriptsize\textbullet}}
+\setlist[enumerate]{label=\textsf{\scriptsize\color{Bleu}\arabic*.},leftmargin=1.3em}
+\linespread{1.02}
+
+\newcommand{\K}{\mathbb{K}}\newcommand{\R}{\mathbb{R}}\newcommand{\C}{\mathbb{C}}\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Mn}[1]{\mathcal{M}_{n}(#1)}\newcommand{\rg}{\operatorname{rg}}\newcommand{\vect}{\operatorname{Vect}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\Id}{\operatorname{Id}}\newcommand{\com}{\operatorname{com}}
+\newcommand{\vv}[1]{\overrightarrow{#1}}\newcommand{\ve}[1]{\vec{#1}}
+\newcommand{\dt}[1]{\left|\begin{matrix}#1\end{matrix}\right|}
+\newcommand{\HP}{{\sffamily\bfseries\scriptsize\textcolor{Brique}{[HP]}}}
+\newcommand{\livre}[1]{{\sffamily\scriptsize\color{Gris}[#1]}}
+
+% ---------- titres ----------
+\newcommand{\chapitre}[2]{\clearpage\phantomsection\pdfbookmark[0]{#1 --- #2}{chap#1}\markboth{#1 --- #2}{}%
+  \noindent\colorbox{Bleu}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{white}\sffamily\bfseries\Large\strut #1\quad
+  {\normalsize\mdseries #2}}}\par\vspace{0.4em}}
+\newcounter{nnot}\newcommand{\notion}[1]{\par\needspace{4\baselineskip}\vspace{0.5em}\phantomsection\stepcounter{nnot}\pdfbookmark[1]{#1}{nnot\thennot}\noindent{\sffamily\bfseries\color{Bleu}\large #1}\par\nobreak
+  \noindent{\color{Ocre}\rule{\linewidth}{0.8pt}}\par\nobreak\vspace{0.1em}}
+\newcommand{\sous}[1]{\par\needspace{6\baselineskip}\vspace{0.25em}\noindent{\sffamily\bfseries\small\color{BleuMoyen}#1}\par\nobreak}
+
+% ---------- encadrés ----------
+\tcbset{base/.style={enhanced,arc=0pt,boxrule=0pt,left=4pt,right=3pt,top=2pt,bottom=2pt,before skip=0.35em,after skip=0.35em,
+  fontupper=\small}}
+\newtcolorbox{DEF}[1][]{base,colback=white,borderline west={1.4pt}{0pt}{Bleu},
+  before upper={{\sffamily\bfseries\scriptsize\color{Bleu}DÉFINITION\ifx\relax#1\relax\else\ --- #1\fi}\par}}
+\newtcolorbox{PROP}[1][]{base,colback=Fond,borderline west={2pt}{0pt}{Bleu},
+  before upper={{\sffamily\bfseries\scriptsize\color{Bleu}\ifx\relax#1\relax PROPRIÉTÉ\else #1\fi}\par}}
+\newtcolorbox{FORM}[1][]{base,colback=white,colframe=BleuMoyen,boxrule=0.5pt,
+  before upper={{\sffamily\bfseries\scriptsize\color{BleuMoyen}\ifx\relax#1\relax FORMULES\else #1\fi}\par}}
+\newtcolorbox{METH}[1]{base,colback=white,borderline north={0.8pt}{0pt}{Bleu},borderline south={0.8pt}{0pt}{Bleu},
+  before upper={{\sffamily\bfseries\scriptsize\colorbox{Bleu}{\color{white}MÉTHODE}\ \color{Bleu}#1}\par\smallskip}}
+\newtcolorbox{PIEGE}{base,colback=Brique!5,borderline west={1.4pt}{0pt}{Brique},
+  before upper={{\sffamily\bfseries\scriptsize\color{Brique}PIÈGES}\par}}
+\newtcolorbox{ASTU}{base,colback=Ocre!7,borderline west={1.4pt}{0pt}{Ocre},
+  before upper={{\sffamily\bfseries\scriptsize\color{Ocre}ASTUCES}\par}}
+\newtcolorbox{REFL}{base,colback=Bleu!4,borderline west={2pt}{0pt}{BleuMoyen},
+  before upper={{\sffamily\bfseries\scriptsize\color{BleuMoyen}RÉFLEXES AVANT DE RENDRE}\par}}
+\tikzset{q/.style={draw=Bleu,fill=Fond,rounded corners=2pt,font=\scriptsize\sffamily,align=center,inner sep=3pt},
+  oui/.style={draw=Bleu,fill=Bleu,text=white,rounded corners=2pt,font=\scriptsize\sffamily\bfseries,align=center,inner sep=3pt},
+  non/.style={draw=Brique,fill=Brique!8,text=Brique,rounded corners=2pt,font=\scriptsize\sffamily\bfseries,align=center,inner sep=3pt},
+  fl/.style={-{Stealth[length=4pt]},Gris,thin},lab/.style={font=\tiny\sffamily,text=Gris}}
+\newtcolorbox{HPBOX}{base,colback=white,borderline west={1.4pt}{0pt}{Brique},
+  before upper={{\sffamily\bfseries\scriptsize\color{Brique}HORS PROGRAMME}\par}}
+
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\scriptsize\sffamily\color{Gris}\leftmark}
+\fancyhead[R]{\scriptsize\sffamily\scshape\color{Gris}Le Collé PT --- fiche Espaces préhilbertiens}
+\fancyfoot[C]{\scriptsize\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\pgfplotsset{mini/.style={axis lines=middle,axis line style={Filet},xtick=\empty,ytick=\empty,width=3.2cm,height=3.2cm,
+  xmin=-1.15,xmax=1.15,ymin=-1.15,ymax=1.15,title style={font=\scriptsize\sffamily,yshift=-0.15cm},samples=80}}
+
+
+\newcommand{\Ker}{\operatorname{Ker}}\renewcommand{\Im}{\operatorname{Im}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GLn}[1]{\mathrm{GL}_n(#1)}
+\hypersetup{pdftitle={Le Collé — fiche de référence : espaces préhilbertiens}}
+\providecommand{\N}{\mathbb{N}}\newcommand{\ient}[2]{\llbracket #1,#2\rrbracket}
+\providecommand{\sh}{\operatorname{sh}}\providecommand{\ch}{\operatorname{ch}}
+\begin{document}
+\thispagestyle{empty}
+\noindent\colorbox{Bleu}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{0.4em}
+{\color{white}\sffamily\scriptsize\textls[200]{LE COLLÉ\ \ ·\ \ MATHÉMATIQUES PT\ \ ·\ \ CHAPITRE 9}}\par\smallskip
+{\color{white}\sffamily\bfseries\LARGE Fiche de référence --- Espaces préhilbertiens}\par\smallskip
+{\color{white!85!Bleu}\sffamily produit scalaire, Cauchy-Schwarz, Gram-Schmidt, orthogonal, projection, distance, quelle méthode ?}\vspace{0.4em}}}
+
+\vspace{0.6em}
+{\small Le livret sert à apprendre, la présentation à comprendre, cette fiche à réviser : mêmes numéros de parties et mêmes notations que le
+livret ; \livre{th.~1.6} y renvoie.}
+
+\vspace{0.4em}
+{\small\sffamily\noindent\begin{tabular}{@{}p{0.6\linewidth}@{}}
+1.1 Produit scalaire \dotfill\pageref{n11}\\
+1.2 Norme, inégalité de Cauchy-Schwarz \dotfill\pageref{n12}\\
+1.3 Orthogonalité, procédé de Gram-Schmidt \dotfill\pageref{n13}\\
+1.4 Bases orthonormées en dimension finie \dotfill\pageref{n14}\\
+1.5 Orthogonal d'un sous-espace \dotfill\pageref{n15}\\
+1.6 Projection orthogonale, distance \dotfill\pageref{n16}\\
+1.7 Quelle méthode ? Synthèse \dotfill\pageref{n17}\\
+\end{tabular}}
+
+\vspace{0.6em}
+\pdfbookmark[0]{Chapitre 9 --- Espaces préhilbertiens}{chap9}\markboth{Chapitre 9 --- Espaces préhilbertiens}{}
+\begin{multicols}{2}\raggedcolumns
+\notion{1.1 Produit scalaire}\label{n11}
+
+\begin{DEF}[\livre{déf.~1.1}]
+$(x|y)$ \textbf{bilinéaire}, \textbf{symétrique}, \textbf{défini positif} : $(x|x)\geq0$, et $(x|x)=0\iff x=0$.
+Préhilbertien : $E$ muni d'un produit scalaire ; euclidien : de dimension finie.
+\end{DEF}
+
+\begin{FORM}[USUELS \livre{prop.~1.2}]
+$\R^n$ : $\sum x_ky_k={}^tXY$ ;\ $\mathcal C^0([a,b])$ : $\int_a^bfg$ ;\\ $\R[X]$ : $\int_0^1PQ$ ;\ $\Mn\R$ : $\operatorname{tr}({}^tAB)=\sum a_{ij}b_{ij}$.
+\end{FORM}
+
+\begin{METH}{Montrer un produit scalaire \livre{méth.~1.1}}
+Bien défini, symétrique, linéaire à gauche, positif, puis \textbf{défini} : $(x|x)=0\Rightarrow x=0$ (racines d'un polynôme ;
+fonction continue positive d'intégrale nulle sur un segment).
+\end{METH}
+
+\notion{1.2 Norme, inégalité de Cauchy-Schwarz}\label{n12}
+
+\begin{FORM}[\livre{déf.~1.4, prop.~1.5}]
+$\|x\|=\sqrt{(x|x)}$, $d(x,y)=\|x-y\|$.\\
+$\|x\pm y\|^2=\|x\|^2\pm2(x|y)+\|y\|^2$ ;\\
+$\|x+y\|^2+\|x-y\|^2=2\|x\|^2+2\|y\|^2$ ;\\
+$(x|y)=\frac14\left(\|x+y\|^2-\|x-y\|^2\right)$.
+\end{FORM}
+
+\begin{PROP}[CAUCHY-SCHWARZ \livre{th.~1.6, 1.7}]
+$|(x|y)|\leq\|x\|\,\|y\|$, égalité $\iff$ colinéaires.\\ $\|x+y\|\leq\|x\|+\|y\|$.
+\end{PROP}
+
+\begin{ASTU}
+$\left(\sum a_k\right)^2\leq n\sum a_k^2$ ;\ $\left(\int_a^bf\right)^2\leq(b-a)\int_a^bf^2$ : penser au vecteur $(1,\dots,1)$ et à la fonction $1$.
+\end{ASTU}
+
+\notion{1.3 Orthogonalité, Gram-Schmidt}\label{n13}
+
+\begin{PROP}[\livre{th.~1.11, 1.12}]
+$x\perp y\iff\|x+y\|^2=\|x\|^2+\|y\|^2$ (Pythagore).
+Orthogonale de vecteurs non nuls $\Rightarrow$ libre. Orthonormée : $(e_i|e_j)=\delta_{ij}$.
+\end{PROP}
+
+\begin{METH}{Gram-Schmidt \livre{th.~1.13, méth.~1.3}}
+$\varepsilon_1=\frac{u_1}{\|u_1\|}$ ;\ $e_k=u_k-\sum_{j<k}(u_k|\varepsilon_j)\varepsilon_j$, $\varepsilon_k=\frac{e_k}{\|e_k\|}$.\\
+Même $\vect$ des $k$ premiers vecteurs. Contrôler chaque orthogonalité.
+\end{METH}
+
+\notion{1.4 Bases orthonormées}\label{n14}
+
+\begin{PROP}[\livre{th.~1.15, 1.16}]
+Existe en dimension finie. Dans une b.o.n. $(\varepsilon_k)$ :\\
+$x=\sum(x|\varepsilon_k)\varepsilon_k$ ;\ $(x|y)={}^tXY$ ;\ $\|x\|^2=\sum x_k^2$ ;\\ $a_{ij}=(\varepsilon_i|f(\varepsilon_j))$.
+\end{PROP}
+
+\begin{PIEGE}
+$(x|y)=\sum x_ky_k$ seulement en base \textbf{orthonormée}.
+\end{PIEGE}
+
+\notion{1.5 Orthogonal d'un sous-espace}\label{n15}
+
+\begin{PROP}[\livre{déf.~1.17, th.~1.19}]
+$F^\perp=\{x:\forall y\in F,\,(x|y)=0\}$ ; tester une famille génératrice.
+$F$ de dim. finie : $E=F\oplus F^\perp$. Euclidien : $\dim F^\perp=\dim E-\dim F$, $(F^\perp)^\perp=F$.
+\end{PROP}
+
+\begin{METH}{Calculer $F^\perp$ \livre{méth.~1.4}}
+$F=\vect(f_i)$ : équations $(x|f_i)=0$. Dans $\R^n$, $F$ par équations : les vecteurs des coefficients engendrent $F^\perp$
+(plan $ax+by+cz=0$ : normale $(a,b,c)$).
+\end{METH}
+
+\begin{ASTU}
+$\Mn\R=\mathcal S_n\oplus\mathcal A_n$, somme orthogonale pour $\operatorname{tr}({}^tAB)$ \livre{ex.~1.21}.
+\end{ASTU}
+
+\notion{1.6 Projection orthogonale, distance}\label{n16}
+
+\begin{PROP}[\livre{th.~1.23}]
+$p_F(x)\in F$ et $x-p_F(x)\in F^\perp$.\ B.o.n. $(\varepsilon_k)$ de $F$ : $p_F(x)=\sum(x|\varepsilon_k)\varepsilon_k$.
+\end{PROP}
+
+\begin{FORM}[DROITE, HYPERPLAN \livre{méth.~1.5}]
+$p_{\vect u}(x)=\frac{(x|u)}{\|u\|^2}u$ ;\ $p_{u^\perp}(x)=x-\frac{(x|u)}{\|u\|^2}u$ ;\\
+$d(x,u^\perp)=\frac{|(x|u)|}{\|u\|}$. Matrice de $p_{\vect u}$ : $\frac{u\,{}^tu}{\|u\|^2}$.
+\end{FORM}
+
+\begin{PROP}[DISTANCE \livre{th.~1.26, cor.~1.27}]
+$d(x,F)=\inf_{u\in F}\|x-u\|=\|x-p_F(x)\|$, atteinte en $p_F(x)$ seul.
+$\|x\|^2=\|p_F(x)\|^2+d(x,F)^2$ ; Bessel : $\sum(x|\varepsilon_k)^2\leq\|x\|^2$.
+\end{PROP}
+
+\begin{METH}{Minimisation \livre{méth.~1.6}}
+$\inf\int(f-g)^2$ ou $\inf\sum(\cdots)^2$ : c'est $d(f,F)^2$. Trouver $p_F(f)$ par $(f-p_F(f)|g_i)=0$, puis $d^2=(f-p_F(f)|f)$.
+\end{METH}
+
+\notion{1.7 Quelle méthode ? Synthèse}\label{n17}
+
+{\small\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.4\linewidth}>{\raggedright\arraybackslash}p{0.54\linewidth}@{}}
+\toprule
+\textsf{\scriptsize On veut} & \textsf{\scriptsize Outil}\\\midrule
+produit scalaire & 5 points, « défini »\\
+inégalité $\sum a_kb_k$, $\int fg$ & Cauchy-Schwarz\\
+base orthonormée & Gram-Schmidt\\
+$F^\perp$ & $(x|f_i)=0$, dimension\\
+$p_F(x)$ & b.o.n., système, $\Id-p_{F^\perp}$\\
+$d(x,F)$, $\inf$ de carrés & $\|x-p_F(x)\|$\\
+\bottomrule
+\end{tabular}}
+
+\begin{REFL}
+Vecteurs trouvés orthogonaux ? Dimensions cohérentes ? Matrice de projection : $A^2=A$, ${}^tA=A$, $\operatorname{tr}A=\dim F$.
+\end{REFL}
+\end{multicols}
+\end{document}

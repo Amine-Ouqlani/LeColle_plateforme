@@ -1,0 +1,276 @@
+% =====================================================================
+%  TD Espaces préhilbertiens (chapitre 9)
+%  Exercices du TD 10 de la classe (énoncés repris, corrigés Le Collé).
+%  Identifiants pht-1 à pht-15 : numéro de l'exercice dans le TD de la classe.
+%  Projections, distances et bornes inférieures vérifiées par calcul formel (sympy).
+% =====================================================================
+
+\begin{exo}{pht-1}{2}{trois produits scalaires}
+Montrer que les applications suivantes définissent un produit scalaire sur $E$ et écrire l'inégalité de Cauchy-Schwarz dans chaque cas.
+\q{1.} $(P,Q)\mapsto\sum_{k=0}^nP^{(k)}(0)Q^{(k)}(0)$, avec $E=\R_n[X]$.
+\q{2.} $(f,g)\mapsto\int_0^1f(t)g(t)(1-t^2)\,dt$, avec $E=\mathcal C^0([0,1],\R)$.
+\q{3.} $(f,g)\mapsto f(0)g(0)+\int_0^1f'(t)g'(t)\,dt$, avec $E=\mathcal C^1([0,1],\R)$.
+\end{exo}
+
+\begin{corrige}{pht-1}
+\choix{méthode~\ref{m:ps} : la bilinéarité et la symétrie sont immédiates dans les trois cas (linéarité de la dérivation, de l'évaluation
+et de l'intégrale) ; la positivité aussi (somme de carrés, intégrale d'une fonction positive). Seul le caractère \emph{défini} demande un argument.}
+\q{1.} Si $(P|P)=\sum_{k=0}^nP^{(k)}(0)^2=0$, alors $P(0)=P'(0)=\cdots=P^{(n)}(0)=0$. Par la formule de Taylor pour les polynômes,
+$P=\sum_{k=0}^n\frac{P^{(k)}(0)}{k!}X^k=0$. Cauchy-Schwarz : $\left(\sum_{k=0}^nP^{(k)}(0)Q^{(k)}(0)\right)^2\leq\sum_{k=0}^nP^{(k)}(0)^2\sum_{k=0}^nQ^{(k)}(0)^2$.
+\q{2.} L'intégrale existe (fonction continue sur un segment). Si $\int_0^1f^2(1-t^2)\,dt=0$, la fonction $t\mapsto f(t)^2(1-t^2)$ est continue, positive,
+d'intégrale nulle sur $[0,1]$ : elle est nulle. Comme $1-t^2\neq0$ pour $t\in[0,1[$, $f=0$ sur $[0,1[$, puis $f(1)=\lim_{t\to1^-}f(t)=0$ par continuité.
+Cauchy-Schwarz : $\left(\int_0^1fg(1-t^2)\right)^2\leq\int_0^1f^2(1-t^2)\int_0^1g^2(1-t^2)$.
+\q{3.} Si $f(0)^2+\int_0^1f'^2=0$, les deux termes positifs sont nuls : $f(0)=0$ et $f'^2$, continue positive d'intégrale nulle, est nulle. Donc $f$ est
+constante sur $[0,1]$, égale à $f(0)=0$. Cauchy-Schwarz : $\left(f(0)g(0)+\int_0^1f'g'\right)^2\leq\left(f(0)^2+\int_0^1f'^2\right)\left(g(0)^2+\int_0^1g'^2\right)$.
+\retenir{dans 2., le poids $1-t^2$ s'annule en $1$ : on conclut en ce point par continuité.}
+\end{corrige}
+
+\begin{exo}{pht-2}{3}{une famille qui « reconstruit » la norme}
+Soit $E$ un espace préhilbertien et $(e_1,\dots,e_n)$ une famille de vecteurs de $E$ telle que $\|e_k\|=1$ pour tout $k$ et
+$\sum_{k=1}^n(x|e_k)^2=\|x\|^2$ pour tout $x\in E$. Montrer que $(e_1,\dots,e_n)$ est une base orthonormée de $E$.
+\end{exo}
+
+\begin{corrige}{pht-2}
+\etape{Orthonormée} Avec $x=e_\ell$ : $\sum_k(e_\ell|e_k)^2=\|e_\ell\|^2=1$, et le terme $k=\ell$ vaut déjà $1$. Donc $\sum_{k\neq\ell}(e_\ell|e_k)^2=0$, et
+chaque $(e_\ell|e_k)$, $k\neq\ell$, est nul. La famille est orthonormée, donc libre (théorème~\ref{t:libre}) : c'est une base orthonormée de $F=\vect(e_1,\dots,e_n)$.
+\etape{Génératrice} Soit $x\in E$. $F$ est de dimension finie : $p_F(x)=\sum(x|e_k)e_k$ et, par Pythagore, $\|p_F(x)\|^2=\sum(x|e_k)^2=\|x\|^2$.
+Or $\|x\|^2=\|p_F(x)\|^2+\|x-p_F(x)\|^2$ (théorème~\ref{t:dist}), donc $\|x-p_F(x)\|=0$ et $x=p_F(x)\in F$. Ainsi $E=F$.
+\retenir{c'est le cas d'égalité de l'inégalité de Bessel : égalité pour tout $x$ signifie $E=\vect(e_1,\dots,e_n)$.}
+\end{corrige}
+
+\begin{exo}{pht-3}{1}{projection sur un plan}
+Dans l'espace euclidien canonique $\R^3$, on pose $F=\{(x,y,z)\in\R^3\ :\ z=x+y\}$. Déterminer la matrice dans la base canonique de la projection
+orthogonale sur $F$.
+\end{exo}
+
+\begin{corrige}{pht-3}
+\choix{$F$ est un plan d'équation $x+y-z=0$ : projection sur un hyperplan (méthode~\ref{m:proj}).}
+Un vecteur normal est $n=(1,1,-1)$, $\|n\|^2=3$, et $p_F(v)=v-\frac{(v|n)}3n$. La matrice est
+\[I_3-\frac13\begin{pmatrix}1&1&-1\\1&1&-1\\-1&-1&1\end{pmatrix}=\frac13\begin{pmatrix}2&-1&1\\-1&2&1\\1&1&2\end{pmatrix}.\]
+Contrôles : la trace vaut $2=\dim F$, et l'image de $(1,0,1)\in F$ est bien $(1,0,1)$.
+\retenir{c'est plus rapide que Gram-Schmidt sur une base de $F$ : quand $\dim F^\perp=1$, projeter sur la normale.}
+\end{corrige}
+
+\begin{exo}{pht-4}{3}{un sous-espace de $\R^4$}
+On munit $\R^4$ du produit scalaire usuel et on considère $F=\{(x,y,z,t)\ :\ x+y+z+t=0,\ x+2y+3z+4t=0\}$.
+\q{1.} Déterminer une base orthonormée de $F$.
+\q{2.} Déterminer la matrice dans la base canonique de la projection orthogonale sur $F$.
+\q{3.} Calculer $d(u,F)$ pour tout $u\in\R^4$.
+\end{exo}
+
+\begin{corrige}{pht-4}
+\q{1.} En retranchant les équations : $y+2z+3t=0$, d'où $y=-2z-3t$ et $x=z+2t$. Base de $F$ : $f_1=(1,-2,1,0)$, $f_2=(2,-3,0,1)$.
+Gram-Schmidt : $\varepsilon_1=\frac1{\sqrt6}(1,-2,1,0)$ ; $(f_2|f_1)=8$, $e_2=f_2-\frac86f_1=\frac13(2,-1,-4,3)$, de norme $\frac{\sqrt{30}}3$ :
+$\varepsilon_2=\frac1{\sqrt{30}}(2,-1,-4,3)$.
+\q{2.} $p_F(u)=(u|\varepsilon_1)\varepsilon_1+(u|\varepsilon_2)\varepsilon_2$, de matrice $\varepsilon_1{}^t\varepsilon_1+\varepsilon_2{}^t\varepsilon_2$ :
+\[P=\frac1{10}\begin{pmatrix}3&-4&-1&2\\-4&7&-2&-1\\-1&-2&7&-4\\2&-1&-4&3\end{pmatrix}.\]
+\q{3.} $d(u,F)=\|u-p_F(u)\|=\|p_{F^\perp}(u)\|$. Or $F^\perp=\vect\big((1,1,1,1),(1,2,3,4)\big)$ (coefficients des équations), de base orthonormée
+$w_1=\frac12(1,1,1,1)$, $w_2=\frac1{2\sqrt5}(-3,-1,1,3)$ (Gram-Schmidt). Donc, pour $u=(u_1,u_2,u_3,u_4)$ :
+\[d(u,F)^2=\frac{(u_1+u_2+u_3+u_4)^2}4+\frac{(-3u_1-u_2+u_3+3u_4)^2}{20}.\]
+\retenir{$d(u,F)=\|p_{F^\perp}(u)\|$ : quand $F$ est donné par des équations, $F^\perp$ est directement connu.}
+\end{corrige}
+
+\begin{exo}{pht-5}{1}{distance à une droite, à un hyperplan}
+Soient $E$ un espace préhilbertien réel et $a,x\in E$ avec $a\neq0$. On note $D=\vect(a)$ et $H=D^\perp$. Exprimer $d(x,D)$ et $d(x,H)$ en fonction de $\|x\|$,
+$\|a\|$ et $(x|a)$.
+\end{exo}
+
+\begin{corrige}{pht-5}
+$p_D(x)=\frac{(x|a)}{\|a\|^2}a$ (méthode~\ref{m:proj}). Comme $D$ est de dimension finie, $E=D\oplus H$ et $p_H=\Id-p_D$. Donc
+\[d(x,H)=\|x-p_H(x)\|=\|p_D(x)\|=\frac{|(x|a)|}{\|a\|},\qquad d(x,D)^2=\|x\|^2-\|p_D(x)\|^2=\|x\|^2-\frac{(x|a)^2}{\|a\|^2}.\]
+\end{corrige}
+
+\begin{exo}{pht-6}{2}{polynômes sur $[0,1]$}
+\q{1.} Montrer que $(P|Q)=\int_0^1P(t)Q(t)\,dt$ définit un produit scalaire sur $E=\R[X]$.
+\q{2.} Déterminer une base orthonormée de $F=\R_2[X]$ pour ce produit scalaire.
+\q{3.} Déterminer la projection orthogonale de $X^3$ sur $F$, puis calculer $d(X^3,F)$.
+\end{exo}
+
+\begin{corrige}{pht-6}
+\q{1.} Voir la proposition~\ref{p:usuels} : l'étape « définie » vient de ce qu'un polynôme nul sur $[0,1]$ a une infinité de racines.
+\q{2.} Gram-Schmidt sur $(1,X,X^2)$ (exemple~\ref{x:gs}) : $\varepsilon_0=1$, $\varepsilon_1=\sqrt3(2X-1)$, $\varepsilon_2=\sqrt5(6X^2-6X+1)$.
+\q{3.} $(X^3|\varepsilon_0)=\frac14$, $(X^3|\varepsilon_1)=\frac{3\sqrt3}{20}$, $(X^3|\varepsilon_2)=\frac{\sqrt5}{20}$, d'où
+\[p_F(X^3)=\frac14+\frac{3\sqrt3}{20}\sqrt3(2X-1)+\frac{\sqrt5}{20}\sqrt5(6X^2-6X+1)=\frac14+\frac9{20}(2X-1)+\frac14(6X^2-6X+1)=\frac32X^2-\frac35X+\frac1{20}.\]
+Enfin $d(X^3,F)^2=\|X^3\|^2-\sum(X^3|\varepsilon_k)^2=\frac17-\frac{57}{400}=\frac1{2800}$, soit $d(X^3,F)=\frac1{20\sqrt7}$.
+\retenir{contrôle : $X^3-p_F(X^3)=X^3-\frac32X^2+\frac35X-\frac1{20}$ est orthogonal à $1$, $X$, $X^2$ (à vérifier sur $1$ : $\frac14-\frac12+\frac3{10}-\frac1{20}=0$).}
+\end{corrige}
+
+\begin{exo}{pht-7}{1}{borne inférieure d'un carré}
+\q{1.} Soit $A$ une partie non vide de $\R_+$. Montrer que $\inf_{a\in A}a^2=\left(\inf_{a\in A}a\right)^2$.
+\q{2.} Soit $E$ préhilbertien, $F$ un sous-espace de dimension finie et $x\in E$. Montrer que $\inf_{u\in F}\|x-u\|^2=d(x,F)^2$.
+\end{exo}
+
+\begin{corrige}{pht-7}
+\q{1.} Soit $m=\inf A\geq0$. Pour $a\in A$, $a\geq m\geq0$ donc $a^2\geq m^2$ : $\inf a^2\geq m^2$. Il existe une suite $(a_n)$ d'éléments de $A$ qui tend
+vers $m$ ; alors $a_n^2\to m^2$, donc $\inf a^2\leq m^2$.
+\q{2.} On applique 1. à $A=\{\|x-u\|\ :\ u\in F\}\subset\R_+$, non vide.
+\retenir{c'est ce qui permet de minimiser une intégrale de carré au lieu d'une norme : les deux bornes inférieures sont atteintes au même point.}
+\end{corrige}
+
+\begin{exo}{pht-8}{2}{approcher $e^{-t}$ par une fonction affine}
+On cherche $I=\inf_{(a,b)\in\R^2}\int_0^1\left(e^{-t}-at-b\right)^2dt$. On munit $E=\mathcal C^0([0,1],\R)$ de $(f|g)=\int_0^1fg$, on note $\varphi(t)=e^{-t}$
+et $f_{a,b}(t)=at+b$.
+\q{1.} Exprimer l'intégrale à l'aide de $\varphi$, $f_{a,b}$ et du produit scalaire.
+\q{2.} Montrer que $I=d(\varphi,F)^2$ pour un sous-espace $F$ à préciser.
+\q{3.} Déterminer le projeté orthogonal de $\varphi$ sur $F$.\quad \q{4.} En déduire $I$.
+\end{exo}
+
+\begin{corrige}{pht-8}
+\q{1.} $\int_0^1(e^{-t}-at-b)^2dt=\|\varphi-f_{a,b}\|^2$.
+\q{2.} $F=\{f_{a,b}\}=\vect(1,t)$, de dimension $2$ ; par l'exercice~\ref{e:pht-7}, $I=\inf_{g\in F}\|\varphi-g\|^2=d(\varphi,F)^2$.
+\q{3.} $p=at+b$ vérifie $(\varphi-p|1)=0$ et $(\varphi-p|t)=0$. Avec $(\varphi|1)=1-\frac1e$, $(\varphi|t)=\int_0^1te^{-t}dt=1-\frac2e$ :
+\[\frac a2+b=1-\frac1e,\qquad\frac a3+\frac b2=1-\frac2e,\qquad\text{d'où}\quad a=6-\frac{18}e,\quad b=\frac8e-2.\]
+\q{4.} $I=(\varphi-p|\varphi)=\|\varphi\|^2-a(\varphi|t)-b(\varphi|1)$, avec $\|\varphi\|^2=\frac{1-e^{-2}}2$ :
+\[I=\frac12-\frac1{2e^2}-\left(4-\frac{20}e+\frac{28}{e^2}\right)=\frac{20}e-\frac{57}{2e^2}-\frac72\approx3{,}2\cdot10^{-3}.\]
+\end{corrige}
+
+\begin{exo}{pht-9}{3}{deux minimisations}
+\q{1.} (a) Montrer que $(f|g)=\int_0^\pi f(t)g(t)\,dt$ définit un produit scalaire sur $\mathcal C^0([0,\pi])$.\quad
+(b) Calculer $\inf_{(a,b)\in\R^2}\int_0^\pi\big(t-(a\sin t+b\cos t)\big)^2dt$.
+\q{2.} (a) Montrer que $(P|Q)=\int_0^{+\infty}P(t)Q(t)e^{-2t}\,dt$ définit un produit scalaire sur $\R[X]$.\quad
+(b) Calculer $\inf_{(a,b,c)\in\R^3}\int_0^{+\infty}(t^3+at^2+bt+c)^2e^{-2t}\,dt$.
+\end{exo}
+
+\begin{corrige}{pht-9}
+\q{1.(a)} Proposition~\ref{p:usuels} avec $[a,b]=[0,\pi]$.
+\q{1.(b)} C'est $d(t,F)^2$ avec $F=\vect(\sin,\cos)$. Or $(\sin|\cos)=\int_0^\pi\sin t\cos t\,dt=0$ et $\|\sin\|^2=\|\cos\|^2=\frac\pi2$ : la famille est orthogonale.
+$(t|\sin)=\int_0^\pi t\sin t\,dt=\pi$ et $(t|\cos)=\int_0^\pi t\cos t\,dt=-2$ (IPP). Donc $p_F(t)=2\sin t-\frac4\pi\cos t$ et
+\[\inf=\|t\|^2-\frac{(t|\sin)^2}{\|\sin\|^2}-\frac{(t|\cos)^2}{\|\cos\|^2}=\frac{\pi^3}3-2\pi-\frac8\pi.\]
+\q{2.(a)} L'intégrale converge : $P(t)Q(t)e^{-2t}=o\left(\frac1{t^2}\right)$ en $+\infty$ (croissances comparées). Bilinéarité, symétrie, positivité : comme
+d'habitude. Si $\int_0^{+\infty}P^2e^{-2t}=0$, la fonction continue positive $P^2e^{-2t}$ est nulle sur $[0,+\infty[$, donc $P$ a une infinité de racines : $P=0$.
+\q{2.(b)} C'est $d(X^3,\R_2[X])^2$. On utilise $\int_0^{+\infty}t^ne^{-2t}dt=\frac{n!}{2^{n+1}}$. Les conditions $(X^3+aX^2+bX+c\,|\,X^k)=0$, $k=0,1,2$, donnent
+le système de solution $a=-\frac92$, $b=\frac92$, $c=-\frac34$, et
+\[\inf=\left(X^3-\tfrac92X^2+\tfrac92X-\tfrac34\,\Big|\,X^3\right)=\frac{45}{8}-\frac92\cdot\frac{15}{8}+\frac92\cdot\frac34-\frac34\cdot\frac38=\frac9{32}.\]
+\retenir{quand la famille est orthogonale, inutile de résoudre un système : $p_F(x)=\sum\frac{(x|f_k)}{\|f_k\|^2}f_k$.}
+\end{corrige}
+
+\begin{exo}{pht-10}{2}{matrices symétriques et antisymétriques}
+Sur $\Mn\R$, on pose $(A|B)=\operatorname{tr}({}^tAB)$. On note $\mathcal S_n(\R)$ et $\mathcal A_n(\R)$ les sous-espaces des matrices symétriques et antisymétriques.
+\q{1.} Montrer que $(\cdot|\cdot)$ est un produit scalaire.
+\q{2.} Montrer que $\Mn\R=\mathcal S_n(\R)\oplus\mathcal A_n(\R)$ et que cette somme directe est orthogonale.
+\q{3.} Déterminer la projection orthogonale de $A$ sur $\mathcal A_n(\R)$.
+\q{4.} Montrer que $d(A,\mathcal S_n(\R))=\frac12\|A-{}^tA\|$.
+\q{5.} Calculer $d(A,\mathcal A_n(\R))$ pour $A=\begin{pmatrix}1&2&1\\-2&-1&-1\\-1&-1&-2\end{pmatrix}$.
+\end{exo}
+
+\begin{corrige}{pht-10}
+\q{1.} Proposition~\ref{p:usuels} : $(A|A)=\sum_{i,j}a_{ij}^2$.
+\q{2.} $A=\frac{A+{}^tA}2+\frac{A-{}^tA}2$, et $\mathcal S_n\cap\mathcal A_n=\{0\}$ (${}^tA=A=-A$). Orthogonalité : exemple~\ref{x:sym}. Donc $\mathcal A_n=\mathcal S_n^\perp$.
+\q{3.} La décomposition de 2. est celle de $\Mn\R=\mathcal S_n\oplus\mathcal S_n^\perp$ : $p_{\mathcal A_n}(A)=\frac{A-{}^tA}2$.
+\q{4.} $d(A,\mathcal S_n)=\|A-p_{\mathcal S_n}(A)\|=\left\|\frac{A-{}^tA}2\right\|$.
+\q{5.} De même $d(A,\mathcal A_n)=\left\|\frac{A+{}^tA}2\right\|$, avec $\frac{A+{}^tA}2=\begin{pmatrix}1&0&0\\0&-1&-1\\0&-1&-2\end{pmatrix}$, de norme
+$\sqrt{1+1+1+1+4}=2\sqrt2$.
+\end{corrige}
+
+\begin{exo}{pht-11}{3}{une caractérisation des projecteurs orthogonaux}
+Soit $E$ préhilbertien et $p$ un projecteur de $E$ dont l'image est de dimension finie.
+\q{1.} Montrer que si $p$ est un projecteur orthogonal, alors $\|p(x)\|\leq\|x\|$ pour tout $x\in E$ $(\ast)$.
+\q{2.} Réciproquement, on suppose $(\ast)$. (a) Soit $(y,z)\in\operatorname{Im}p\times\operatorname{Ker}p$. En considérant $x=y+\lambda z$, $\lambda\in\R$, montrer que
+$(y|z)=0$. (b) En déduire que $p$ est un projecteur orthogonal.
+\end{exo}
+
+\begin{corrige}{pht-11}
+\q{1.} $x=p(x)+(x-p(x))$ avec $p(x)\in F=\operatorname{Im}p$ et $x-p(x)\in F^\perp$ : par Pythagore $\|x\|^2=\|p(x)\|^2+\|x-p(x)\|^2\geq\|p(x)\|^2$.
+\q{2.(a)} $p(y+\lambda z)=y$, donc $(\ast)$ donne $\|y\|^2\leq\|y+\lambda z\|^2=\|y\|^2+2\lambda(y|z)+\lambda^2\|z\|^2$, soit $2\lambda(y|z)+\lambda^2\|z\|^2\geq0$ pour tout
+$\lambda$. Pour $\lambda>0$, on divise par $\lambda$ et on fait $\lambda\to0^+$ : $(y|z)\geq0$. Pour $\lambda<0$ : $(y|z)\leq0$. Donc $(y|z)=0$.
+\q{2.(b)} Par (a), $\operatorname{Ker}p\subset F^\perp$. Réciproquement, soit $x\in F^\perp$ : $x-p(x)\in\operatorname{Ker}p\subset F^\perp$, donc
+$p(x)=x-(x-p(x))\in F^\perp\cap F=\{0\}$, et $x\in\operatorname{Ker}p$. Ainsi $\operatorname{Ker}p=F^\perp$ : $p$ est la projection orthogonale sur $F$.
+\retenir{l'astuce « $\lambda\to0$ » : un trinôme $a\lambda+b\lambda^2$ de signe constant a forcément $a=0$.}
+\end{corrige}
+
+\begin{exo}{pht-12}{4}{polynômes de Legendre}
+Soit $E=\R_n[X]$ muni de $(P|Q)=\int_{-1}^1P(t)Q(t)\,dt$. Pour $k\in\ient0n$, on pose $U_k=(X^2-1)^k$ et $P_k=U_k^{(k)}$.
+\q{1.} (a) Déterminer le degré de $P_k$. (b) Montrer que $(P_0,\dots,P_n)$ est une base orthogonale de $E$. On pourra montrer que, pour $k>\ell$,
+$\int_{-1}^1U_k^{(k)}U_\ell^{(\ell)}=(-1)^k\int_{-1}^1U_k\,U_\ell^{(\ell+k)}$.
+\q{2.} (a) Montrer que $(X^2-1)U_k''-2(k-1)XU_k'-2kU_k=0$. (b) En déduire que $(X^2-1)P_k''+2XP_k'-k(k+1)P_k=0$.
+\q{3.} Calculer $\|P_k\|^2$.
+\q{4.} Soit $\mathcal E_n$ l'ensemble des polynômes de degré $n$ de coefficient dominant $1$. Calculer $\inf_{P\in\mathcal E_n}\int_{-1}^1P(t)^2\,dt$.
+\end{exo}
+
+\begin{corrige}{pht-12}
+\q{1.(a)} $U_k$ est de degré $2k$, de coefficient dominant $1$ : $P_k$ est de degré $k$, de coefficient dominant $\frac{(2k)!}{k!}$.
+\q{1.(b)} $\pm1$ sont racines d'ordre $k$ de $U_k$, donc $U_k^{(j)}(\pm1)=0$ pour $j<k$. Par $k$ intégrations par parties successives, les termes
+entre crochets sont nuls et $\int_{-1}^1U_k^{(k)}U_\ell^{(\ell)}=(-1)^k\int_{-1}^1U_kU_\ell^{(\ell+k)}$. Pour $k>\ell$, $U_\ell^{(\ell+k)}=0$ car $\ell+k>2\ell=\deg U_\ell$.
+La famille est orthogonale, de vecteurs non nuls, donc libre ; elle a $n+1=\dim E$ vecteurs : c'est une base.
+\q{2.(a)} $U_k'=2kX(X^2-1)^{k-1}$, donc $(X^2-1)U_k'=2kXU_k$. En dérivant : $2XU_k'+(X^2-1)U_k''=2kU_k+2kXU_k'$, ce qui est l'égalité demandée.
+\q{2.(b)} On dérive $k$ fois avec la formule de Leibniz (seuls les premiers termes sont non nuls, car $X^2-1$ et $X$ sont de petit degré) :
+$(X^2-1)U_k^{(k+2)}+2kXU_k^{(k+1)}+k(k-1)U_k^{(k)}-2(k-1)\big(XU_k^{(k+1)}+kU_k^{(k)}\big)-2kU_k^{(k)}=0$. En regroupant :
+$(X^2-1)P_k''+2XP_k'+\big(k(k-1)-2k(k-1)-2k\big)P_k=0$, et $k(k-1)-2k(k-1)-2k=-k(k+1)$.
+\q{3.} Avec $\ell=k$ dans 1.(b) : $\|P_k\|^2=(-1)^k\int_{-1}^1U_kU_k^{(2k)}=(2k)!\int_{-1}^1(1-t^2)^k\,dt$. L'intégrale $J_k=\int_{-1}^1(1-t^2)^kdt$ vérifie
+$J_k=\frac{2k}{2k+1}J_{k-1}$ (IPP), $J_0=2$, d'où $J_k=\frac{2^{2k+1}(k!)^2}{(2k+1)!}$ et
+\[\|P_k\|^2=\frac{2^{2k+1}(k!)^2}{2k+1}.\]
+\q{4.} $P\in\mathcal E_n$ s'écrit $X^n-Q$ avec $Q\in\R_{n-1}[X]$ quelconque : l'inf vaut $d(X^n,\R_{n-1}[X])^2$. Or $\frac{n!}{(2n)!}P_n\in\mathcal E_n$ est orthogonal
+à $\R_{n-1}[X]=\vect(P_0,\dots,P_{n-1})$ : c'est $X^n-p(X^n)$. Donc
+\[\inf=\left(\frac{n!}{(2n)!}\right)^2\|P_n\|^2=\frac{2^{2n+1}(n!)^4}{(2n+1)\big((2n)!\big)^2}\qquad\left(\tfrac23\text{ pour }n=1,\ \tfrac8{45}\text{ pour }n=2\right).\]
+\end{corrige}
+
+\begin{exo}{pht-13}{4}{polynômes de Tchebychev}
+\q{1.} Montrer que pour tout $n\in\N$, il existe $T_n\in\R[X]$ tel que $T_n(\cos x)=\cos(nx)$ pour tout $x\in[0,\pi]$. On vérifiera que $T_{n+2}=2XT_{n+1}-T_n$.
+\q{2.} Déterminer le degré et le coefficient dominant de $T_n$.
+\q{3.} Soit $E=\mathcal C^0([-1,1],\R)$. (a) Montrer que $(f|g)=\int_{-1}^1\frac{f(t)g(t)}{\sqrt{1-t^2}}\,dt$ définit un produit scalaire sur $E$.
+(b) On pose $P_0=\frac1{\sqrt\pi}$ et, pour $n>0$, $P_n=\sqrt{\frac2\pi}\,T_n$. Montrer que $(P_k)_{k\in\ient0n}$ est une base orthonormée de $\R_n[X]$.
+(c) Pour $f\in E$ et $n\in\N$, on note $p_n(f)=\sum_{k=0}^na_kT_k$ la projection orthogonale de $f$ sur $\R_n[X]$. Montrer que la série $\sum a_n^2$ converge.
+\end{exo}
+
+\begin{corrige}{pht-13}
+\q{1.} $T_0=1$, $T_1=X$. La formule $\cos((n+2)x)+\cos(nx)=2\cos x\cos((n+1)x)$ montre que $T_{n+2}=2XT_{n+1}-T_n$ convient (récurrence double).
+\q{2.} Par récurrence : $\deg T_n=n$ et le coefficient dominant vaut $2^{n-1}$ pour $n\geq1$ (il double à chaque étape à partir de $T_1=X$).
+\q{3.(a)} L'intégrale converge : $\left|\frac{fg}{\sqrt{1-t^2}}\right|\leq\frac M{\sqrt{1-t^2}}$, intégrable en $\pm1$. Bilinéaire, symétrique, positive. Si $(f|f)=0$, la
+fonction continue positive $\frac{f^2}{\sqrt{1-t^2}}$ est nulle sur $]-1,1[$, donc $f=0$ sur $]-1,1[$, puis en $\pm1$ par continuité.
+\q{3.(b)} Avec $t=\cos x$ ($x\in\,]0,\pi[$, $dt=-\sin x\,dx$, $\sqrt{1-t^2}=\sin x$) : $(T_k|T_\ell)=\int_0^\pi\cos(kx)\cos(\ell x)\,dx$, qui vaut $0$ si $k\neq\ell$,
+$\frac\pi2$ si $k=\ell\geq1$ et $\pi$ si $k=\ell=0$. Les $P_k$ sont donc orthonormés ; ils sont $n+1$ dans $\R_n[X]$, de dimension $n+1$ : base orthonormée.
+\q{3.(c)} $p_n(f)=\sum_{k=0}^n(f|P_k)P_k$, donc $a_k=\sqrt{\frac2\pi}(f|P_k)$ pour $k\geq1$ : ces coefficients \emph{ne dépendent pas de $n$}. Par Bessel,
+$\sum_{k=0}^n(f|P_k)^2\leq\|f\|^2$, donc les sommes partielles de la série à termes positifs $\sum a_k^2$ sont majorées par $a_0^2+\frac2\pi\|f\|^2$ : elle converge.
+\end{corrige}
+
+\begin{exo}{pht-14}{3}{résolution approchée d'un système linéaire}
+Soit $A\in\mathcal M_{n,p}(\R)$, $B\in\mathcal M_{n,1}(\R)$, et l'équation $AX=B$. On note $f$ l'application linéaire canoniquement associée à $A$ et $b$ le vecteur
+associé à $B$ ($\R^n$ et $\R^p$ sont munis de leur produit scalaire canonique).
+\q{1.} Si $b\in\operatorname{Im}f$, que vaut $\inf_{x\in\R^p}\|f(x)-b\|$ ?
+\q{2.} On suppose $b\notin\operatorname{Im}f$. (a) Montrer qu'il existe $x_0\in\R^p$ tel que $\|f(x_0)-b\|=\inf_x\|f(x)-b\|$ et $f(x_0)-b\in(\operatorname{Im}f)^\perp$.
+(b) Montrer que $f(x_0)-b\in(\operatorname{Im}f)^\perp\iff{}^tAAX_0={}^tAB$. (c) Montrer que ${}^tAA$ est inversible si et seulement si $f$ est injective ; donner alors $X_0$.
+\q{3.} Déterminer une solution approchée du système $x+y=1$, $x-y=3$, $2x+y=2$.
+\end{exo}
+
+\begin{corrige}{pht-14}
+\q{1.} L'inf vaut $0$, atteint en toute solution de $f(x)=b$.
+\q{2.(a)} $\{f(x)\}=\operatorname{Im}f$ : l'inf vaut $d(b,\operatorname{Im}f)$, atteint en $p(b)$, projeté orthogonal de $b$ sur $\operatorname{Im}f$ (théorème~\ref{t:dist}). Comme
+$p(b)\in\operatorname{Im}f$, il s'écrit $f(x_0)$, et $f(x_0)-b=p(b)-b\in(\operatorname{Im}f)^\perp$.
+\q{2.(b)} $f(x_0)-b\perp\operatorname{Im}f\iff\forall X,\ {}^t(AX)(AX_0-B)=0\iff\forall X,\ {}^tX\,{}^tA(AX_0-B)=0\iff{}^tA(AX_0-B)=0$.
+\q{2.(c)} Si ${}^tAAX=0$, alors ${}^tX\,{}^tAAX=\|AX\|^2=0$, donc $AX=0$. Ainsi $\operatorname{Ker}({}^tAA)=\operatorname{Ker}A$ : la matrice carrée ${}^tAA$ est
+inversible si et seulement si $f$ est injective. Alors $X_0=({}^tAA)^{-1}\,{}^tAB$.
+\q{3.} $A=\begin{pmatrix}1&1\\1&-1\\2&1\end{pmatrix}$, $B=\begin{pmatrix}1\\3\\2\end{pmatrix}$ : ${}^tAA=\begin{pmatrix}6&2\\2&3\end{pmatrix}$, ${}^tAB=\begin{pmatrix}8\\0\end{pmatrix}$, d'où
+$X_0=\frac1{14}\begin{pmatrix}3&-2\\-2&6\end{pmatrix}\begin{pmatrix}8\\0\end{pmatrix}=\begin{pmatrix}12/7\\-8/7\end{pmatrix}$. L'écart $\|AX_0-B\|$ vaut $\frac{\sqrt{14}}7$.
+\retenir{« solution au sens des moindres carrés » : résoudre les équations normales ${}^tAAX={}^tAB$.}
+\end{corrige}
+
+\begin{exo}{pht-15}{3}{méthode des moindres carrés}
+Soient $x=(x_1,\dots,x_n)$ et $y=(y_1,\dots,y_n)$ dans $\R^n$, les $x_i$ n'étant pas tous égaux. On cherche $(a,b)\in\R^2$ qui minimise $\sum_{i=1}^n|y_i-(ax_i+b)|^2$ ;
+la droite $y=ax+b$ est la \emph{droite de régression}.
+\q{1.} Montrer qu'il s'agit de déterminer $d(y,F)^2$ pour un sous-espace $F$ de $\R^n$ à préciser.
+\q{2.} Montrer que $(a,b)$ est solution du système $a\sum x_i^2+b\sum x_i=\sum x_iy_i$, $a\sum x_i+nb=\sum y_i$.
+\q{3.} Écrire en Python une fonction \texttt{scalaire(x,y)} (produit scalaire canonique) et une fonction \texttt{moindre(x,y)} qui renvoie $(a,b)$ et trace les points
+et la droite.
+\end{exo}
+
+\begin{corrige}{pht-15}
+\q{1.} Avec $u=(1,\dots,1)$ : $\sum(y_i-ax_i-b)^2=\|y-(ax+bu)\|^2$. Le minimum est $d(y,F)^2$ avec $F=\vect(x,u)$, de dimension $2$ car $x$ n'est pas colinéaire à $u$.
+\q{2.} $ax+bu=p_F(y)$ est caractérisé par $(y-ax-bu|x)=0$ et $(y-ax-bu|u)=0$, ce qui est exactement le système (avec $(x|x)=\sum x_i^2$, $(x|u)=\sum x_i$,
+$(u|u)=n$). Son déterminant $n\sum x_i^2-(\sum x_i)^2$ est non nul par le cas d'égalité de Cauchy-Schwarz ($x$ et $u$ non colinéaires).
+\q{3.}
+\begin{verbatim}
+import matplotlib.pyplot as plt
+def scalaire(x, y):
+    return sum(x[i]*y[i] for i in range(len(x)))
+def moindre(x, y):
+    n = len(x); u = [1]*n
+    sxx, sx, sxy, sy = scalaire(x, x), scalaire(x, u), scalaire(x, y), scalaire(y, u)
+    det = n*sxx - sx**2
+    a = (n*sxy - sx*sy)/det
+    b = (sxx*sy - sx*sxy)/det
+    plt.plot(x, y, 'o')
+    plt.plot([min(x), max(x)], [a*min(x)+b, a*max(x)+b])
+    plt.show()
+    return a, b
+\end{verbatim}
+\end{corrige}

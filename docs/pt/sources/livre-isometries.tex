@@ -1,0 +1,786 @@
+\documentclass[a4paper,11pt]{article}
+
+% ============================================================
+%  Le Collé — Isométries d'un espace euclidien
+%  © 2026 Ahmed Amine Ouqlani
+% ============================================================
+
+% ---------- Polices ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}          % texte et mathématiques : Palatino
+\usepackage[scaled=0.88]{helvet}   % titres et repères : linéale
+\linespread{1.07}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,stmaryrd}
+\usepackage{microtype}
+
+% ---------- Mise en page ----------
+\usepackage[a4paper,top=2.3cm,bottom=2.3cm,left=2.4cm,right=2.4cm,
+            headheight=14pt,headsep=0.8cm,footskip=1.1cm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em plus 0.15em minus 0.1em}
+\raggedbottom
+\emergencystretch=1.5em
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+
+% ---------- Couleurs : un bleu de nuit, un ocre, des gris ----------
+\usepackage{xcolor}
+\definecolor{Ink}{HTML}{1C2533}
+\definecolor{Bleu}{HTML}{1F3A5F}
+\definecolor{BleuMoyen}{HTML}{4A6A8F}
+\definecolor{BleuClair}{HTML}{9DB2C9}
+\definecolor{Fond}{HTML}{F2F4F7}
+\definecolor{Ocre}{HTML}{B07A26}
+\definecolor{Brique}{HTML}{A23B2A}
+\definecolor{Gris}{HTML}{5E6672}
+\definecolor{Filet}{HTML}{C5CCD6}
+
+% ---------- Packages ----------
+\usepackage{enumitem}
+\setlist{itemsep=0.25em,topsep=0.35em,parsep=0pt}
+\setlist[itemize]{label=\textcolor{BleuMoyen}{\small\textbullet},leftmargin=1.4em}
+\setlist[enumerate]{leftmargin=1.8em,label=\textsf{\small\color{Bleu}\arabic*.}}
+\usepackage{booktabs,array,multicol}
+\usepackage{needspace,float}
+\usepackage[font=small,labelfont={sf,color=Bleu},labelsep=period,skip=6pt]{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.markings}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{tkz-tab}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec,titletoc}
+\usepackage{fancyhdr,lastpage,etoolbox}
+\usepackage[colorlinks=true,linkcolor=Bleu,urlcolor=Bleu,citecolor=Bleu,
+            pdftitle={Le Collé — Isométries d'un espace euclidien},pdfauthor={Ahmed Amine Ouqlani}]{hyperref}
+
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+% ---------- Titres ----------
+% numéro du chapitre dans le parcours PT (affiché), distinct de la numérotation interne
+\newcommand{\grandnum}{\thesection}\newcommand{\ongletcouleur}{Bleu}
+% Chapitres (sections) : grand numéro, titre en linéale, filet ocre
+\titleformat{\section}[display]
+  {\normalfont\sffamily\color{Ink}}
+  {{\small\color{Gris}\textls[200]{\MakeUppercase{Chapitre}}}\\[-0.2em]%
+   {\fontsize{64}{64}\selectfont\color{BleuClair}\grandnum}}
+  {0.4em}
+  {\fontsize{25}{30}\selectfont\bfseries}
+  [\vspace{0.5em}{\color{Ocre}\rule{3.2cm}{1.4pt}}]
+\titlespacing*{\section}{0pt}{0pt}{1.6em}
+\titleformat{name=\section,numberless}[display]
+  {\normalfont\sffamily\color{Ink}}{}{0pt}{\fontsize{25}{30}\selectfont\bfseries}
+  [\vspace{0.5em}{\color{Ocre}\rule{3.2cm}{1.4pt}}]
+\titlespacing*{name=\section,numberless}{0pt}{0pt}{1.6em}
+
+\titleformat{\subsection}
+  {\needspace{5\baselineskip}\normalfont\sffamily\Large\bfseries\color{Ink}}
+  {\color{Bleu}\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{1.8em}{0.5em}
+\titleformat{\subsubsection}
+  {\needspace{5\baselineskip}\normalfont\sffamily\large\bfseries\color{Ink}}
+  {\color{Bleu}\thesubsubsection}{0.7em}{}
+\titlespacing*{\subsubsection}{0pt}{1.6em}{0.4em}
+\titleformat{\paragraph}[runin]{\normalfont\sffamily\bfseries\color{Ink}}{}{0pt}{}[.]
+\titlespacing*{\paragraph}{0pt}{0.9em}{0.6em}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+% ---------- Table des matières ----------
+\titlecontents{section}[0pt]{\addvspace{0.7em}\sffamily\bfseries\color{Ink}}
+  {}{}{\hfill\contentspage}[\addvspace{0.2em}]
+\titlecontents{subsection}[2.2em]{\small\linespread{1}\selectfont}
+  {\makebox[2.6em][l]{\color{Gris}\thecontentslabel}}{}{\titlerule*[0.7pc]{.}\contentspage}
+
+% ---------- En-têtes et pieds de page ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyhead[L]{\footnotesize\sffamily\color{Gris}\leftmark}
+\fancyhead[R]{\footnotesize\sffamily\scshape\color{Gris}Le Collé}
+\fancyfoot[C]{\small\sffamily\color{Ink}\thepage}
+\fancyfoot[L]{\scriptsize\sffamily\hyperlink{toc}{\color{Filet}sommaire}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{Filet}\hrule height\headrulewidth width\headwidth}}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\sffamily\color{Ink}\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- Énoncés ----------
+\newtheoremstyle{enonce}{0pt}{0pt}{}{}{\sffamily\bfseries\color{Bleu}}{.}{0.5em}
+  {\thmname{#1}\thmnumber{~#2}\thmnote{\ \normalfont\sffamily\color{Ink}(#3)}}
+\newtheoremstyle{exemple}{0.9em}{0.9em}{}{}{\sffamily\bfseries\color{BleuMoyen}}{.}{0.5em}
+  {\thmname{#1}\thmnumber{~#2}\thmnote{\ \normalfont\sffamily\color{Ink}(#3)}}
+\newtheoremstyle{remarque}{0.7em}{0.7em}{}{}{\sffamily\itshape}{.}{0.5em}{\thmname{#1}\thmnote{\ (#3)}}
+\theoremstyle{enonce}
+\newtheorem{definition}{Définition}[section]
+\newtheorem{theoreme}[definition]{Théorème}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{corollaire}[definition]{Corollaire}
+\theoremstyle{exemple}
+\newtheorem{exemple}[definition]{Exemple}
+\theoremstyle{remarque}
+\newtheorem*{remarque}{Remarque}
+
+\tcbset{
+  defi/.style={enhanced,breakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+     borderline west={1.2pt}{0pt}{Bleu},left=11pt,right=4pt,top=3pt,bottom=3pt,
+     before skip=1.1em,after skip=1.1em},
+  thm/.style={enhanced,breakable,colback=Fond,colframe=Fond,boxrule=0pt,arc=0pt,
+     borderline west={2.4pt}{0pt}{Bleu},left=11pt,right=8pt,top=6pt,bottom=6pt,
+     before skip=1.2em,after skip=1.2em}}
+\tcolorboxenvironment{definition}{defi}
+\tcolorboxenvironment{theoreme}{thm}
+\tcolorboxenvironment{proposition}{thm}
+\tcolorboxenvironment{corollaire}{thm}
+
+\renewcommand{\proofname}{Démonstration}
+\renewcommand{\qedsymbol}{\textcolor{BleuClair}{$\blacksquare$}}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont
+  \topsep0.5em\relax\trivlist\item[\hskip\labelsep\sffamily\itshape\color{Gris}#1.]\ignorespaces}
+  {\popQED\endtrivlist\@endpefalse}
+\makeatother
+
+% ---------- Méthode : filets haut et bas, titre en bandeau ----------
+\makeatletter\newcommand{\methlabelfix}{\protected@edef\@currentlabel{\thetcbcounter}}\makeatother
+\newtcolorbox[auto counter,number within=section]{methode}[2][]{%
+  enhanced,unbreakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+  borderline north={0.9pt}{0pt}{Bleu},borderline south={0.9pt}{0pt}{Bleu},
+  left=4pt,right=4pt,top=8pt,bottom=8pt,before skip=1.4em,after skip=1.4em,
+  before upper={\methlabelfix\phantomsection\addcontentsline{met}{metentry}{\protect\makebox[2.6em][l]{\thetcbcounter}#2}%
+     {\sffamily\bfseries\small\color{white}\colorbox{Bleu}{\strut\ MÉTHODE~\thetcbcounter\ }}%
+     \ \ {\sffamily\bfseries\color{Bleu}#2}\par\smallskip},#1}
+
+% ---------- Repères pédagogiques : un filet de couleur, un mot-clé ----------
+\newcommand{\definirbloc}[3]{% nom, couleur, libellé
+  \newtcolorbox{#1}[1][]{enhanced,breakable,blanker,
+    borderline west={1.4pt}{0pt}{#2},left=10pt,right=2pt,top=1pt,bottom=1pt,
+    before skip=1em,after skip=1em,
+    before upper={{\sffamily\bfseries\footnotesize\color{#2}\textls[120]{\MakeUppercase{#3}}}\quad},##1}}
+\definirbloc{reflexe}{Bleu}{Réflexe}
+\definirbloc{astuce}{Ocre}{Astuce}
+\definirbloc{attention}{Brique}{Attention}
+\definirbloc{enpratique}{BleuMoyen}{En pratique}
+\definirbloc{plusloin}{Gris}{Pour aller plus loin}
+\definirbloc{strategie}{Bleu}{Stratégie}
+\definirbloc{lecture}{BleuMoyen}{Lire le schéma}
+% compatibilité avec les parties reprises
+\newenvironment{garde}{\begin{attention}}{\end{attention}}
+\newenvironment{complementHP}{\begin{plusloin}}{\end{plusloin}}
+\newenvironment{interpretation}{\begin{enpratique}}{\end{enpratique}}
+
+% ---------- Exercices, corrigés ----------
+\newcounter{exo}[section]
+\renewcommand{\theexo}{\thesection.\arabic{exo}}
+\newcommand{\niveau}[1]{{\color{Ocre}\footnotesize
+  \ifcase#1\or$\bullet\circ\circ\circ\circ$\or$\bullet\bullet\circ\circ\circ$\or$\bullet\bullet\bullet\circ\circ$%
+  \or$\bullet\bullet\bullet\bullet\circ$\or$\bullet\bullet\bullet\bullet\bullet$\fi}}
+\newcommand{\serie}[1]{\par\needspace{8\baselineskip}\vspace{1.5em}%
+  \noindent{\sffamily\bfseries\color{Bleu}#1}\par\nobreak\vspace{-0.4em}%
+  \noindent{\color{Filet}\rule{\linewidth}{0.4pt}}\par\nobreak\vspace{0.1em}}
+\newenvironment{exo}[3]{%
+  \par\needspace{5\baselineskip}\vspace{0.75em}\refstepcounter{exo}\label{e:#1}%
+  \def\exolab{#1}%
+  \noindent{\sffamily\bfseries\color{Bleu}Exercice~\theexo}\quad\niveau{#2}%
+  \hfill{\footnotesize\sffamily\color{Gris}#3}\par\nobreak\vspace{0.15em}}%
+  {\par\nopagebreak\noindent\hfill{\scriptsize\sffamily\hyperref[c:\exolab]{\color{Gris}corrigé p.~\pageref{c:\exolab}}}\par}
+\newenvironment{corrige}[1]{%
+  \par\needspace{6\baselineskip}\vspace{1em}\phantomsection\label{c:#1}%
+  \noindent{\sffamily\bfseries\color{Bleu}Exercice~\ref{e:#1}}\quad
+  {\scriptsize\sffamily\hyperref[e:#1]{\color{Gris}énoncé p.~\pageref{e:#1}}}\par\nobreak\vspace{0.2em}}%
+  {\hfill\textcolor{BleuClair}{$\square$}\par}
+\newcommand{\etape}[1]{\par\smallskip\noindent{\sffamily\bfseries\small\color{BleuMoyen}#1.}\ }
+\newenvironment{solution}{\par\noindent{\sffamily\bfseries\small\color{BleuMoyen}Solution.}\ }{\hfill\textcolor{BleuClair}{$\square$}\par}
+\newcommand{\chercher}{\par\smallskip\noindent{\color{Filet}\rule[0.5ex]{1.2cm}{0.4pt}}\
+  {\footnotesize\sffamily\itshape\color{Gris}laisser chercher l'étudiant avant de poursuivre}\par\smallskip}
+
+% ---------- Guide de séance ----------
+
+\newcommand{\marge}[1]{\leavevmode\marginpar{\raggedleft\scriptsize\sffamily\color{Gris}\textls[100]{\MakeUppercase{#1}}}\ignorespaces}
+\newcommand{\Etape}[4]{%
+  \subsection[Étape #1 --- #3 {\color{Gris}(#2)}]{#3}\label{etape:#1}%
+  \noindent{\small\sffamily\color{Gris}{\color{Ocre}\bfseries Étape #1}\quad·\quad #2\quad·\quad #4}\par\medskip}
+\newcommand{\question}[1]{\par\smallskip\noindent{\sffamily\bfseries\small\color{BleuMoyen}Question.}\ \textit{#1}\par\smallskip}
+\newcommand{\rappel}[1]{\par\smallskip\noindent\phantomsection\addcontentsline{rap}{rapentry}{#1}%
+  {\sffamily\bfseries\scriptsize\colorbox{Fond}{\color{Gris}\strut RAPPEL}}\ {\sffamily\small\color{Gris}#1.}\ }
+\newcommand{\pourquoi}{\par\noindent{\sffamily\bfseries\small\color{Ocre}Pourquoi ?}\ }
+
+% Ouverture de chapitre : \ouverture{objectifs}{prérequis}{durée}
+\newcommand{\ouverture}[3]{%
+  \begin{tcolorbox}[enhanced,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,left=12pt,right=12pt,top=10pt,bottom=10pt,
+     before skip=1.2em,after skip=1.6em]
+  \begin{minipage}[t]{0.56\linewidth}
+  {\sffamily\bfseries\small\color{Bleu}OBJECTIFS}\par\vspace{0.3em}\small #1
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}
+  {\sffamily\bfseries\small\color{Bleu}PRÉREQUIS}\par\vspace{0.3em}\small #2
+  \ifx\relax#3\relax\else\par\vspace{0.6em}{\sffamily\bfseries\small\color{Bleu}DURÉE}\par\vspace{0.2em}\small #3\fi
+  \end{minipage}
+  \end{tcolorbox}}
+% Fin de chapitre
+\newenvironment{essentiel}{\par\needspace{12\baselineskip}\vspace{1.5em}%
+  \begin{tcolorbox}[enhanced,unbreakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+   borderline north={1.4pt}{0pt}{Ocre},left=2pt,right=2pt,top=8pt,bottom=4pt]
+  {\sffamily\bfseries\color{Ocre}L'ESSENTIEL DU CHAPITRE}\par\medskip}{\end{tcolorbox}}
+
+% ---------- Notations ----------
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Mn}[1]{\mathcal{M}_{n}(#1)}
+\newcommand{\GLn}[1]{\mathrm{GL}_n(#1)}
+\newcommand{\LE}{\mathcal{L}(E)}
+\newcommand{\rg}{\operatorname{rg}}
+\newcommand{\vect}{\operatorname{Vect}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\sh}{\operatorname{sh}}
+\newcommand{\ch}{\operatorname{ch}}
+\renewcommand{\th}{\operatorname{th}}
+\DeclareMathOperator{\argsh}{argsh}
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+\newcommand{\ve}[1]{\vec{#1}}
+\newcommand{\ient}[2]{\llbracket #1,#2\rrbracket}
+\newcommand{\dt}[1]{\left|\begin{matrix}#1\end{matrix}\right|}
+\newcommand{\dis}{\displaystyle}
+
+% ---------- Figures ----------
+\pgfplotsset{trig format plots=rad}
+\pgfplotsset{courbe/.style={axis lines=middle,axis equal image,
+  axis line style={Gris,-{Stealth[length=5pt]}},
+  xlabel={$x$},ylabel={$y$},ticklabel style={font=\scriptsize\sffamily,color=Gris},
+  every axis x label/.style={at={(ticklabel* cs:1)},anchor=west,font=\small},
+  every axis y label/.style={at={(ticklabel* cs:1)},anchor=south,font=\small},
+  samples=300,smooth,width=0.6\linewidth}}
+\tikzset{arcetude/.style={Bleu,line width=1.25pt},
+         reste/.style={BleuClair,line width=1pt},
+         tgte/.style={Ocre,line width=0.9pt},
+         asy/.style={Gris,dashed,line width=0.6pt},
+         pt/.style={circle,fill=Ink,inner sep=1.2pt}}
+
+% ---------- Navigation ----------
+\makeatletter
+\newcommand*\l@rapentry{\@dottedtocline{1}{0em}{0em}}
+\newcommand*\l@metentry{\@dottedtocline{1}{0em}{0em}}
+\newcommand{\listemethodes}{\@starttoc{met}}
+\newcommand{\listerappels}{\@starttoc{rap}}
+\makeatother
+% onglets de chapitre sur le bord droit
+\usepackage{eso-pic}
+\newif\ifonglets \ongletsfalse
+\newcommand{\dessineronglet}{%
+  \edef\ongcol{\ongletcouleur}%
+  \edef\ongnum{\grandnum}%
+  \pgfmathsetmacro{\ongy}{3.2+2.3*(\ongnum-1)}%
+  \begin{tikzpicture}[remember picture,overlay]
+  \fill[\ongcol] ([xshift=-0.75cm,yshift=-\ongy cm]current page.north east)
+     rectangle ([yshift=-\ongy cm-1.9cm]current page.north east);
+  \node[text=white,font=\sffamily\bfseries\large] at ([xshift=-0.37cm,yshift=-\ongy cm-0.95cm]current page.north east)
+     {\ongnum};
+  \end{tikzpicture}}
+\AddToShipoutPictureBG{\ifonglets\ifnum\value{section}>0 \dessineronglet\fi\fi}
+% blocs de navigation et d'enseignement
+\definirbloc{commencer}{Gris}{Si vous commencez ici}
+\definirbloc{horsprogramme}{Brique}{Hors programme}
+\newcommand{\HP}{\,{\sffamily\bfseries\scriptsize\textcolor{Brique}{[HP]}}}
+\newcommand{\source}[1]{{\footnotesize\sffamily\color{Gris}\,(#1)}}
+\newcommand{\coupdepouce}[1]{\par\vspace{-0.2em}\noindent{\footnotesize\sffamily\color{Gris}%
+  \textbf{Coup de pouce} (à donner si l'étudiant bloque) : #1}\par}
+\newcommand{\pointarret}[1]{\par\vspace{1em}\noindent{\color{Filet}\rule[0.5ex]{\linewidth}{0.4pt}}\par\nobreak
+  \noindent{\footnotesize\sffamily\color{Ocre}\bfseries POINT D'ARRÊT POSSIBLE}\quad{\footnotesize\sffamily\color{Gris}#1}\par\vspace{0.6em}}
+\newcommand{\demarche}[1]{\noindent{\sffamily\bfseries\small\color{BleuMoyen}Démarche.}\ \textit{#1}\par\smallskip}
+
+% ---------- Corrigés : idées, astuces, pièges, à retenir ----------
+\newcommand{\choix}[1]{\par\noindent{\sffamily\bfseries\small\color{BleuMoyen}Choix de la méthode.}\ #1\par\smallskip}
+\newcommand{\gain}[1]{\par\noindent{\sffamily\bfseries\small\color{Ocre}Astuce.}\ #1\par}
+\newcommand{\piege}[1]{\par\noindent{\sffamily\bfseries\small\color{Brique}Piège.}\ #1\par}
+\newtcolorbox{retenirbox}{enhanced,breakable,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,
+  borderline west={2pt}{0pt}{Ocre},left=8pt,right=6pt,top=4pt,bottom=4pt,before skip=0.7em,after skip=0.5em}
+\newcommand{\retenir}[1]{\begin{retenirbox}{\sffamily\bfseries\footnotesize\color{Ocre}À RETENIR}\quad #1\end{retenirbox}}
+\newcommand{\TD}[1]{{\color{Ocre}\bfseries TD\,#1}\ ·\ }
+\newcommand{\q}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{Bleu}#1}\ }
+\providecommand{\iddots}{\mathinner{\mkern1mu\raise1pt\hbox{.}\mkern2mu\raise4pt\hbox{.}\mkern2mu\raise7pt\hbox{.}\mkern1mu}}
+
+
+
+\begin{document}
+\providecommand{\Ker}{\operatorname{Ker}}
+\renewcommand{\grandnum}{10}
+\pagenumbering{roman}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Bleu] (current page.north west) rectangle ([yshift=-15.5cm]current page.north east);
+  \node[anchor=north west,text=white,font=\sffamily\small] at ([xshift=2.6cm,yshift=-3.2cm]current page.north west)
+     {\textls[250]{MATHÉMATIQUES\ \ ·\ \ CPGE PT\ \ ·\ \ DEUXIÈME ANNÉE}};
+  \node[anchor=north west,text=white] at ([xshift=2.5cm,yshift=-4.4cm]current page.north west)
+     {\fontsize{62}{66}\selectfont\scshape Le Collé};
+  \draw[Ocre,line width=1.6pt] ([xshift=2.6cm,yshift=-7.3cm]current page.north west) -- ++(4.2cm,0);
+  \node[anchor=north west,text=white,font=\sffamily\Large\bfseries,align=left]
+     at ([xshift=2.6cm,yshift=-8.0cm]current page.north west) {Isométries d'un espace euclidien};
+  \node[anchor=north west,text=white!90!Bleu,font=\sffamily\large,align=left]
+     at ([xshift=2.6cm,yshift=-9.0cm]current page.north west) {Matrices orthogonales, symétries orthogonales, produit vectoriel\\[0.15cm]Rotations et réflexions du plan et de l'espace};
+  \node[anchor=north west,text=Ink,font=\sffamily\small,align=left,text width=12cm]
+     at ([xshift=2.6cm,yshift=-17.4cm]current page.north west)
+     {\textcolor{Bleu}{\bfseries Cours, méthodes et exercices corrigés}\\[0.3cm]\textcolor{Gris}{Les transformations qui conservent les longueurs :
+     les reconnaître sur une matrice, trouver leur axe et leur angle, et écrire la matrice d'une rotation donnée.}};
+  \node[anchor=south west,text=Ink,font=\sffamily\large] at ([xshift=2.6cm,yshift=3.0cm]current page.south west) {Ahmed Amine Ouqlani};
+  \draw[Filet] ([xshift=2.6cm,yshift=2.6cm]current page.south west) -- ([xshift=-2.4cm,yshift=2.6cm]current page.south east);
+\end{tikzpicture}
+\end{titlepage}
+\thispagestyle{plain}
+\section*{Avant-propos}
+\markboth{Avant-propos}{}
+Ce livret accompagne les séances sur les isométries (chapitre~11 du cours de la classe). Il suit le même ordre : les matrices orthogonales,
+les isométries vectorielles et l'exemple fondamental des symétries orthogonales, l'orientation (produit mixte, produit vectoriel), puis la
+classification des isométries du plan et des rotations de l'espace. Chaque méthode est illustrée par un exemple rédigé ; chaque partie se
+termine par quelques exercices, corrigés à la fin du livret.
+
+Le chapitre s'appuie sur le chapitre~9 (\emph{Espaces préhilbertiens} : bases orthonormées, orthogonal, projections) et sur la réduction
+(chapitre~3 : valeurs propres, sous-espaces propres). Le savoir-faire central est la \emph{méthode~1.5} : reconnaître une isométrie de
+l'espace sur sa matrice et donner ses éléments caractéristiques.
+
+Notations : $E$ est un espace euclidien de dimension $n\geq1$ ; $\R^2$ et $\R^3$ sont munis de leur produit scalaire canonique et orientés
+par leur base canonique. La fiche, la présentation et le TD suivent la même numérotation (§1.1 à §1.7).
+
+\vfill
+{\footnotesize\sffamily\color{Gris}\textcopyright~2026 Ahmed Amine Ouqlani. Tous droits réservés.\par}
+\clearpage
+\thispagestyle{plain}
+\hypertarget{toc}{}
+\renewcommand{\contentsname}{Sommaire}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\ongletstrue
+% =====================================================================
+\section{Isométries d'un espace euclidien}\label{sec:is}
+
+Une \emph{isométrie} est une application linéaire qui conserve les longueurs : rotations, réflexions, symétries orthogonales. Sur une base
+orthonormée, cela se lit sur la matrice : ses colonnes forment une base orthonormée. Dans le plan et dans l'espace, on sait les classer
+toutes, et retrouver leurs éléments géométriques (axe, angle, plan de réflexion) par un calcul court.
+
+\ouverture{%
+\begin{itemize}[leftmargin=1.1em,itemsep=1pt]
+\item Reconnaître une matrice orthogonale ; connaître $\mathrm O_n(\R)$ et $\mathrm{SO}_n(\R)$.
+\item Caractériser une isométrie (norme, produit scalaire, base orthonormée, matrice).
+\item Écrire la matrice d'une symétrie orthogonale, d'une réflexion.
+\item Calculer un produit mixte, un produit vectoriel ; compléter en base orthonormée directe.
+\item Classer une isométrie du plan ; déterminer l'axe et l'angle d'une rotation de l'espace ; écrire la matrice d'une rotation donnée.
+\end{itemize}}{%
+Espaces préhilbertiens (chapitre~9) : bases orthonormées, orthogonal, projection. Déterminants (chapitre~2), réduction (chapitre~3).}{Deux séances}
+
+\begin{commencer}
+\textbf{Ce qui est utilisé.} $(x|y)={}^tXY$ et $a_{ij}=(\varepsilon_i|f(\varepsilon_j))$ en base orthonormée, $E=F\oplus F^\perp$ et la projection orthogonale
+(chapitre~9) ; $\det(AB)=\det A\det B$, $\det{}^tA=\det A$ (chapitre~2) ; sous-espaces propres et polynôme caractéristique (chapitre~3).
+\end{commencer}
+
+% =====================================================================
+\subsection{Matrices orthogonales}\label{ss:matorth}
+
+\begin{definition}[matrice orthogonale]\label{d:orthogonale}
+$M\in\Mn\R$ est \emph{orthogonale} si ${}^tMM=I_n$. Leur ensemble est le \emph{groupe orthogonal} $\mathrm O_n(\R)$. Le \emph{groupe spécial orthogonal}
+$\mathrm{SO}_n(\R)$ est formé des matrices orthogonales de déterminant $1$.
+\end{definition}
+
+\begin{theoreme}[propriétés]\label{t:orthogonale}
+Soit $M\in\mathrm O_n(\R)$. Alors $M$ est inversible, $M^{-1}={}^tM$, $M\,{}^tM=I_n$, et $\det M=\pm1$. Le produit et l'inverse de matrices orthogonales
+(resp. de $\mathrm{SO}_n(\R)$) sont orthogonaux (resp. dans $\mathrm{SO}_n(\R)$).
+\end{theoreme}
+
+\begin{proof}
+${}^tMM=I_n$ donne $M^{-1}={}^tM$, donc aussi $M\,{}^tM=I_n$. Puis $1=\det({}^tMM)=(\det M)^2$. Enfin ${}^t(AB)AB={}^tB\,{}^tAAB=I_n$, et ${}^t(M^{-1})M^{-1}=M\,{}^tM=I_n$.
+\end{proof}
+
+\begin{theoreme}[colonnes, lignes, changement de base]\label{t:colonnes}
+$M$ est orthogonale si et seulement si ses colonnes forment une base orthonormée de $\mathcal M_{n,1}(\R)$ (ou ses lignes). Si $\mathcal B_0$ est une base
+orthonormée de $E$, une base $\mathcal B$ est orthonormée si et seulement si la matrice de passage de $\mathcal B_0$ à $\mathcal B$ est orthogonale.
+\end{theoreme}
+
+\begin{proof}
+Le coefficient $(i,j)$ de ${}^tMM$ est ${}^tC_iC_j=(C_i|C_j)$ : ${}^tMM=I_n$ signifie $(C_i|C_j)=\delta_{ij}$. Pour une matrice de passage, les colonnes sont les
+coordonnées des vecteurs de $\mathcal B$ dans la base orthonormée $\mathcal B_0$, où le produit scalaire se calcule par ${}^tXY$.
+\end{proof}
+
+\begin{methode}{Montrer qu'une matrice est orthogonale}\label{m:orthogonale}
+Vérifier que les colonnes sont \textbf{unitaires} et \textbf{deux à deux orthogonales} (plus rapide que de calculer ${}^tMM$). Pour une matrice $\frac1kN$ à
+coefficients entiers, chaque colonne de $N$ doit être de norme $k$. Puis calculer le déterminant si l'on a besoin de savoir si $M\in\mathrm{SO}_n(\R)$.
+\end{methode}
+
+\begin{exemple}\label{x:orthogonale}
+$M=\frac13\begin{pmatrix}2&-1&2\\2&2&-1\\-1&2&2\end{pmatrix}$ : chaque colonne de $3M$ a pour norme $\sqrt{4+4+1}=3$, et $(2,2,-1)\cdot(-1,2,2)=0$,
+$(2,2,-1)\cdot(2,-1,2)=0$, $(-1,2,2)\cdot(2,-1,2)=0$. Donc $M\in\mathrm O_3(\R)$, et on calcule $\det M=1$ : $M\in\mathrm{SO}_3(\R)$.
+\end{exemple}
+
+\begin{attention}
+$\det M=\pm1$ ne suffit pas : $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ est de déterminant $1$ mais n'est pas orthogonale (sa première colonne n'est pas orthogonale à la seconde).
+\end{attention}
+
+% =====================================================================
+\subsection{Isométries vectorielles}\label{ss:isometries}
+
+\begin{definition}[isométrie]\label{d:isometrie}
+$f\in\mathcal L(E)$ est une \emph{isométrie vectorielle} (ou endomorphisme orthogonal) si $\|f(x)\|=\|x\|$ pour tout $x\in E$. On note $\mathrm O(E)$ leur ensemble.
+\end{definition}
+
+\begin{theoreme}[caractérisations]\label{t:caracterisations}
+Pour $f\in\mathcal L(E)$, les propriétés suivantes sont équivalentes :
+\begin{enumerate}
+\item $f$ est une isométrie ;
+\item $f$ conserve le produit scalaire : $(f(x)|f(y))=(x|y)$ pour tous $x,y$ ;
+\item $f$ transforme une (toute) base orthonormée en base orthonormée ;
+\item la matrice de $f$ dans une (toute) base orthonormée est orthogonale.
+\end{enumerate}
+\end{theoreme}
+
+\begin{proof}
+(1)$\Rightarrow$(2) par l'identité de polarisation : $(f(x)|f(y))=\frac14\big(\|f(x+y)\|^2-\|f(x-y)\|^2\big)=(x|y)$. (2)$\Rightarrow$(1) avec $y=x$.
+(2)$\Rightarrow$(3) : $(f(\varepsilon_i)|f(\varepsilon_j))=\delta_{ij}$. (3)$\Rightarrow$(1) : si $x=\sum x_k\varepsilon_k$, $f(x)=\sum x_kf(\varepsilon_k)$ et Pythagore donne $\|f(x)\|^2=\sum x_k^2=\|x\|^2$.
+(3)$\iff$(4) par le théorème~\ref{t:colonnes} : les colonnes de la matrice sont les coordonnées des $f(\varepsilon_j)$.
+\end{proof}
+
+\begin{proposition}\label{p:groupe}
+Une isométrie est un automorphisme ; la composée et l'inverse d'isométries sont des isométries. Si $f\in\mathrm O(E)$, $\det f=\pm1$ : $f$ est
+\emph{positive} (on note $f\in\mathrm{SO}(E)$, ou $\mathrm O^+(E)$) si $\det f=1$, \emph{négative} si $\det f=-1$.
+\end{proposition}
+
+\begin{proposition}[valeurs propres]\label{p:vp}
+Les seules valeurs propres réelles possibles d'une isométrie sont $1$ et $-1$ ; plus généralement, toute valeur propre complexe d'une matrice orthogonale
+est de module $1$.
+\end{proposition}
+
+\begin{proof}
+Si $f(x)=\lambda x$ avec $x\neq0$ : $\|x\|=\|f(x)\|=|\lambda|\|x\|$, donc $|\lambda|=1$. Pour $\lambda\in\C$ et $AX=\lambda X$, $X\in\mathcal M_{n,1}(\C)$ non nul :
+${}^t\overline{AX}AX={}^t\overline X\,{}^tAAX={}^t\overline XX$ et aussi $=|\lambda|^2\,{}^t\overline XX$, avec ${}^t\overline XX=\sum|x_i|^2>0$.
+\end{proof}
+
+\begin{exemple}\label{x:pasiso}
+Une projection orthogonale $p$ sur $F\neq E$ n'est pas une isométrie : pour $y\in F^\perp$ non nul, $\|p(y)\|=0\neq\|y\|$.
+\end{exemple}
+
+\serie{Exercices}
+
+\begin{exo}{is-mat}{1}{reconnaître une matrice orthogonale}
+Parmi les matrices suivantes, lesquelles sont orthogonales ? Lesquelles sont dans $\mathrm{SO}_n(\R)$ ?
+\[A=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},\quad B=\begin{pmatrix}1&1\\-1&1\end{pmatrix},\quad C=\begin{pmatrix}\frac1{\sqrt3}&\frac1{\sqrt2}&\frac1{\sqrt6}\\[2pt]\frac1{\sqrt3}&-\frac1{\sqrt2}&\frac1{\sqrt6}\\[2pt]\frac1{\sqrt3}&0&-\frac2{\sqrt6}\end{pmatrix}.\]
+\end{exo}
+
+% =====================================================================
+\subsection{Symétries orthogonales, réflexions}\label{ss:symetries}
+
+\begin{definition}[symétrie orthogonale, réflexion]\label{d:symetrie}
+La \emph{symétrie orthogonale} par rapport à un sous-espace $F$ est la symétrie par rapport à $F$ parallèlement à $F^\perp$ : si $x=x_F+x_{F^\perp}$,
+$s(x)=x_F-x_{F^\perp}=2p_F(x)-x$. Si $F$ est un hyperplan, $s$ est une \emph{réflexion}. Dans $\R^3$, si $F$ est une droite, $s$ est un \emph{retournement}
+(demi-tour autour de $F$).
+\end{definition}
+
+\begin{theoreme}\label{t:symetrie}
+Soit $s$ une symétrie de $E$ (c'est-à-dire $s\circ s=\Id$). Les propriétés suivantes sont équivalentes :
+\begin{enumerate}
+\item $s$ est une symétrie orthogonale ;
+\item $s$ est une isométrie ;
+\item la matrice de $s$ dans une (toute) base orthonormée est symétrique.
+\end{enumerate}
+Ainsi, une matrice orthogonale \emph{et} symétrique représente, en base orthonormée, une symétrie orthogonale.
+\end{theoreme}
+
+\begin{proof}
+(1)$\Rightarrow$(2) : par Pythagore, $\|x_F-x_{F^\perp}\|^2=\|x_F\|^2+\|x_{F^\perp}\|^2=\|x\|^2$. (2)$\Rightarrow$(1) : si $x\in\Ker(s+\Id)$ et $y\in\Ker(s-\Id)$,
+$(x|y)=(s(x)|s(y))=(-x|y)$, donc $(x|y)=0$ ; les deux sous-espaces propres sont orthogonaux et supplémentaires. (2)$\iff$(3) : $S^2=I_n$ donne $S^{-1}=S$, et
+$S$ est orthogonale si et seulement si ${}^tS=S^{-1}=S$.
+\end{proof}
+
+\begin{methode}{Écrire la matrice d'une symétrie orthogonale}\label{m:symetrie}
+\begin{itemize}
+\item \textbf{Réflexion} par rapport à l'hyperplan $H=n^\perp$ : $s(x)=x-2\frac{(x|n)}{\|n\|^2}n$, de matrice $I_n-\frac2{\|n\|^2}n\,{}^tn$.
+\item \textbf{Symétrie par rapport à une droite} $D=\vect(u)$ : $s(x)=2\frac{(x|u)}{\|u\|^2}u-x$, de matrice $\frac2{\|u\|^2}u\,{}^tu-I_n$.
+\item En général $s=2p_F-\Id$ : on calcule d'abord la projection orthogonale sur $F$ (ou sur $F^\perp$, et $s=\Id-2p_{F^\perp}$).
+\end{itemize}
+\end{methode}
+
+\begin{exemple}[réflexion de $\R^3$]\label{x:reflexion}
+Réflexion par rapport au plan $P:x+2y+z=0$. Avec $n=(1,2,1)$, $\|n\|^2=6$ :
+\[S=I_3-\frac13\begin{pmatrix}1&2&1\\2&4&2\\1&2&1\end{pmatrix}=\frac13\begin{pmatrix}2&-2&-1\\-2&-1&-2\\-1&-2&2\end{pmatrix}.\]
+Contrôles : $S$ est symétrique et orthogonale, $\operatorname{tr}S=1$ ($=2-1$ : valeurs propres $1,1,-1$), $Sn=-n$.
+\end{exemple}
+
+\begin{methode}{Reconnaître une symétrie orthogonale}\label{m:recsym}
+Si la matrice $S$ dans une base orthonormée est \textbf{symétrique et orthogonale}, $s$ est la symétrie orthogonale par rapport à $F=\Ker(s-\Id)$. On
+résout $SX=X$. La trace donne la dimension : $\operatorname{tr}S=\dim F-\dim F^\perp$. Dans $\R^3$ : $\operatorname{tr}S=1$, réflexion ; $\operatorname{tr}S=-1$,
+retournement ; $\pm3$, $\pm\Id$.
+\end{methode}
+
+\serie{Exercices}
+
+\begin{exo}{is-sym}{2}{deux symétries orthogonales}
+\q{1.} Identifier l'endomorphisme $s$ de $\R^3$ de matrice $\frac13\begin{pmatrix}1&2&2\\2&1&-2\\2&-2&1\end{pmatrix}$ dans la base canonique.
+\q{2.} Écrire la matrice dans la base canonique du retournement d'axe $D=\vect\big((1,1,1)\big)$.
+\end{exo}
+
+% =====================================================================
+\subsection{Orientation, produit mixte, produit vectoriel}\label{ss:orientation}
+
+\begin{definition}[orientation]\label{d:orientation}
+Orienter $E$, c'est choisir une base orthonormée de référence. Une base orthonormée est \emph{directe} si la matrice de passage depuis la base de référence
+est de déterminant $1$, \emph{indirecte} sinon. $\R^2$ et $\R^3$ sont orientés par leur base canonique.
+\end{definition}
+
+\begin{definition}[produit mixte]\label{d:mixte}
+Si $\mathcal B$ est une base orthonormée directe, $[x_1,\dots,x_n]=\det_{\mathcal B}(x_1,\dots,x_n)$ ne dépend pas de la base orthonormée directe choisie : c'est le
+\emph{produit mixte}. Dans $\R^3$, $[x,y,z]$ est le volume orienté du parallélépipède construit sur $x$, $y$, $z$.
+\end{definition}
+
+\begin{definition}[produit vectoriel]\label{d:pv}
+Dans $E$ euclidien orienté de dimension $3$, de base orthonormée directe $\mathcal B$, si $x$ et $y$ ont pour coordonnées $(x_1,x_2,x_3)$ et $(y_1,y_2,y_3)$ :
+\[x\wedge y=(x_2y_3-x_3y_2,\ x_3y_1-x_1y_3,\ x_1y_2-x_2y_1).\]
+\end{definition}
+
+\begin{proposition}\label{p:pv}
+$x\wedge y$ est orthogonal à $x$ et à $y$ ; $x\wedge y=0$ si et seulement si $(x,y)$ est liée ; $(x\wedge y\,|\,z)=[x,y,z]$. Si $(x,y)$ est orthonormée,
+$(x,y,x\wedge y)$ est une base orthonormée directe.
+\end{proposition}
+
+\begin{methode}{Compléter en base orthonormée directe}\label{m:bond}
+Pour $u$ unitaire : choisir $v$ unitaire orthogonal à $u$ (permuter deux coordonnées non nulles de $u$ en changeant un signe, mettre la troisième à $0$),
+puis $w=u\wedge v$. Alors $(u,v,w)$ est une base orthonormée directe.
+\end{methode}
+
+\begin{exemple}\label{x:pv}
+$(1,2,-1)\wedge(2,-1,0)=\big(2\cdot0-(-1)(-1),\ (-1)\cdot2-1\cdot0,\ 1\cdot(-1)-2\cdot2\big)=(-1,-2,-5)$ : un vecteur directeur de la droite intersection des plans
+$x+2y-z=0$ et $2x-y=0$.
+\end{exemple}
+
+% =====================================================================
+\subsection{Isométries du plan}\label{ss:plan}
+
+\begin{theoreme}[description de $\mathrm O_2(\R)$]\label{t:o2}
+\[\mathrm{SO}_2(\R)=\left\{R_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}\right\},\qquad
+\mathrm O_2(\R)\setminus\mathrm{SO}_2(\R)=\left\{\begin{pmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta\end{pmatrix}\right\}.\]
+De plus $R_\alpha R_\beta=R_{\alpha+\beta}=R_\beta R_\alpha$ : $\mathrm{SO}_2(\R)$ est commutatif.
+\end{theoreme}
+
+\begin{proof}
+Si $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ est orthogonale : $a^2+c^2=1$, d'où $(a,c)=(\cos\theta,\sin\theta)$ ; la seconde colonne est unitaire et orthogonale à la
+première, donc égale à $\pm(-\sin\theta,\cos\theta)$. Le signe se lit sur le déterminant.
+\end{proof}
+
+\begin{theoreme}[classification]\label{t:classplan}
+Soit $f\in\mathrm O(\R^2)$.
+\begin{itemize}
+\item Si $\det f=1$, il existe un unique $\theta\in\,]-\pi,\pi]$ tel que la matrice de $f$ dans \emph{toute} base orthonormée directe soit $R_\theta$ : $f$ est la
+\emph{rotation d'angle $\theta$}.
+\item Si $\det f=-1$, $f$ est la \emph{réflexion} d'axe $\vect\left(\cos\frac\theta2,\sin\frac\theta2\right)$, où $\begin{pmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta\end{pmatrix}$ est sa
+matrice dans la base canonique.
+\end{itemize}
+\end{theoreme}
+
+\begin{attention}
+L'angle d'une rotation ne dépend que de l'orientation : il est le même dans toute base orthonormée \emph{directe}, et change de signe en base indirecte. Pour
+une réflexion, l'angle $\theta$ de la matrice dépend de la base choisie : seul l'axe a un sens géométrique.
+\end{attention}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{lcll}
+\toprule
+\textbf{Nature} & $\det$ & \textbf{éléments propres} & \textbf{matrice en b.o.n. (directe)}\\\midrule
+$\Id$ (rotation d'angle $0$) & $1$ & $E_1=\R^2$ & $I_2$\\
+$-\Id$ (rotation d'angle $\pi$) & $1$ & $E_{-1}=\R^2$ & $-I_2$\\
+rotation d'angle $\theta\notin\pi\Z$ & $1$ & aucune valeur propre réelle & $R_\theta$\\
+réflexion d'axe $\vect(u)$ & $-1$ & $E_1=\vect(u)$, $E_{-1}=u^\perp$ & $\begin{pmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta\end{pmatrix}$\\
+\bottomrule
+\end{tabular}\end{center}
+
+\begin{exemple}\label{x:plan}
+$\frac15\begin{pmatrix}3&-4\\4&3\end{pmatrix}=R_\theta$ avec $\cos\theta=\frac35$, $\sin\theta=\frac45$ : rotation d'angle $\theta=\arctan\frac43$.
+$\frac15\begin{pmatrix}3&4\\4&-3\end{pmatrix}$ est symétrique, orthogonale, de déterminant $-1$ : réflexion d'axe $E_1$ ; on résout $3x+4y=5x$, soit $y=\frac x2$ : axe $\vect\big((2,1)\big)$.
+\end{exemple}
+
+\serie{Exercices}
+
+\begin{exo}{is-plan}{2}{compositions dans le plan}
+\q{1.} Montrer que la composée de deux réflexions du plan est une rotation, et que la composée d'une rotation et d'une réflexion est une réflexion.
+\q{2.} Soit $s_1$ la réflexion d'axe $\vect\big((1,0)\big)$ et $s_2$ celle d'axe $\vect\big((\cos\alpha,\sin\alpha)\big)$. Déterminer $s_2\circ s_1$.
+\end{exo}
+
+% =====================================================================
+\subsection{Isométries de l'espace}\label{ss:espace}
+
+\begin{proposition}[stabilité]\label{p:stable}
+Si $f\in\mathrm O(E)$ et si $F$ est stable par $f$, alors $F^\perp$ est stable par $f$.
+\end{proposition}
+
+\begin{proof}
+$f$ induit sur $F$ un endomorphisme injectif, donc bijectif : tout $y\in F$ s'écrit $f(z)$, $z\in F$. Pour $x\in F^\perp$ : $(f(x)|y)=(f(x)|f(z))=(x|z)=0$.
+\end{proof}
+
+\begin{theoreme}[rotations de l'espace]\label{t:rotation}
+Soit $f\in\mathrm{SO}(\R^3)$, $f\neq\Id$. Alors $D=\Ker(f-\Id)$ est une droite (l'\emph{axe}). Soit $u$ un vecteur unitaire de $D$, qui oriente $D$ et le plan $D^\perp$.
+Il existe $\theta\in\,]-\pi,\pi]$ tel que, dans toute base orthonormée directe $(u,v,w)$,
+\[\Mat_{(u,v,w)}(f)=\begin{pmatrix}1&0&0\\0&\cos\theta&-\sin\theta\\0&\sin\theta&\cos\theta\end{pmatrix}.\]
+$f$ est la \emph{rotation d'axe $D$ orienté par $u$ et d'angle $\theta$}. Si $\theta=\pi$, c'est un retournement.
+\end{theoreme}
+
+\begin{proof}[Idée de la démonstration]
+Le polynôme caractéristique, de degré $3$, a une racine réelle ; les valeurs propres complexes sont de module $1$ et de produit $\det f=1$, ce qui force la
+valeur propre $1$. L'axe $D$ est stable, donc $D^\perp$ aussi (proposition~\ref{p:stable}) ; $f$ induit sur $D^\perp$ une isométrie positive du plan, donc une rotation.
+\end{proof}
+
+\begin{methode}{Étudier une isométrie de l'espace donnée par sa matrice}\label{m:etude}
+Soit $A$ la matrice de $f$ dans la base canonique (orthonormée directe).
+\begin{enumerate}
+\item Vérifier que $A$ est orthogonale (méthode~\ref{m:orthogonale}) et calculer $\det A$.
+\item Si $A$ est \textbf{symétrique} : c'est une symétrie orthogonale (méthode~\ref{m:recsym}) ; la trace donne sa nature.
+\item Si $\det A=1$ : rotation. \textbf{Axe} : résoudre $AX=X$, choisir $u$ qui oriente l'axe. \textbf{Angle} : $\operatorname{tr}A=1+2\cos\theta$ donne $\cos\theta$.
+\textbf{Signe de $\sin\theta$} : prendre $v$ non nul orthogonal à $u$ ; $\sin\theta$ a le signe de $[u,v,f(v)]=\det(u,v,f(v))$ (pas besoin de normaliser).
+\item Si $\det A=-1$ : étudier $-A$, qui est une rotation $r$ ; alors $f=-r$.
+\end{enumerate}
+\end{methode}
+
+\begin{exemple}[rotation]\label{x:rotation}
+$A=\frac13\begin{pmatrix}2&-1&2\\2&2&-1\\-1&2&2\end{pmatrix}$ est dans $\mathrm{SO}_3(\R)$ (exemple~\ref{x:orthogonale}). Axe : $AX=X$ donne $x=y=z$, on oriente par $u=(1,1,1)$.
+$\operatorname{tr}A=2=1+2\cos\theta$ : $\cos\theta=\frac12$. Avec $v=(1,-1,0)$, $Av=(1,0,-1)$ et
+\[[u,v,Av]=\dt{1&1&1\\1&-1&0\\1&0&-1}=3>0\quad\text{donc}\quad\theta=\frac\pi3.\]
+$f$ est la rotation d'axe dirigé et orienté par $(1,1,1)$, d'angle $\frac\pi3$.
+\end{exemple}
+
+\begin{methode}{Écrire la matrice d'une rotation d'axe et d'angle donnés}\label{m:ecrire}
+Pour la rotation d'axe orienté par $u$ et d'angle $\theta$ :
+\begin{enumerate}
+\item construire une base orthonormée directe $\mathcal B'=(u_1,v,w)$ avec $u_1=\frac u{\|u\|}$ (méthode~\ref{m:bond}) ;
+\item la matrice dans $\mathcal B'$ est celle du théorème~\ref{t:rotation} ; la matrice de passage $P$ (colonnes $u_1,v,w$) est orthogonale ;
+\item la matrice cherchée est $A=PR\,{}^tP$ (car $P^{-1}={}^tP$).
+\end{enumerate}
+Variante : $f(x)=\cos\theta\,x+\sin\theta\,u_1\wedge x+(1-\cos\theta)(x|u_1)u_1$, colonne par colonne.
+\end{methode}
+
+\begin{proposition}[isométries négatives de l'espace]\label{p:negatives}
+Si $f\in\mathrm O(\R^3)$ avec $\det f=-1$, alors $-f$ est une rotation. Ainsi $f$ est soit une réflexion ($-f$ retournement), soit $-\Id$, soit la composée
+(commutative) d'une rotation d'axe $D$ et de la réflexion par rapport à $D^\perp$. \emph{La classification détaillée n'est pas au programme.}
+\end{proposition}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lcll}
+\toprule
+\textbf{Nature (isométrie positive)} & \textbf{spectre réel} & \textbf{éléments propres} & \textbf{trace}\\\midrule
+$\Id$ & $\{1\}$ & $E_1=\R^3$ & $3$\\
+retournement d'axe $\vect(u)$ & $\{1,-1\}$ & $E_1=\vect(u)$, $E_{-1}=u^\perp$ & $-1$\\
+rotation d'angle $\theta\notin\pi\Z$ & $\{1\}$ & $E_1=\vect(u)$ & $1+2\cos\theta$\\
+\bottomrule
+\end{tabular}\end{center}
+
+\serie{Exercices}
+
+\begin{exo}{is-rot}{2}{reconnaître une rotation}
+Montrer que $A=\frac14\begin{pmatrix}3&1&\sqrt6\\1&3&-\sqrt6\\-\sqrt6&\sqrt6&2\end{pmatrix}$ est la matrice d'une rotation de $\R^3$ ; préciser son axe et son angle.
+\end{exo}
+
+\begin{exo}{is-ecrire}{3}{écrire une rotation}
+Déterminer la matrice dans la base canonique de la rotation d'axe dirigé et orienté par $(1,0,1)$ et d'angle $\frac\pi2$.
+\end{exo}
+
+\begin{exo}{is-neg}{3}{une isométrie négative}
+Déterminer la nature de l'endomorphisme de $\R^3$ de matrice $B=-\frac13\begin{pmatrix}2&-1&2\\2&2&-1\\-1&2&2\end{pmatrix}$.
+\end{exo}
+
+% =====================================================================
+\subsection{Quelle méthode ? Synthèse}\label{ss:synthese}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\small
+\begin{tabular}{p{0.42\linewidth}p{0.51\linewidth}}
+\hline
+\textbf{On veut\dots} & \textbf{Outil}\\\hline
+montrer qu'une matrice est orthogonale & colonnes unitaires et orthogonales (méthode~\ref{m:orthogonale})\\
+montrer qu'un endomorphisme est une isométrie & norme, produit scalaire, ou matrice en b.o.n. (théorème~\ref{t:caracterisations})\\
+la matrice d'une réflexion & $I_n-\frac2{\|n\|^2}n\,{}^tn$ (méthode~\ref{m:symetrie})\\
+la nature d'une matrice symétrique orthogonale & $E_1$ et la trace (méthode~\ref{m:recsym})\\
+une base orthonormée directe & produit vectoriel (méthode~\ref{m:bond})\\
+axe et angle d'une rotation & $AX=X$, trace, signe de $[u,v,f(v)]$ (méthode~\ref{m:etude})\\
+la matrice d'une rotation donnée & $PR\,{}^tP$ (méthode~\ref{m:ecrire})\\\hline
+\end{tabular}
+\end{center}
+
+\begin{attention}\textbf{Pièges fréquents.}
+\begin{itemize}[leftmargin=1.1em]
+\item Conclure « orthogonale » de $\det A=\pm1$.
+\item Donner l'angle d'une rotation par la trace seule : $\cos\theta$ ne donne $\theta$ qu'au signe près.
+\item Oublier que le signe de l'angle dépend de l'orientation choisie sur l'axe : changer $u$ en $-u$ change $\theta$ en $-\theta$.
+\item Écrire $PR P$ ou $^tPRP$ au lieu de $PR\,{}^tP$ quand les colonnes de $P$ sont les vecteurs de la nouvelle base.
+\item Pour une réflexion, confondre le plan de réflexion ($E_1$) et sa normale ($E_{-1}$).
+\end{itemize}
+\end{attention}
+
+\begin{essentiel}
+\begin{itemize}[leftmargin=1.1em,itemsep=2pt]
+\item $M\in\mathrm O_n(\R)\iff{}^tMM=I_n\iff$ colonnes orthonormées ; $\det M=\pm1$ ; $M^{-1}={}^tM$.
+\item $f$ isométrie $\iff$ conserve le produit scalaire $\iff$ matrice orthogonale en b.o.n. ; valeurs propres réelles $\pm1$.
+\item Symétrie orthogonale $\iff$ matrice symétrique et orthogonale en b.o.n. ; réflexion : $x-2\frac{(x|n)}{\|n\|^2}n$.
+\item Plan : $R_\theta$ (rotation) ou réflexion. Espace, $\det=1$ : rotation, axe $\Ker(f-\Id)$, $\operatorname{tr}=1+2\cos\theta$, signe de $\sin\theta$ par $[u,v,f(v)]$.
+\item $\det=-1$ dans l'espace : étudier $-f$.
+\end{itemize}
+\end{essentiel}
+
+% =====================================================================
+%                              CORRIGÉS
+% =====================================================================
+\clearpage
+\renewcommand{\ongletcouleur}{Ocre}
+\section{Corrigés}\label{sec:corriges-is}
+
+\begin{corrige}{is-mat}
+\choix{colonnes unitaires et deux à deux orthogonales (méthode~\ref{m:orthogonale}).}
+\q{$A$} Colonnes $\frac1{\sqrt2}(1,1)$ et $\frac1{\sqrt2}(1,-1)$, unitaires et orthogonales : $A\in\mathrm O_2(\R)$ ; $\det A=-1$, donc $A\notin\mathrm{SO}_2(\R)$.
+\q{$B$} Les colonnes sont orthogonales mais de norme $\sqrt2$ : $B$ n'est pas orthogonale (en revanche $\frac1{\sqrt2}B=R_{-\pi/4}\in\mathrm{SO}_2(\R)$).
+\q{$C$} Colonnes de normes $\sqrt{\frac13\cdot3}=1$, $\sqrt{\frac12+\frac12}=1$, $\sqrt{\frac16+\frac16+\frac46}=1$ ; produits scalaires $\frac1{\sqrt6}(1-1)=0$,
+$\frac1{\sqrt{18}}(1+1-2)=0$, $\frac1{\sqrt{12}}(1-1)=0$ : $C\in\mathrm O_3(\R)$. Son déterminant vaut $1$ (développer, ou remarquer que la troisième colonne est le
+produit vectoriel des deux premières) : $C\in\mathrm{SO}_3(\R)$.
+\end{corrige}
+
+\begin{corrige}{is-sym}
+\q{1.} $S$ est symétrique ; ses colonnes $\frac13(1,2,2)$, $\frac13(2,1,-2)$, $\frac13(2,-2,1)$ sont unitaires et orthogonales : $S$ est orthogonale. C'est une symétrie
+orthogonale (théorème~\ref{t:symetrie}) ; $\operatorname{tr}S=1$ : c'est une réflexion. $SX=X$ s'écrit $-2x+2y+2z=0$ : $s$ est la réflexion par rapport au plan
+$-x+y+z=0$, de normale $n=(-1,1,1)$ (contrôle : $Sn=-n$).
+\q{2.} Méthode~\ref{m:symetrie} avec $u=(1,1,1)$, $\|u\|^2=3$ : $\frac23u\,{}^tu-I_3=\frac13\begin{pmatrix}-1&2&2\\2&-1&2\\2&2&-1\end{pmatrix}$. Contrôle : trace $-1$.
+\end{corrige}
+
+\begin{corrige}{is-plan}
+\q{1.} Le déterminant est multiplicatif : deux réflexions ($\det=-1$) donnent une isométrie de déterminant $1$, donc une rotation ; une rotation et une
+réflexion donnent une isométrie de déterminant $-1$, donc une réflexion.
+\q{2.} Dans la base canonique, $s_1$ a pour matrice $\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ et $s_2$ la matrice $\begin{pmatrix}\cos2\alpha&\sin2\alpha\\\sin2\alpha&-\cos2\alpha\end{pmatrix}$
+(théorème~\ref{t:classplan} avec $\theta=2\alpha$). Le produit vaut $\begin{pmatrix}\cos2\alpha&-\sin2\alpha\\\sin2\alpha&\cos2\alpha\end{pmatrix}=R_{2\alpha}$ : $s_2\circ s_1$ est la rotation
+d'angle $2\alpha$, le double de l'angle entre les deux axes.
+\retenir{toute rotation du plan est la composée de deux réflexions.}
+\end{corrige}
+
+\begin{corrige}{is-rot}
+\choix{méthode~\ref{m:etude}.}
+\etape{Orthogonale} Les colonnes de $4A$, $(3,1,-\sqrt6)$, $(1,3,\sqrt6)$, $(\sqrt6,-\sqrt6,2)$, sont de norme $\sqrt{16}=4$ et deux à deux orthogonales. On calcule
+$\det A=1$ : $A\in\mathrm{SO}_3(\R)$, $f$ est une rotation.
+\etape{Axe} $AX=X$ : $-x+y+\sqrt6z=0$, $x-y-\sqrt6z=0$, $-\sqrt6x+\sqrt6y-2z=0$, d'où $z=0$ et $x=y$ : axe $\vect(u)$, $u=(1,1,0)$.
+\etape{Angle} $\operatorname{tr}A=2=1+2\cos\theta$ : $\cos\theta=\frac12$. Avec $v=(1,-1,0)\perp u$ : $Av=\frac14(2,-2,-2\sqrt6)$ et
+$[u,v,Av]=\frac14\dt{1&1&2\\1&-1&-2\\0&0&-2\sqrt6}=\frac14\cdot(-2\sqrt6)\cdot(-2)=\sqrt6>0$. Donc $\theta=\frac\pi3$ : rotation d'axe orienté par $(1,1,0)$, d'angle $\frac\pi3$.
+\end{corrige}
+
+\begin{corrige}{is-ecrire}
+\choix{méthode~\ref{m:ecrire}.}
+$u_1=\frac1{\sqrt2}(1,0,1)$, $v=(0,1,0)$ (unitaire, orthogonal à $u_1$), $w=u_1\wedge v=\frac1{\sqrt2}(-1,0,1)$. Dans $(u_1,v,w)$ :
+$f(u_1)=u_1$, $f(v)=w$, $f(w)=-v$ (angle $\frac\pi2$). Colonne par colonne, avec $e_1=\frac1{\sqrt2}(u_1-w)$, $e_2=v$, $e_3=\frac1{\sqrt2}(u_1+w)$ :
+$f(e_1)=\frac1{\sqrt2}(u_1+v)=\left(\frac12,\frac1{\sqrt2},\frac12\right)$, $f(e_2)=w=\left(-\frac1{\sqrt2},0,\frac1{\sqrt2}\right)$,
+$f(e_3)=\frac1{\sqrt2}(u_1-v)=\left(\frac12,-\frac1{\sqrt2},\frac12\right)$. Donc
+\[A=\begin{pmatrix}\frac12&-\frac1{\sqrt2}&\frac12\\[2pt]\frac1{\sqrt2}&0&-\frac1{\sqrt2}\\[2pt]\frac12&\frac1{\sqrt2}&\frac12\end{pmatrix}.\]
+Contrôles : $A(1,0,1)=(1,0,1)$, $\operatorname{tr}A=1=1+2\cos\frac\pi2$.
+\end{corrige}
+
+\begin{corrige}{is-neg}
+$B=-A$ avec $A$ la rotation de l'exemple~\ref{x:rotation} (axe orienté par $u=(1,1,1)$, angle $\frac\pi3$) ; $\det B=(-1)^3\det A=-1$. Ainsi $f=-r$. Sur $\vect(u)$,
+$f(u)=-u$ ; sur le plan $u^\perp$, $f$ agit comme $-r_{|u^\perp}$, c'est-à-dire la rotation d'angle $\frac\pi3+\pi=\frac{4\pi}3$, soit $-\frac{2\pi}3$. Donc $f$ est la
+composée commutative de la réflexion par rapport au plan $x+y+z=0$ et de la rotation d'axe orienté par $(1,1,1)$ et d'angle $-\frac{2\pi}3$.
+\retenir{une isométrie négative de l'espace s'étudie toujours par $-f$.}
+\end{corrige}
+
+\end{document}

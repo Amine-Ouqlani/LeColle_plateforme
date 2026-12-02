@@ -10,7 +10,7 @@ cadre('pt', 'chapitres');
 /* les chapitres, regroupés par partie du programme ; un chapitre absent de la liste va dans « Autres chapitres » */
 const GROUPES = [
   ['rappels', 'Rappels de première année', "Les outils de PTSI dont dépend toute l'année : à reprendre dès qu'un calcul bloque.", c => Number(c.num) < 1],
-  ['algebre', 'Algèbre', 'Espaces vectoriels et matrices, puis le déterminant et la réduction.', c => ['al', 'determinants', 'red'].includes(c.id)],
+  ['algebre', 'Algèbre', 'Espaces vectoriels et matrices, le déterminant et la réduction, puis les espaces euclidiens et leurs isométries.', c => ['al', 'determinants', 'red', 'prehilbert', 'isometries'].includes(c.id)],
   ['analyse', 'Analyse', 'Séries numériques, séries entières et équations différentielles.', c => ['series', 'se', 'ed'].includes(c.id)],
   ['geometrie', 'Géométrie', 'Courbes paramétrées, propriétés métriques et enveloppes.', c => ['courbes', 'metrique'].includes(c.id)],
 ];

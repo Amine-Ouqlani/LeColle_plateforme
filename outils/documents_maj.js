@@ -75,6 +75,38 @@ nouveau('bilan-primitives', { titre: 'Exercice bilan — Primitives et équation
   fichier: 'docs/pt/bilans/bilan-primitives.pdf', source: 'docs/pt/sources/exercices-bilan.tex',
   description: "Vrai ou faux (intervalle, résonance, conditions initiales, bornes variables), trois primitives, une IPP, une équation d'ordre 1, une équation d'ordre 2 résonante ; corrigé et grille de diagnostic." });
 ['livre-primitives', 'presentation-primitives', 'presentation-primitives-statique', 'fiche-primitives', 'bilan-primitives'].forEach(i => { D[i].maj = '2026-12-02'; });
+nouveau('livre-prehilbert', { titre: 'Espaces préhilbertiens', sousTitre: 'Chapitre 9 · livret : cours, méthodes, exercices corrigés', type: 'cours',
+  fichier: 'docs/pt/livres/livre-prehilbertiens.pdf', source: 'docs/pt/sources/livre-prehilbertiens.tex',
+  description: "Produit scalaire et exemples usuels, norme et inégalité de Cauchy-Schwarz, orthogonalité et procédé de Gram-Schmidt, bases orthonormées, orthogonal d'un sous-espace, projection orthogonale, distance et problèmes de minimisation. Exercices corrigés à la fin." });
+nouveau('presentation-prehilbert', { titre: 'Présentation — Espaces préhilbertiens', sousTitre: 'Chapitre 9 · Support de deux séances · 5 exercices intégrés', type: 'presentation',
+  fichier: 'docs/pt/presentations/presentation-prehilbertiens.pdf', source: 'docs/pt/sources/presentation-prehilbertiens.tex',
+  description: "Les sept parties du livret avec animations, et cinq exercices : un produit scalaire sur R2[X], deux inégalités de Cauchy-Schwarz, Gram-Schmidt dans R3, projections sur une droite et sur un plan, une minimisation." });
+nouveau('presentation-prehilbert-statique', { titre: 'Présentation — Espaces préhilbertiens (sans animations)', sousTitre: 'Une page par diapositive', type: 'presentation',
+  fichier: 'docs/pt/presentations/presentation-prehilbertiens-sans-animations.pdf', source: 'docs/pt/sources/presentation-prehilbertiens.tex',
+  description: "La même présentation, une page par diapositive : pour relire ou imprimer." });
+nouveau('fiche-prehilbert', { titre: 'Fiche de référence — Espaces préhilbertiens', sousTitre: 'Chapitre 9 · imprimable', type: 'fiche',
+  fichier: 'docs/pt/fiches/fiche-prehilbertiens.pdf', source: 'docs/pt/sources/fiche-prehilbertiens.tex',
+  description: "Produit scalaire, Cauchy-Schwarz, Gram-Schmidt, calculs en base orthonormée, orthogonal, projection orthogonale et distance, choix de la méthode, pièges." });
+nouveau('bilan-prehilbert', { titre: 'Exercice bilan — Espaces préhilbertiens', sousTitre: 'Chapitre 9 · 20 min · énoncé, corrigé détaillé, notions évaluées', type: 'bilan',
+  fichier: 'docs/pt/bilans/bilan-prehilbert.pdf', source: 'docs/pt/sources/exercices-bilan.tex',
+  description: "Vrai ou faux (produit scalaire, orthogonal, base non orthonormée, Cauchy-Schwarz), un produit scalaire sur R[X], Gram-Schmidt, une projection sur un plan, une minimisation ; corrigé et grille de diagnostic." });
+nouveau('livre-isometries', { titre: "Isométries d'un espace euclidien", sousTitre: 'Chapitre 10 · livret : cours, méthodes, exercices corrigés', type: 'cours',
+  fichier: 'docs/pt/livres/livre-isometries.pdf', source: 'docs/pt/sources/livre-isometries.tex',
+  description: "Matrices orthogonales, isométries vectorielles, symétries orthogonales et réflexions, orientation, produit mixte et produit vectoriel, isométries du plan, rotations de l'espace (axe et angle), matrice d'une rotation donnée. Exercices corrigés à la fin." });
+nouveau('presentation-isometries', { titre: "Présentation — Isométries d'un espace euclidien", sousTitre: 'Chapitre 10 · Support de deux séances · 5 exercices intégrés', type: 'presentation',
+  fichier: 'docs/pt/presentations/presentation-isometries.pdf', source: 'docs/pt/sources/presentation-isometries.tex',
+  description: "Les sept parties du livret avec animations, et cinq exercices : une matrice orthogonale, écrire une réflexion, une isométrie du plan, axe et angle d'une rotation, écrire une rotation." });
+nouveau('presentation-isometries-statique', { titre: "Présentation — Isométries d'un espace euclidien (sans animations)", sousTitre: 'Une page par diapositive', type: 'presentation',
+  fichier: 'docs/pt/presentations/presentation-isometries-sans-animations.pdf', source: 'docs/pt/sources/presentation-isometries.tex',
+  description: "La même présentation, une page par diapositive : pour relire ou imprimer." });
+nouveau('fiche-isometries', { titre: 'Fiche de référence — Isométries', sousTitre: 'Chapitre 10 · imprimable', type: 'fiche',
+  fichier: 'docs/pt/fiches/fiche-isometries.pdf', source: 'docs/pt/sources/fiche-isometries.tex',
+  description: "Matrices orthogonales, caractérisations des isométries, symétries orthogonales et réflexions, produit vectoriel, isométries du plan, rotations de l'espace, choix de la méthode, pièges." });
+nouveau('bilan-isometries', { titre: "Exercice bilan — Isométries d'un espace euclidien", sousTitre: 'Chapitre 10 · 20 min · énoncé, corrigé détaillé, notions évaluées', type: 'bilan',
+  fichier: 'docs/pt/bilans/bilan-isometries.pdf', source: 'docs/pt/sources/exercices-bilan.tex',
+  description: "Vrai ou faux (déterminant et orthogonalité, projection, angle d'une rotation, composée de réflexions), deux isométries du plan, une réflexion et une rotation de l'espace, écrire une rotation ; corrigé et grille de diagnostic." });
+['prehilbert', 'isometries'].forEach(c => [`livre-${c}`, `presentation-${c}`, `presentation-${c}-statique`, `fiche-${c}`, `bilan-${c}`, `td-${c}`, `td-${c}-corrections`, `selection-${c}`]
+  .forEach(i => { if (D[i]) D[i].maj = '2026-12-02'; }));
 nouveau('livre-suites', { titre: 'Nombres réels et suites numériques', sousTitre: 'Chapitre 0.2 · rappels de première année · livret : cours, méthodes, exercices corrigés', type: 'cours',
   fichier: 'docs/pt/livres/livre-suites.pdf', source: 'docs/pt/sources/livre-suites.tex',
   description: "Rappels de PTSI : bornes supérieure et inférieure, partie entière, suites usuelles (arithmético-géométriques, récurrentes linéaires d'ordre 2), limites et formes indéterminées, croissances comparées, encadrement, limite monotone, suites adjacentes et extraites, suites récurrentes et implicites, suites complexes. Exercices corrigés à la fin." });
@@ -204,10 +236,10 @@ D['presentation-red'].description = D['presentation-red'].description.replace('9
 D['presentation-red-statique'].titre = 'Présentation — Réduction (sans animations)';
 D['fiche-red'].titre = 'Fiche de référence — Réduction';
 D['fiche-red'].description = "Éléments propres, polynôme caractéristique, critères de diagonalisation, applications, trigonalisation, pièges ; synthèse « quelle méthode ? ».";
-D['livret-pt'].sousTitre = "Tous les cours : rappels de première année (chapitres 0.x), puis chapitres 1 à 8";
-D['livret-pt'].description = "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (calculs algébriques ; nombres réels et suites ; limites et continuité ; dérivabilité ; primitives et équations différentielles ; relations de comparaison et développements limités), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py).";
-D['presentations-pt'].sousTitre = 'Toutes les présentations (rappels de première année, chapitres 1 à 5, 7 et 8)';
-['livret-pt', 'presentations-pt', 'presentations-pt-statique'].forEach(i => { D[i].maj = '2026-11-29'; });
+D['livret-pt'].sousTitre = "Tous les cours : rappels de première année (chapitres 0.x), puis chapitres 1 à 10";
+D['livret-pt'].description = "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (calculs algébriques ; nombres réels et suites ; limites et continuité ; dérivabilité ; primitives et équations différentielles ; relations de comparaison et développements limités), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières, espaces préhilbertiens, isométries d'un espace euclidien. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py).";
+D['presentations-pt'].sousTitre = 'Toutes les présentations (rappels de première année, chapitres 1 à 5 et 7 à 10)';
+['livret-pt', 'presentations-pt', 'presentations-pt-statique'].forEach(i => { D[i].maj = '2026-12-02'; });
 D['volume2'].sousTitre = D['volume2'].sousTitre.replace(/Chapitre \d/, 'Chapitre ' + num.metrique);
 const doc2chap = {};
 CH.forEach(c => {

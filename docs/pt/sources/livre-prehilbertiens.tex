@@ -1,0 +1,794 @@
+\documentclass[a4paper,11pt]{article}
+
+% ============================================================
+%  Le Collé — Espaces préhilbertiens
+%  © 2026 Ahmed Amine Ouqlani
+% ============================================================
+
+% ---------- Polices ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}          % texte et mathématiques : Palatino
+\usepackage[scaled=0.88]{helvet}   % titres et repères : linéale
+\linespread{1.07}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,stmaryrd}
+\usepackage{microtype}
+
+% ---------- Mise en page ----------
+\usepackage[a4paper,top=2.3cm,bottom=2.3cm,left=2.4cm,right=2.4cm,
+            headheight=14pt,headsep=0.8cm,footskip=1.1cm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em plus 0.15em minus 0.1em}
+\raggedbottom
+\emergencystretch=1.5em
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+
+% ---------- Couleurs : un bleu de nuit, un ocre, des gris ----------
+\usepackage{xcolor}
+\definecolor{Ink}{HTML}{1C2533}
+\definecolor{Bleu}{HTML}{1F3A5F}
+\definecolor{BleuMoyen}{HTML}{4A6A8F}
+\definecolor{BleuClair}{HTML}{9DB2C9}
+\definecolor{Fond}{HTML}{F2F4F7}
+\definecolor{Ocre}{HTML}{B07A26}
+\definecolor{Brique}{HTML}{A23B2A}
+\definecolor{Gris}{HTML}{5E6672}
+\definecolor{Filet}{HTML}{C5CCD6}
+
+% ---------- Packages ----------
+\usepackage{enumitem}
+\setlist{itemsep=0.25em,topsep=0.35em,parsep=0pt}
+\setlist[itemize]{label=\textcolor{BleuMoyen}{\small\textbullet},leftmargin=1.4em}
+\setlist[enumerate]{leftmargin=1.8em,label=\textsf{\small\color{Bleu}\arabic*.}}
+\usepackage{booktabs,array,multicol}
+\usepackage{needspace,float}
+\usepackage[font=small,labelfont={sf,color=Bleu},labelsep=period,skip=6pt]{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.markings}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{tkz-tab}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec,titletoc}
+\usepackage{fancyhdr,lastpage,etoolbox}
+\usepackage[colorlinks=true,linkcolor=Bleu,urlcolor=Bleu,citecolor=Bleu,
+            pdftitle={Le Collé — Espaces préhilbertiens},pdfauthor={Ahmed Amine Ouqlani}]{hyperref}
+
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+% ---------- Titres ----------
+% numéro du chapitre dans le parcours PT (affiché), distinct de la numérotation interne
+\newcommand{\grandnum}{\thesection}\newcommand{\ongletcouleur}{Bleu}
+% Chapitres (sections) : grand numéro, titre en linéale, filet ocre
+\titleformat{\section}[display]
+  {\normalfont\sffamily\color{Ink}}
+  {{\small\color{Gris}\textls[200]{\MakeUppercase{Chapitre}}}\\[-0.2em]%
+   {\fontsize{64}{64}\selectfont\color{BleuClair}\grandnum}}
+  {0.4em}
+  {\fontsize{25}{30}\selectfont\bfseries}
+  [\vspace{0.5em}{\color{Ocre}\rule{3.2cm}{1.4pt}}]
+\titlespacing*{\section}{0pt}{0pt}{1.6em}
+\titleformat{name=\section,numberless}[display]
+  {\normalfont\sffamily\color{Ink}}{}{0pt}{\fontsize{25}{30}\selectfont\bfseries}
+  [\vspace{0.5em}{\color{Ocre}\rule{3.2cm}{1.4pt}}]
+\titlespacing*{name=\section,numberless}{0pt}{0pt}{1.6em}
+
+\titleformat{\subsection}
+  {\needspace{5\baselineskip}\normalfont\sffamily\Large\bfseries\color{Ink}}
+  {\color{Bleu}\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{1.8em}{0.5em}
+\titleformat{\subsubsection}
+  {\needspace{5\baselineskip}\normalfont\sffamily\large\bfseries\color{Ink}}
+  {\color{Bleu}\thesubsubsection}{0.7em}{}
+\titlespacing*{\subsubsection}{0pt}{1.6em}{0.4em}
+\titleformat{\paragraph}[runin]{\normalfont\sffamily\bfseries\color{Ink}}{}{0pt}{}[.]
+\titlespacing*{\paragraph}{0pt}{0.9em}{0.6em}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+% ---------- Table des matières ----------
+\titlecontents{section}[0pt]{\addvspace{0.7em}\sffamily\bfseries\color{Ink}}
+  {}{}{\hfill\contentspage}[\addvspace{0.2em}]
+\titlecontents{subsection}[2.2em]{\small\linespread{1}\selectfont}
+  {\makebox[2.6em][l]{\color{Gris}\thecontentslabel}}{}{\titlerule*[0.7pc]{.}\contentspage}
+
+% ---------- En-têtes et pieds de page ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyhead[L]{\footnotesize\sffamily\color{Gris}\leftmark}
+\fancyhead[R]{\footnotesize\sffamily\scshape\color{Gris}Le Collé}
+\fancyfoot[C]{\small\sffamily\color{Ink}\thepage}
+\fancyfoot[L]{\scriptsize\sffamily\hyperlink{toc}{\color{Filet}sommaire}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{Filet}\hrule height\headrulewidth width\headwidth}}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\sffamily\color{Ink}\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- Énoncés ----------
+\newtheoremstyle{enonce}{0pt}{0pt}{}{}{\sffamily\bfseries\color{Bleu}}{.}{0.5em}
+  {\thmname{#1}\thmnumber{~#2}\thmnote{\ \normalfont\sffamily\color{Ink}(#3)}}
+\newtheoremstyle{exemple}{0.9em}{0.9em}{}{}{\sffamily\bfseries\color{BleuMoyen}}{.}{0.5em}
+  {\thmname{#1}\thmnumber{~#2}\thmnote{\ \normalfont\sffamily\color{Ink}(#3)}}
+\newtheoremstyle{remarque}{0.7em}{0.7em}{}{}{\sffamily\itshape}{.}{0.5em}{\thmname{#1}\thmnote{\ (#3)}}
+\theoremstyle{enonce}
+\newtheorem{definition}{Définition}[section]
+\newtheorem{theoreme}[definition]{Théorème}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{corollaire}[definition]{Corollaire}
+\theoremstyle{exemple}
+\newtheorem{exemple}[definition]{Exemple}
+\theoremstyle{remarque}
+\newtheorem*{remarque}{Remarque}
+
+\tcbset{
+  defi/.style={enhanced,breakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+     borderline west={1.2pt}{0pt}{Bleu},left=11pt,right=4pt,top=3pt,bottom=3pt,
+     before skip=1.1em,after skip=1.1em},
+  thm/.style={enhanced,breakable,colback=Fond,colframe=Fond,boxrule=0pt,arc=0pt,
+     borderline west={2.4pt}{0pt}{Bleu},left=11pt,right=8pt,top=6pt,bottom=6pt,
+     before skip=1.2em,after skip=1.2em}}
+\tcolorboxenvironment{definition}{defi}
+\tcolorboxenvironment{theoreme}{thm}
+\tcolorboxenvironment{proposition}{thm}
+\tcolorboxenvironment{corollaire}{thm}
+
+\renewcommand{\proofname}{Démonstration}
+\renewcommand{\qedsymbol}{\textcolor{BleuClair}{$\blacksquare$}}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont
+  \topsep0.5em\relax\trivlist\item[\hskip\labelsep\sffamily\itshape\color{Gris}#1.]\ignorespaces}
+  {\popQED\endtrivlist\@endpefalse}
+\makeatother
+
+% ---------- Méthode : filets haut et bas, titre en bandeau ----------
+\makeatletter\newcommand{\methlabelfix}{\protected@edef\@currentlabel{\thetcbcounter}}\makeatother
+\newtcolorbox[auto counter,number within=section]{methode}[2][]{%
+  enhanced,unbreakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+  borderline north={0.9pt}{0pt}{Bleu},borderline south={0.9pt}{0pt}{Bleu},
+  left=4pt,right=4pt,top=8pt,bottom=8pt,before skip=1.4em,after skip=1.4em,
+  before upper={\methlabelfix\phantomsection\addcontentsline{met}{metentry}{\protect\makebox[2.6em][l]{\thetcbcounter}#2}%
+     {\sffamily\bfseries\small\color{white}\colorbox{Bleu}{\strut\ MÉTHODE~\thetcbcounter\ }}%
+     \ \ {\sffamily\bfseries\color{Bleu}#2}\par\smallskip},#1}
+
+% ---------- Repères pédagogiques : un filet de couleur, un mot-clé ----------
+\newcommand{\definirbloc}[3]{% nom, couleur, libellé
+  \newtcolorbox{#1}[1][]{enhanced,breakable,blanker,
+    borderline west={1.4pt}{0pt}{#2},left=10pt,right=2pt,top=1pt,bottom=1pt,
+    before skip=1em,after skip=1em,
+    before upper={{\sffamily\bfseries\footnotesize\color{#2}\textls[120]{\MakeUppercase{#3}}}\quad},##1}}
+\definirbloc{reflexe}{Bleu}{Réflexe}
+\definirbloc{astuce}{Ocre}{Astuce}
+\definirbloc{attention}{Brique}{Attention}
+\definirbloc{enpratique}{BleuMoyen}{En pratique}
+\definirbloc{plusloin}{Gris}{Pour aller plus loin}
+\definirbloc{strategie}{Bleu}{Stratégie}
+\definirbloc{lecture}{BleuMoyen}{Lire le schéma}
+% compatibilité avec les parties reprises
+\newenvironment{garde}{\begin{attention}}{\end{attention}}
+\newenvironment{complementHP}{\begin{plusloin}}{\end{plusloin}}
+\newenvironment{interpretation}{\begin{enpratique}}{\end{enpratique}}
+
+% ---------- Exercices, corrigés ----------
+\newcounter{exo}[section]
+\renewcommand{\theexo}{\thesection.\arabic{exo}}
+\newcommand{\niveau}[1]{{\color{Ocre}\footnotesize
+  \ifcase#1\or$\bullet\circ\circ\circ\circ$\or$\bullet\bullet\circ\circ\circ$\or$\bullet\bullet\bullet\circ\circ$%
+  \or$\bullet\bullet\bullet\bullet\circ$\or$\bullet\bullet\bullet\bullet\bullet$\fi}}
+\newcommand{\serie}[1]{\par\needspace{8\baselineskip}\vspace{1.5em}%
+  \noindent{\sffamily\bfseries\color{Bleu}#1}\par\nobreak\vspace{-0.4em}%
+  \noindent{\color{Filet}\rule{\linewidth}{0.4pt}}\par\nobreak\vspace{0.1em}}
+\newenvironment{exo}[3]{%
+  \par\needspace{5\baselineskip}\vspace{0.75em}\refstepcounter{exo}\label{e:#1}%
+  \def\exolab{#1}%
+  \noindent{\sffamily\bfseries\color{Bleu}Exercice~\theexo}\quad\niveau{#2}%
+  \hfill{\footnotesize\sffamily\color{Gris}#3}\par\nobreak\vspace{0.15em}}%
+  {\par\nopagebreak\noindent\hfill{\scriptsize\sffamily\hyperref[c:\exolab]{\color{Gris}corrigé p.~\pageref{c:\exolab}}}\par}
+\newenvironment{corrige}[1]{%
+  \par\needspace{6\baselineskip}\vspace{1em}\phantomsection\label{c:#1}%
+  \noindent{\sffamily\bfseries\color{Bleu}Exercice~\ref{e:#1}}\quad
+  {\scriptsize\sffamily\hyperref[e:#1]{\color{Gris}énoncé p.~\pageref{e:#1}}}\par\nobreak\vspace{0.2em}}%
+  {\hfill\textcolor{BleuClair}{$\square$}\par}
+\newcommand{\etape}[1]{\par\smallskip\noindent{\sffamily\bfseries\small\color{BleuMoyen}#1.}\ }
+\newenvironment{solution}{\par\noindent{\sffamily\bfseries\small\color{BleuMoyen}Solution.}\ }{\hfill\textcolor{BleuClair}{$\square$}\par}
+\newcommand{\chercher}{\par\smallskip\noindent{\color{Filet}\rule[0.5ex]{1.2cm}{0.4pt}}\
+  {\footnotesize\sffamily\itshape\color{Gris}laisser chercher l'étudiant avant de poursuivre}\par\smallskip}
+
+% ---------- Guide de séance ----------
+
+\newcommand{\marge}[1]{\leavevmode\marginpar{\raggedleft\scriptsize\sffamily\color{Gris}\textls[100]{\MakeUppercase{#1}}}\ignorespaces}
+\newcommand{\Etape}[4]{%
+  \subsection[Étape #1 --- #3 {\color{Gris}(#2)}]{#3}\label{etape:#1}%
+  \noindent{\small\sffamily\color{Gris}{\color{Ocre}\bfseries Étape #1}\quad·\quad #2\quad·\quad #4}\par\medskip}
+\newcommand{\question}[1]{\par\smallskip\noindent{\sffamily\bfseries\small\color{BleuMoyen}Question.}\ \textit{#1}\par\smallskip}
+\newcommand{\rappel}[1]{\par\smallskip\noindent\phantomsection\addcontentsline{rap}{rapentry}{#1}%
+  {\sffamily\bfseries\scriptsize\colorbox{Fond}{\color{Gris}\strut RAPPEL}}\ {\sffamily\small\color{Gris}#1.}\ }
+\newcommand{\pourquoi}{\par\noindent{\sffamily\bfseries\small\color{Ocre}Pourquoi ?}\ }
+
+% Ouverture de chapitre : \ouverture{objectifs}{prérequis}{durée}
+\newcommand{\ouverture}[3]{%
+  \begin{tcolorbox}[enhanced,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,left=12pt,right=12pt,top=10pt,bottom=10pt,
+     before skip=1.2em,after skip=1.6em]
+  \begin{minipage}[t]{0.56\linewidth}
+  {\sffamily\bfseries\small\color{Bleu}OBJECTIFS}\par\vspace{0.3em}\small #1
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}
+  {\sffamily\bfseries\small\color{Bleu}PRÉREQUIS}\par\vspace{0.3em}\small #2
+  \ifx\relax#3\relax\else\par\vspace{0.6em}{\sffamily\bfseries\small\color{Bleu}DURÉE}\par\vspace{0.2em}\small #3\fi
+  \end{minipage}
+  \end{tcolorbox}}
+% Fin de chapitre
+\newenvironment{essentiel}{\par\needspace{12\baselineskip}\vspace{1.5em}%
+  \begin{tcolorbox}[enhanced,unbreakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+   borderline north={1.4pt}{0pt}{Ocre},left=2pt,right=2pt,top=8pt,bottom=4pt]
+  {\sffamily\bfseries\color{Ocre}L'ESSENTIEL DU CHAPITRE}\par\medskip}{\end{tcolorbox}}
+
+% ---------- Notations ----------
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Mn}[1]{\mathcal{M}_{n}(#1)}
+\newcommand{\GLn}[1]{\mathrm{GL}_n(#1)}
+\newcommand{\LE}{\mathcal{L}(E)}
+\newcommand{\rg}{\operatorname{rg}}
+\newcommand{\vect}{\operatorname{Vect}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\sh}{\operatorname{sh}}
+\newcommand{\ch}{\operatorname{ch}}
+\renewcommand{\th}{\operatorname{th}}
+\DeclareMathOperator{\argsh}{argsh}
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+\newcommand{\ve}[1]{\vec{#1}}
+\newcommand{\ient}[2]{\llbracket #1,#2\rrbracket}
+\newcommand{\dt}[1]{\left|\begin{matrix}#1\end{matrix}\right|}
+\newcommand{\dis}{\displaystyle}
+
+% ---------- Figures ----------
+\pgfplotsset{trig format plots=rad}
+\pgfplotsset{courbe/.style={axis lines=middle,axis equal image,
+  axis line style={Gris,-{Stealth[length=5pt]}},
+  xlabel={$x$},ylabel={$y$},ticklabel style={font=\scriptsize\sffamily,color=Gris},
+  every axis x label/.style={at={(ticklabel* cs:1)},anchor=west,font=\small},
+  every axis y label/.style={at={(ticklabel* cs:1)},anchor=south,font=\small},
+  samples=300,smooth,width=0.6\linewidth}}
+\tikzset{arcetude/.style={Bleu,line width=1.25pt},
+         reste/.style={BleuClair,line width=1pt},
+         tgte/.style={Ocre,line width=0.9pt},
+         asy/.style={Gris,dashed,line width=0.6pt},
+         pt/.style={circle,fill=Ink,inner sep=1.2pt}}
+
+% ---------- Navigation ----------
+\makeatletter
+\newcommand*\l@rapentry{\@dottedtocline{1}{0em}{0em}}
+\newcommand*\l@metentry{\@dottedtocline{1}{0em}{0em}}
+\newcommand{\listemethodes}{\@starttoc{met}}
+\newcommand{\listerappels}{\@starttoc{rap}}
+\makeatother
+% onglets de chapitre sur le bord droit
+\usepackage{eso-pic}
+\newif\ifonglets \ongletsfalse
+\newcommand{\dessineronglet}{%
+  \edef\ongcol{\ongletcouleur}%
+  \edef\ongnum{\grandnum}%
+  \pgfmathsetmacro{\ongy}{3.2+2.3*(\ongnum-1)}%
+  \begin{tikzpicture}[remember picture,overlay]
+  \fill[\ongcol] ([xshift=-0.75cm,yshift=-\ongy cm]current page.north east)
+     rectangle ([yshift=-\ongy cm-1.9cm]current page.north east);
+  \node[text=white,font=\sffamily\bfseries\large] at ([xshift=-0.37cm,yshift=-\ongy cm-0.95cm]current page.north east)
+     {\ongnum};
+  \end{tikzpicture}}
+\AddToShipoutPictureBG{\ifonglets\ifnum\value{section}>0 \dessineronglet\fi\fi}
+% blocs de navigation et d'enseignement
+\definirbloc{commencer}{Gris}{Si vous commencez ici}
+\definirbloc{horsprogramme}{Brique}{Hors programme}
+\newcommand{\HP}{\,{\sffamily\bfseries\scriptsize\textcolor{Brique}{[HP]}}}
+\newcommand{\source}[1]{{\footnotesize\sffamily\color{Gris}\,(#1)}}
+\newcommand{\coupdepouce}[1]{\par\vspace{-0.2em}\noindent{\footnotesize\sffamily\color{Gris}%
+  \textbf{Coup de pouce} (à donner si l'étudiant bloque) : #1}\par}
+\newcommand{\pointarret}[1]{\par\vspace{1em}\noindent{\color{Filet}\rule[0.5ex]{\linewidth}{0.4pt}}\par\nobreak
+  \noindent{\footnotesize\sffamily\color{Ocre}\bfseries POINT D'ARRÊT POSSIBLE}\quad{\footnotesize\sffamily\color{Gris}#1}\par\vspace{0.6em}}
+\newcommand{\demarche}[1]{\noindent{\sffamily\bfseries\small\color{BleuMoyen}Démarche.}\ \textit{#1}\par\smallskip}
+
+% ---------- Corrigés : idées, astuces, pièges, à retenir ----------
+\newcommand{\choix}[1]{\par\noindent{\sffamily\bfseries\small\color{BleuMoyen}Choix de la méthode.}\ #1\par\smallskip}
+\newcommand{\gain}[1]{\par\noindent{\sffamily\bfseries\small\color{Ocre}Astuce.}\ #1\par}
+\newcommand{\piege}[1]{\par\noindent{\sffamily\bfseries\small\color{Brique}Piège.}\ #1\par}
+\newtcolorbox{retenirbox}{enhanced,breakable,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,
+  borderline west={2pt}{0pt}{Ocre},left=8pt,right=6pt,top=4pt,bottom=4pt,before skip=0.7em,after skip=0.5em}
+\newcommand{\retenir}[1]{\begin{retenirbox}{\sffamily\bfseries\footnotesize\color{Ocre}À RETENIR}\quad #1\end{retenirbox}}
+\newcommand{\TD}[1]{{\color{Ocre}\bfseries TD\,#1}\ ·\ }
+\newcommand{\q}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{Bleu}#1}\ }
+\providecommand{\iddots}{\mathinner{\mkern1mu\raise1pt\hbox{.}\mkern2mu\raise4pt\hbox{.}\mkern2mu\raise7pt\hbox{.}\mkern1mu}}
+
+
+
+\begin{document}
+\renewcommand{\grandnum}{9}
+\pagenumbering{roman}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Bleu] (current page.north west) rectangle ([yshift=-15.5cm]current page.north east);
+  \node[anchor=north west,text=white,font=\sffamily\small] at ([xshift=2.6cm,yshift=-3.2cm]current page.north west)
+     {\textls[250]{MATHÉMATIQUES\ \ ·\ \ CPGE PT\ \ ·\ \ DEUXIÈME ANNÉE}};
+  \node[anchor=north west,text=white] at ([xshift=2.5cm,yshift=-4.4cm]current page.north west)
+     {\fontsize{62}{66}\selectfont\scshape Le Collé};
+  \draw[Ocre,line width=1.6pt] ([xshift=2.6cm,yshift=-7.3cm]current page.north west) -- ++(4.2cm,0);
+  \node[anchor=north west,text=white,font=\sffamily\Large\bfseries,align=left]
+     at ([xshift=2.6cm,yshift=-8.0cm]current page.north west) {Espaces préhilbertiens};
+  \node[anchor=north west,text=white!90!Bleu,font=\sffamily\large,align=left]
+     at ([xshift=2.6cm,yshift=-9.0cm]current page.north west) {Produit scalaire, norme, inégalité de Cauchy-Schwarz\\[0.15cm]Orthogonalité, Gram-Schmidt, projection orthogonale, distance};
+  \node[anchor=north west,text=Ink,font=\sffamily\small,align=left,text width=12cm]
+     at ([xshift=2.6cm,yshift=-17.4cm]current page.north west)
+     {\textcolor{Bleu}{\bfseries Cours, méthodes et exercices corrigés}\\[0.3cm]\textcolor{Gris}{Mesurer des longueurs et des angles dans un espace
+     vectoriel quelconque (vecteurs, fonctions, polynômes, matrices), puis trouver le point d'un sous-espace le plus proche d'un vecteur donné.}};
+  \node[anchor=south west,text=Ink,font=\sffamily\large] at ([xshift=2.6cm,yshift=3.0cm]current page.south west) {Ahmed Amine Ouqlani};
+  \draw[Filet] ([xshift=2.6cm,yshift=2.6cm]current page.south west) -- ([xshift=-2.4cm,yshift=2.6cm]current page.south east);
+\end{tikzpicture}
+\end{titlepage}
+\thispagestyle{plain}
+\section*{Avant-propos}
+\markboth{Avant-propos}{}
+Ce livret accompagne les séances sur les espaces préhilbertiens (chapitre~10 du cours de la classe). Il suit le même ordre :
+le produit scalaire et ses exemples usuels, la norme et l'inégalité de Cauchy-Schwarz, l'orthogonalité et l'algorithme de
+Gram-Schmidt, les bases orthonormées, l'orthogonal d'un sous-espace, enfin la projection orthogonale et le calcul d'une distance.
+Chaque méthode est illustrée par un exemple rédigé ; chaque partie se termine par quelques exercices, corrigés à la fin du livret.
+
+Le chapitre réutilise l'algèbre linéaire (chapitre~1 : sommes directes, projecteurs, matrices) et les intégrales sur un segment.
+Il prépare directement le chapitre~10, \emph{Isométries d'un espace euclidien}. Les erreurs classiques sont signalées par des
+encadrés \textsf{\color{Brique}ATTENTION}.
+
+Notations : $E$ est un $\R$-espace vectoriel ; $(x|y)$ désigne un produit scalaire et $\|x\|$ la norme associée. La fiche, la
+présentation et le TD suivent la même numérotation (§1.1 à §1.7).
+
+\vfill
+{\footnotesize\sffamily\color{Gris}\textcopyright~2026 Ahmed Amine Ouqlani. Tous droits réservés.\par}
+\clearpage
+\thispagestyle{plain}
+\hypertarget{toc}{}
+\renewcommand{\contentsname}{Sommaire}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\ongletstrue
+% =====================================================================
+\section{Espaces préhilbertiens}\label{sec:ph}
+
+En géométrie, le produit scalaire donne les longueurs ($\|\vv u\|^2=\vv u\cdot\vv u$) et les angles droits ($\vv u\cdot\vv v=0$). On garde ici
+les trois propriétés qui le caractérisent (bilinéaire, symétrique, défini positif) : on peut alors parler de longueur, d'angle
+droit et de distance pour des fonctions, des polynômes ou des matrices. Le résultat central est la \emph{projection orthogonale} :
+le point d'un sous-espace le plus proche d'un vecteur donné.
+
+\ouverture{%
+\begin{itemize}[leftmargin=1.1em,itemsep=1pt]
+\item Montrer qu'une application est un produit scalaire ; connaître les quatre exemples usuels.
+\item Utiliser les identités remarquables et l'inégalité de Cauchy-Schwarz.
+\item Orthonormaliser une famille par le procédé de Gram-Schmidt.
+\item Calculer dans une base orthonormée : coordonnées, produit scalaire, matrice.
+\item Déterminer l'orthogonal d'un sous-espace, une projection orthogonale, une distance ; résoudre un problème de minimisation.
+\end{itemize}}{%
+Algèbre linéaire (chapitre~1) : sous-espaces, sommes directes, projecteurs, dimension. Intégrale sur un segment ; positivité de l'intégrale.}{Deux séances}
+
+\begin{commencer}
+\textbf{Ce qui est utilisé.} Dans $\R^2$ et $\R^3$, le produit scalaire usuel $\vv u\cdot\vv v=xx'+yy'(+zz')$ et le théorème de Pythagore ; les
+sommes directes et les projecteurs (chapitre~1) ; « une fonction continue, positive, d'intégrale nulle sur un segment est nulle ».
+\end{commencer}
+
+% =====================================================================
+\subsection{Produit scalaire}\label{ss:ps}
+
+\begin{definition}[produit scalaire]\label{d:ps}
+Un \emph{produit scalaire} sur $E$ est une application $\varphi:E\times E\to\R$, notée $(x|y)$, qui est
+\begin{itemize}
+\item \emph{bilinéaire} : linéaire par rapport à chaque variable ;
+\item \emph{symétrique} : $(y|x)=(x|y)$ pour tous $x,y$ ;
+\item \emph{définie positive} : $(x|x)\geq0$ pour tout $x$, et $(x|x)=0\iff x=0_E$.
+\end{itemize}
+Un \emph{espace préhilbertien réel} est un espace $E$ muni d'un produit scalaire ; s'il est de dimension finie, c'est un \emph{espace euclidien}.
+\end{definition}
+
+\begin{remarque}
+Symétrique et linéaire à gauche suffit : $(x|\lambda y+z)=(\lambda y+z|x)=\lambda(y|x)+(z|x)=\lambda(x|y)+(x|z)$. Et $(x|0_E)=0$ pour tout $x$.
+\end{remarque}
+
+\begin{proposition}[produits scalaires usuels]\label{p:usuels}
+\begin{enumerate}
+\item Sur $\R^n$ : $(x|y)=\sum_{k=1}^nx_ky_k$ ; matriciellement, $(X|Y)={}^tXY$ sur $\mathcal M_{n,1}(\R)$ \emph{(produit scalaire canonique)}.
+\item Sur $\mathcal C^0([a,b],\R)$, $a<b$ : $(f|g)=\int_a^bf(t)g(t)\,dt$.
+\item Sur $\R[X]$ : $(P|Q)=\int_0^1P(t)Q(t)\,dt$.
+\item Sur $\Mn\R$ : $(A|B)=\operatorname{tr}({}^tAB)=\sum_{i,j}a_{ij}b_{ij}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Prouvons (2), les autres sont analogues. L'intégrale existe ($fg$ est continue sur un segment) ; la symétrie vient de $fg=gf$, la linéarité
+à gauche de la linéarité de l'intégrale. Positivité : $\int_a^bf^2\geq0$. Si $\int_a^bf^2=0$, la fonction $f^2$ est continue, positive et
+d'intégrale nulle sur $[a,b]$, donc nulle : $f=0$. Pour (3), on obtient $P=0$ sur $[0,1]$ : $P$ a une infinité de racines, donc $P=0$.
+Pour (4), $\operatorname{tr}({}^tAA)=\sum_{i,j}a_{ij}^2$.
+\end{proof}
+
+\begin{methode}{Montrer qu'une application est un produit scalaire}\label{m:ps}
+Vérifier dans l'ordre : \textbf{bien définie} (l'intégrale ou la somme existe), à valeurs réelles ; \textbf{symétrique} ; \textbf{linéaire à gauche}
+(la linéarité à droite suit par symétrie) ; \textbf{positive} ($(x|x)$ est une somme de carrés ou l'intégrale d'une fonction positive) ;
+\textbf{définie} : supposer $(x|x)=0$ et montrer $x=0$. C'est presque toujours cette dernière étape qui demande une idée (racines d'un polynôme,
+fonction continue positive d'intégrale nulle).
+\end{methode}
+
+\begin{exemple}\label{x:poly}
+Sur $\R_n[X]$, $(P|Q)=\sum_{k=0}^nP(k)Q(k)$ est un produit scalaire. Bilinéarité, symétrie et positivité sont immédiates. Si $(P|P)=\sum P(k)^2=0$,
+alors $P(0)=P(1)=\cdots=P(n)=0$ : $P$, de degré au plus $n$, a $n+1$ racines distinctes, donc $P=0$.
+\end{exemple}
+
+\begin{attention}
+Sur $\R[X]$ tout entier, $\sum_{k=0}^nP(k)Q(k)$ n'est \emph{pas} défini positif : $P=X(X-1)\cdots(X-n)$ est non nul et vérifie $(P|P)=0$. Le nombre de
+racines doit dépasser le degré.
+\end{attention}
+
+\serie{Exercices}
+
+\begin{exo}{ph-ps}{2}{un produit scalaire sur $\R_2[X]$}
+Montrer que $(P|Q)=P(0)Q(0)+P'(0)Q'(0)+P''(0)Q''(0)$ définit un produit scalaire sur $\R_2[X]$. Est-ce encore le cas sur $\R_3[X]$ ?
+\end{exo}
+
+% =====================================================================
+\subsection{Norme, inégalité de Cauchy-Schwarz}\label{ss:norme}
+
+\begin{definition}[norme, distance]\label{d:norme}
+La \emph{norme} associée est $\|x\|=\sqrt{(x|x)}$ ; la \emph{distance} de $x$ à $y$ est $d(x,y)=\|x-y\|$. Un vecteur de norme $1$ est \emph{unitaire} ;
+si $y\neq0$, $\frac y{\|y\|}$ est unitaire.
+\end{definition}
+
+\begin{proposition}[identités remarquables]\label{p:identites}
+Pour tous $x,y\in E$ :
+\begin{itemize}
+\item $\|x+y\|^2=\|x\|^2+2(x|y)+\|y\|^2$ et $\|x-y\|^2=\|x\|^2-2(x|y)+\|y\|^2$ ;
+\item identité du parallélogramme : $\|x+y\|^2+\|x-y\|^2=2\|x\|^2+2\|y\|^2$ ;
+\item identité de polarisation : $(x|y)=\frac14\left(\|x+y\|^2-\|x-y\|^2\right)$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+On développe $(x+y|x+y)$ par bilinéarité et symétrie. Les deux dernières identités s'obtiennent en ajoutant, puis en retranchant, les deux premières.
+\end{proof}
+
+\begin{theoreme}[inégalité de Cauchy-Schwarz]\label{t:cs}
+Pour tous $x,y\in E$ : $|(x|y)|\leq\|x\|\,\|y\|$, avec égalité si et seulement si $x$ et $y$ sont colinéaires.
+\end{theoreme}
+
+\begin{proof}
+Pour $\lambda\in\R$, $P(\lambda)=\|\lambda x+y\|^2=\lambda^2\|x\|^2+2\lambda(x|y)+\|y\|^2\geq0$. Si $x=0$, tout est nul. Sinon $P$ est un trinôme du second degré
+qui ne change pas de signe : son discriminant est négatif ou nul, $4(x|y)^2-4\|x\|^2\|y\|^2\leq0$. Égalité : le discriminant est nul, donc
+$P$ a une racine $\lambda_0$, et $\|\lambda_0x+y\|=0$ donne $y=-\lambda_0x$.
+\end{proof}
+
+\begin{theoreme}[propriétés de la norme]\label{t:norme}
+$\|x\|=0\iff x=0$ ;\quad $\|\lambda x\|=|\lambda|\,\|x\|$ ;\quad $\|x+y\|\leq\|x\|+\|y\|$ (inégalité triangulaire).
+\end{theoreme}
+
+\begin{proof}
+Pour la dernière : $\|x+y\|^2=\|x\|^2+2(x|y)+\|y\|^2\leq\|x\|^2+2\|x\|\|y\|+\|y\|^2=(\|x\|+\|y\|)^2$ par Cauchy-Schwarz.
+\end{proof}
+
+\begin{methode}{Obtenir une inégalité par Cauchy-Schwarz}\label{m:cs}
+Reconnaître dans le membre de gauche un produit scalaire $(x|y)$, le plus souvent une somme $\sum a_kb_k$ ou une intégrale $\int fg$, puis écrire
+$(x|y)^2\leq(x|x)(y|y)$. Le choix de $x$ et $y$ se lit sur le membre de droite. Penser au cas d'égalité pour savoir si l'inégalité est optimale.
+\end{methode}
+
+\begin{exemple}\label{x:cs}
+\begin{itemize}
+\item Dans $\R^n$ : $\left(\sum_{k=1}^na_kb_k\right)^2\leq\sum a_k^2\sum b_k^2$ ; avec $b_k=1$ : $\left(\sum_{k=1}^na_k\right)^2\leq n\sum_{k=1}^na_k^2$.
+\item Dans $\mathcal C^0([a,b])$ : $\left(\int_a^bfg\right)^2\leq\int_a^bf^2\int_a^bg^2$ ; avec $g=1$ : $\left(\int_a^bf\right)^2\leq(b-a)\int_a^bf^2$.
+\end{itemize}
+\end{exemple}
+
+\serie{Exercices}
+
+\begin{exo}{ph-cs}{2}{deux inégalités}
+\q{1.} Soit $f$ continue et strictement positive sur $[0,1]$. Montrer que $\int_0^1f\times\int_0^1\frac1f\geq1$. Cas d'égalité ?
+\q{2.} Montrer que pour tous réels $x_1,\dots,x_n$ : $\left(\sum_{k=1}^nkx_k\right)^2\leq\frac{n(n+1)(2n+1)}6\sum_{k=1}^nx_k^2$.
+\end{exo}
+
+% =====================================================================
+\subsection{Orthogonalité, procédé de Gram-Schmidt}\label{ss:orth}
+
+\begin{definition}[orthogonalité]\label{d:orth}
+$x$ et $y$ sont \emph{orthogonaux} si $(x|y)=0$. Une famille $(e_i)_{i\in I}$ est \emph{orthogonale} si ses vecteurs sont deux à deux orthogonaux ;
+\emph{orthonormée} si de plus ils sont unitaires, c'est-à-dire $(e_i|e_j)=\delta_{ij}$ (symbole de Kronecker : $1$ si $i=j$, $0$ sinon).
+\end{definition}
+
+\begin{exemple}\label{x:orth}
+Dans $\mathcal C^0([0,2\pi])$ avec $(f|g)=\int_0^{2\pi}fg$ : $(\cos|\sin)=\left[\frac{\sin^2t}2\right]_0^{2\pi}=0$, donc $\cos$ et $\sin$ sont orthogonales.
+\end{exemple}
+
+\begin{theoreme}[de Pythagore]\label{t:pythagore}
+$x\perp y\iff\|x+y\|^2=\|x\|^2+\|y\|^2$. Si $(e_1,\dots,e_n)$ est orthogonale : $\left\|\sum e_k\right\|^2=\sum\|e_k\|^2$.
+\end{theoreme}
+
+\begin{theoreme}\label{t:libre}
+Une famille orthogonale de vecteurs \emph{non nuls} est libre. En particulier, une famille orthonormée est libre.
+\end{theoreme}
+
+\begin{proof}
+Si $\sum_j\lambda_je_j=0$, on fait le produit scalaire avec $e_{j_0}$ : $0=\sum_j\lambda_j(e_j|e_{j_0})=\lambda_{j_0}\|e_{j_0}\|^2$, donc $\lambda_{j_0}=0$.
+\end{proof}
+
+\begin{theoreme}[procédé de Gram-Schmidt]\label{t:gs}
+Si $(u_1,\dots,u_n)$ est libre, il existe une famille orthonormée $(\varepsilon_1,\dots,\varepsilon_n)$ telle que
+$\vect(\varepsilon_1,\dots,\varepsilon_k)=\vect(u_1,\dots,u_k)$ pour tout $k\in\ient1n$.
+\end{theoreme}
+
+\begin{methode}{Orthonormaliser une famille (Gram-Schmidt)}\label{m:gs}
+\begin{enumerate}
+\item $\varepsilon_1=\frac{u_1}{\|u_1\|}$.
+\item Pour $k\geq2$ : retirer à $u_k$ ses composantes sur les vecteurs déjà construits, $e_k=u_k-\sum_{j<k}(u_k|\varepsilon_j)\varepsilon_j$, puis normaliser
+$\varepsilon_k=\frac{e_k}{\|e_k\|}$.
+\end{enumerate}
+\emph{Contrôle} : vérifier $(e_k|\varepsilon_j)=0$ à chaque étape. On peut multiplier $e_k$ par un réel non nul avant de normaliser pour éviter les fractions.
+\end{methode}
+
+\begin{exemple}[polynômes sur {$[0,1]$}]\label{x:gs}
+Dans $\R_2[X]$ avec $(P|Q)=\int_0^1PQ$, on orthonormalise $(1,X,X^2)$. $\|1\|=1$ : $\varepsilon_0=1$.
+$e_1=X-(X|1)\cdot1=X-\frac12$, $\|e_1\|^2=\int_0^1\left(t-\frac12\right)^2dt=\frac1{12}$, donc $\varepsilon_1=\sqrt3(2X-1)$.
+$(X^2|1)=\frac13$, $(X^2|\varepsilon_1)=\sqrt3\int_0^1(2t^3-t^2)\,dt=\frac{\sqrt3}6$, d'où $e_2=X^2-\frac13-\frac{\sqrt3}6\sqrt3(2X-1)=X^2-X+\frac16$ et
+$\|e_2\|^2=\frac1{180}$ : $\varepsilon_2=\sqrt5(6X^2-6X+1)$.
+\end{exemple}
+
+\serie{Exercices}
+
+\begin{exo}{ph-gs}{2}{une base orthonormée d'un hyperplan de $\R^4$}
+Dans $\R^4$ muni du produit scalaire canonique, on note $F=\{(x,y,z,t)\,:\,x+y+z-t=0\}$. Déterminer une base orthonormée de $F$.
+\end{exo}
+
+% =====================================================================
+\subsection{Bases orthonormées en dimension finie}\label{ss:bon}
+
+\begin{theoreme}\label{t:existence}
+Tout espace euclidien (non réduit à $\{0\}$) possède une base orthonormée. Toute famille orthonormée se complète en une base orthonormée.
+\end{theoreme}
+
+\begin{proof}
+On applique Gram-Schmidt à une base de $E$ (ou à une base complétant la famille orthonormée : les premiers vecteurs ne sont pas modifiés).
+\end{proof}
+
+\begin{theoreme}[calculs dans une base orthonormée]\label{t:calculs}
+Soit $\mathcal B=(\varepsilon_1,\dots,\varepsilon_n)$ une base orthonormée de $E$.
+\begin{itemize}
+\item Coordonnées : $x=\sum_{k=1}^n(x|\varepsilon_k)\varepsilon_k$.
+\item Si $X$, $Y$ sont les colonnes des coordonnées de $x$, $y$ dans $\mathcal B$ : $(x|y)=\sum x_ky_k={}^tXY$ et $\|x\|^2=\sum x_k^2$.
+\item Matrice d'un endomorphisme : si $A=\Mat_{\mathcal B}(f)$, alors $a_{ij}=(\varepsilon_i|f(\varepsilon_j))$.
+\end{itemize}
+\end{theoreme}
+
+\begin{proof}
+Si $x=\sum x_k\varepsilon_k$, alors $(x|\varepsilon_\ell)=\sum_kx_k(\varepsilon_k|\varepsilon_\ell)=x_\ell$. Le reste s'obtient en développant par bilinéarité,
+avec $(\varepsilon_k|\varepsilon_\ell)=\delta_{k\ell}$ ; pour la matrice, $(\varepsilon_i|f(\varepsilon_j))$ est la $i$-ième coordonnée de $f(\varepsilon_j)$.
+\end{proof}
+
+\begin{attention}
+La formule $(x|y)=\sum x_ky_k$ n'est valable qu'avec des coordonnées dans une base \emph{orthonormée}. Dans une base quelconque, il faut
+développer par bilinéarité : $(x|y)=\sum_{k,\ell}x_ky_\ell(e_k|e_\ell)$.
+\end{attention}
+
+% =====================================================================
+\subsection{Orthogonal d'un sous-espace}\label{ss:orthogonal}
+
+\begin{definition}[orthogonal]\label{d:orthogonal}
+L'\emph{orthogonal} d'un sous-espace $F$ est $F^\perp=\{x\in E\ :\ \forall y\in F,\ (x|y)=0\}$. Deux sous-espaces $F$ et $G$ sont \emph{orthogonaux}
+si tout vecteur de $F$ est orthogonal à tout vecteur de $G$.
+\end{definition}
+
+\begin{proposition}\label{p:orthogonal}
+$F^\perp$ est un sous-espace vectoriel de $E$. Pour que $x\in F^\perp$, il suffit que $x$ soit orthogonal aux vecteurs d'une famille génératrice
+de $F$. Si $F\subset G$, alors $G^\perp\subset F^\perp$. Enfin $\{0\}^\perp=E$ et $E^\perp=\{0\}$.
+\end{proposition}
+
+\begin{theoreme}[supplémentaire orthogonal]\label{t:supp}
+Si $F$ est de dimension finie, $E=F\oplus F^\perp$. Si $E$ est euclidien : $\dim F^\perp=\dim E-\dim F$ et $(F^\perp)^\perp=F$.
+\end{theoreme}
+
+\begin{proof}
+$F\cap F^\perp=\{0\}$ car un vecteur de l'intersection vérifie $(x|x)=0$. Pour $x\in E$, soit $(\varepsilon_1,\dots,\varepsilon_p)$ une base orthonormée de $F$
+et $x_F=\sum(x|\varepsilon_k)\varepsilon_k\in F$. Alors $(x-x_F|\varepsilon_j)=(x|\varepsilon_j)-(x|\varepsilon_j)=0$ pour tout $j$, donc $x-x_F\in F^\perp$ et
+$x=x_F+(x-x_F)$. En dimension finie, on en déduit la dimension ; enfin $F\subset(F^\perp)^\perp$ et les dimensions sont égales.
+\end{proof}
+
+\begin{methode}{Déterminer l'orthogonal d'un sous-espace}\label{m:orthogonal}
+\begin{itemize}
+\item $F$ donné par une famille génératrice $(f_1,\dots,f_p)$ : $x\in F^\perp\iff(x|f_1)=\cdots=(x|f_p)=0$, ce qui donne des \emph{équations} de $F^\perp$.
+\item Dans $\R^n$ canonique, $F$ donné par des équations $a_1x_1+\cdots+a_nx_n=0$ : les vecteurs $(a_1,\dots,a_n)$ des coefficients
+\emph{engendrent} $F^\perp$. Un hyperplan d'équation $ax+by+cz=0$ a pour orthogonal la droite dirigée par $(a,b,c)$ (vecteur normal).
+\item Toujours contrôler par les dimensions : $\dim F^\perp=n-\dim F$.
+\end{itemize}
+\end{methode}
+
+\begin{exemple}\label{x:orthogonal}
+Dans $\R^3$, $F=\vect\big((1,1,1)\big)$ : $(x,y,z)\in F^\perp\iff x+y+z=0$, plan de base $\big((-1,1,0),(-1,0,1)\big)$. La droite $G=\vect\big((-1,-1,2)\big)$ est
+orthogonale à $F$ mais $G\neq F^\perp$ : être orthogonaux ne suffit pas, il faut aussi les bonnes dimensions.
+\end{exemple}
+
+\begin{exemple}\label{x:sym}
+Dans $\Mn\R$ muni de $(A|B)=\operatorname{tr}({}^tAB)$, les sous-espaces $\mathcal S_n(\R)$ (symétriques) et $\mathcal A_n(\R)$ (antisymétriques) sont orthogonaux :
+si ${}^tS=S$ et ${}^tA=-A$, $(S|A)=\operatorname{tr}(SA)=\operatorname{tr}({}^t(SA))=\operatorname{tr}({}^tA\,{}^tS)=-\operatorname{tr}(AS)=-(S|A)$. Comme
+$\Mn\R=\mathcal S_n\oplus\mathcal A_n$, on a $\mathcal A_n(\R)=\mathcal S_n(\R)^\perp$.
+\end{exemple}
+
+% =====================================================================
+\subsection{Projection orthogonale, distance}\label{ss:projection}
+
+\begin{definition}[projection orthogonale]\label{d:proj}
+Si $F$ est de dimension finie, la \emph{projection orthogonale} sur $F$, notée $p_F$, est la projection sur $F$ parallèlement à $F^\perp$.
+On a $\operatorname{Im}p_F=F$ et $\operatorname{Ker}p_F=F^\perp$.
+\end{definition}
+
+\begin{theoreme}[caractérisations]\label{t:proj}
+Soit $F$ de dimension finie et $x\in E$.
+\begin{itemize}
+\item $p_F(x)$ est l'unique vecteur $y$ tel que $y\in F$ et $x-y\in F^\perp$.
+\item Si $(\varepsilon_1,\dots,\varepsilon_p)$ est une base \emph{orthonormée} de $F$ : $p_F(x)=\sum_{k=1}^p(x|\varepsilon_k)\varepsilon_k$.
+\end{itemize}
+\end{theoreme}
+
+\begin{methode}{Calculer un projeté orthogonal}\label{m:proj}
+\begin{itemize}
+\item \textbf{Avec une base orthonormée} $(\varepsilon_k)$ de $F$ (obtenue au besoin par Gram-Schmidt) : $p_F(x)=\sum(x|\varepsilon_k)\varepsilon_k$.
+\item \textbf{Avec une base quelconque} $(f_1,\dots,f_p)$ de $F$ : écrire $p_F(x)=\sum\lambda_jf_j$ et résoudre le système $(x-p_F(x)|f_i)=0$, $i\in\ient1p$.
+\item \textbf{Sur une droite} $D=\vect(u)$ : $p_D(x)=\frac{(x|u)}{\|u\|^2}u$. \textbf{Sur un hyperplan} $H=\vect(u)^\perp$ : $p_H(x)=x-\frac{(x|u)}{\|u\|^2}u$.
+\item Si $\dim F^\perp<\dim F$, il est plus rapide de projeter sur $F^\perp$ et d'utiliser $p_F=\Id-p_{F^\perp}$.
+\end{itemize}
+\end{methode}
+
+\begin{exemple}[matrice d'une projection]\label{x:projplan}
+Projection orthogonale sur le plan $P:x+y+z=0$ de $\R^3$. Un vecteur normal est $u=(1,1,1)$, $\|u\|^2=3$, donc
+$p_P(x)=x-\frac{(x|u)}3u$. Matriciellement, $p_P$ a pour matrice dans la base canonique
+\[A=I_3-\frac13\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix}=\frac13\begin{pmatrix}2&-1&-1\\-1&2&-1\\-1&-1&2\end{pmatrix}.\]
+Contrôles : $A^2=A$, $A$ est symétrique, $\operatorname{tr}A=2=\dim P$.
+\end{exemple}
+
+\begin{definition}[distance à un sous-espace]\label{d:dist}
+La distance de $x$ à $F$ est $d(x,F)=\inf_{u\in F}\|x-u\|$.
+\end{definition}
+
+\begin{theoreme}[meilleure approximation]\label{t:dist}
+Si $F$ est de dimension finie : $d(x,F)=\|x-p_F(x)\|$, et $p_F(x)$ est l'unique vecteur de $F$ où cette borne inférieure est atteinte.
+De plus $\|x\|^2=\|p_F(x)\|^2+d(x,F)^2$.
+\end{theoreme}
+
+\begin{proof}
+Pour $u\in F$ : $x-u=\big(x-p_F(x)\big)+\big(p_F(x)-u\big)$, le premier vecteur dans $F^\perp$, le second dans $F$. Par Pythagore,
+$\|x-u\|^2=\|x-p_F(x)\|^2+\|p_F(x)-u\|^2\geq\|x-p_F(x)\|^2$, avec égalité si et seulement si $u=p_F(x)$.
+\end{proof}
+
+\begin{corollaire}[inégalité de Bessel]\label{c:bessel}
+Si $(\varepsilon_1,\dots,\varepsilon_p)$ est orthonormée : $\sum_{k=1}^p(x|\varepsilon_k)^2\leq\|x\|^2$, avec égalité si et seulement si $x\in\vect(\varepsilon_1,\dots,\varepsilon_p)$.
+\end{corollaire}
+
+\begin{methode}{Résoudre un problème de minimisation}\label{m:min}
+Pour calculer $\inf_{(a,b)}\int_0^1\big(f(t)-at-b\big)^2dt$ (ou une somme de carrés) :
+\begin{enumerate}
+\item reconnaître $\|f-g\|^2$ pour un produit scalaire bien choisi, avec $g$ décrivant un sous-espace $F$ de dimension finie ;
+\item la borne inférieure vaut $d(f,F)^2=\|f-p_F(f)\|^2$ ;
+\item calculer $p_F(f)$ par les conditions $(f-p_F(f)|g_i)=0$ pour une base $(g_i)$ de $F$ ;
+\item conclure avec $d(f,F)^2=\|f\|^2-\|p_F(f)\|^2=(f-p_F(f)\,|\,f)$, souvent plus rapide.
+\end{enumerate}
+\end{methode}
+
+\begin{exemple}\label{x:min}
+$m=\inf_{(a,b)\in\R^2}\int_0^1(t^2-at-b)^2\,dt$. Dans $\mathcal C^0([0,1])$, $m=d(f,F)^2$ avec $f(t)=t^2$ et $F=\R_1[X]$. On cherche $p=at+b$ avec
+$(f-p|1)=0$ et $(f-p|t)=0$ : $\frac13-\frac a2-b=0$ et $\frac14-\frac a3-\frac b2=0$, d'où $a=1$, $b=-\frac16$. Alors
+\[m=(f-p|f)=\int_0^1\left(t^2-t+\frac16\right)t^2\,dt=\frac15-\frac14+\frac1{18}=\frac1{180}.\]
+\end{exemple}
+
+\serie{Exercices}
+
+\begin{exo}{ph-proj}{2}{projection sur un plan de $\R^3$}
+Dans $\R^3$ canonique, soit $P=\vect\big((1,1,0),(1,0,1)\big)$.
+\q{1.} Déterminer un vecteur normal à $P$, puis la matrice dans la base canonique de la projection orthogonale sur $P$.
+\q{2.} Calculer la distance de $(1,2,3)$ à $P$.
+\end{exo}
+
+\begin{exo}{ph-min}{3}{une minimisation}
+Calculer $\displaystyle\inf_{(a,b,c)\in\R^3}\int_0^1\big(t^3-at^2-bt-c\big)^2dt$. On pourra utiliser la base orthonormée de $\R_2[X]$ de l'exemple~\ref{x:gs}.
+\end{exo}
+
+% =====================================================================
+\subsection{Quelle méthode ? Synthèse}\label{ss:synthese}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\small
+\begin{tabular}{p{0.42\linewidth}p{0.51\linewidth}}
+\hline
+\textbf{On veut\dots} & \textbf{Outil}\\\hline
+montrer qu'on a un produit scalaire & 5 points, « défini » en dernier (méthode~\ref{m:ps})\\
+une inégalité avec $\sum a_kb_k$ ou $\int fg$ & Cauchy-Schwarz (méthode~\ref{m:cs})\\
+une base orthonormée & Gram-Schmidt (méthode~\ref{m:gs})\\
+coordonnées, produit scalaire, matrice & base orthonormée (théorème~\ref{t:calculs})\\
+l'orthogonal d'un sous-espace & équations $(x|f_i)=0$ (méthode~\ref{m:orthogonal})\\
+un projeté orthogonal & base orthonormée, ou système (méthode~\ref{m:proj})\\
+une distance, un $\inf$ de carrés & $d(x,F)=\|x-p_F(x)\|$ (méthode~\ref{m:min})\\\hline
+\end{tabular}
+\end{center}
+
+\begin{attention}\textbf{Pièges fréquents.}
+\begin{itemize}[leftmargin=1.1em]
+\item Oublier « défini » (ou le justifier par « une somme de carrés est nulle » sans dire pourquoi chaque terme l'est).
+\item Calculer $\sum x_ky_k$ avec des coordonnées dans une base non orthonormée.
+\item Écrire $p_F(x)=\sum(x|f_k)f_k$ avec une base $(f_k)$ non orthonormée.
+\item Oublier de normaliser dans Gram-Schmidt, ou retirer les composantes sur les $u_j$ au lieu des $\varepsilon_j$.
+\item Croire que deux sous-espaces orthogonaux sont l'orthogonal l'un de l'autre (contrôler les dimensions).
+\end{itemize}
+\end{attention}
+
+\begin{essentiel}
+\begin{itemize}[leftmargin=1.1em,itemsep=2pt]
+\item Produit scalaire : bilinéaire, symétrique, défini positif. Usuels : $\sum x_ky_k$, $\int_a^bfg$, $\int_0^1PQ$, $\operatorname{tr}({}^tAB)$.
+\item $\|x+y\|^2=\|x\|^2+2(x|y)+\|y\|^2$ ; $|(x|y)|\leq\|x\|\|y\|$, égalité si et seulement si colinéaires.
+\item Gram-Schmidt : $e_k=u_k-\sum_{j<k}(u_k|\varepsilon_j)\varepsilon_j$, $\varepsilon_k=\frac{e_k}{\|e_k\|}$.
+\item Base orthonormée : $x=\sum(x|\varepsilon_k)\varepsilon_k$, $(x|y)={}^tXY$, $a_{ij}=(\varepsilon_i|f(\varepsilon_j))$.
+\item $F$ de dimension finie : $E=F\oplus F^\perp$ ; $p_F(x)\in F$, $x-p_F(x)\in F^\perp$ ; $d(x,F)=\|x-p_F(x)\|$.
+\end{itemize}
+\end{essentiel}
+
+% =====================================================================
+%                              CORRIGÉS
+% =====================================================================
+\clearpage
+\renewcommand{\ongletcouleur}{Ocre}
+\section{Corrigés}\label{sec:corriges-ph}
+
+\begin{corrige}{ph-ps}
+\choix{les cinq points de la méthode~\ref{m:ps}.}
+L'application est à valeurs réelles. Elle est symétrique, et linéaire à gauche car $P\mapsto P(0)$, $P\mapsto P'(0)$, $P\mapsto P''(0)$ sont linéaires.
+Positive : $(P|P)=P(0)^2+P'(0)^2+P''(0)^2\geq0$. Définie : si $(P|P)=0$, chaque carré est nul, donc $P(0)=P'(0)=P''(0)=0$. Pour $P=a+bX+cX^2$, on a
+$P(0)=a$, $P'(0)=b$, $P''(0)=2c$, donc $a=b=c=0$ et $P=0$.
+
+Sur $\R_3[X]$, ce n'est plus un produit scalaire : $P=X^3\neq0$ vérifie $(P|P)=0$.
+\retenir{l'étape « définie » utilise le degré : trois conditions déterminent un polynôme de degré au plus $2$, pas de degré $3$.}
+\end{corrige}
+
+\begin{corrige}{ph-cs}
+\q{1.} $f>0$ et continue, donc $\sqrt f$ et $\frac1{\sqrt f}$ sont continues sur $[0,1]$. Cauchy-Schwarz dans $\mathcal C^0([0,1])$ avec $\sqrt f$ et $\frac1{\sqrt f}$ :
+\[1=\left(\int_0^1\sqrt f\cdot\frac1{\sqrt f}\right)^2\leq\int_0^1f\times\int_0^1\frac1f.\]
+Égalité si et seulement si $\sqrt f$ et $\frac1{\sqrt f}$ sont colinéaires : $\sqrt f=\lambda\frac1{\sqrt f}$, soit $f=\lambda$ constante (strictement positive).
+\q{2.} Cauchy-Schwarz dans $\R^n$ avec $a=(1,2,\dots,n)$ et $x=(x_1,\dots,x_n)$ : $\left(\sum kx_k\right)^2\leq\sum k^2\sum x_k^2$, et $\sum_{k=1}^nk^2=\frac{n(n+1)(2n+1)}6$.
+\retenir{le membre de droite indique les deux vecteurs : ici $\sum k^2$ désigne le vecteur $(1,\dots,n)$.}
+\end{corrige}
+
+\begin{corrige}{ph-gs}
+\choix{une base de $F$, puis Gram-Schmidt (méthode~\ref{m:gs}).}
+$t=x+y+z$ : $F=\vect(u_1,u_2,u_3)$ avec $u_1=(1,0,0,1)$, $u_2=(0,1,0,1)$, $u_3=(0,0,1,1)$, famille libre, et $\dim F=3$.
+\etape{$\varepsilon_1$} $\|u_1\|=\sqrt2$ : $\varepsilon_1=\frac1{\sqrt2}(1,0,0,1)$.
+\etape{$\varepsilon_2$} $(u_2|\varepsilon_1)=\frac1{\sqrt2}$, $e_2=u_2-\frac12(1,0,0,1)=\left(-\frac12,1,0,\frac12\right)$ ; on prend $2e_2=(-1,2,0,1)$, de norme $\sqrt6$ :
+$\varepsilon_2=\frac1{\sqrt6}(-1,2,0,1)$.
+\etape{$\varepsilon_3$} $(u_3|\varepsilon_1)=\frac1{\sqrt2}$, $(u_3|\varepsilon_2)=\frac1{\sqrt6}$ :
+$e_3=u_3-\frac12(1,0,0,1)-\frac16(-1,2,0,1)=\left(-\frac13,-\frac13,1,\frac13\right)$. On prend $3e_3=(-1,-1,3,1)$, de norme $\sqrt{12}=2\sqrt3$ :
+$\varepsilon_3=\frac1{2\sqrt3}(-1,-1,3,1)$.
+
+Contrôle : les trois vecteurs vérifient $x+y+z-t=0$ et sont deux à deux orthogonaux. $(\varepsilon_1,\varepsilon_2,\varepsilon_3)$ est une base orthonormée de $F$.
+\end{corrige}
+
+\begin{corrige}{ph-proj}
+\q{1.} $n=(a,b,c)$ est normal à $P$ si et seulement si $a+b=0$ et $a+c=0$ : $n=(1,-1,-1)$, $\|n\|^2=3$. Par la méthode~\ref{m:proj} (hyperplan),
+$p_P(x)=x-\frac{(x|n)}3n$, de matrice
+\[I_3-\frac13\begin{pmatrix}1&-1&-1\\-1&1&1\\-1&1&1\end{pmatrix}=\frac13\begin{pmatrix}2&1&1\\1&2&-1\\1&-1&2\end{pmatrix}.\]
+\q{2.} $d(x,P)=\|x-p_P(x)\|=\frac{|(x|n)|}{\|n\|}$. Pour $x=(1,2,3)$ : $(x|n)=1-2-3=-4$, donc $d=\frac4{\sqrt3}$.
+\retenir{distance à un hyperplan de vecteur normal $n$ : $d(x,H)=\frac{|(x|n)|}{\|n\|}$.}
+\end{corrige}
+
+\begin{corrige}{ph-min}
+\choix{reconnaître $d(X^3,\R_2[X])^2$ pour $(P|Q)=\int_0^1PQ$ (méthode~\ref{m:min}).}
+La borne inférieure vaut $\|X^3-p(X^3)\|^2$ où $p$ est la projection orthogonale sur $\R_2[X]$. Avec la base orthonormée
+$(\varepsilon_0,\varepsilon_1,\varepsilon_2)=\big(1,\sqrt3(2X-1),\sqrt5(6X^2-6X+1)\big)$ :
+$(X^3|\varepsilon_0)=\frac14$, $(X^3|\varepsilon_1)=\sqrt3\left(\frac25-\frac14\right)=\frac{3\sqrt3}{20}$, $(X^3|\varepsilon_2)=\sqrt5\left(1-\frac65+\frac14\right)=\frac{\sqrt5}{20}$.
+Par Pythagore, $\|p(X^3)\|^2=\frac1{16}+\frac{27}{400}+\frac5{400}=\frac{57}{400}$, et $\|X^3\|^2=\int_0^1t^6=\frac17$. Donc
+\[\inf=\frac17-\frac{57}{400}=\frac1{2800}.\]
+Le minimum est atteint pour $p(X^3)=\frac14+\frac{3\sqrt3}{20}\sqrt3(2X-1)+\frac{\sqrt5}{20}\sqrt5(6X^2-6X+1)=\frac32X^2-\frac35X+\frac1{20}$.
+\retenir{avec une base orthonormée, $d(x,F)^2=\|x\|^2-\sum(x|\varepsilon_k)^2$ : aucun système à résoudre.}
+\end{corrige}
+
+\end{document}

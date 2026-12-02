@@ -117,6 +117,8 @@ qui est acquis et ce qu'il faut revoir. Justifier chaque réponse en citant la p
 6 & Propriétés métriques et enveloppes & 13 min\\
 7 & Séries numériques & 15 min\\
 8 & Séries entières & 25 min\\
+9 & Espaces préhilbertiens & 20 min\\
+10 & Isométries d'un espace euclidien & 20 min\\
 \bottomrule
 \end{tabular}}
 
@@ -1460,6 +1462,180 @@ Question 3 & Série de Taylor et reste : §1.1 (corollaire~1.2, théorème~1.6) 
 Question 4 & DSE usuels (table~1.1) et méthode~1.5 ; 4.e : corollaire~1.30, exercice~1.8.\\
 Partie D & Fonction somme : th.~1.29, méthode~1.4 ; équation différentielle : méthode~1.7, exercice~1.11.\\
 Temps & Plus de 30 min au total : les DSE usuels ne sont pas automatiques ; faire refaire les questions 2 et 4 la séance suivante.\\
+\end{tabularx}
+\fi
+\fi
+\ifnum\numexpr\CHAP*(\CHAP-15)\relax=0
+% ======================================================================
+%  CHAPITRE 9 — ESPACES PRÉHILBERTIENS (\CHAP = 15)
+% ======================================================================
+\bilan{9}{Espaces préhilbertiens}{20 min}
+
+\partie{Partie A --- Cours}
+\begin{enumerate}
+\item \emph{Vrai ou faux ?} Justifier par une preuve courte ou un contre-exemple.
+  \begin{enumerate}
+  \item Sur $\R^2$, $\big((x_1,x_2)\,|\,(y_1,y_2)\big)=x_1y_1+2x_2y_2$ est un produit scalaire.
+  \item Sur $\R^2$, $\big((x_1,x_2)\,|\,(y_1,y_2)\big)=x_1y_2+x_2y_1$ est un produit scalaire.
+  \item Dans un espace euclidien, si $x$ est orthogonal à tous les vecteurs d'une base, alors $x=0$.
+  \item Si $F$ et $G$ sont deux sous-espaces orthogonaux de $\R^3$, alors $G=F^\perp$.
+  \item Si $X$ et $Y$ sont les coordonnées de $x$ et $y$ dans une base quelconque, alors $(x|y)={}^tXY$.
+  \item Si $\|x+y\|=\|x\|+\|y\|$, alors $x$ et $y$ sont colinéaires.
+  \end{enumerate}
+\item Soient $F\subset G$ deux sous-espaces d'un espace préhilbertien $E$. Montrer que $G^\perp\subset F^\perp$.
+\end{enumerate}
+
+\partie{Partie B --- Produit scalaire et Gram-Schmidt}
+\begin{enumerate}\setcounter{enumi}{2}
+\item Montrer que $(P|Q)=P(1)Q(1)+\int_0^1P'(t)Q'(t)\,dt$ est un produit scalaire sur $\R[X]$.
+\item Dans $\R^3$ canonique, orthonormaliser la famille $\big((1,0,1),(1,1,1)\big)$.
+\end{enumerate}
+
+\partie{Partie C --- Projection et distance}
+\begin{enumerate}\setcounter{enumi}{4}
+\item Dans $\R^3$ canonique, soit $P$ le plan d'équation $x-2y+2z=0$. Donner la matrice dans la base canonique de la projection orthogonale sur $P$,
+puis la distance de $(1,1,1)$ à $P$.
+\item Calculer $\displaystyle\inf_{a\in\R}\int_0^1(e^t-a)^2\,dt$.
+\end{enumerate}
+
+\ifprof
+\corrige
+\q{1.a)} \emph{Vrai.} Bilinéaire et symétrique ; $(x|x)=x_1^2+2x_2^2\geq0$, nul si et seulement si $x_1=x_2=0$ \prop{méth.~1.1}.
+
+\q{1.b)} \emph{Faux.} $\big((1,0)|(1,0)\big)=0$ avec $(1,0)\neq0$ : l'application n'est pas définie (elle n'est même pas positive : $\big((1,-1)|(1,-1)\big)=-2$).
+
+\q{1.c)} \emph{Vrai.} $x$ est alors orthogonal à tout vecteur (combinaison linéaire des vecteurs de la base), en particulier à lui-même : $(x|x)=0$, donc $x=0$
+\prop{prop.~1.18}.
+
+\q{1.d)} \emph{Faux.} $F=\vect\big((1,0,0)\big)$ et $G=\vect\big((0,1,0)\big)$ sont orthogonales, mais $F^\perp$ est le plan $x=0$ \prop{ex.~1.20}.
+
+\q{1.e)} \emph{Faux} en général : vrai seulement dans une base \emph{orthonormée} \prop{th.~1.16}. Contre-exemple : $\R^2$ canonique, base $\big((1,0),(1,1)\big)$ ;
+$x=(1,1)$ a pour coordonnées $(0,1)$, et ${}^tXX=1\neq\|x\|^2=2$.
+
+\q{1.f)} \emph{Vrai.} En élevant au carré : $2(x|y)=2\|x\|\|y\|$, cas d'égalité de Cauchy-Schwarz \prop{th.~1.6}.
+
+\q{2.} Soit $x\in G^\perp$ et $y\in F$. Comme $F\subset G$, $y\in G$, donc $(x|y)=0$. Ainsi $x\in F^\perp$ \prop{prop.~1.18}.
+
+\q{3.} Symétrique ; linéaire à gauche (évaluation, dérivation et intégrale linéaires) ; $(P|P)=P(1)^2+\int_0^1P'^2\geq0$. Si $(P|P)=0$, les deux termes positifs
+sont nuls : $P(1)=0$ et $P'^2$, continue positive d'intégrale nulle sur $[0,1]$, est nulle. Donc $P'=0$ sur $[0,1]$, donc $P'=0$ (infinité de racines) : $P$ est
+constant, égal à $P(1)=0$ \prop{méth.~1.1}.
+
+\q{4.} $\varepsilon_1=\frac1{\sqrt2}(1,0,1)$ ; $(u_2|\varepsilon_1)=\sqrt2$, $e_2=(1,1,1)-(1,0,1)=(0,1,0)$, déjà unitaire : $\varepsilon_2=(0,1,0)$ \prop{méth.~1.3}.
+
+\q{5.} $n=(1,-2,2)$ est normal à $P$, $\|n\|^2=9$ ; $p_P(x)=x-\frac{(x|n)}9n$ \prop{méth.~1.5}, de matrice
+\[I_3-\frac19n\,{}^tn=\frac19\pmat{8&2&-2\\2&5&4\\-2&4&5}.\]
+Distance : $\frac{|(x|n)|}{\|n\|}=\frac{|1-2+2|}3=\frac13$.
+
+\q{6.} C'est $d(\exp,F)^2$ dans $\mathcal C^0([0,1])$ avec $F=\vect(1)$ \prop{méth.~1.6}. $p_F(\exp)=\frac{(\exp|1)}{\|1\|^2}1=e-1$, et
+$\inf=\|\exp\|^2-(e-1)^2=\frac{e^2-1}2-(e-1)^2=\frac{(e-1)(3-e)}2$.
+
+\begin{GRILLE}
+\begin{tabularx}{\linewidth}{QNN}
+\entete
+1.a--b & Les trois propriétés d'un produit scalaire [déf.~1.1]. & « Vrai » en b) : le caractère défini positif n'est pas testé ; ne pense pas à évaluer $(x|x)$ sur un vecteur simple.\\
+1.c & Orthogonal d'un sous-espace : tester une famille génératrice. & Pas de lien avec $(x|x)=0$ : « défini » mal compris.\\
+1.d & Orthogonaux $\neq$ orthogonal l'un de l'autre. & « Vrai » : les dimensions ne sont pas contrôlées.\\
+1.e & Calcul en base orthonormée [th.~1.16]. & « Vrai » : piège principal du chapitre, à reprendre avec un exemple.\\
+1.f & Cas d'égalité de Cauchy-Schwarz. & Pas d'idée : ne pense pas à élever au carré.\\
+2 & Manipuler la définition de $F^\perp$. & Raisonnement à l'envers ($x\in F^\perp\Rightarrow\dots$) : rédaction d'une inclusion à revoir.\\\midrule
+3 & Méthode en cinq points, étape « définie ». & S'arrête à « somme de termes positifs nulle » sans conclure $P=0$ ; oublie $P(1)=0$.\\
+4 & Gram-Schmidt [méth.~1.3]. & Retire la composante sur $u_1$ au lieu de $\varepsilon_1$ ; oublie de normaliser.\\\midrule
+5 & Projection sur un hyperplan, matrice $I-\frac{n\,{}^tn}{\|n\|^2}$, distance. & Matrice non symétrique ou de trace $\neq2$ : formule de projection non sue ; distance sans la norme de $n$.\\
+6 & Minimisation = distance au carré [méth.~1.6]. & Dérive par rapport à $a$ : correct mais ne reconnaît pas la projection ; erreur sur $\|\exp\|^2$.\\
+\bottomrule
+\end{tabularx}
+\end{GRILLE}
+
+\partie{Lecture du diagnostic : quoi reprendre}
+\begin{tabularx}{\linewidth}{>{\leavevmode\sffamily\bfseries\footnotesize\color{Bleu}}p{2.2cm}>{\raggedright\arraybackslash\footnotesize}X}
+Partie A & Erreurs en V/F : relire les §1.1, 1.2 et 1.5 du livret (définitions, Cauchy-Schwarz, orthogonal), et refaire l'exemple~1.20.\\
+Partie B & Produit scalaire : méthode~1.1 et exercice~1.1 ; Gram-Schmidt : méthode~1.3, exercice~1.3.\\
+Partie C & Projection : méthode~1.5, exemple~1.24 ; minimisation : méthode~1.6, exemple~1.28.\\
+Temps & Plus de 25 min : les formules de projection ne sont pas automatiques ; refaire les questions 4 et 5 la séance suivante.\\
+\end{tabularx}
+\fi
+\fi
+\ifnum\numexpr\CHAP*(\CHAP-16)\relax=0
+% ======================================================================
+%  CHAPITRE 10 — ISOMÉTRIES D'UN ESPACE EUCLIDIEN (\CHAP = 16)
+% ======================================================================
+\bilan{10}{Isométries d'un espace euclidien}{20 min}
+
+\partie{Partie A --- Cours}
+\begin{enumerate}
+\item \emph{Vrai ou faux ?} Justifier par une preuve courte ou un contre-exemple.
+  \begin{enumerate}
+  \item Une matrice de déterminant $1$ est orthogonale.
+  \item Si $A\in\mathrm O_n(\R)$, alors $A^{-1}={}^tA$.
+  \item Une projection orthogonale sur un plan de $\R^3$ est une isométrie.
+  \item Une matrice symétrique et orthogonale représente, dans une base orthonormée, une symétrie orthogonale.
+  \item La trace d'une rotation de $\R^3$ suffit à déterminer son angle.
+  \item La composée de deux réflexions du plan est une réflexion.
+  \end{enumerate}
+\end{enumerate}
+
+\partie{Partie B --- Reconnaître}
+\begin{enumerate}\setcounter{enumi}{1}
+\item Nature et éléments caractéristiques de l'endomorphisme de $\R^2$ de matrice $\frac12\pmat{1&\sqrt3\\\sqrt3&-1}$, puis de celui de matrice $\frac12\pmat{1&-\sqrt3\\\sqrt3&1}$.
+\item Même question pour l'endomorphisme de $\R^3$ de matrice $S=\frac19\pmat{7&4&-4\\4&1&8\\-4&8&1}$.
+\item Même question pour $R=\frac19\pmat{1&-4&8\\8&4&1\\-4&7&4}$.
+\end{enumerate}
+
+\partie{Partie C --- Écrire}
+\begin{enumerate}\setcounter{enumi}{4}
+\item Déterminer la matrice dans la base canonique de la rotation de $\R^3$ d'axe orienté par $(1,1,1)$ et d'angle $\frac{2\pi}3$.
+\end{enumerate}
+
+\ifprof
+\corrige
+\q{1.a)} \emph{Faux.} $\pmat{1&1\\0&1}$ est de déterminant $1$, mais ses colonnes ne sont pas orthogonales \prop{méth.~1.1}.
+
+\q{1.b)} \emph{Vrai.} ${}^tAA=I_n$ \prop{th.~1.2}.
+
+\q{1.c)} \emph{Faux.} Elle annule le vecteur normal $n\neq0$ : $\|p(n)\|=0\neq\|n\|$ \prop{ex.~1.9}.
+
+\q{1.d)} \emph{Vrai} \prop{th.~1.11} : $S^2={}^tSS=I_n$, c'est une symétrie, et elle est orthogonale car c'est une isométrie.
+
+\q{1.e)} \emph{Faux.} $\operatorname{tr}=1+2\cos\theta$ ne donne $\theta$ qu'au signe près ; le signe se lit sur $[u,v,f(v)]$ \prop{méth.~1.5}.
+
+\q{1.f)} \emph{Faux.} Le déterminant vaut $(-1)^2=1$ : c'est une rotation \prop{exercice~1.3}.
+
+\q{2.} La première matrice est symétrique, orthogonale, de déterminant $-1$ : réflexion. $AX=X$ : $x+\sqrt3y=2x$, axe $\vect\big((\sqrt3,1)\big)$ (angle $\frac\pi6$ avec
+$(Ox)$, ce qui correspond à $\theta=\frac\pi3$ dans le théorème~1.19). La seconde est $R_{\pi/3}$ : rotation d'angle $\frac\pi3$.
+
+\q{3.} Colonnes de $9S$ de norme $9$ et orthogonales ; $S$ symétrique, $\operatorname{tr}S=1$ : réflexion \prop{méth.~1.3}. $SX=-X$ donne la normale $n=(1,-2,2)$ :
+réflexion par rapport au plan $x-2y+2z=0$ (contrôle : $S=I_3-\frac29n\,{}^tn$).
+
+\q{4.} Colonnes de $9R$ de norme $9$ et orthogonales ; $\det R=1$ : rotation. $RX=X$ : axe orienté par $u=(1,2,2)$. $\operatorname{tr}R=1$ : $\cos\theta=0$. Avec
+$v=(2,-1,0)$, $Rv=\frac13(2,4,-5)$ et $[u,v,Rv]=\frac13\dt{1&2&2\\2&-1&0\\2&4&-5}=15>0$ : $\theta=\frac\pi2$ \prop{méth.~1.5}.
+
+\q{5.} Formule $\cos\theta\,I_3+\sin\theta\,K+(1-\cos\theta)\omega\,{}^t\omega$ avec $\omega=\frac1{\sqrt3}(1,1,1)$, ou bien remarquer que la rotation permute cycliquement
+$e_1\to e_2\to e_3\to e_1$ \prop{méth.~1.6} :
+\[\pmat{0&0&1\\1&0&0\\0&1&0}.\]
+Contrôles : $(1,1,1)$ est fixe, $\operatorname{tr}=0=1+2\cos\frac{2\pi}3$, et $[u,e_1,f(e_1)]=\dt{1&1&1\\1&0&0\\0&1&0}=1>0$.
+
+\begin{GRILLE}
+\begin{tabularx}{\linewidth}{QNN}
+\entete
+1.a--b & Définition et propriétés de $\mathrm O_n(\R)$. & « Vrai » en a) : confusion entre condition nécessaire et suffisante.\\
+1.c & Isométrie : conservation de la norme. & « Vrai » : confusion projection / symétrie orthogonale.\\
+1.d & Symétries orthogonales [th.~1.11]. & Pas de justification : lien entre $S^2=I$ et ${}^tS=S$ non fait.\\
+1.e & Angle d'une rotation : trace et produit mixte. & « Vrai » : erreur principale du chapitre.\\
+1.f & Déterminant d'une composée. & « Vrai » : classification du plan non sue.\\\midrule
+2 & Isométries du plan [th.~1.18, 1.19]. & Axe donné à l'angle $\frac\pi3$ au lieu de $\frac\pi6$ ; rotation non reconnue.\\
+3 & Reconnaître une réflexion. & Plan et normale confondus ($E_1$ et $E_{-1}$).\\
+4 & Axe et angle d'une rotation [méth.~1.5]. & Angle donné au signe près ; produit mixte mal calculé ; $v$ non orthogonal à $u$.\\\midrule
+5 & Écrire une rotation [méth.~1.6]. & Matrice de passage non orthonormée ; $PR P$ au lieu de $PR\,{}^tP$ ; pas de contrôle.\\
+\bottomrule
+\end{tabularx}
+\end{GRILLE}
+
+\partie{Lecture du diagnostic : quoi reprendre}
+\begin{tabularx}{\linewidth}{>{\leavevmode\sffamily\bfseries\footnotesize\color{Bleu}}p{2.2cm}>{\raggedright\arraybackslash\footnotesize}X}
+Partie A & Relire les §1.1 à 1.3 du livret et l'encadré « Pièges fréquents » du §1.7.\\
+Partie B & Plan : théorème~1.19 et exemple~1.20 ; espace : méthode~1.5, exemple~1.23, exercice~1.4.\\
+Partie C & Méthode~1.6 et exercice~1.5.\\
+Temps & Plus de 25 min : refaire les questions 3 et 4 la séance suivante.\\
 \end{tabularx}
 \fi
 \fi

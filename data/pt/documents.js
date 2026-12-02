@@ -9,22 +9,22 @@ LC.documents = {
   /* ---- Documents complets ---- */
   "livret-pt": {
     "titre": "Livret complet PT",
-    "sousTitre": "Tous les cours : rappels de première année (chapitres 0.x), puis chapitres 1 à 8",
+    "sousTitre": "Tous les cours : rappels de première année (chapitres 0.x), puis chapitres 1 à 10",
     "type": "complet",
     "fichier": "docs/pt/livres/livret-complet-PT.pdf",
-    "pages": 249,
+    "pages": 277,
     "version": "v1",
-    "maj": "2026-11-29",
-    "description": "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (calculs algébriques ; nombres réels et suites ; limites et continuité ; dérivabilité ; primitives et équations différentielles ; relations de comparaison et développements limités), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py)."
+    "maj": "2026-12-02",
+    "description": "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (calculs algébriques ; nombres réels et suites ; limites et continuité ; dérivabilité ; primitives et équations différentielles ; relations de comparaison et développements limités), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières, espaces préhilbertiens, isométries d'un espace euclidien. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py)."
   },
   "presentations-pt": {
     "titre": "Présentations complètes PT",
-    "sousTitre": "Toutes les présentations (rappels de première année, chapitres 1 à 5, 7 et 8)",
+    "sousTitre": "Toutes les présentations (rappels de première année, chapitres 1 à 5 et 7 à 10)",
     "type": "complet",
     "fichier": "docs/pt/presentations/presentations-completes-PT.pdf",
-    "pages": 992,
+    "pages": 1117,
     "version": "v1",
-    "maj": "2026-11-29",
+    "maj": "2026-12-02",
     "description": "Les présentations de tous les chapitres réunies en un seul PDF, avec un sommaire et des signets. En séance, on utilise la présentation du chapitre."
   },
   "presentations-pt-statique": {
@@ -32,9 +32,9 @@ LC.documents = {
     "sousTitre": "Une page par diapositive, pour réviser ou imprimer",
     "type": "complet",
     "fichier": "docs/pt/presentations/presentations-completes-PT-sans-animations.pdf",
-    "pages": 468,
+    "pages": 527,
     "version": "v1",
-    "maj": "2026-11-29",
+    "maj": "2026-12-02",
     "description": "La même présentation complète, chaque diapositive dans son état final."
   },
   /* ---- Chapitre 0.1 — Calculs algébriques ---- */
@@ -799,6 +799,118 @@ LC.documents = {
     "maj": "2026-11-27",
     "description": "Un exercice court qui reprend les notions essentielles du chapitre, à faire en début de séance sans document pour vérifier ce qui est acquis. Page 1 : l'énoncé ; ensuite : le corrigé et, pour chaque question, les notions testées et la lacune que révèle une erreur."
   },
+  /* ---- Chapitre 9 — Espaces préhilbertiens ---- */
+  "livre-prehilbert": {
+    "titre": "Espaces préhilbertiens",
+    "sousTitre": "Chapitre 9 · livret : cours, méthodes, exercices corrigés",
+    "type": "cours",
+    "fichier": "docs/pt/livres/livre-prehilbertiens.pdf",
+    "source": "docs/pt/sources/livre-prehilbertiens.tex",
+    "pages": 14,
+    "version": "v1",
+    "maj": "2026-12-02",
+    "description": "Produit scalaire et exemples usuels, norme et inégalité de Cauchy-Schwarz, orthogonalité et procédé de Gram-Schmidt, bases orthonormées, orthogonal d'un sous-espace, projection orthogonale, distance et problèmes de minimisation. Exercices corrigés à la fin."
+  },
+  "presentation-prehilbert": {
+    "titre": "Présentation — Espaces préhilbertiens",
+    "sousTitre": "Chapitre 9 · Support de deux séances · 5 exercices intégrés",
+    "type": "presentation",
+    "fichier": "docs/pt/presentations/presentation-prehilbertiens.pdf",
+    "source": "docs/pt/sources/presentation-prehilbertiens.tex",
+    "pages": 65,
+    "version": "v1",
+    "maj": "2026-12-02",
+    "description": "Les sept parties du livret avec animations, et cinq exercices : un produit scalaire sur R2[X], deux inégalités de Cauchy-Schwarz, Gram-Schmidt dans R3, projections sur une droite et sur un plan, une minimisation."
+  },
+  "presentation-prehilbert-statique": {
+    "titre": "Présentation — Espaces préhilbertiens (sans animations)",
+    "sousTitre": "Une page par diapositive",
+    "type": "presentation",
+    "fichier": "docs/pt/presentations/presentation-prehilbertiens-sans-animations.pdf",
+    "source": "docs/pt/sources/presentation-prehilbertiens.tex",
+    "pages": 30,
+    "version": "v1",
+    "maj": "2026-12-02",
+    "description": "La même présentation, une page par diapositive : pour relire ou imprimer."
+  },
+  "fiche-prehilbert": {
+    "titre": "Fiche de référence — Espaces préhilbertiens",
+    "sousTitre": "Chapitre 9 · imprimable",
+    "type": "fiche",
+    "fichier": "docs/pt/fiches/fiche-prehilbertiens.pdf",
+    "source": "docs/pt/sources/fiche-prehilbertiens.tex",
+    "pages": 2,
+    "version": "v1",
+    "maj": "2026-12-02",
+    "description": "Produit scalaire, Cauchy-Schwarz, Gram-Schmidt, calculs en base orthonormée, orthogonal, projection orthogonale et distance, choix de la méthode, pièges."
+  },
+  "bilan-prehilbert": {
+    "titre": "Exercice bilan — Espaces préhilbertiens",
+    "sousTitre": "Chapitre 9 · 20 min · énoncé, corrigé détaillé, notions évaluées",
+    "type": "bilan",
+    "fichier": "docs/pt/bilans/bilan-prehilbert.pdf",
+    "source": "docs/pt/sources/exercices-bilan.tex",
+    "pages": 3,
+    "version": "v1",
+    "maj": "2026-12-02",
+    "description": "Vrai ou faux (produit scalaire, orthogonal, base non orthonormée, Cauchy-Schwarz), un produit scalaire sur R[X], Gram-Schmidt, une projection sur un plan, une minimisation ; corrigé et grille de diagnostic."
+  },
+  /* ---- Chapitre 10 — Isométries d'un espace euclidien ---- */
+  "livre-isometries": {
+    "titre": "Isométries d'un espace euclidien",
+    "sousTitre": "Chapitre 10 · livret : cours, méthodes, exercices corrigés",
+    "type": "cours",
+    "fichier": "docs/pt/livres/livre-isometries.pdf",
+    "source": "docs/pt/sources/livre-isometries.tex",
+    "pages": 14,
+    "version": "v1",
+    "maj": "2026-12-02",
+    "description": "Matrices orthogonales, isométries vectorielles, symétries orthogonales et réflexions, orientation, produit mixte et produit vectoriel, isométries du plan, rotations de l'espace (axe et angle), matrice d'une rotation donnée. Exercices corrigés à la fin."
+  },
+  "presentation-isometries": {
+    "titre": "Présentation — Isométries d'un espace euclidien",
+    "sousTitre": "Chapitre 10 · Support de deux séances · 5 exercices intégrés",
+    "type": "presentation",
+    "fichier": "docs/pt/presentations/presentation-isometries.pdf",
+    "source": "docs/pt/sources/presentation-isometries.tex",
+    "pages": 60,
+    "version": "v1",
+    "maj": "2026-12-02",
+    "description": "Les sept parties du livret avec animations, et cinq exercices : une matrice orthogonale, écrire une réflexion, une isométrie du plan, axe et angle d'une rotation, écrire une rotation."
+  },
+  "presentation-isometries-statique": {
+    "titre": "Présentation — Isométries d'un espace euclidien (sans animations)",
+    "sousTitre": "Une page par diapositive",
+    "type": "presentation",
+    "fichier": "docs/pt/presentations/presentation-isometries-sans-animations.pdf",
+    "source": "docs/pt/sources/presentation-isometries.tex",
+    "pages": 29,
+    "version": "v1",
+    "maj": "2026-12-02",
+    "description": "La même présentation, une page par diapositive : pour relire ou imprimer."
+  },
+  "fiche-isometries": {
+    "titre": "Fiche de référence — Isométries",
+    "sousTitre": "Chapitre 10 · imprimable",
+    "type": "fiche",
+    "fichier": "docs/pt/fiches/fiche-isometries.pdf",
+    "source": "docs/pt/sources/fiche-isometries.tex",
+    "pages": 2,
+    "version": "v1",
+    "maj": "2026-12-02",
+    "description": "Matrices orthogonales, caractérisations des isométries, symétries orthogonales et réflexions, produit vectoriel, isométries du plan, rotations de l'espace, choix de la méthode, pièges."
+  },
+  "bilan-isometries": {
+    "titre": "Exercice bilan — Isométries d'un espace euclidien",
+    "sousTitre": "Chapitre 10 · 20 min · énoncé, corrigé détaillé, notions évaluées",
+    "type": "bilan",
+    "fichier": "docs/pt/bilans/bilan-isometries.pdf",
+    "source": "docs/pt/sources/exercices-bilan.tex",
+    "pages": 3,
+    "version": "v1",
+    "maj": "2026-12-02",
+    "description": "Vrai ou faux (déterminant et orthogonalité, projection, angle d'une rotation, composée de réflexions), deux isométries du plan, une réflexion et une rotation de l'espace, écrire une rotation ; corrigé et grille de diagnostic."
+  },
   /* ---- Autres documents ---- */
   "revision": {
     "titre": "Livret de révision — devoir de courbes",
@@ -1096,6 +1208,28 @@ LC.documents = {
     "pages": 9,
     "version": "v1",
     "maj": "2026-11-26",
+    "description": "Les cinq problèmes à travailler en séance après le cours, de la mise en application au niveau DS et concours, avec indications et corrections détaillées."
+  },
+  "selection-prehilbert": {
+    "titre": "Sélection — Espaces préhilbertiens",
+    "sousTitre": "5 problèmes après le cours : énoncés, indications, corrections",
+    "type": "selection",
+    "fichier": "docs/pt/selection/Selection_prehilbert.pdf",
+    "source": "docs/pt/sources/selection/Selection_prehilbert.tex",
+    "pages": 10,
+    "version": "v1",
+    "maj": "2026-12-02",
+    "description": "Les cinq problèmes à travailler en séance après le cours, de la mise en application au niveau DS et concours, avec indications et corrections détaillées."
+  },
+  "selection-isometries": {
+    "titre": "Sélection — Isométries d'un espace euclidien",
+    "sousTitre": "5 problèmes après le cours : énoncés, indications, corrections",
+    "type": "selection",
+    "fichier": "docs/pt/selection/Selection_isometries.pdf",
+    "source": "docs/pt/sources/selection/Selection_isometries.tex",
+    "pages": 9,
+    "version": "v1",
+    "maj": "2026-12-02",
     "description": "Les cinq problèmes à travailler en séance après le cours, de la mise en application au niveau DS et concours, avec indications et corrections détaillées."
   },
   /* ---- TD (générés par td/build_td.py) ---- */
@@ -1428,5 +1562,49 @@ LC.documents = {
     "version": "v1",
     "maj": "2026-11-30",
     "description": "Corrigé complet du DS 3 du 30 novembre 2026, rédigé par Le Collé (non officiel), toutes les étapes écrites : Exercice 1 page 1, Exercice 2 page 5, Exercice 3 page 9."
+  },
+  "td-prehilbert": {
+    "titre": "TD — Espaces préhilbertiens",
+    "sousTitre": "Chapitre 9 · 20 exercices · énoncés",
+    "type": "td",
+    "fichier": "docs/pt/td/TD_prehilbert.pdf",
+    "source": "docs/pt/sources/td/TD_prehilbert.tex",
+    "pages": 9,
+    "version": "v1",
+    "maj": "2026-12-02",
+    "description": "Tous les exercices du livret (fin de chaque partie du cours) et tous les exercices du TD de la classe, en quatre parties de difficulté croissante. Sans les corrections."
+  },
+  "td-prehilbert-corrections": {
+    "titre": "TD — Espaces préhilbertiens : corrections",
+    "sousTitre": "Chapitre 9 · corrections détaillées",
+    "type": "td",
+    "fichier": "docs/pt/td/TD_prehilbert_corrections.pdf",
+    "source": "docs/pt/sources/td/TD_prehilbert_corrections.tex",
+    "pages": 9,
+    "version": "v1",
+    "maj": "2026-12-02",
+    "description": "Les corrections détaillées des 20 exercices du TD, dans le même ordre et avec les mêmes numéros."
+  },
+  "td-isometries": {
+    "titre": "TD — Isométries d'un espace euclidien",
+    "sousTitre": "Chapitre 10 · 20 exercices · énoncés",
+    "type": "td",
+    "fichier": "docs/pt/td/TD_isometries.pdf",
+    "source": "docs/pt/sources/td/TD_isometries.tex",
+    "pages": 8,
+    "version": "v1",
+    "maj": "2026-12-02",
+    "description": "Tous les exercices du livret (fin de chaque partie du cours) et tous les exercices du TD de la classe, en quatre parties de difficulté croissante. Sans les corrections."
+  },
+  "td-isometries-corrections": {
+    "titre": "TD — Isométries d'un espace euclidien : corrections",
+    "sousTitre": "Chapitre 10 · corrections détaillées",
+    "type": "td",
+    "fichier": "docs/pt/td/TD_isometries_corrections.pdf",
+    "source": "docs/pt/sources/td/TD_isometries_corrections.tex",
+    "pages": 7,
+    "version": "v1",
+    "maj": "2026-12-02",
+    "description": "Les corrections détaillées des 20 exercices du TD, dans le même ordre et avec les mêmes numéros."
   }
 };
