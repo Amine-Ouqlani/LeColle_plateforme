@@ -5,7 +5,7 @@
   --bg: #fdfdfc;
   --ink: #1d2126;
   --ink-2: #4b525b;
-  --muted: #737a83;
+  --muted: #646b73;
   --line: #e4e6e9;
   --soft: #f4f5f6;
   --accent: #1f4e79;
@@ -368,3 +368,12 @@ a.dl::after, .dl-chips a::after { content: " ↓"; }
 .detail-sujet { padding: 4px 0 6px; }
 .detail-sujet p { margin: 6px 0; }
 @media (max-width: 600px) { .filtre-ent #sommaire-ent { margin-left: 0; width: 100%; } }
+
+/* cibles tactiles : 44 px minimum au doigt */
+@media (pointer: coarse) {
+  .rd-bar button, .rd-bar a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  .rd-outline button { padding-top: 10px; padding-bottom: 10px; }
+  .chap-switch a, .chap-switch span { width: 44px; height: 44px; }
+  .segments button { min-height: 44px; padding: 0 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .chap-menu > summary::after { transition: none; } }
