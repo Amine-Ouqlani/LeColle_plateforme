@@ -7,18 +7,8 @@ if (ancien) location.replace(ancien);
 
 cadre('pt', 'chapitres');
 
-/* les chapitres, regroupés par partie du programme ; un chapitre absent de la liste va dans « Autres chapitres » */
-const GROUPES = [
-  ['rappels', 'Rappels de première année', "Les outils de PTSI dont dépend toute l'année : à reprendre dès qu'un calcul bloque.", c => Number(c.num) < 1],
-  ['algebre', 'Algèbre', 'Espaces vectoriels et matrices, le déterminant et la réduction, puis les espaces euclidiens et leurs isométries.', c => ['al', 'determinants', 'red', 'prehilbert', 'isometries'].includes(c.id)],
-  ['analyse', 'Analyse', 'Séries numériques, séries entières et équations différentielles.', c => ['series', 'se', 'ed'].includes(c.id)],
-  ['geometrie', 'Géométrie', 'Courbes paramétrées, propriétés métriques et enveloppes.', c => ['courbes', 'metrique'].includes(c.id)],
-];
-const groupes = GROUPES.map(([id, titre, desc, test]) => ({ id, titre, desc, chap: [] }));
-const autres = { id: 'autres-chap', titre: 'Autres chapitres', desc: '', chap: [] };
-LC.chapitres.forEach(c => (groupes.find((g, i) => GROUPES[i][3](c)) || autres).chap.push(c));
-if (autres.chap.length) groupes.push(autres);
-groupes.forEach(g => g.chap.sort((x, y) => Number(x.num) - Number(y.num)));
+/* les chapitres, regroupés par partie du programme (groupes définis dans app.js, partagés avec la page chapitre) */
+const groupes = groupesChapitres();
 const pluriel = n => `${n} chapitre${n > 1 ? 's' : ''}`;
 
 const ligneChapitre = c => {
