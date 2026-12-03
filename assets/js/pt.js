@@ -11,15 +11,9 @@ cadre('pt', 'chapitres');
 const groupes = groupesChapitres();
 const pluriel = n => `${n} chapitre${n > 1 ? 's' : ''}`;
 
-const ligneChapitre = c => {
-  const R = ressourcesChapitre(c);
-  const acces = ['livret', 'fiche', 'bilan', 'problemes'].map(k => R.find(r => r.cle === k)).filter(Boolean)
-    .map(r => `<a href="chapitre.html?id=${c.id}#res-${r.cle}">${r.nom}</a>`).join('');
-  return `<li><span class="n">${c.num}</span><div>
-    <h3><a href="chapitre.html?id=${c.id}">${c.titre}</a></h3>
-    <p>${c.accroche.replace(/^Rappels de première année : (.)/, (m, l) => l.toUpperCase())}</p>
-    <p class="links">${acces}</p></div></li>`;
-};
+const ligneChapitre = c => `<li><span class="n">${c.num}</span><div>
+    <h3><a class="chap-lien" href="chapitre.html?id=${c.id}">${c.titre}</a></h3>
+    <p>${c.accroche.replace(/^Rappels de première année : (.)/, (m, l) => l.toUpperCase())}</p></div></li>`;
 const chapitres = groupes.map(g => `<section class="groupe-chap" id="${g.id}">
     <h2>${g.titre} <span class="tag">${pluriel(g.chap.length)}</span></h2>
     ${g.desc ? `<p class="muted">${g.desc}</p>` : ''}

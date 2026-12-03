@@ -377,3 +377,10 @@ a.dl::after, .dl-chips a::after { content: " ↓"; }
   .segments button { min-height: 44px; padding: 0 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .chap-menu > summary::after { transition: none; } }
+
+/* accueil PT : le titre du chapitre est le lien */
+.chapters h3 a.chap-lien { color: var(--accent); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.chapters h3 a.chap-lien::after { content: "→"; display: inline-block; margin-left: .35em; transition: transform .15s; }
+.chapters h3 a.chap-lien:hover { text-decoration-color: currentColor; }
+.chapters h3 a.chap-lien:hover::after { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) { .chapters h3 a.chap-lien::after { transition: none; } }
