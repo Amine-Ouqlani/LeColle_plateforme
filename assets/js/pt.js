@@ -25,13 +25,6 @@ const chapitres = groupes.map(g => `<section class="groupe-chap" id="${g.id}">
     ${g.desc ? `<p class="muted">${g.desc}</p>` : ''}
     <ol class="chapters">${g.chap.map(ligneChapitre).join('')}</ol></section>`).join('');
 
-/* documents : un PDF par ressource et par chapitre, dans l'ordre des pages de chapitre */
-const pdf = (id, nom) => { const d = doc(id); return `<a href="${urlFichier(d.fichier)}" download="${nomFichier(d)}" title="${esc(d.titre)} · ${d.pages} pages">${nom}</a>`; };
-const ligneDl = c => `<li><span class="n">${c.num}</span><div>
-    <a class="t" href="chapitre.html?id=${c.id}#ressources">${c.titre}</a>
-    <p class="dl-chips">${ressourcesChapitre(c).map(r => pdf(r.doc, r.court || r.nom)).join('')}</p></div></li>`;
-const parChapitre = groupes.map(g => `<h4 class="dl-groupe">${g.titre}</h4><ol class="dl-chap">${g.chap.map(ligneDl).join('')}</ol>`).join('');
-
 const ligneDoc = id => {
   const d = doc(id);
   const lire = d.type === 'presentation' || /^presentations-/.test(id) ? slidesUrl(id, 1) : lecteurUrl(id, 1);
@@ -54,9 +47,6 @@ $('#contenu').innerHTML = `
 
   <h3>Tous les chapitres en un document</h3>
   <ul class="list">${['livret-pt', 'presentations-pt', 'presentations-pt-statique'].map(ligneDoc).join('')}</ul>
-
-  <h3>Par chapitre</h3>
-  ${parChapitre}
 
   <details class="plus" id="autres"><summary>Autres documents <span class="tag">(${statiques.length + 3})</span></summary>
     <ul class="list">${statiques.map(ligneDoc).join('')}${['revision', 'dl3', 'archive'].map(ligneDoc).join('')}</ul>
