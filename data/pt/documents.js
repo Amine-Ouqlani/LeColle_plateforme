@@ -1606,5 +1606,16 @@ LC.documents = {
     "version": "v1",
     "maj": "2026-12-02",
     "description": "Les corrections détaillées des 20 exercices du TD, dans le même ordre et avec les mêmes numéros."
+  },
+  "ds3-2026-papier": {
+    "titre": "DS 3 de la classe (30 novembre 2026) : version papier",
+    "sousTitre": "Énoncé annoté · en vert les questions traitées, en rouge les questions non traitées",
+    "type": "devoir",
+    "fichier": "docs/pt/examens/ds3-2026-papier.pdf",
+    "source": "docs/pt/examens/ds3-2026-papier.pdf",
+    "pages": 4,
+    "version": "v1",
+    "maj": "2026-12-04",
+    "description": "L'énoncé du DS 3 tel qu'il a été rendu, scanné et annoté : surligné en vert, les questions traitées ; coche rouge, les questions non traitées, à reprendre en séance avec le corrigé. Exercice 1 : questions 9 et 11 (et 1 à revoir). Exercice 2 : II.2, II.3, III.2, III.3 (a), (b) et (d). Exercice 3 : I.5, II.4, III.2, III.3, III.4, III.6, III.7, III.8."
   }
 };

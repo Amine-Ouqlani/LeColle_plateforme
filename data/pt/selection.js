@@ -2255,9 +2255,68 @@ LC.selection = {
     "pageCorrige": 8
    },
    {
-    "id": "set-12",
+    "id": "se-sommes",
     "num": 2,
     "etape": "Méthodes classiques",
+    "titre": "Calculs de sommes",
+    "difficulte": 2,
+    "duree": 25,
+    "origine": "Livret, exercice 1.7 · TD complet, exercice 13",
+    "notions": [
+     "dérivation terme à terme",
+     "intégration terme à terme",
+     "éléments simples",
+     "série géométrique"
+    ],
+    "objectifs": "Obtenir une somme à partir de $\\frac1{1-x}$ en dérivant ou en intégrant terme à terme, puis en déduire une somme numérique : la méthode la plus utilisée du chapitre.",
+    "prerequis": [
+     "$\\frac1{1-x}=\\sum x^n$ et $-\\ln(1-x)=\\sum_{n\\geq1}\\frac{x^n}n$",
+     "Dérivation et intégration terme à terme",
+     "Décomposition en éléments simples"
+    ],
+    "indications": [
+     "(a) Dériver $\\frac1{1+x}=\\sum(-1)^nx^n$.",
+     "(b) $\\frac1{n(n+1)}=\\frac1n-\\frac1{n+1}$ ; reconnaître deux fois $-\\ln(1-x)$.",
+     "(c) Dériver la série : on obtient $\\frac1{1-x^2}$, puis intégrer.",
+     "Application : prendre $x=\\frac12$ dans (b)."
+    ],
+    "page": 3,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "se-dse",
+    "num": 3,
+    "etape": "Approfondissement",
+    "titre": "Développements en série entière",
+    "difficulte": 2,
+    "duree": 25,
+    "origine": "Livret, exercice 1.10 · TD complet, exercice 17",
+    "notions": [
+     "DSE usuels",
+     "éléments simples",
+     "logarithme",
+     "produit de Cauchy"
+    ],
+    "objectifs": "Développer une fonction en se ramenant aux développements usuels : décomposer, factoriser, multiplier, sans jamais dériver $n$ fois.",
+    "prerequis": [
+     "DSE de $\\frac1{1-x}$, $\\ln(1+x)$, $e^x$",
+     "Décomposition en éléments simples",
+     "Produit de Cauchy"
+    ],
+    "indications": [
+     "(a) Décomposer : $\\frac1{(1-x)(1-2x)}=\\frac2{1-2x}-\\frac1{1-x}$.",
+     "(b) Factoriser $1+x-2x^2=(1-x)(1+2x)$, puis $\\ln(ab)=\\ln a+\\ln b$.",
+     "(c) Produit de Cauchy de $\\sum\\frac{x^n}{n!}$ et de $\\sum x^n$ ; le rayon se lit sur la limite des coefficients."
+    ],
+    "page": 4,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "set-12",
+    "num": 4,
+    "etape": "Problème de synthèse",
     "titre": "Continuité de la somme au bord",
     "difficulte": 2,
     "duree": 30,
@@ -2279,95 +2338,34 @@ LC.selection = {
      "2. $\\frac1{n(n-1)}=\\frac1{n-1}-\\frac1n$ ; reconnaître deux fois $\\ln(1+x)$.",
      "3. Les deux séries numériques sont $f(-1)$ et $f(1)$."
     ],
-    "page": 3,
-    "pageIndication": 7,
-    "pageCorrige": 8
-   },
-   {
-    "id": "set-16",
-    "num": 3,
-    "etape": "Approfondissement",
-    "titre": "Développements par une équation différentielle",
-    "difficulte": 3,
-    "duree": 40,
-    "origine": "TD de la classe, exercice 16 · TD complet, exercice 25",
-    "notions": [
-     "équation différentielle",
-     "relation de récurrence",
-     "unicité du DSE",
-     "unicité de Cauchy"
-    ],
-    "objectifs": "Mettre en œuvre complètement la méthode analyse-synthèse : équation vérifiée par $f$, récurrence, rayon, conclusion par Cauchy.",
-    "prerequis": [
-     "Dérivation terme à terme",
-     "Théorème de Cauchy linéaire",
-     "Dérivées de $\\arcsin$"
-    ],
-    "indications": [
-     "1. Montrer que $(1-x^2)f'-xf=1$, puis identifier le coefficient de $x^n$.",
-     "2. $\\arcsin^2$ a pour dérivée $2\\frac{\\arcsin x}{\\sqrt{1-x^2}}$ : intégrer le 1.",
-     "3. Dériver quatre fois $\\cos x\\ch x$ ; récurrence de pas $4$.",
-     "4. Montrer $(1-x^2)f''-xf'+\\alpha^2f=0$ ; récurrence de pas $2$."
-    ],
-    "page": 4,
-    "pageIndication": 7,
-    "pageCorrige": 8
-   },
-   {
-    "id": "set-21",
-    "num": 4,
-    "etape": "Problème de synthèse",
-    "titre": "Une suite récurrente et sa série entière",
-    "difficulte": 4,
-    "duree": 45,
-    "origine": "TD de la classe, exercice 21 · TD complet, exercice 32",
-    "notions": [
-     "récurrence double",
-     "rayon par comparaison",
-     "équation différentielle du premier ordre",
-     "intégration terme à terme"
-    ],
-    "objectifs": "Transformer une récurrence sur les coefficients en une équation fonctionnelle, puis différentielle, et obtenir la somme.",
-    "prerequis": [
-     "Comparaison des rayons",
-     "Résolution du premier ordre",
-     "Intégration terme à terme"
-    ],
-    "indications": [
-     "1.(a) Récurrence double, en supposant les deux encadrements aux rangs $n$ et $n+1$.",
-     "2.(b) Dériver $g$ terme à terme.",
-     "2.(c) Multiplier la relation par $x^{n+2}$ et sommer : $(1-x)f=1+g$.",
-     "2.(d) $\\frac x{1-x}=-1+\\frac1{1-x}$ ; utiliser $g(0)=0$."
-    ],
     "page": 5,
     "pageIndication": 7,
     "pageCorrige": 9
    },
    {
-    "id": "set-22",
+    "id": "se-ed",
     "num": 5,
     "etape": "Niveau DS / concours",
-    "titre": "Équation différentielle du second ordre",
-    "difficulte": 4,
-    "duree": 45,
-    "origine": "TD de la classe, exercice 22 · TD complet, exercice 33",
+    "titre": "Une solution développable en série entière",
+    "difficulte": 3,
+    "duree": 30,
+    "origine": "Livret, exercice 1.11 · TD complet, exercice 27",
     "notions": [
      "série entière solution",
-     "récurrence",
-     "rayon",
-     "formule de Stirling"
+     "réindexation",
+     "unicité du DSE",
+     "analyse-synthèse"
     ],
-    "objectifs": "Chercher une solution développable d'une équation dont le coefficient dominant s'annule, puis étudier ses coefficients : le type de raisonnement des épreuves écrites.",
+    "objectifs": "Chercher les solutions DSE d'une équation différentielle : injecter, réindexer, identifier, puis vérifier le rayon. C'est la méthode de l'exercice 2, partie III, du DS 3.",
     "prerequis": [
-     "Unicité du DSE",
-     "Règle de d'Alembert",
-     "Formule de Stirling"
+     "Dérivation terme à terme",
+     "Unicité du développement en série entière",
+     "Règle de d'Alembert"
     ],
     "indications": [
-     "1. Écrire chaque terme avec $x^n$ ; regrouper $16n^2-1$.",
-     "2. Le quotient $\\frac{a_n}{a_{n-1}}$ tend vers $1$.",
-     "3. Les facteurs $(4k-3)(4k-5)$ parcourent les entiers impairs ; faire apparaître $\\binom{4n}{2n}$.",
-     "4. $\\binom{4n}{2n}\\sim\\frac{16^n}{\\sqrt{2\\pi n}}$."
+     "Écrire $xy''=\\sum_{n\\geq2}n(n-1)a_nx^{n-1}$ et $y'=\\sum_{n\\geq1}na_nx^{n-1}$, puis tout réindexer avec $x^n$.",
+     "On trouve $a_{n+1}=\\frac{a_n}{(n+1)^2}$ : écrire les premiers termes pour deviner $a_n$.",
+     "Synthèse : vérifier le rayon de la série obtenue avant de conclure."
     ],
     "page": 6,
     "pageIndication": 7,

@@ -379,10 +379,10 @@ adaptations rédigées par Le Collé, pas les énoncés officiels.}
 {\small\renewcommand{\arraystretch}{1.45}\setlength{\tabcolsep}{4pt}\noindent\begin{tabular}{@{}r>{\raggedright\arraybackslash\sffamily\footnotesize}p{2.9cm}>{\raggedright\arraybackslash}p{6.1cm}ll@{\hspace{6pt}}ccc@{}}
 & & & & & {\footnotesize\sffamily énoncé} & {\footnotesize\sffamily indic.} & {\footnotesize\sffamily corrigé}\\\hline
 1 & \textcolor{Gris}{Mise en application} & Rayons de convergence & \niveau{2} & 25\,min & \pageref{p:se-rayons} & \pageref{i:se-rayons} & \pageref{c:se-rayons}\\
-2 & \textcolor{Gris}{Méthodes classiques} & Continuité de la somme au bord & \niveau{2} & 30\,min & \pageref{p:set-12} & \pageref{i:set-12} & \pageref{c:set-12}\\
-3 & \textcolor{Gris}{Approfondissement} & Développements par une équation différentielle & \niveau{3} & 40\,min & \pageref{p:set-16} & \pageref{i:set-16} & \pageref{c:set-16}\\
-4 & \textcolor{Gris}{Problème de synthèse} & Une suite récurrente et sa série entière & \niveau{4} & 45\,min & \pageref{p:set-21} & \pageref{i:set-21} & \pageref{c:set-21}\\
-5 & \textcolor{Gris}{Niveau DS / concours} & Équation différentielle du second ordre & \niveau{4} & 45\,min & \pageref{p:set-22} & \pageref{i:set-22} & \pageref{c:set-22}\\
+2 & \textcolor{Gris}{Méthodes classiques} & Calculs de sommes & \niveau{2} & 25\,min & \pageref{p:se-sommes} & \pageref{i:se-sommes} & \pageref{c:se-sommes}\\
+3 & \textcolor{Gris}{Approfondissement} & Développements en série entière & \niveau{2} & 25\,min & \pageref{p:se-dse} & \pageref{i:se-dse} & \pageref{c:se-dse}\\
+4 & \textcolor{Gris}{Problème de synthèse} & Continuité de la somme au bord & \niveau{2} & 30\,min & \pageref{p:set-12} & \pageref{i:set-12} & \pageref{c:set-12}\\
+5 & \textcolor{Gris}{Niveau DS / concours} & Une solution développable en série entière & \niveau{3} & 30\,min & \pageref{p:se-ed} & \pageref{i:se-ed} & \pageref{c:se-ed}\\
 \end{tabular}}
 \probleme{1}{Mise en application}{Rayons de convergence}{2}{Livret, exercice 1.5 · TD complet, exercice~9}{25\,min}{se-rayons}
 \fichepb{comparaison, équivalents, d'Alembert, série lacunaire.}{Choisir, d'après la forme du coefficient, l'outil qui donne le rayon : encadrement, équivalent ou règle de d'Alembert.}{Définition et caractérisation du rayon ; Règle de d'Alembert pour les séries numériques ; Rayon de $\sum n^\alpha z^n$.}
@@ -390,7 +390,19 @@ Déterminer le rayon de convergence des séries entières :
 \begin{gather*}\text{(a)}\ \sum e^{\cos n}z^n\qquad\text{(b)}\ \sum\frac{e^{in}}{1+in}z^n\qquad\text{(c)}\ \sum_{n\geq2}\frac{(-1)^n}{n(n-1)}z^n\\
 \text{(d)}\ \sum\frac{(2n)!}{(n!)^2}z^n\qquad\text{(e)}\ \sum2^nz^{3n}.\end{gather*}
 \par\vspace{0.8em}\noindent\hfill{\scriptsize\sffamily\color{Gris}indications p.~\pageref{i:se-rayons} · correction p.~\pageref{c:se-rayons}}
-\probleme{2}{Méthodes classiques}{Continuité de la somme au bord}{2}{TD de la classe, exercice 12 · TD complet, exercice~15}{30\,min}{set-12}
+\probleme{2}{Méthodes classiques}{Calculs de sommes}{2}{Livret, exercice 1.7 · TD complet, exercice~13}{25\,min}{se-sommes}
+\fichepb{dérivation terme à terme, intégration terme à terme, éléments simples, série géométrique.}{Obtenir une somme à partir de $\frac1{1-x}$ en dérivant ou en intégrant terme à terme, puis en déduire une somme numérique : la méthode la plus utilisée du chapitre.}{$\frac1{1-x}=\sum x^n$ et $-\ln(1-x)=\sum_{n\geq1}\frac{x^n}n$ ; Dérivation et intégration terme à terme ; Décomposition en éléments simples.}
+Déterminer le rayon et la somme de :
+\[\text{(a)}\ \sum_{n\geq0}(n+1)(-1)^nx^n\qquad\text{(b)}\ \sum_{n\geq1}\frac{x^n}{n(n+1)}\qquad\text{(c)}\ \sum_{n\geq0}\frac{x^{2n+1}}{2n+1}.\]
+En déduire $\sum_{n=1}^{+\infty}\frac1{n(n+1)2^n}$.
+\par\vspace{0.8em}\noindent\hfill{\scriptsize\sffamily\color{Gris}indications p.~\pageref{i:se-sommes} · correction p.~\pageref{c:se-sommes}}
+\probleme{3}{Approfondissement}{Développements en série entière}{2}{Livret, exercice 1.10 · TD complet, exercice~17}{25\,min}{se-dse}
+\fichepb{DSE usuels, éléments simples, logarithme, produit de Cauchy.}{Développer une fonction en se ramenant aux développements usuels : décomposer, factoriser, multiplier, sans jamais dériver $n$ fois.}{DSE de $\frac1{1-x}$, $\ln(1+x)$, $e^x$ ; Décomposition en éléments simples ; Produit de Cauchy.}
+Développer en série entière au voisinage de $0$, en précisant le rayon :
+\[\text{(a)}\ \frac1{(1-x)(1-2x)}\qquad\text{(b)}\ \ln(1+x-2x^2)\qquad\text{(c)}\ \frac{e^x}{1-x}.\]
+En (c), donner la forme générale du coefficient et les quatre premiers termes.
+\par\vspace{0.8em}\noindent\hfill{\scriptsize\sffamily\color{Gris}indications p.~\pageref{i:se-dse} · correction p.~\pageref{c:se-dse}}
+\probleme{4}{Problème de synthèse}{Continuité de la somme au bord}{2}{TD de la classe, exercice 12 · TD complet, exercice~15}{30\,min}{set-12}
 \fichepb{éléments simples, logarithme, continuité au bord, série télescopique.}{Calculer une fonction somme sur l'intervalle ouvert, puis en déduire des sommes numériques par passage à la limite au bord.}{DSE de $\ln(1+x)$ ; Continuité de la somme au bord (admise) ; Décomposition en éléments simples.}
 On considère $\sum_{n\geq2}\frac{(-1)^n}{n(n-1)}x^n$ et on note $f$ sa fonction somme.
 \begin{enumerate}
@@ -399,41 +411,10 @@ On considère $\sum_{n\geq2}\frac{(-1)^n}{n(n-1)}x^n$ et on note $f$ sa fonction
 \item En déduire la nature et la somme des séries numériques $\sum_{n\geq2}\frac1{n(n-1)}$ et $\sum_{n\geq2}\frac{(-1)^n}{n(n-1)}$.
 \end{enumerate}
 \par\vspace{0.8em}\noindent\hfill{\scriptsize\sffamily\color{Gris}indications p.~\pageref{i:set-12} · correction p.~\pageref{c:set-12}}
-\probleme{3}{Approfondissement}{Développements par une équation différentielle}{3}{TD de la classe, exercice 16 · TD complet, exercice~25}{40\,min}{set-16}
-\fichepb{équation différentielle, relation de récurrence, unicité du DSE, unicité de Cauchy.}{Mettre en œuvre complètement la méthode analyse-synthèse : équation vérifiée par $f$, récurrence, rayon, conclusion par Cauchy.}{Dérivation terme à terme ; Théorème de Cauchy linéaire ; Dérivées de $\arcsin$.}
-En utilisant la technique de l'équation différentielle, trouver les développements en série entière des fonctions suivantes.
-\begin{enumerate}
-\item $f(x)=\frac{\arcsin x}{\sqrt{1-x^2}}$.
-\item $f(x)=\arcsin^2x$.
-\item $f(x)=\cos(x)\ch(x)$ : vérifier que $f$ est solution de l'équation $y^{(4)}+4y=0$.
-\item $f(x)=\cos(\alpha\arcsin x)$, $\alpha\in\R$ : vérifier que $f$ est solution d'une équation différentielle d'ordre 2.
-\end{enumerate}
-\par\vspace{0.8em}\noindent\hfill{\scriptsize\sffamily\color{Gris}indications p.~\pageref{i:set-16} · correction p.~\pageref{c:set-16}}
-\probleme{4}{Problème de synthèse}{Une suite récurrente et sa série entière}{4}{TD de la classe, exercice 21 · TD complet, exercice~32}{45\,min}{set-21}
-\fichepb{récurrence double, rayon par comparaison, équation différentielle du premier ordre, intégration terme à terme.}{Transformer une récurrence sur les coefficients en une équation fonctionnelle, puis différentielle, et obtenir la somme.}{Comparaison des rayons ; Résolution du premier ordre ; Intégration terme à terme.}
-Soit $(a_n)$ définie par $a_0=a_1=1$ et $a_{n+2}=a_{n+1}+\frac{a_n}{n+2}$ pour $n\geq0$. On considère $\sum_{n\geq0}a_nx^n$.
-\begin{enumerate}
-\item (a) Montrer que pour tout $n$, $1\leq a_n\leq n+2$.\quad (b) En déduire que $(a_n)$ est monotone et déterminer le rayon de convergence.
-\item On pose $f(x)=\sum_{n=0}^{+\infty}a_nx^n$ et $g(x)=\sum_{n\geq0}\frac{a_n}{n+2}x^{n+2}$.
-\begin{enumerate}
-\item Justifier que $f$ et $g$ sont de classe $\mathcal C^\infty$ sur $]-1,1[$.
-\item Trouver une relation entre $f$ et $g$.
-\item Montrer que $g$ est solution d'une équation différentielle linéaire d'ordre 1 que l'on résoudra explicitement.
-\item Donner une expression de $f(x)$.
-\end{enumerate}
-\end{enumerate}
-\par\vspace{0.8em}\noindent\hfill{\scriptsize\sffamily\color{Gris}indications p.~\pageref{i:set-21} · correction p.~\pageref{c:set-21}}
-\probleme{5}{Niveau DS / concours}{Équation différentielle du second ordre}{4}{TD de la classe, exercice 22 · TD complet, exercice~33}{45\,min}{set-22}
-\fichepb{série entière solution, récurrence, rayon, formule de Stirling.}{Chercher une solution développable d'une équation dont le coefficient dominant s'annule, puis étudier ses coefficients : le type de raisonnement des épreuves écrites.}{Unicité du DSE ; Règle de d'Alembert ; Formule de Stirling.}
-On considère l'équation $16(x^2-x)y''+(16x-8)y'-y=0$ $(E)$. On suppose que la série entière $\sum a_nx^n$ est solution de $(E)$ sur $]0,R[$, où
-$R>0$ est son rayon de convergence.
-\begin{enumerate}
-\item Montrer que pour tout $n\geq1$, $a_n=\frac{(4n-3)(4n-5)}{8n(2n-1)}a_{n-1}$.
-\item Déterminer le rayon de convergence de la série entière $\sum a_nx^n$.
-\item On suppose que $a_0=1$. Déterminer $a_n$ en fonction de $n$.
-\item En utilisant la formule de Stirling, déterminer un équivalent de $a_n$ lorsque $n\to+\infty$.
-\end{enumerate}
-\par\vspace{0.8em}\noindent\hfill{\scriptsize\sffamily\color{Gris}indications p.~\pageref{i:set-22} · correction p.~\pageref{c:set-22}}
+\probleme{5}{Niveau DS / concours}{Une solution développable en série entière}{3}{Livret, exercice 1.11 · TD complet, exercice~27}{30\,min}{se-ed}
+\fichepb{série entière solution, réindexation, unicité du DSE, analyse-synthèse.}{Chercher les solutions DSE d'une équation différentielle : injecter, réindexer, identifier, puis vérifier le rayon. C'est la méthode de l'exercice 2, partie III, du DS 3.}{Dérivation terme à terme ; Unicité du développement en série entière ; Règle de d'Alembert.}
+Déterminer les solutions DSE de l'équation $xy''+y'-y=0$, puis celle qui vérifie $y(0)=1$. Préciser le rayon.
+\par\vspace{0.8em}\noindent\hfill{\scriptsize\sffamily\color{Gris}indications p.~\pageref{i:se-ed} · correction p.~\pageref{c:se-ed}}
 \titresection{Indications}{Une indication par question délicate. N\'en lire qu\'une à la fois, puis reprendre la recherche.}
 \soustitre{1}{Rayons de convergence}{i:se-rayons}
 \begin{itemize}[leftmargin=1.2em,itemsep=0.25em]\item (a) Encadrer $e^{\cos n}$ entre deux constantes.
@@ -442,28 +423,26 @@ $R>0$ est son rayon de convergence.
 \item (d) Règle de d'Alembert : $\frac{a_{n+1}}{a_n}$ se simplifie.
 \item (e) Quotient de deux termes \emph{présents} : $\frac{|2^{n+1}z^{3n+3}|}{|2^nz^{3n}|}$.
 \end{itemize}
-\soustitre{2}{Continuité de la somme au bord}{i:set-12}
+\soustitre{2}{Calculs de sommes}{i:se-sommes}
+\begin{itemize}[leftmargin=1.2em,itemsep=0.25em]\item (a) Dériver $\frac1{1+x}=\sum(-1)^nx^n$.
+\item (b) $\frac1{n(n+1)}=\frac1n-\frac1{n+1}$ ; reconnaître deux fois $-\ln(1-x)$.
+\item (c) Dériver la série : on obtient $\frac1{1-x^2}$, puis intégrer.
+\item Application : prendre $x=\frac12$ dans (b).
+\end{itemize}
+\soustitre{3}{Développements en série entière}{i:se-dse}
+\begin{itemize}[leftmargin=1.2em,itemsep=0.25em]\item (a) Décomposer : $\frac1{(1-x)(1-2x)}=\frac2{1-2x}-\frac1{1-x}$.
+\item (b) Factoriser $1+x-2x^2=(1-x)(1+2x)$, puis $\ln(ab)=\ln a+\ln b$.
+\item (c) Produit de Cauchy de $\sum\frac{x^n}{n!}$ et de $\sum x^n$ ; le rayon se lit sur la limite des coefficients.
+\end{itemize}
+\soustitre{4}{Continuité de la somme au bord}{i:set-12}
 \begin{itemize}[leftmargin=1.2em,itemsep=0.25em]\item 1. $|a_n|\sim\frac1{n^2}$ ; étudier la convergence absolue en $\pm1$.
 \item 2. $\frac1{n(n-1)}=\frac1{n-1}-\frac1n$ ; reconnaître deux fois $\ln(1+x)$.
 \item 3. Les deux séries numériques sont $f(-1)$ et $f(1)$.
 \end{itemize}
-\soustitre{3}{Développements par une équation différentielle}{i:set-16}
-\begin{itemize}[leftmargin=1.2em,itemsep=0.25em]\item 1. Montrer que $(1-x^2)f'-xf=1$, puis identifier le coefficient de $x^n$.
-\item 2. $\arcsin^2$ a pour dérivée $2\frac{\arcsin x}{\sqrt{1-x^2}}$ : intégrer le 1.
-\item 3. Dériver quatre fois $\cos x\ch x$ ; récurrence de pas $4$.
-\item 4. Montrer $(1-x^2)f''-xf'+\alpha^2f=0$ ; récurrence de pas $2$.
-\end{itemize}
-\soustitre{4}{Une suite récurrente et sa série entière}{i:set-21}
-\begin{itemize}[leftmargin=1.2em,itemsep=0.25em]\item 1.(a) Récurrence double, en supposant les deux encadrements aux rangs $n$ et $n+1$.
-\item 2.(b) Dériver $g$ terme à terme.
-\item 2.(c) Multiplier la relation par $x^{n+2}$ et sommer : $(1-x)f=1+g$.
-\item 2.(d) $\frac x{1-x}=-1+\frac1{1-x}$ ; utiliser $g(0)=0$.
-\end{itemize}
-\soustitre{5}{Équation différentielle du second ordre}{i:set-22}
-\begin{itemize}[leftmargin=1.2em,itemsep=0.25em]\item 1. Écrire chaque terme avec $x^n$ ; regrouper $16n^2-1$.
-\item 2. Le quotient $\frac{a_n}{a_{n-1}}$ tend vers $1$.
-\item 3. Les facteurs $(4k-3)(4k-5)$ parcourent les entiers impairs ; faire apparaître $\binom{4n}{2n}$.
-\item 4. $\binom{4n}{2n}\sim\frac{16^n}{\sqrt{2\pi n}}$.
+\soustitre{5}{Une solution développable en série entière}{i:se-ed}
+\begin{itemize}[leftmargin=1.2em,itemsep=0.25em]\item Écrire $xy''=\sum_{n\geq2}n(n-1)a_nx^{n-1}$ et $y'=\sum_{n\geq1}na_nx^{n-1}$, puis tout réindexer avec $x^n$.
+\item On trouve $a_{n+1}=\frac{a_n}{(n+1)^2}$ : écrire les premiers termes pour deviner $a_n$.
+\item Synthèse : vérifier le rayon de la série obtenue avant de conclure.
 \end{itemize}
 \titresection{Corrections}{Chaque correction commence par le choix de la méthode ; les encadrés résument ce qui resservira. Les renvois « méthode~1.4 du livret » désignent le livret du chapitre.}
 \soustitre{1}{Rayons de convergence}{c:se-rayons}
@@ -474,48 +453,40 @@ $R>0$ est son rayon de convergence.
 \q{(e)} Série lacunaire : pour $z\neq0$, $\frac{|2^{n+1}z^{3n+3}|}{|2^nz^{3n}|}=2|z|^3$. Convergence absolue si $2|z|^3<1$, divergence si
 $2|z|^3>1$ : $R=2^{-1/3}$.
 \par\hfill\textcolor{BleuClair}{$\square$}\par
-\soustitre{2}{Continuité de la somme au bord}{c:set-12}
+\soustitre{2}{Calculs de sommes}{c:se-sommes}
+\q{(a)} $R=1$ (d'Alembert). En dérivant $\frac1{1+x}=\sum(-1)^nx^n$ : $-\frac1{(1+x)^2}=\sum_{n\geq1}(-1)^nnx^{n-1}=-\sum_{n\geq0}(-1)^n(n+1)x^n$.
+Donc $\sum_{n=0}^{+\infty}(n+1)(-1)^nx^n=\frac1{(1+x)^2}$.
+\q{(b)} $R=1$. $\frac1{n(n+1)}=\frac1n-\frac1{n+1}$. Pour $0<|x|<1$ : $\sum_{n\geq1}\frac{x^n}n=-\ln(1-x)$ et
+$\sum_{n\geq1}\frac{x^n}{n+1}=\frac1x\sum_{k\geq2}\frac{x^k}k=\frac{-\ln(1-x)-x}x$. Donc
+\[S(x)=-\ln(1-x)+\frac{\ln(1-x)+x}x=1+\frac{(1-x)\ln(1-x)}x,\qquad S(0)=0.\]
+\q{(c)} $R=1$. Sa dérivée est $\sum x^{2n}=\frac1{1-x^2}=\frac12\left(\frac1{1-x}+\frac1{1+x}\right)$ ; en intégrant (valeur $0$ en $0$) :
+$\sum_{n=0}^{+\infty}\frac{x^{2n+1}}{2n+1}=\frac12\ln\frac{1+x}{1-x}$.
+\q{Application.} Avec $x=\frac12$ dans (b) : $\sum_{n=1}^{+\infty}\frac1{n(n+1)2^n}=1+\frac{\frac12\ln\frac12}{\frac12}=1-\ln2\approx0{,}307$.
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\soustitre{3}{Développements en série entière}{c:se-dse}
+\q{(a)} $\frac1{(1-x)(1-2x)}=\frac2{1-2x}-\frac1{1-x}=\sum_{n=0}^{+\infty}\left(2^{n+1}-1\right)x^n$, pour $|x|<\frac12$ ; le rayon est $\frac12$
+(coefficient $\sim2^{n+1}$).
+\q{(b)} $1+x-2x^2=(1-x)(1+2x)$, positif près de $0$ : $\ln(1+x-2x^2)=\ln(1-x)+\ln(1+2x)=\sum_{n=1}^{+\infty}\frac{(-1)^{n+1}2^n-1}nx^n$,
+valable pour $|x|<1$ et $|2x|<1$ ; le rayon est $\frac12$.
+\q{(c)} Produit de Cauchy de $\sum\frac{x^n}{n!}$ ($R=+\infty$) et $\sum x^n$ ($R=1$) : pour $|x|<1$,
+$\frac{e^x}{1-x}=\sum_{n=0}^{+\infty}\left(\sum_{k=0}^n\frac1{k!}\right)x^n=1+2x+\frac52x^2+\frac83x^3+\cdots$. Les coefficients tendent vers
+$e\neq0$ : le rayon vaut exactement $1$.
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\soustitre{4}{Continuité de la somme au bord}{c:set-12}
 \q{1.} $|a_n|\sim\frac1{n^2}$ : $R=1$. En $x=\pm1$, $\sum\frac1{n(n-1)}$ converge absolument : $f$ est définie sur $[-1,1]$.
 \q{2.} $\frac1{n(n-1)}=\frac1{n-1}-\frac1n$. Pour $|x|<1$ : $\sum_{n\geq2}\frac{(-1)^nx^n}{n-1}=x\sum_{k\geq1}\frac{(-1)^{k+1}x^k}k=x\ln(1+x)$ et
 $\sum_{n\geq2}\frac{(-1)^nx^n}n=-\ln(1+x)+x$. Donc $f(x)=(1+x)\ln(1+x)-x$.
 \q{3.} $f$ est continue sur $[-1,1]$ (proposition~1.28 du livret, admise) :
 $\sum_{n\geq2}\frac1{n(n-1)}=f(-1)=\lim_{x\to-1}\big((1+x)\ln(1+x)-x\big)=1$ (on retrouve le télescopage), et $\sum_{n\geq2}\frac{(-1)^n}{n(n-1)}=f(1)=2\ln2-1$.
 \par\hfill\textcolor{BleuClair}{$\square$}\par
-\soustitre{3}{Développements par une équation différentielle}{c:set-16}
-\q{1.} $f'(x)=\frac1{1-x^2}+\frac{x\arcsin x}{(1-x^2)^{3/2}}$, donc $(1-x^2)f'-xf=1$, $f(0)=0$. Avec $f=\sum a_nx^n$, le coefficient de $x^n$ donne
-$(n+1)a_{n+1}-na_{n-1}=0$ pour $n\geq1$ et $a_1=1$. Les $a_{2p}$ sont nuls ($a_0=0$) et $a_{2p+1}=\frac{2p}{2p+1}a_{2p-1}$, d'où
-$a_{2p+1}=\frac{(2\cdot4\cdots2p)^2}{(2p+1)!}=\frac{4^p(p!)^2}{(2p+1)!}$. Synthèse : $\frac{a_{2p+3}}{a_{2p+1}}x^2\to x^2$, $R=1$ ; sur $]-1,1[$ la somme est solution
-du même problème de Cauchy ($1-x^2\neq0$) : $f(x)=\sum_{p\geq0}\frac{4^p(p!)^2}{(2p+1)!}x^{2p+1}$.
-\q{2.} $(\arcsin^2)'=2\frac{\arcsin x}{\sqrt{1-x^2}}$ ; en intégrant le 1 (valeur $0$ en $0$) :
-$\arcsin^2x=\sum_{p\geq0}\frac{2\cdot4^p(p!)^2}{(2p+2)!}x^{2p+2}=x^2+\frac{x^4}3+\frac{8x^6}{45}+\cdots$ ; $R=1$.
-\q{3.} $f'=-\sin x\ch x+\cos x\sh x$, $f''=-2\sin x\sh x$, $f'''=-2(\cos x\sh x+\sin x\ch x)$,
-$f^{(4)}=-4\cos x\ch x$. Donc $f^{(4)}+4f=0$, avec $f(0)=1$, $f'(0)=f''(0)=f'''(0)=0$. La récurrence est $a_{n+4}=\frac{-4a_n}{(n+1)(n+2)(n+3)(n+4)}$ :
-$a_{4p}=\frac{(-4)^p}{(4p)!}$, les autres sont nuls ; $R=+\infty$ ; unicité de Cauchy : $\cos x\ch x=\sum\frac{(-4)^px^{4p}}{(4p)!}$.
-\q{4.} $f'(x)=-\frac{\alpha\sin(\alpha\arcsin x)}{\sqrt{1-x^2}}$, puis $(1-x^2)f''-xf'+\alpha^2f=0$, avec $f(0)=1$, $f'(0)=0$. Coefficient de $x^n$ :
-$(n+2)(n+1)a_{n+2}=(n^2-\alpha^2)a_n$. Donc $a_{2p+1}=0$ et $a_{2p}=\frac{\prod_{k=0}^{p-1}\big((2k)^2-\alpha^2\big)}{(2p)!}$. Si $\alpha$ est un entier pair, la somme
-est un polynôme ; sinon $\frac{a_{2p+2}}{a_{2p}}x^2\to x^2$ et $R=1$. Sur $]-1,1[$, unicité de Cauchy : $\cos(\alpha\arcsin x)=\sum_{p\geq0}a_{2p}x^{2p}$.
-\par\hfill\textcolor{BleuClair}{$\square$}\par
-\soustitre{4}{Une suite récurrente et sa série entière}{c:set-21}
-\q{1.(a)} Récurrence double. Si $a_n,a_{n+1}\geq1$, alors $a_{n+2}\geq a_{n+1}\geq1$. Si $a_n\leq n+2$ et $a_{n+1}\leq n+3$, alors
-$a_{n+2}\leq n+3+\frac{n+2}{n+2}=n+4$.
-\q{1.(b)} $a_{n+2}-a_{n+1}=\frac{a_n}{n+2}>0$ : la suite est croissante. Comme $1\leq a_n\leq n+2$, comparaison avec $\sum x^n$ et $\sum(n+2)x^n$
-(rayons $1$) : $R=1$.
-\q{2.(a)} Ce sont des sommes de séries entières de rayon $1$ ($g$ : intégration terme à terme), donc $\mathcal C^\infty$ sur $]-1,1[$.
-\q{2.(b)} $g'(x)=\sum a_nx^{n+1}=xf(x)$.
-\q{2.(c)} On multiplie la relation par $x^{n+2}$ et on somme pour $n\geq0$ :
-$f(x)-1-x=x\big(f(x)-1\big)+g(x)$, donc $(1-x)f(x)=1+g(x)$. Avec $g'=xf$ : $g'(x)=\frac x{1-x}\big(1+g(x)\big)$, équation linéaire d'ordre 1.
-$\frac x{1-x}=-1+\frac1{1-x}$ a pour primitive $-x-\ln(1-x)$ : les solutions sont $g(x)=-1+C\frac{e^{-x}}{1-x}$. Avec $g(0)=0$ : $C=1$,
-$g(x)=\frac{e^{-x}}{1-x}-1$.
-\q{2.(d)} $f(x)=\frac{1+g(x)}{1-x}=\frac{e^{-x}}{(1-x)^2}$.
-\par\hfill\textcolor{BleuClair}{$\square$}\par
-\soustitre{5}{Équation différentielle du second ordre}{c:set-22}
-\q{1.} On injecte : $16x^2y''=\sum16n(n-1)a_nx^n$, $-16xy''=-\sum16(n+1)na_{n+1}x^n$, $16xy'=\sum16na_nx^n$, $-8y'=-\sum8(n+1)a_{n+1}x^n$.
-Le coefficient de $x^n$ est $(16n^2-1)a_n-8(n+1)(2n+1)a_{n+1}$ ; par unicité du DSE (sur $]0,R[$ la somme est nulle, donc tous ses
-coefficients aussi), $a_{n+1}=\frac{(4n-1)(4n+1)}{8(n+1)(2n+1)}a_n$, ce qui est la relation demandée au rang $n+1$.
-\q{2.} Si $a_0\neq0$, aucun $a_n$ n'est nul et $\frac{a_n}{a_{n-1}}\to\frac{16}{16}=1$ : $R=1$ (si $a_0=0$, la solution est nulle).
-\q{3.} Le produit des $(4k-3)(4k-5)$ pour $k=1..n$ vaut $-1\times1\times3\times\cdots\times(4n-3)=-\frac{(4n-2)!}{2^{2n-1}(2n-1)!}$, et celui des
-$8k(2k-1)$ vaut $8^nn!\cdot\frac{(2n)!}{2^nn!}=4^n(2n)!$. Donc $a_n=-\frac{2\,(4n-2)!}{16^n(2n-1)!\,(2n)!}=-\frac1{16^n(4n-1)}\binom{4n}{2n}$
-(contrôle : $a_1=-\frac18$).
-\q{4.} Stirling : $\binom{4n}{2n}\sim\frac{16^n}{\sqrt{2\pi n}}$. Donc $a_n\sim-\frac1{4n\sqrt{2\pi n}}=-\frac1{4\sqrt{2\pi}\,n^{3/2}}$.
+\soustitre{5}{Une solution développable en série entière}{c:se-ed}
+\choix{analyse : on injecte $y=\sum a_nx^n$, on réindexe pour avoir $x^n$ partout, puis on identifie.}
+$xy''=\sum_{n\geq2}n(n-1)a_nx^{n-1}$ et $y'=\sum_{n\geq1}na_nx^{n-1}$, donc $xy''+y'=\sum_{n\geq1}n^2a_nx^{n-1}=\sum_{n\geq0}(n+1)^2a_{n+1}x^n$.
+L'équation s'écrit $\sum_{n\geq0}\big((n+1)^2a_{n+1}-a_n\big)x^n=0$ ; par unicité du DSE, $a_{n+1}=\frac{a_n}{(n+1)^2}$, donc $a_n=\frac{a_0}{(n!)^2}$.
+
+Synthèse : $\sum\frac{x^n}{(n!)^2}$ a pour rayon $+\infty$ (d'Alembert : $\frac{|x|}{(n+1)^2}\to0$), et sa somme vérifie l'équation sur $\R$.
+Les solutions DSE sont les $y=a_0\sum_{n=0}^{+\infty}\frac{x^n}{(n!)^2}$, $a_0\in\R$ ; celle qui vaut $1$ en $0$ correspond à $a_0=1$.
+\piege{l'équation a pour coefficient $x$ devant $y''$, qui s'annule en $0$ : le théorème de Cauchy ne s'applique pas sur un
+intervalle contenant $0$. Il n'y a qu'une droite de solutions DSE, alors que l'espace des solutions sur $]0,+\infty[$ est de dimension $2$.}
 \par\hfill\textcolor{BleuClair}{$\square$}\par
 \end{document}
