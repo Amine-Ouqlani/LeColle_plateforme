@@ -119,6 +119,8 @@ qui est acquis et ce qu'il faut revoir. Justifier chaque réponse en citant la p
 8 & Séries entières & 25 min\\
 9 & Espaces préhilbertiens & 20 min\\
 10 & Isométries d'un espace euclidien & 20 min\\
+11 & Espaces probabilisés & 20 min\\
+12 & Variables aléatoires discrètes & 20 min\\
 \bottomrule
 \end{tabular}}
 
@@ -1636,6 +1638,165 @@ Partie A & Relire les §1.1 à 1.3 du livret et l'encadré « Pièges fréquents
 Partie B & Plan : théorème~1.19 et exemple~1.20 ; espace : méthode~1.5, exemple~1.23, exercice~1.4.\\
 Partie C & Méthode~1.6 et exercice~1.5.\\
 Temps & Plus de 25 min : refaire les questions 3 et 4 la séance suivante.\\
+\end{tabularx}
+\fi
+\fi
+\ifnum\numexpr\CHAP*(\CHAP-17)\relax=0
+% ======================================================================
+%  CHAPITRE 11 — ESPACES PROBABILISÉS (\CHAP = 17)
+% ======================================================================
+\providecommand{\ev}[1]{\overline{#1}}
+\bilan{11}{Espaces probabilisés}{20 min}
+
+\partie{Partie A --- Cours}
+\begin{enumerate}
+\item \emph{Vrai ou faux ?} Justifier par une preuve courte ou un contre-exemple.
+  \begin{enumerate}
+  \item Deux événements incompatibles de probabilités non nulles sont indépendants.
+  \item Si $A$ et $B$ sont indépendants, alors $A$ et $\ev B$ le sont aussi.
+  \item Pour tous événements $A$ et $B$ de probabilités non nulles, $P_B(A)=P_A(B)$.
+  \item Trois événements indépendants deux à deux sont mutuellement indépendants.
+  \item Si $(A_n)$ est une suite croissante d'événements, $P\big(\bigcup A_n\big)=\lim P(A_n)$.
+  \end{enumerate}
+\end{enumerate}
+
+\partie{Partie B --- Dénombrer, conditionner}
+\begin{enumerate}\setcounter{enumi}{1}
+\item On tire simultanément $4$ cartes d'un jeu de $32$. Probabilité d'obtenir exactement un as ? au moins un as ?
+\item Dans un QCM à $4$ réponses, un élève connaît la réponse avec probabilité $0{,}6$ ; sinon, il répond au hasard. Sa réponse est juste : probabilité qu'il ait
+connu la réponse ?
+\item S'il pleut un jour, il pleut le lendemain avec probabilité $0{,}7$ ; s'il ne pleut pas, il pleut le lendemain avec probabilité $0{,}2$. On note $p_n$ la
+probabilité qu'il pleuve le jour $n$. Exprimer $p_{n+1}$ en fonction de $p_n$, puis $p_n$, et sa limite.
+\end{enumerate}
+
+\partie{Partie C --- Univers dénombrable}
+\begin{enumerate}\setcounter{enumi}{4}
+\item On lance indéfiniment un dé équilibré. Probabilité que le premier $6$ sorte à un rang multiple de $3$ ?
+\end{enumerate}
+
+\ifprof
+\corrige
+\q{1.a)} \emph{Faux.} $P(A\cap B)=0\neq P(A)P(B)>0$ \prop{déf.~1.6}.
+
+\q{1.b)} \emph{Vrai.} $P(A\cap\ev B)=P(A)-P(A\cap B)=P(A)-P(A)P(B)=P(A)P(\ev B)$.
+
+\q{1.c)} \emph{Faux.} $P_B(A)=\frac{P(A\cap B)}{P(B)}$ et $P_A(B)=\frac{P(A\cap B)}{P(A)}$ diffèrent dès que $P(A)\neq P(B)$ et $P(A\cap B)\neq0$ (un dé : $A=\{6\}$,
+$B$ « pair » : $P_B(A)=\frac13$, $P_A(B)=1$).
+
+\q{1.d)} \emph{Faux.} Exemple~1.23 : trois lancers, $A_{12},A_{13},A_{23}$ sont indépendants deux à deux mais $P(A_{12}\cap A_{13}\cap A_{23})=\frac14\neq\frac18$.
+
+\q{1.e)} \emph{Vrai} : continuité croissante \prop{th.~1.18}.
+
+\q{2.} $\binom{32}4=35\,960$ tirages. Exactement un as : $\binom41\binom{28}3=13\,104$, probabilité $\frac{1638}{4495}\approx0{,}36$. Au moins un as : contraire de « aucun as »,
+$1-\frac{\binom{28}4}{\binom{32}4}=1-\frac{20\,475}{35\,960}=\frac{3097}{7192}\approx0{,}43$ \prop{méth.~1.1, 1.5}.
+
+\q{3.} $S$ « il sait », $J$ « réponse juste ». Totales : $P(J)=0{,}6\times1+0{,}4\times\frac14=0{,}7$. Bayes : $P_J(S)=\frac{0{,}6}{0{,}7}=\frac67$ \prop{th.~1.8, 1.9}.
+
+\q{4.} Totales sur (pluie, pas de pluie) au jour $n$ : $p_{n+1}=0{,}7p_n+0{,}2(1-p_n)=0{,}5p_n+0{,}2$. Point fixe $0{,}4$ :
+$p_n=0{,}4+(p_1-0{,}4)\,0{,}5^{\,n-1}\to0{,}4$ \prop{méth.~1.2}.
+
+\q{5.} Premier $6$ au rang $n$ : $\left(\frac56\right)^{n-1}\frac16$ ; $\sigma$-additivité sur les rangs $3k$ :
+$\sum_{k\geq1}\left(\frac56\right)^{3k-1}\frac16=\frac16\cdot\frac{(5/6)^2}{1-(5/6)^3}=\frac{25}{91}$ \prop{méth.~1.3}.
+
+\begin{GRILLE}
+\begin{tabularx}{\linewidth}{QNN}
+\entete
+1.a & Incompatibles et indépendants. & « Vrai » : confusion classique entre les deux notions.\\
+1.b & Indépendance et contraire. & Pas de preuve : $P(A\cap\ev B)=P(A)-P(A\cap B)$ non connu.\\
+1.c & Sens d'une probabilité conditionnelle. & « Vrai » : $P_B(A)$ et $P_A(B)$ confondus, ce qui fausse toute formule de Bayes.\\
+1.d & Indépendance mutuelle. & « Vrai » : la définition (toutes les sous-familles) n'est pas sue.\\
+1.e & Continuité monotone. & « Faux » ou hésitation : théorème~1.18 à relire.\\\midrule
+2 & Dénombrement, contraire. & Ordre mélangé (listes et parties) ; « au moins un » calculé directement et faux.\\
+3 & Totales puis Bayes. & $P(J)$ oublié au dénominateur ; réponse $0{,}6$.\\
+4 & Suite de probabilités. & Pas de système complet écrit ; point fixe mal calculé.\\\midrule
+5 & $\sigma$-additivité, premier instant. & Somme géométrique mal indexée ; oubli de la raison $(5/6)^3$.\\
+\bottomrule
+\end{tabularx}
+\end{GRILLE}
+
+\partie{Lecture du diagnostic : quoi reprendre}
+\begin{tabularx}{\linewidth}{>{\leavevmode\sffamily\bfseries\footnotesize\color{Bleu}}p{2.2cm}>{\raggedright\arraybackslash\footnotesize}X}
+Partie A & §1.2 et §1.6 du livret ; exemple~1.23.\\
+Partie B & Méthodes~1.1 et~1.2, exemple~1.10 (test de dépistage), exemple~1.11 (suite).\\
+Partie C & Méthode~1.3, exemple~1.15, exercice~1.3.\\
+Temps & Plus de 25 min : refaire les questions 3 et 4 la séance suivante.\\
+\end{tabularx}
+\fi
+\fi
+\ifnum\numexpr\CHAP*(\CHAP-18)\relax=0
+% ======================================================================
+%  CHAPITRE 12 — VARIABLES ALÉATOIRES DISCRÈTES (\CHAP = 18)
+% ======================================================================
+\providecommand{\cov}{\operatorname{cov}}
+\bilan{12}{Variables aléatoires discrètes}{20 min}
+
+\partie{Partie A --- Cours}
+\begin{enumerate}
+\item \emph{Vrai ou faux ?} Justifier par une preuve courte ou un contre-exemple.
+  \begin{enumerate}
+  \item Si $X$ et $Y$ sont indépendantes, $V(X+Y)=V(X)+V(Y)$.
+  \item Pour toute variable $X$ admettant une variance, $V(2X)=2V(X)$.
+  \item Si $\cov(X,Y)=0$, alors $X$ et $Y$ sont indépendantes.
+  \item Si $X\sim\mathcal G(p)$, alors $P(X>k)=(1-p)^k$ pour tout $k\in\N$.
+  \item Si $X\sim\mathcal P(\lambda)$, alors $E(X)=V(X)=\lambda$.
+  \end{enumerate}
+\end{enumerate}
+
+\partie{Partie B --- Lois et moments}
+\begin{enumerate}\setcounter{enumi}{1}
+\item On lance deux dés équilibrés à $4$ faces, indépendants ; $X$ est le plus grand des deux numéros. Déterminer la loi de $X$ et $E(X)$.
+\item Soit $X\sim\mathcal P(\lambda)$. Calculer $E\big(X(X-1)\big)$ par le théorème de transfert, et en déduire $V(X)$.
+\end{enumerate}
+
+\partie{Partie C --- Couples et inégalités}
+\begin{enumerate}\setcounter{enumi}{3}
+\item On lance deux pièces équilibrées indépendantes. $X$ est le nombre de piles, $Y$ vaut $1$ si la première pièce donne pile et $0$ sinon. Calculer $\cov(X,Y)$.
+$X$ et $Y$ sont-elles indépendantes ?
+\item On lance $600$ fois un dé équilibré ; $F$ est la fréquence du $6$. Majorer $P\left(|F-\frac16|\geq0{,}05\right)$.
+\end{enumerate}
+
+\ifprof
+\corrige
+\q{1.a)} \emph{Vrai} : $V(X+Y)=V(X)+V(Y)+2\cov(X,Y)$ et $\cov(X,Y)=0$ \prop{th.~1.20}.
+
+\q{1.b)} \emph{Faux} : $V(2X)=4V(X)$ \prop{prop.~1.8} ; contre-exemple : $X\sim\mathcal B\left(\frac12\right)$, $V(X)=\frac14$, $V(2X)=1$.
+
+\q{1.c)} \emph{Faux} : l'attention du §1.5 ($X+Y$ et $X-Y$ pour deux $\mathcal B\left(3,\frac12\right)$ indépendantes).
+
+\q{1.d)} \emph{Vrai} : $[X>k]$ = « $k$ premiers échecs » \prop{déf.~1.11}.
+
+\q{1.e)} \emph{Vrai} \prop{déf.~1.13}.
+
+\q{2.} $P(X\leq k)=\frac{k^2}{16}$, donc $P(X=k)=\frac{2k-1}{16}$ pour $k\in\{1,2,3,4\}$ ; $E(X)=\frac{1+6+15+28}{16}=\frac{25}8$ \prop{méth.~1.1}.
+
+\q{3.} $E(X(X-1))=\sum_{k\geq2}k(k-1)e^{-\lambda}\frac{\lambda^k}{k!}=\lambda^2e^{-\lambda}\sum_{k\geq2}\frac{\lambda^{k-2}}{(k-2)!}=\lambda^2$. Alors $E(X^2)=\lambda^2+\lambda$ et
+$V(X)=\lambda^2+\lambda-\lambda^2=\lambda$ \prop{th.~1.6, prop.~1.8}.
+
+\q{4.} $X=Y+Z$ où $Z$ (pile au second lancer) est indépendante de $Y$ : $\cov(X,Y)=V(Y)+\cov(Z,Y)=\frac14$. Une covariance non nulle interdit l'indépendance ; ou
+directement : $P(X=0,Y=1)=0\neq P(X=0)P(Y=1)$.
+
+\q{5.} $600F\sim\mathcal B\left(600,\frac16\right)$ : $E(F)=\frac16$, $V(F)=\frac{(1/6)(5/6)}{600}$. Bienaymé-Tchebychev :
+$P\left(|F-\frac16|\geq0{,}05\right)\leq\frac{5/36}{600\times0{,}0025}=\frac5{54}\approx0{,}093$ \prop{méth.~1.5}.
+
+\begin{GRILLE}
+\begin{tabularx}{\linewidth}{QNN}
+\entete
+1.a--c & Variance d'une somme, covariance. & « Vrai » en c) ou b) : propriétés de $V$ et de $\cov$ appliquées sans condition.\\
+1.d--e & Lois géométrique et de Poisson. & Erreur sur $P(X>k)$ : confusion avec $P(X\geq k)=q^{k-1}$.\\\midrule
+2 & Loi d'un maximum. & Calcul direct de $P(X=k)$ fautif ; pas de passage par $P(X\leq k)$.\\
+3 & Transfert, Koenig-Huygens. & Réindexation de la série ratée ; $E(X^2)$ confondu avec $E(X)^2$.\\\midrule
+4 & Covariance, indépendance. & Calcul de la loi conjointe sans utiliser la linéarité de $\cov$.\\
+5 & Bienaymé-Tchebychev. & Variance de $F$ prise égale à $pq$ au lieu de $\frac{pq}n$.\\
+\bottomrule
+\end{tabularx}
+\end{GRILLE}
+
+\partie{Lecture du diagnostic : quoi reprendre}
+\begin{tabularx}{\linewidth}{>{\leavevmode\sffamily\bfseries\footnotesize\color{Bleu}}p{2.2cm}>{\raggedright\arraybackslash\footnotesize}X}
+Partie A & §1.2 et §1.5 du livret, encadré « Attention » sur la covariance.\\
+Partie B & Méthode~1.1, exemple~1.3 ; méthode~1.2 et exercice~1.2.\\
+Partie C & Théorème~1.20 ; méthode~1.5 et exercice~1.5.\\
+Temps & Plus de 25 min : refaire les questions 2 et 3 la séance suivante.\\
 \end{tabularx}
 \fi
 \fi

@@ -105,6 +105,38 @@ nouveau('fiche-isometries', { titre: 'Fiche de référence — Isométries', sou
 nouveau('bilan-isometries', { titre: "Exercice bilan — Isométries d'un espace euclidien", sousTitre: 'Chapitre 10 · 20 min · énoncé, corrigé détaillé, notions évaluées', type: 'bilan',
   fichier: 'docs/pt/bilans/bilan-isometries.pdf', source: 'docs/pt/sources/exercices-bilan.tex',
   description: "Vrai ou faux (déterminant et orthogonalité, projection, angle d'une rotation, composée de réflexions), deux isométries du plan, une réflexion et une rotation de l'espace, écrire une rotation ; corrigé et grille de diagnostic." });
+nouveau('livre-probas', { titre: 'Espaces probabilisés', sousTitre: 'Chapitre 11 · livret : cours, méthodes, exercices corrigés', type: 'cours',
+  fichier: 'docs/pt/livres/livre-probas.pdf', source: 'docs/pt/sources/livre-probas.tex',
+  description: "Dénombrement et probabilité uniforme, probabilités conditionnelles, composées, totales, formule de Bayes, univers dénombrable et σ-additivité, systèmes complets, continuité monotone, indépendance mutuelle et loi binomiale. Exercices corrigés à la fin." });
+nouveau('presentation-probas', { titre: 'Présentation — Espaces probabilisés', sousTitre: 'Chapitre 11 · Support de deux séances · 5 exercices intégrés', type: 'presentation',
+  fichier: 'docs/pt/presentations/presentation-probas.pdf', source: 'docs/pt/sources/presentation-probas.tex',
+  description: "Les sept parties du livret avec animations, et cinq exercices : un code à quatre chiffres, deux machines (Bayes), une suite de probabilités, un premier pile de rang pair, au moins un succès." });
+nouveau('presentation-probas-statique', { titre: 'Présentation — Espaces probabilisés (sans animations)', sousTitre: 'Une page par diapositive', type: 'presentation',
+  fichier: 'docs/pt/presentations/presentation-probas-sans-animations.pdf', source: 'docs/pt/sources/presentation-probas.tex',
+  description: "La même présentation, une page par diapositive : pour relire ou imprimer." });
+nouveau('fiche-probas', { titre: 'Fiche de référence — Espaces probabilisés', sousTitre: 'Chapitre 11 · imprimable', type: 'fiche',
+  fichier: 'docs/pt/fiches/fiche-probas.pdf', source: 'docs/pt/sources/fiche-probas.tex',
+  description: "Dénombrement, conditionnement, probabilités composées et totales, Bayes, σ-additivité, continuité monotone, indépendance, choix de la méthode, pièges." });
+nouveau('bilan-probas', { titre: 'Exercice bilan — Espaces probabilisés', sousTitre: 'Chapitre 11 · 20 min · énoncé, corrigé détaillé, notions évaluées', type: 'bilan',
+  fichier: 'docs/pt/bilans/bilan-probas.pdf', source: 'docs/pt/sources/exercices-bilan.tex',
+  description: "Vrai ou faux (incompatibles et indépendants, conditionnement, indépendance mutuelle, continuité), un dénombrement, Bayes, une suite de probabilités, un premier succès de rang multiple de 3 ; corrigé et grille de diagnostic." });
+nouveau('livre-va', { titre: 'Variables aléatoires discrètes', sousTitre: 'Chapitre 12 · livret : cours, méthodes, exercices corrigés', type: 'cours',
+  fichier: 'docs/pt/livres/livre-va.pdf', source: 'docs/pt/sources/livre-va.tex',
+  description: "Loi, espérance, théorème de transfert, variance, lois usuelles (uniforme, Bernoulli, binomiale, géométrique, Poisson), couples et covariance, fonctions génératrices, inégalités de Markov et de Bienaymé-Tchebychev, loi faible des grands nombres. Exercices corrigés à la fin." });
+nouveau('presentation-va', { titre: 'Présentation — Variables aléatoires discrètes', sousTitre: 'Chapitre 12 · Support de deux séances · 5 exercices intégrés', type: 'presentation',
+  fichier: 'docs/pt/presentations/presentation-va.pdf', source: 'docs/pt/sources/presentation-va.tex',
+  description: "Les sept parties du livret avec animations, et cinq exercices : le minimum de deux dés, un jeu de dé, un tireur (loi géométrique), minimum et maximum en couple, somme de deux lois de Poisson." });
+nouveau('presentation-va-statique', { titre: 'Présentation — Variables aléatoires discrètes (sans animations)', sousTitre: 'Une page par diapositive', type: 'presentation',
+  fichier: 'docs/pt/presentations/presentation-va-sans-animations.pdf', source: 'docs/pt/sources/presentation-va.tex',
+  description: "La même présentation, une page par diapositive : pour relire ou imprimer." });
+nouveau('fiche-va', { titre: 'Fiche de référence — Variables aléatoires', sousTitre: 'Chapitre 12 · imprimable', type: 'fiche',
+  fichier: 'docs/pt/fiches/fiche-va.pdf', source: 'docs/pt/sources/fiche-va.tex',
+  description: "Loi, espérance, transfert, variance, lois usuelles et leurs moments, couples, covariance, fonctions génératrices, Bienaymé-Tchebychev, choix de la méthode, pièges." });
+nouveau('bilan-va', { titre: 'Exercice bilan — Variables aléatoires discrètes', sousTitre: 'Chapitre 12 · 20 min · énoncé, corrigé détaillé, notions évaluées', type: 'bilan',
+  fichier: 'docs/pt/bilans/bilan-va.pdf', source: 'docs/pt/sources/exercices-bilan.tex',
+  description: "Vrai ou faux (variance d'une somme, covariance, lois géométrique et de Poisson), loi d'un maximum, un transfert, une covariance, Bienaymé-Tchebychev ; corrigé et grille de diagnostic." });
+['probas', 'va'].forEach(c => [`livre-${c}`, `presentation-${c}`, `presentation-${c}-statique`, `fiche-${c}`, `bilan-${c}`, `td-${c}`, `td-${c}-corrections`, `selection-${c}`]
+  .forEach(i => { if (D[i]) D[i].maj = '2026-12-05'; }));
 ['prehilbert', 'isometries'].forEach(c => [`livre-${c}`, `presentation-${c}`, `presentation-${c}-statique`, `fiche-${c}`, `bilan-${c}`, `td-${c}`, `td-${c}-corrections`, `selection-${c}`]
   .forEach(i => { if (D[i]) D[i].maj = '2026-12-02'; }));
 nouveau('livre-suites', { titre: 'Nombres réels et suites numériques', sousTitre: 'Chapitre 0.2 · rappels de première année · livret : cours, méthodes, exercices corrigés', type: 'cours',
@@ -236,10 +268,10 @@ D['presentation-red'].description = D['presentation-red'].description.replace('9
 D['presentation-red-statique'].titre = 'Présentation — Réduction (sans animations)';
 D['fiche-red'].titre = 'Fiche de référence — Réduction';
 D['fiche-red'].description = "Éléments propres, polynôme caractéristique, critères de diagonalisation, applications, trigonalisation, pièges ; synthèse « quelle méthode ? ».";
-D['livret-pt'].sousTitre = "Tous les cours : rappels de première année (chapitres 0.x), puis chapitres 1 à 10";
-D['livret-pt'].description = "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (calculs algébriques ; nombres réels et suites ; limites et continuité ; dérivabilité ; primitives et équations différentielles ; relations de comparaison et développements limités), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières, espaces préhilbertiens, isométries d'un espace euclidien. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py).";
-D['presentations-pt'].sousTitre = 'Toutes les présentations (rappels de première année, chapitres 1 à 5 et 7 à 10)';
-['livret-pt', 'presentations-pt', 'presentations-pt-statique'].forEach(i => { D[i].maj = '2026-12-02'; });
+D['livret-pt'].sousTitre = "Tous les cours : rappels de première année (chapitres 0.x), puis chapitres 1 à 12";
+D['livret-pt'].description = "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (calculs algébriques ; nombres réels et suites ; limites et continuité ; dérivabilité ; primitives et équations différentielles ; relations de comparaison et développements limités), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières, espaces préhilbertiens, isométries d'un espace euclidien, espaces probabilisés, variables aléatoires discrètes. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py).";
+D['presentations-pt'].sousTitre = 'Toutes les présentations (rappels de première année, chapitres 1 à 5 et 7 à 12)';
+['livret-pt', 'presentations-pt', 'presentations-pt-statique'].forEach(i => { D[i].maj = '2026-12-05'; });
 D['volume2'].sousTitre = D['volume2'].sousTitre.replace(/Chapitre \d/, 'Chapitre ' + num.metrique);
 const doc2chap = {};
 CH.forEach(c => {

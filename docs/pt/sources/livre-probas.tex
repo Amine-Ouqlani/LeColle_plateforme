@@ -1,0 +1,686 @@
+\documentclass[a4paper,11pt]{article}
+
+% ============================================================
+%  Le Collé — Espaces probabilisés
+%  © 2026 Ahmed Amine Ouqlani
+% ============================================================
+
+% ---------- Polices ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}          % texte et mathématiques : Palatino
+\usepackage[scaled=0.88]{helvet}   % titres et repères : linéale
+\linespread{1.07}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,stmaryrd}
+\usepackage{microtype}
+
+% ---------- Mise en page ----------
+\usepackage[a4paper,top=2.3cm,bottom=2.3cm,left=2.4cm,right=2.4cm,
+            headheight=14pt,headsep=0.8cm,footskip=1.1cm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em plus 0.15em minus 0.1em}
+\raggedbottom
+\emergencystretch=1.5em
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+
+% ---------- Couleurs : un bleu de nuit, un ocre, des gris ----------
+\usepackage{xcolor}
+\definecolor{Ink}{HTML}{1C2533}
+\definecolor{Bleu}{HTML}{1F3A5F}
+\definecolor{BleuMoyen}{HTML}{4A6A8F}
+\definecolor{BleuClair}{HTML}{9DB2C9}
+\definecolor{Fond}{HTML}{F2F4F7}
+\definecolor{Ocre}{HTML}{B07A26}
+\definecolor{Brique}{HTML}{A23B2A}
+\definecolor{Gris}{HTML}{5E6672}
+\definecolor{Filet}{HTML}{C5CCD6}
+
+% ---------- Packages ----------
+\usepackage{enumitem}
+\setlist{itemsep=0.25em,topsep=0.35em,parsep=0pt}
+\setlist[itemize]{label=\textcolor{BleuMoyen}{\small\textbullet},leftmargin=1.4em}
+\setlist[enumerate]{leftmargin=1.8em,label=\textsf{\small\color{Bleu}\arabic*.}}
+\usepackage{booktabs,array,multicol}
+\usepackage{needspace,float}
+\usepackage[font=small,labelfont={sf,color=Bleu},labelsep=period,skip=6pt]{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.markings}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{tkz-tab}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec,titletoc}
+\usepackage{fancyhdr,lastpage,etoolbox}
+\usepackage[colorlinks=true,linkcolor=Bleu,urlcolor=Bleu,citecolor=Bleu,
+            pdftitle={Le Collé — Espaces probabilisés},pdfauthor={Ahmed Amine Ouqlani}]{hyperref}
+
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+% ---------- Titres ----------
+% numéro du chapitre dans le parcours PT (affiché), distinct de la numérotation interne
+\newcommand{\grandnum}{\thesection}\newcommand{\ongletcouleur}{Bleu}
+% Chapitres (sections) : grand numéro, titre en linéale, filet ocre
+\titleformat{\section}[display]
+  {\normalfont\sffamily\color{Ink}}
+  {{\small\color{Gris}\textls[200]{\MakeUppercase{Chapitre}}}\\[-0.2em]%
+   {\fontsize{64}{64}\selectfont\color{BleuClair}\grandnum}}
+  {0.4em}
+  {\fontsize{25}{30}\selectfont\bfseries}
+  [\vspace{0.5em}{\color{Ocre}\rule{3.2cm}{1.4pt}}]
+\titlespacing*{\section}{0pt}{0pt}{1.6em}
+\titleformat{name=\section,numberless}[display]
+  {\normalfont\sffamily\color{Ink}}{}{0pt}{\fontsize{25}{30}\selectfont\bfseries}
+  [\vspace{0.5em}{\color{Ocre}\rule{3.2cm}{1.4pt}}]
+\titlespacing*{name=\section,numberless}{0pt}{0pt}{1.6em}
+
+\titleformat{\subsection}
+  {\needspace{5\baselineskip}\normalfont\sffamily\Large\bfseries\color{Ink}}
+  {\color{Bleu}\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{1.8em}{0.5em}
+\titleformat{\subsubsection}
+  {\needspace{5\baselineskip}\normalfont\sffamily\large\bfseries\color{Ink}}
+  {\color{Bleu}\thesubsubsection}{0.7em}{}
+\titlespacing*{\subsubsection}{0pt}{1.6em}{0.4em}
+\titleformat{\paragraph}[runin]{\normalfont\sffamily\bfseries\color{Ink}}{}{0pt}{}[.]
+\titlespacing*{\paragraph}{0pt}{0.9em}{0.6em}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+% ---------- Table des matières ----------
+\titlecontents{section}[0pt]{\addvspace{0.7em}\sffamily\bfseries\color{Ink}}
+  {}{}{\hfill\contentspage}[\addvspace{0.2em}]
+\titlecontents{subsection}[2.2em]{\small\linespread{1}\selectfont}
+  {\makebox[2.6em][l]{\color{Gris}\thecontentslabel}}{}{\titlerule*[0.7pc]{.}\contentspage}
+
+% ---------- En-têtes et pieds de page ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyhead[L]{\footnotesize\sffamily\color{Gris}\leftmark}
+\fancyhead[R]{\footnotesize\sffamily\scshape\color{Gris}Le Collé}
+\fancyfoot[C]{\small\sffamily\color{Ink}\thepage}
+\fancyfoot[L]{\scriptsize\sffamily\hyperlink{toc}{\color{Filet}sommaire}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{Filet}\hrule height\headrulewidth width\headwidth}}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\sffamily\color{Ink}\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- Énoncés ----------
+\newtheoremstyle{enonce}{0pt}{0pt}{}{}{\sffamily\bfseries\color{Bleu}}{.}{0.5em}
+  {\thmname{#1}\thmnumber{~#2}\thmnote{\ \normalfont\sffamily\color{Ink}(#3)}}
+\newtheoremstyle{exemple}{0.9em}{0.9em}{}{}{\sffamily\bfseries\color{BleuMoyen}}{.}{0.5em}
+  {\thmname{#1}\thmnumber{~#2}\thmnote{\ \normalfont\sffamily\color{Ink}(#3)}}
+\newtheoremstyle{remarque}{0.7em}{0.7em}{}{}{\sffamily\itshape}{.}{0.5em}{\thmname{#1}\thmnote{\ (#3)}}
+\theoremstyle{enonce}
+\newtheorem{definition}{Définition}[section]
+\newtheorem{theoreme}[definition]{Théorème}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{corollaire}[definition]{Corollaire}
+\theoremstyle{exemple}
+\newtheorem{exemple}[definition]{Exemple}
+\theoremstyle{remarque}
+\newtheorem*{remarque}{Remarque}
+
+\tcbset{
+  defi/.style={enhanced,breakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+     borderline west={1.2pt}{0pt}{Bleu},left=11pt,right=4pt,top=3pt,bottom=3pt,
+     before skip=1.1em,after skip=1.1em},
+  thm/.style={enhanced,breakable,colback=Fond,colframe=Fond,boxrule=0pt,arc=0pt,
+     borderline west={2.4pt}{0pt}{Bleu},left=11pt,right=8pt,top=6pt,bottom=6pt,
+     before skip=1.2em,after skip=1.2em}}
+\tcolorboxenvironment{definition}{defi}
+\tcolorboxenvironment{theoreme}{thm}
+\tcolorboxenvironment{proposition}{thm}
+\tcolorboxenvironment{corollaire}{thm}
+
+\renewcommand{\proofname}{Démonstration}
+\renewcommand{\qedsymbol}{\textcolor{BleuClair}{$\blacksquare$}}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont
+  \topsep0.5em\relax\trivlist\item[\hskip\labelsep\sffamily\itshape\color{Gris}#1.]\ignorespaces}
+  {\popQED\endtrivlist\@endpefalse}
+\makeatother
+
+% ---------- Méthode : filets haut et bas, titre en bandeau ----------
+\makeatletter\newcommand{\methlabelfix}{\protected@edef\@currentlabel{\thetcbcounter}}\makeatother
+\newtcolorbox[auto counter,number within=section]{methode}[2][]{%
+  enhanced,unbreakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+  borderline north={0.9pt}{0pt}{Bleu},borderline south={0.9pt}{0pt}{Bleu},
+  left=4pt,right=4pt,top=8pt,bottom=8pt,before skip=1.4em,after skip=1.4em,
+  before upper={\methlabelfix\phantomsection\addcontentsline{met}{metentry}{\protect\makebox[2.6em][l]{\thetcbcounter}#2}%
+     {\sffamily\bfseries\small\color{white}\colorbox{Bleu}{\strut\ MÉTHODE~\thetcbcounter\ }}%
+     \ \ {\sffamily\bfseries\color{Bleu}#2}\par\smallskip},#1}
+
+% ---------- Repères pédagogiques : un filet de couleur, un mot-clé ----------
+\newcommand{\definirbloc}[3]{% nom, couleur, libellé
+  \newtcolorbox{#1}[1][]{enhanced,breakable,blanker,
+    borderline west={1.4pt}{0pt}{#2},left=10pt,right=2pt,top=1pt,bottom=1pt,
+    before skip=1em,after skip=1em,
+    before upper={{\sffamily\bfseries\footnotesize\color{#2}\textls[120]{\MakeUppercase{#3}}}\quad},##1}}
+\definirbloc{reflexe}{Bleu}{Réflexe}
+\definirbloc{astuce}{Ocre}{Astuce}
+\definirbloc{attention}{Brique}{Attention}
+\definirbloc{enpratique}{BleuMoyen}{En pratique}
+\definirbloc{plusloin}{Gris}{Pour aller plus loin}
+\definirbloc{strategie}{Bleu}{Stratégie}
+\definirbloc{lecture}{BleuMoyen}{Lire le schéma}
+% compatibilité avec les parties reprises
+\newenvironment{garde}{\begin{attention}}{\end{attention}}
+\newenvironment{complementHP}{\begin{plusloin}}{\end{plusloin}}
+\newenvironment{interpretation}{\begin{enpratique}}{\end{enpratique}}
+
+% ---------- Exercices, corrigés ----------
+\newcounter{exo}[section]
+\renewcommand{\theexo}{\thesection.\arabic{exo}}
+\newcommand{\niveau}[1]{{\color{Ocre}\footnotesize
+  \ifcase#1\or$\bullet\circ\circ\circ\circ$\or$\bullet\bullet\circ\circ\circ$\or$\bullet\bullet\bullet\circ\circ$%
+  \or$\bullet\bullet\bullet\bullet\circ$\or$\bullet\bullet\bullet\bullet\bullet$\fi}}
+\newcommand{\serie}[1]{\par\needspace{8\baselineskip}\vspace{1.5em}%
+  \noindent{\sffamily\bfseries\color{Bleu}#1}\par\nobreak\vspace{-0.4em}%
+  \noindent{\color{Filet}\rule{\linewidth}{0.4pt}}\par\nobreak\vspace{0.1em}}
+\newenvironment{exo}[3]{%
+  \par\needspace{5\baselineskip}\vspace{0.75em}\refstepcounter{exo}\label{e:#1}%
+  \def\exolab{#1}%
+  \noindent{\sffamily\bfseries\color{Bleu}Exercice~\theexo}\quad\niveau{#2}%
+  \hfill{\footnotesize\sffamily\color{Gris}#3}\par\nobreak\vspace{0.15em}}%
+  {\par\nopagebreak\noindent\hfill{\scriptsize\sffamily\hyperref[c:\exolab]{\color{Gris}corrigé p.~\pageref{c:\exolab}}}\par}
+\newenvironment{corrige}[1]{%
+  \par\needspace{6\baselineskip}\vspace{1em}\phantomsection\label{c:#1}%
+  \noindent{\sffamily\bfseries\color{Bleu}Exercice~\ref{e:#1}}\quad
+  {\scriptsize\sffamily\hyperref[e:#1]{\color{Gris}énoncé p.~\pageref{e:#1}}}\par\nobreak\vspace{0.2em}}%
+  {\hfill\textcolor{BleuClair}{$\square$}\par}
+\newcommand{\etape}[1]{\par\smallskip\noindent{\sffamily\bfseries\small\color{BleuMoyen}#1.}\ }
+\newenvironment{solution}{\par\noindent{\sffamily\bfseries\small\color{BleuMoyen}Solution.}\ }{\hfill\textcolor{BleuClair}{$\square$}\par}
+\newcommand{\chercher}{\par\smallskip\noindent{\color{Filet}\rule[0.5ex]{1.2cm}{0.4pt}}\
+  {\footnotesize\sffamily\itshape\color{Gris}laisser chercher l'étudiant avant de poursuivre}\par\smallskip}
+
+% ---------- Guide de séance ----------
+
+\newcommand{\marge}[1]{\leavevmode\marginpar{\raggedleft\scriptsize\sffamily\color{Gris}\textls[100]{\MakeUppercase{#1}}}\ignorespaces}
+\newcommand{\Etape}[4]{%
+  \subsection[Étape #1 --- #3 {\color{Gris}(#2)}]{#3}\label{etape:#1}%
+  \noindent{\small\sffamily\color{Gris}{\color{Ocre}\bfseries Étape #1}\quad·\quad #2\quad·\quad #4}\par\medskip}
+\newcommand{\question}[1]{\par\smallskip\noindent{\sffamily\bfseries\small\color{BleuMoyen}Question.}\ \textit{#1}\par\smallskip}
+\newcommand{\rappel}[1]{\par\smallskip\noindent\phantomsection\addcontentsline{rap}{rapentry}{#1}%
+  {\sffamily\bfseries\scriptsize\colorbox{Fond}{\color{Gris}\strut RAPPEL}}\ {\sffamily\small\color{Gris}#1.}\ }
+\newcommand{\pourquoi}{\par\noindent{\sffamily\bfseries\small\color{Ocre}Pourquoi ?}\ }
+
+% Ouverture de chapitre : \ouverture{objectifs}{prérequis}{durée}
+\newcommand{\ouverture}[3]{%
+  \begin{tcolorbox}[enhanced,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,left=12pt,right=12pt,top=10pt,bottom=10pt,
+     before skip=1.2em,after skip=1.6em]
+  \begin{minipage}[t]{0.56\linewidth}
+  {\sffamily\bfseries\small\color{Bleu}OBJECTIFS}\par\vspace{0.3em}\small #1
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}
+  {\sffamily\bfseries\small\color{Bleu}PRÉREQUIS}\par\vspace{0.3em}\small #2
+  \ifx\relax#3\relax\else\par\vspace{0.6em}{\sffamily\bfseries\small\color{Bleu}DURÉE}\par\vspace{0.2em}\small #3\fi
+  \end{minipage}
+  \end{tcolorbox}}
+% Fin de chapitre
+\newenvironment{essentiel}{\par\needspace{12\baselineskip}\vspace{1.5em}%
+  \begin{tcolorbox}[enhanced,unbreakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+   borderline north={1.4pt}{0pt}{Ocre},left=2pt,right=2pt,top=8pt,bottom=4pt]
+  {\sffamily\bfseries\color{Ocre}L'ESSENTIEL DU CHAPITRE}\par\medskip}{\end{tcolorbox}}
+
+% ---------- Notations ----------
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Mn}[1]{\mathcal{M}_{n}(#1)}
+\newcommand{\GLn}[1]{\mathrm{GL}_n(#1)}
+\newcommand{\LE}{\mathcal{L}(E)}
+\newcommand{\rg}{\operatorname{rg}}
+\newcommand{\vect}{\operatorname{Vect}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\sh}{\operatorname{sh}}
+\newcommand{\ch}{\operatorname{ch}}
+\renewcommand{\th}{\operatorname{th}}
+\DeclareMathOperator{\argsh}{argsh}
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+\newcommand{\ve}[1]{\vec{#1}}
+\newcommand{\ient}[2]{\llbracket #1,#2\rrbracket}
+\newcommand{\dt}[1]{\left|\begin{matrix}#1\end{matrix}\right|}
+\newcommand{\dis}{\displaystyle}
+
+% ---------- Figures ----------
+\pgfplotsset{trig format plots=rad}
+\pgfplotsset{courbe/.style={axis lines=middle,axis equal image,
+  axis line style={Gris,-{Stealth[length=5pt]}},
+  xlabel={$x$},ylabel={$y$},ticklabel style={font=\scriptsize\sffamily,color=Gris},
+  every axis x label/.style={at={(ticklabel* cs:1)},anchor=west,font=\small},
+  every axis y label/.style={at={(ticklabel* cs:1)},anchor=south,font=\small},
+  samples=300,smooth,width=0.6\linewidth}}
+\tikzset{arcetude/.style={Bleu,line width=1.25pt},
+         reste/.style={BleuClair,line width=1pt},
+         tgte/.style={Ocre,line width=0.9pt},
+         asy/.style={Gris,dashed,line width=0.6pt},
+         pt/.style={circle,fill=Ink,inner sep=1.2pt}}
+
+% ---------- Navigation ----------
+\makeatletter
+\newcommand*\l@rapentry{\@dottedtocline{1}{0em}{0em}}
+\newcommand*\l@metentry{\@dottedtocline{1}{0em}{0em}}
+\newcommand{\listemethodes}{\@starttoc{met}}
+\newcommand{\listerappels}{\@starttoc{rap}}
+\makeatother
+% onglets de chapitre sur le bord droit
+\usepackage{eso-pic}
+\newif\ifonglets \ongletsfalse
+\newcommand{\dessineronglet}{%
+  \edef\ongcol{\ongletcouleur}%
+  \edef\ongnum{\grandnum}%
+  \pgfmathsetmacro{\ongy}{3.2+2.3*(\ongnum-1)}%
+  \begin{tikzpicture}[remember picture,overlay]
+  \fill[\ongcol] ([xshift=-0.75cm,yshift=-\ongy cm]current page.north east)
+     rectangle ([yshift=-\ongy cm-1.9cm]current page.north east);
+  \node[text=white,font=\sffamily\bfseries\large] at ([xshift=-0.37cm,yshift=-\ongy cm-0.95cm]current page.north east)
+     {\ongnum};
+  \end{tikzpicture}}
+\AddToShipoutPictureBG{\ifonglets\ifnum\value{section}>0 \dessineronglet\fi\fi}
+% blocs de navigation et d'enseignement
+\definirbloc{commencer}{Gris}{Si vous commencez ici}
+\definirbloc{horsprogramme}{Brique}{Hors programme}
+\newcommand{\HP}{\,{\sffamily\bfseries\scriptsize\textcolor{Brique}{[HP]}}}
+\newcommand{\source}[1]{{\footnotesize\sffamily\color{Gris}\,(#1)}}
+\newcommand{\coupdepouce}[1]{\par\vspace{-0.2em}\noindent{\footnotesize\sffamily\color{Gris}%
+  \textbf{Coup de pouce} (à donner si l'étudiant bloque) : #1}\par}
+\newcommand{\pointarret}[1]{\par\vspace{1em}\noindent{\color{Filet}\rule[0.5ex]{\linewidth}{0.4pt}}\par\nobreak
+  \noindent{\footnotesize\sffamily\color{Ocre}\bfseries POINT D'ARRÊT POSSIBLE}\quad{\footnotesize\sffamily\color{Gris}#1}\par\vspace{0.6em}}
+\newcommand{\demarche}[1]{\noindent{\sffamily\bfseries\small\color{BleuMoyen}Démarche.}\ \textit{#1}\par\smallskip}
+
+% ---------- Corrigés : idées, astuces, pièges, à retenir ----------
+\newcommand{\choix}[1]{\par\noindent{\sffamily\bfseries\small\color{BleuMoyen}Choix de la méthode.}\ #1\par\smallskip}
+\newcommand{\gain}[1]{\par\noindent{\sffamily\bfseries\small\color{Ocre}Astuce.}\ #1\par}
+\newcommand{\piege}[1]{\par\noindent{\sffamily\bfseries\small\color{Brique}Piège.}\ #1\par}
+\newtcolorbox{retenirbox}{enhanced,breakable,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,
+  borderline west={2pt}{0pt}{Ocre},left=8pt,right=6pt,top=4pt,bottom=4pt,before skip=0.7em,after skip=0.5em}
+\newcommand{\retenir}[1]{\begin{retenirbox}{\sffamily\bfseries\footnotesize\color{Ocre}À RETENIR}\quad #1\end{retenirbox}}
+\newcommand{\TD}[1]{{\color{Ocre}\bfseries TD\,#1}\ ·\ }
+\newcommand{\q}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{Bleu}#1}\ }
+\providecommand{\iddots}{\mathinner{\mkern1mu\raise1pt\hbox{.}\mkern2mu\raise4pt\hbox{.}\mkern2mu\raise7pt\hbox{.}\mkern1mu}}
+
+
+
+\begin{document}
+\providecommand{\Card}{\operatorname{Card}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\ev}[1]{\overline{#1}}
+\renewcommand{\grandnum}{11}
+\pagenumbering{roman}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Bleu] (current page.north west) rectangle ([yshift=-15.5cm]current page.north east);
+  \node[anchor=north west,text=white,font=\sffamily\small] at ([xshift=2.6cm,yshift=-3.2cm]current page.north west)
+     {\textls[250]{MATHÉMATIQUES\ \ ·\ \ CPGE PT\ \ ·\ \ DEUXIÈME ANNÉE}};
+  \node[anchor=north west,text=white] at ([xshift=2.5cm,yshift=-4.4cm]current page.north west)
+     {\fontsize{62}{66}\selectfont\scshape Le Collé};
+  \draw[Ocre,line width=1.6pt] ([xshift=2.6cm,yshift=-7.3cm]current page.north west) -- ++(4.2cm,0);
+  \node[anchor=north west,text=white,font=\sffamily\Large\bfseries,align=left]
+     at ([xshift=2.6cm,yshift=-8.0cm]current page.north west) {Espaces probabilisés};
+  \node[anchor=north west,text=white!90!Bleu,font=\sffamily\large,align=left]
+     at ([xshift=2.6cm,yshift=-9.0cm]current page.north west) {Dénombrement, conditionnement, probabilités totales, Bayes\\[0.15cm]Univers dénombrable, continuité monotone, indépendance};
+  \node[anchor=north west,text=Ink,font=\sffamily\small,align=left,text width=12cm]
+     at ([xshift=2.6cm,yshift=-17.4cm]current page.north west)
+     {\textcolor{Bleu}{\bfseries Cours, méthodes et exercices corrigés}\\[0.3cm]\textcolor{Gris}{Modéliser une expérience aléatoire, puis calculer une
+     probabilité avec le bon outil : dénombrer, conditionner, découper selon un système complet ou passer à la limite.}};
+  \node[anchor=south west,text=Ink,font=\sffamily\large] at ([xshift=2.6cm,yshift=3.0cm]current page.south west) {Ahmed Amine Ouqlani};
+  \draw[Filet] ([xshift=2.6cm,yshift=2.6cm]current page.south west) -- ([xshift=-2.4cm,yshift=2.6cm]current page.south east);
+\end{tikzpicture}
+\end{titlepage}
+\thispagestyle{plain}
+\section*{Avant-propos}
+\markboth{Avant-propos}{}
+Ce livret accompagne les séances sur les espaces probabilisés (chapitre~9 du cours de la classe). Il suit le même ordre : les probabilités
+sur un univers fini (dénombrement, conditionnement, probabilités composées et totales, formule de Bayes), puis sur un univers dénombrable
+(tribu, $\sigma$-additivité, systèmes complets, continuité monotone), et enfin l'indépendance mutuelle et la loi binomiale.
+
+Presque tout exercice de probabilités se ramène à une poignée de réflexes : nommer les événements, choisir entre dénombrer et
+conditionner, repérer un système complet. La synthèse du §1.7 les rassemble. Le chapitre~12, \emph{Variables aléatoires discrètes}, s'appuie
+directement sur celui-ci.
+
+Notations : $(\Omega,\mathscr A,P)$ est un espace probabilisé ; $\ev A$ est l'événement contraire de $A$ ; $P_B(A)=P(A\mid B)$. La fiche, la
+présentation et le TD suivent la même numérotation (§1.1 à §1.7).
+
+\vfill
+{\footnotesize\sffamily\color{Gris}\textcopyright~2026 Ahmed Amine Ouqlani. Tous droits réservés.\par}
+\clearpage
+\thispagestyle{plain}
+\hypertarget{toc}{}
+\renewcommand{\contentsname}{Sommaire}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\ongletstrue
+% =====================================================================
+\section{Espaces probabilisés}\label{sec:pb}
+
+Une probabilité mesure « la part » d'un événement dans l'ensemble des résultats possibles. Sur un univers fini, c'est souvent un
+dénombrement ; dès que l'expérience se déroule en étapes, on conditionne ; et quand elle peut ne jamais s'arrêter (on lance un dé
+\emph{jusqu'à} obtenir 6), l'univers devient infini et l'on calcule par des séries et des passages à la limite.
+
+\ouverture{%
+\begin{itemize}[leftmargin=1.1em,itemsep=1pt]
+\item Dénombrer avec les listes, arrangements et combinaisons ; utiliser la probabilité uniforme.
+\item Calculer une probabilité conditionnelle ; utiliser les probabilités composées, totales et la formule de Bayes.
+\item Écrire un événement à l'aide de réunions et d'intersections dénombrables.
+\item Utiliser un système complet dénombrable, la $\sigma$-additivité et la continuité monotone.
+\item Distinguer indépendance deux à deux et indépendance mutuelle ; reconnaître une loi binomiale.
+\end{itemize}}{%
+Calculs algébriques (chapitre~0.1 : coefficients binomiaux, sommes géométriques). Séries numériques (chapitre~7). Suites
+arithmético-géométriques.}{Deux séances}
+
+\begin{commencer}
+\textbf{Ce qui est utilisé.} $\binom np=\frac{n!}{p!(n-p)!}$ et le binôme de Newton (chapitre~0.1) ; la somme géométrique
+$\sum_{k\geq0}q^k=\frac1{1-q}$ pour $|q|<1$ (chapitre~7) ; les suites arithmético-géométriques $u_{n+1}=au_n+b$ (point fixe $\ell$, puis
+$u_n-\ell=a^{n}(u_0-\ell)$).
+\end{commencer}
+
+% =====================================================================
+\subsection{Dénombrement et probabilité uniforme}\label{ss:denombrement}
+
+\begin{definition}[probabilité uniforme]\label{d:uniforme}
+Sur un univers fini $\Omega$, la \emph{probabilité uniforme} donne la même probabilité à chaque résultat. Alors
+\[P(A)=\frac{\Card A}{\Card\Omega}=\frac{\text{nombre de cas favorables}}{\text{nombre de cas possibles}}.\]
+\end{definition}
+
+\begin{theoreme}[dénombrements de référence]\label{t:denombrement}
+Soit $E$ un ensemble à $n$ éléments.
+\begin{itemize}
+\item \textbf{Listes} : il y a $n^p$ listes de $p$ éléments de $E$ (tirages successifs \emph{avec remise} ; l'ordre compte).
+\item \textbf{Arrangements} : il y a $\frac{n!}{(n-p)!}$ listes de $p$ éléments distincts (tirages successifs \emph{sans remise} ; l'ordre compte) ;
+pour $p=n$, $n!$ permutations.
+\item \textbf{Combinaisons} : il y a $\binom np$ parties à $p$ éléments (tirage \emph{simultané} ; l'ordre ne compte pas).
+\end{itemize}
+\end{theoreme}
+
+\begin{methode}{Dénombrer : choisir le bon modèle}\label{m:denombrer}
+\begin{enumerate}
+\item Décrire \emph{un} résultat de l'expérience : une liste (l'ordre compte) ou une partie (l'ordre ne compte pas) ?
+\item Compter les cas possibles avec le \emph{même} modèle que les cas favorables.
+\item Pour « exactement $k$ objets d'un type » : choisir les $k$ objets de ce type, \emph{puis} les autres parmi le reste, et multiplier.
+\end{enumerate}
+Un tirage simultané et un tirage successif sans remise donnent les mêmes probabilités : on peut choisir le modèle le plus simple.
+\end{methode}
+
+\begin{exemple}[urne à trois couleurs]\label{x:urne}
+Une urne contient $3$ boules noires, $4$ blanches et $5$ rouges. On tire simultanément $3$ boules : $\binom{12}3=220$ tirages. « Même couleur » :
+$\binom33+\binom43+\binom53=15$ cas, probabilité $\frac3{44}$. « Trois couleurs différentes » : $3\times4\times5=60$ cas, probabilité $\frac3{11}$.
+Avec remise et dans l'ordre ($12^3$ tirages) : $\frac{3^3+4^3+5^3}{12^3}=\frac18$ et $\frac{3!\times3\times4\times5}{12^3}=\frac5{24}$.
+\end{exemple}
+
+\serie{Exercices}
+
+\begin{exo}{pb-urne}{1}{tirages successifs sans remise}
+On reprend l'urne de l'exemple~\ref{x:urne}, et l'on tire successivement et sans remise trois boules. Calculer la probabilité qu'elles soient de la
+même couleur, puis de trois couleurs différentes. Comparer avec le tirage simultané.
+\end{exo}
+
+% =====================================================================
+\subsection{Probabilité, conditionnement, indépendance}\label{ss:conditionnement}
+
+\begin{definition}[probabilité sur un univers fini]\label{d:proba}
+Une \emph{probabilité} sur $\mathscr P(\Omega)$ est une application $P:\mathscr P(\Omega)\to[0,1]$ telle que $P(\Omega)=1$ et
+$P(A\cup B)=P(A)+P(B)$ dès que $A\cap B=\varnothing$ (événements incompatibles).
+\end{definition}
+
+\begin{proposition}[règles de calcul]\label{p:regles}
+$P(\varnothing)=0$ ; $P(\ev A)=1-P(A)$ ; si $A\subset B$, $P(A)\leq P(B)$ ; $P(A\cup B)=P(A)+P(B)-P(A\cap B)$.
+\end{proposition}
+
+\begin{definition}[probabilité conditionnelle, indépendance]\label{d:conditionnelle}
+Si $P(B)>0$, la probabilité de $A$ sachant $B$ est $P_B(A)=\frac{P(A\cap B)}{P(B)}$ ; $P_B$ est une probabilité. Deux événements sont
+\emph{indépendants} si $P(A\cap B)=P(A)P(B)$ ; si $P(B)>0$, cela équivaut à $P_B(A)=P(A)$. Si $A$ et $B$ sont indépendants, $A$ et $\ev B$ le sont aussi.
+\end{definition}
+
+\begin{attention}
+Incompatibles et indépendants sont deux notions différentes : deux événements incompatibles de probabilités non nulles ne sont \emph{jamais}
+indépendants, car $P(A\cap B)=0\neq P(A)P(B)$.
+\end{attention}
+
+% =====================================================================
+\subsection{Probabilités composées, totales, formule de Bayes}\label{ss:totales}
+
+\begin{theoreme}[probabilités composées]\label{t:composees}
+Si $P(B_1\cap\cdots\cap B_{n-1})>0$ :\quad $P(B_1\cap\cdots\cap B_n)=P(B_1)\,P_{B_1}(B_2)\cdots P_{B_1\cap\cdots\cap B_{n-1}}(B_n)$.
+\end{theoreme}
+
+\begin{theoreme}[probabilités totales]\label{t:totales}
+Si $(A_1,\dots,A_n)$ est un système complet d'événements (deux à deux incompatibles, de réunion $\Omega$) de probabilités non nulles, alors
+pour tout événement $B$ :\quad $P(B)=\sum_{k=1}^nP(A_k)\,P_{A_k}(B)$. Avec deux événements : $P(B)=P(A)P_A(B)+P(\ev A)P_{\ev A}(B)$.
+\end{theoreme}
+
+\begin{theoreme}[formule de Bayes]\label{t:bayes}
+Si $P(A)>0$ et $P(B)>0$ :
+\[P_B(A)=\frac{P(A)P_A(B)}{P(B)}=\frac{P(A)P_A(B)}{P(A)P_A(B)+P(\ev A)P_{\ev A}(B)}.\]
+\end{theoreme}
+
+\begin{methode}{Choisir entre composées, totales et Bayes}\label{m:conditionner}
+\begin{itemize}
+\item L'expérience se déroule \emph{en étapes} et l'on veut « ceci \emph{puis} cela » : probabilités composées (on lit un chemin de l'arbre).
+\item Le résultat dépend d'une étape \emph{antérieure} inconnue (quelle urne, quelle pièce) : probabilités totales sur ce système complet.
+\item On connaît le résultat et l'on demande la \emph{cause} (« sachant que la boule est blanche, quelle urne ? ») : formule de Bayes.
+\item Suite de probabilités $p_n$ d'un état à l'étape $n$ : probabilités totales sur l'état à l'étape $n$ donne $p_{n+1}=ap_n+b$.
+\end{itemize}
+\end{methode}
+
+\begin{exemple}[un test de dépistage]\label{x:test}
+Une maladie touche une personne sur $5000$. Le test est positif pour $99{,}8\,\%$ des malades et négatif pour $99{,}97\,\%$ des personnes saines.
+Avec $M$ « malade » et $T$ « test positif » : $P(T)=\frac1{5000}\cdot\frac{998}{1000}+\frac{4999}{5000}\cdot\frac1{3000}$, et
+\[P_T(M)=\frac{P(M)P_M(T)}{P(T)}=\frac{2994}{7993}\approx0{,}37.\]
+Un test positif ne signifie donc malade qu'une fois sur trois environ : la maladie est si rare que les faux positifs l'emportent.
+\end{exemple}
+
+\begin{exemple}[une suite de probabilités]\label{x:suite}
+Chaque jour, un client commande chez $A$ ou chez $B$. S'il a commandé chez $A$, il y recommande le lendemain avec probabilité $\frac14$ ; s'il a
+commandé chez $B$, il commande chez $A$ le lendemain avec probabilité $\frac12$. Avec $p_n=P(A_n)$, les probabilités totales sur $(A_n,\ev{A_n})$
+donnent $p_{n+1}=\frac14p_n+\frac12(1-p_n)=-\frac14p_n+\frac12$. Le point fixe est $\frac25$, d'où $p_n=\frac25+\left(p_1-\frac25\right)\left(-\frac14\right)^{n-1}\to\frac25$.
+\end{exemple}
+
+\serie{Exercices}
+
+\begin{exo}{pb-bayes}{2}{deux urnes}
+Une urne $U_1$ contient $2$ boules blanches et $3$ noires, une urne $U_2$ contient $4$ blanches et $1$ noire. On lance un dé équilibré : si l'on obtient
+$1$ ou $2$, on tire une boule dans $U_1$, sinon dans $U_2$.
+\q{1.} Calculer la probabilité de tirer une boule blanche.\quad \q{2.} La boule est blanche : quelle est la probabilité qu'elle vienne de $U_1$ ?
+\end{exo}
+
+% =====================================================================
+\subsection{Univers dénombrable, tribu, \texorpdfstring{$\sigma$}{σ}-additivité}\label{ss:denombrable}
+
+\begin{definition}[dénombrable]\label{d:denombrable}
+Un ensemble est \emph{dénombrable} s'il est en bijection avec $\N$. Par exemple $\N^*$, $\Z$, $\N^2$ et $\Q$ sont dénombrables ; $[0,1]$ et $\R$ ne le sont pas.
+\end{definition}
+
+\begin{definition}[réunion, intersection dénombrables]\label{d:reunion}
+Pour une suite $(A_n)$ d'événements : $\bigcup_{n\in\N}A_n$ « au moins un des $A_n$ se réalise » ; $\bigcap_{n\in\N}A_n$ « tous les $A_n$ se réalisent ».
+Le contraire de « tous » est « au moins un contraire » : $\overline{\bigcap A_n}=\bigcup\ev{A_n}$.
+\end{definition}
+
+\begin{definition}[tribu, espace probabilisé]\label{d:tribu}
+Une \emph{tribu} $\mathscr A$ sur $\Omega$ contient $\Omega$, est stable par passage au contraire et par réunion dénombrable. Une \emph{probabilité} sur
+$(\Omega,\mathscr A)$ est une application $P:\mathscr A\to[0,1]$ telle que $P(\Omega)=1$ et, pour toute suite $(A_n)$ d'événements deux à deux incompatibles,
+\[P\Big(\bigcup_{n\in\N}A_n\Big)=\sum_{n=0}^{+\infty}P(A_n)\qquad(\sigma\text{-additivité}).\]
+Les règles de calcul, les probabilités conditionnelles, composées et la formule de Bayes restent valables.
+\end{definition}
+
+\begin{methode}{Traduire un événement « infini »}\label{m:traduire}
+« Le jeu finit par s'arrêter » est une réunion : $\bigcup_n\{\text{arrêt au rang }n\}$, réunion \emph{disjointe} si l'on regarde le \emph{premier} rang.
+« Le jeu ne s'arrête jamais » est une intersection : $\bigcap_n\{\text{pas d'arrêt au rang }n\}$. Découper selon le \emph{premier} instant où
+quelque chose se produit rend les événements incompatibles, et permet la $\sigma$-additivité.
+\end{methode}
+
+\begin{exemple}[premier 6]\label{x:premier6}
+On lance indéfiniment un dé équilibré ; $A_n$ : « le premier $6$ sort au $n$-ième lancer ». Par indépendance des lancers,
+$P(A_n)=\left(\frac56\right)^{n-1}\frac16$. Les $A_n$ sont incompatibles, et $\sum_{n\geq1}P(A_n)=\frac16\cdot\frac1{1-5/6}=1$ : le $6$ finit par sortir avec
+probabilité $1$, et l'événement « ne jamais obtenir $6$ » a pour probabilité $0$.
+\end{exemple}
+
+% =====================================================================
+\subsection{Systèmes complets, continuité monotone}\label{ss:continuite}
+
+\begin{definition}[système complet, quasi-complet]\label{d:sce}
+Une famille finie ou dénombrable $(A_i)_{i\in I}$ d'événements deux à deux incompatibles est un \emph{système complet} si $\bigcup A_i=\Omega$,
+\emph{quasi-complet} si $P\big(\bigcup A_i\big)=1$. Alors $\sum_iP(A_i)=1$.
+\end{definition}
+
+\begin{theoreme}[probabilités totales, cas dénombrable]\label{t:totalesd}
+Si $(A_n)_{n\in\N}$ est un système (quasi-)complet, pour tout événement $B$ la série $\sum P(B\cap A_n)$ converge et
+$P(B)=\sum_{n=0}^{+\infty}P(B\cap A_n)=\sum_{n=0}^{+\infty}P(A_n)P_{A_n}(B)$ (la seconde forme si les $A_n$ sont de probabilités non nulles).
+\end{theoreme}
+
+\begin{theoreme}[continuité monotone]\label{t:continuite}
+Si $(A_n)$ est croissante ($A_n\subset A_{n+1}$) : $P\big(\bigcup A_n\big)=\lim P(A_n)$. Si $(A_n)$ est décroissante ($A_{n+1}\subset A_n$) :
+$P\big(\bigcap A_n\big)=\lim P(A_n)$. Pour une suite quelconque : $P\big(\bigcup_{n}A_n\big)=\lim_nP\big(\bigcup_{k\leq n}A_k\big)$ et de même pour les intersections.
+\end{theoreme}
+
+\begin{definition}[négligeable, presque sûr]\label{d:negligeable}
+Un événement de probabilité nulle est \emph{négligeable} ; un événement de probabilité $1$ est \emph{presque sûr}.
+\end{definition}
+
+\begin{proposition}[sous-additivité]\label{p:sousadd}
+$P\big(\bigcup_{k=0}^nA_k\big)\leq\sum_{k=0}^nP(A_k)$, et si $\sum P(A_n)$ converge, $P\big(\bigcup_{n}A_n\big)\leq\sum_{n=0}^{+\infty}P(A_n)$.
+\end{proposition}
+
+\begin{methode}{Montrer qu'un jeu s'arrête presque sûrement}\label{m:arret}
+\begin{itemize}
+\item Ou bien : calculer $P(\text{arrêt au rang }n)$, puis sommer : si la somme vaut $1$, l'arrêt est presque sûr.
+\item Ou bien : écrire « jamais d'arrêt » comme l'intersection \emph{décroissante} des $B_n$ = « pas d'arrêt avant le rang $n$ », et calculer $\lim P(B_n)$.
+\end{itemize}
+\end{methode}
+
+\begin{exemple}[une urne qui grossit]\label{x:polya}
+Une urne contient une boule rouge. On tire une boule : si elle est rouge, on la remet et l'on ajoute une boule verte ; sinon on s'arrête. Soit
+$R_n$ « les $n$ premiers tirages sont rouges ». Au $k$-ième tirage l'urne contient $1$ rouge et $k-1$ vertes, donc par probabilités composées
+$P(R_n)=1\times\frac12\times\cdots\times\frac1n=\frac1{n!}$. La suite $(R_n)$ est décroissante, donc $P\big(\bigcap R_n\big)=\lim\frac1{n!}=0$ : le jeu s'arrête presque sûrement.
+\end{exemple}
+
+\serie{Exercices}
+
+\begin{exo}{pb-jeu}{2}{un jeu alterné}
+Deux joueurs $A$ et $B$ lancent à tour de rôle un dé équilibré, $A$ commence ; le premier qui obtient $6$ gagne. Calculer la probabilité que $A$ gagne,
+puis que $B$ gagne. Le jeu peut-il ne jamais s'arrêter ?
+\end{exo}
+
+% =====================================================================
+\subsection{Indépendance mutuelle, loi binomiale}\label{ss:independance}
+
+\begin{definition}[indépendance mutuelle]\label{d:mutuelle}
+$A_1,\dots,A_n$ sont \emph{mutuellement indépendants} si pour toute partie $I\subset\ient1n$ : $P\big(\bigcap_{i\in I}A_i\big)=\prod_{i\in I}P(A_i)$.
+L'indépendance mutuelle entraîne l'indépendance deux à deux ; la réciproque est fausse.
+\end{definition}
+
+\begin{exemple}[deux à deux mais pas mutuellement]\label{x:deuxadeux}
+On lance trois fois une pièce équilibrée. $A_{12}$ : « les lancers 1 et 2 donnent le même résultat », de même $A_{13}$, $A_{23}$. Chacun a probabilité
+$\frac12$, et chaque intersection de deux d'entre eux vaut « les trois lancers sont identiques », de probabilité $\frac14=\frac12\cdot\frac12$ : ils sont
+indépendants deux à deux. Mais $P(A_{12}\cap A_{13}\cap A_{23})=\frac14\neq\frac18$ : pas mutuellement.
+\end{exemple}
+
+\begin{theoreme}[schéma de Bernoulli, loi binomiale]\label{t:binomiale}
+On répète $n$ fois, de façon mutuellement indépendante, une épreuve qui réussit avec probabilité $p$. Le nombre $X$ de succès vérifie
+\[P(X=k)=\binom nkp^k(1-p)^{n-k},\qquad k\in\ient0n.\]
+On dit que $X$ suit la loi binomiale $\mathscr B(n,p)$ ; alors $E(X)=np$ et $V(X)=np(1-p)$ (voir le chapitre~12).
+\end{theoreme}
+
+\begin{methode}{« Au moins une fois »}\label{m:aumoins}
+Pour « au moins un succès en $n$ épreuves indépendantes », passer au contraire : $P=1-P(\text{aucun succès})=1-(1-p)^n$. Pour trouver $n$ tel
+que cette probabilité dépasse un seuil, résoudre $(1-p)^n\leq\varepsilon$ avec le logarithme (attention : $\ln(1-p)<0$ change le sens).
+\end{methode}
+
+\serie{Exercices}
+
+\begin{exo}{pb-aumoins}{2}{au moins un 6}
+Combien de fois faut-il lancer un dé équilibré pour que la probabilité d'obtenir au moins un $6$ dépasse $\frac12$ ? $0{,}99$ ?
+\end{exo}
+
+\begin{exo}{pb-binom}{2}{un QCM au hasard}
+Un QCM compte $10$ questions à $4$ réponses dont une seule juste ; un élève répond au hasard, indépendamment d'une question à l'autre. Quelle
+est la probabilité qu'il ait au moins $5$ bonnes réponses ? Combien de bonnes réponses obtient-il en moyenne ?
+\end{exo}
+
+% =====================================================================
+\subsection{Quelle méthode ? Synthèse}\label{ss:synthese}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\small
+\begin{tabular}{p{0.42\linewidth}p{0.51\linewidth}}
+\hline
+\textbf{On voit\dots} & \textbf{Outil}\\\hline
+des résultats équiprobables & dénombrer (méthode~\ref{m:denombrer})\\
+« ceci puis cela » & probabilités composées (théorème~\ref{t:composees})\\
+une étape antérieure inconnue & probabilités totales (méthode~\ref{m:conditionner})\\
+la cause d'un résultat observé & formule de Bayes (théorème~\ref{t:bayes})\\
+$p_{n+1}$ en fonction de $p_n$ & totales à l'étape $n$, suite arithmético-géométrique\\
+« au moins un », « jamais » & passer au contraire (méthode~\ref{m:aumoins})\\
+un jeu qui peut durer indéfiniment & premier instant, $\sigma$-additivité, continuité (méthodes~\ref{m:traduire} et~\ref{m:arret})\\
+$n$ épreuves indépendantes & loi binomiale (théorème~\ref{t:binomiale})\\\hline
+\end{tabular}
+\end{center}
+
+\begin{attention}\textbf{Pièges fréquents.}
+\begin{itemize}[leftmargin=1.1em]
+\item Compter les cas favorables avec l'ordre et les cas possibles sans l'ordre (ou l'inverse).
+\item Confondre $P_B(A)$ et $P_A(B)$, ou $P(A\cap B)$ et $P_B(A)$.
+\item Confondre incompatibles et indépendants.
+\item Utiliser les probabilités totales avec une famille qui n'est pas un système complet.
+\item Conclure à l'indépendance mutuelle à partir de l'indépendance deux à deux.
+\end{itemize}
+\end{attention}
+
+\begin{essentiel}
+\begin{itemize}[leftmargin=1.1em,itemsep=2pt]
+\item Uniforme : $P(A)=\frac{\Card A}{\Card\Omega}$ ; listes $n^p$, arrangements $\frac{n!}{(n-p)!}$, combinaisons $\binom np$.
+\item $P_B(A)=\frac{P(A\cap B)}{P(B)}$ ; composées $P(B_1)P_{B_1}(B_2)\cdots$ ; totales $P(B)=\sum P(A_k)P_{A_k}(B)$ ; Bayes $P_B(A)=\frac{P(A)P_A(B)}{P(B)}$.
+\item $\sigma$-additivité : $P\big(\bigcup A_n\big)=\sum P(A_n)$ pour des événements deux à deux incompatibles ; totales sur un système dénombrable.
+\item Continuité monotone : limite de $P(A_n)$ pour une suite croissante ou décroissante.
+\item Mutuellement indépendants $\Rightarrow$ deux à deux, pas l'inverse ; $n$ épreuves indépendantes : $\mathscr B(n,p)$.
+\end{itemize}
+\end{essentiel}
+
+% =====================================================================
+%                              CORRIGÉS
+% =====================================================================
+\clearpage
+\renewcommand{\ongletcouleur}{Ocre}
+\section{Corrigés}\label{sec:corriges-pb}
+
+\begin{corrige}{pb-urne}
+\choix{tirages ordonnés sans remise : $12\times11\times10=1320$ cas équiprobables.}
+« Même couleur » : $3\times2\times1+4\times3\times2+5\times4\times3=90$ cas, probabilité $\frac{90}{1320}=\frac3{44}$. « Trois couleurs différentes » : on choisit
+l'ordre des couleurs ($3!=6$ façons) puis une boule de chaque couleur : $6\times3\times4\times5=360$ cas, probabilité $\frac{360}{1320}=\frac3{11}$.
+Ce sont les mêmes résultats que pour le tirage simultané : chaque partie à $3$ éléments correspond à exactement $3!$ tirages ordonnés.
+\retenir{tirage simultané et tirage successif sans remise donnent les mêmes probabilités ; seul le tirage avec remise change les résultats.}
+\end{corrige}
+
+\begin{corrige}{pb-bayes}
+\choix{probabilités totales sur le système complet $(U_1,U_2)$, puis formule de Bayes.}
+\q{1.} $P(U_1)=\frac13$, $P(U_2)=\frac23$ : $P(B)=\frac13\cdot\frac25+\frac23\cdot\frac45=\frac2{15}+\frac8{15}=\frac23$.
+\q{2.} $P_B(U_1)=\frac{P(U_1)P_{U_1}(B)}{P(B)}=\frac{2/15}{2/3}=\frac15$.
+\end{corrige}
+
+\begin{corrige}{pb-jeu}
+\choix{découper selon le rang du premier 6 (méthode~\ref{m:traduire}).}
+Le premier $6$ sort au lancer $k$ avec probabilité $\left(\frac56\right)^{k-1}\frac16$ (exemple~\ref{x:premier6}). $A$ gagne si $k$ est impair : par $\sigma$-additivité,
+\[P(A\text{ gagne})=\sum_{j\geq0}\left(\frac56\right)^{2j}\frac16=\frac16\cdot\frac1{1-25/36}=\frac6{11},\qquad P(B\text{ gagne})=\sum_{j\geq1}\left(\frac56\right)^{2j-1}\frac16=\frac5{11}.\]
+La somme vaut $1$ : le jeu s'arrête presque sûrement (« ne jamais s'arrêter » est négligeable). $A$ est avantagé parce qu'il joue en premier.
+\end{corrige}
+
+\begin{corrige}{pb-aumoins}
+$P(\text{au moins un }6\text{ en }n\text{ lancers})=1-\left(\frac56\right)^n$. On veut $\left(\frac56\right)^n\leq\frac12$, soit $n\ln\frac56\leq-\ln2$, et, $\ln\frac56$ étant
+négatif, $n\geq\frac{\ln2}{\ln(6/5)}\approx3{,}8$ : il faut $4$ lancers. Pour $0{,}99$ : $n\geq\frac{\ln100}{\ln(6/5)}\approx25{,}3$, soit $26$ lancers.
+\end{corrige}
+
+\begin{corrige}{pb-binom}
+Le nombre $X$ de bonnes réponses suit $\mathscr B\left(10,\frac14\right)$ (dix épreuves indépendantes, succès $\frac14$). Donc
+$P(X\geq5)=\sum_{k=5}^{10}\binom{10}k\left(\frac14\right)^k\left(\frac34\right)^{10-k}=\frac{81\,922}{1\,048\,576}\approx0{,}078$ : environ $8\,\%$. En moyenne,
+$E(X)=10\times\frac14=2{,}5$ bonnes réponses.
+\end{corrige}
+
+\end{document}

@@ -3130,5 +3130,417 @@ LC.chapitres = [
         "r": "$PR\\,{}^tP$, avec $P$ la matrice d'une b.o.n. directe $(u_1,v,w)$, ou $\\cos\\theta\\,x+\\sin\\theta\\,u_1\\wedge x+(1-\\cos\\theta)(x|u_1)u_1$."
       }
     ]
+  },
+  {
+    "id": "probas",
+    "num": 11,
+    "bilan": {
+      "doc": "bilan-probas",
+      "corrige": 2,
+      "duree": 20
+    },
+    "titre": "Espaces probabilisés",
+    "accroche": "Modéliser une expérience aléatoire et calculer une probabilité avec le bon outil : dénombrer, conditionner (probabilités composées, totales, formule de Bayes), découper selon un système complet, ou passer à la limite quand l'expérience peut durer indéfiniment.",
+    "statut": "complet",
+    "td": {
+      "doc": "td-probas",
+      "corrections": "td-probas-corrections"
+    },
+    "prerequis": [
+      "Calculs algébriques (chapitre 0.1) : coefficients binomiaux, binôme de Newton.",
+      "Séries numériques (chapitre 7) : séries géométriques.",
+      "Suites arithmético-géométriques."
+    ],
+    "cours": {
+      "doc": "livre-probas",
+      "debut": 4,
+      "fin": 10,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Dénombrement et probabilité uniforme",
+          "page": 4
+        },
+        {
+          "num": "1.2",
+          "titre": "Probabilité, conditionnement, indépendance",
+          "page": 5
+        },
+        {
+          "num": "1.3",
+          "titre": "Probabilités composées, totales, formule de Bayes",
+          "page": 6
+        },
+        {
+          "num": "1.4",
+          "titre": "Univers dénombrable, tribu, $\\sigma$-additivité",
+          "page": 7
+        },
+        {
+          "num": "1.5",
+          "titre": "Systèmes complets, continuité monotone",
+          "page": 7
+        },
+        {
+          "num": "1.6",
+          "titre": "Indépendance mutuelle, loi binomiale",
+          "page": 8
+        },
+        {
+          "num": "1.7",
+          "titre": "Quelle méthode ? Synthèse",
+          "page": 9
+        }
+      ],
+      "corriges": {
+        "debut": 11,
+        "fin": 12
+      }
+    },
+    "fiche": {
+      "doc": "fiche-probas",
+      "debut": 1,
+      "fin": 1,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Dénombrement et probabilité uniforme",
+          "page": 1
+        },
+        {
+          "num": "1.2",
+          "titre": "Probabilité, conditionnement, indépendance",
+          "page": 1
+        },
+        {
+          "num": "1.3",
+          "titre": "Probabilités composées, totales, formule de Bayes",
+          "page": 1
+        },
+        {
+          "num": "1.4",
+          "titre": "Univers dénombrable, tribu, $\\sigma$-additivité",
+          "page": 1
+        },
+        {
+          "num": "1.5",
+          "titre": "Systèmes complets, continuité monotone",
+          "page": 1
+        },
+        {
+          "num": "1.6",
+          "titre": "Indépendance mutuelle, loi binomiale",
+          "page": 1
+        },
+        {
+          "num": "1.7",
+          "titre": "Quelle méthode ? Synthèse",
+          "page": 1
+        }
+      ]
+    },
+    "presentation": {
+      "doc": "presentation-probas",
+      "debut": 1,
+      "fin": 52,
+      "statique": {
+        "doc": "presentation-probas-statique",
+        "debut": 1,
+        "fin": 27
+      },
+      "exercices": 5,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Dénombrement et probabilité uniforme",
+          "page": 3,
+          "pageStatique": 3
+        },
+        {
+          "num": "1.2",
+          "titre": "Probabilité, conditionnement, indépendance",
+          "page": 12,
+          "pageStatique": 7
+        },
+        {
+          "num": "1.3",
+          "titre": "Probabilités composées, totales, formule de Bayes",
+          "page": 16,
+          "pageStatique": 9
+        },
+        {
+          "num": "1.4",
+          "titre": "Univers dénombrable, tribu, $\\sigma$-additivité",
+          "page": 30,
+          "pageStatique": 16
+        },
+        {
+          "num": "1.5",
+          "titre": "Systèmes complets, continuité monotone",
+          "page": 38,
+          "pageStatique": 20
+        },
+        {
+          "num": "1.6",
+          "titre": "Indépendance mutuelle, loi binomiale",
+          "page": 42,
+          "pageStatique": 22
+        },
+        {
+          "num": "1.7",
+          "titre": "Synthèse",
+          "page": 50,
+          "pageStatique": 26
+        }
+      ]
+    },
+    "erreurs": [
+      "Compter les cas favorables avec l'ordre et les cas possibles sans l'ordre, ou l'inverse.",
+      "Confondre $P_B(A)$ et $P_A(B)$, ou $P(A\\cap B)$ et $P_B(A)$.",
+      "Confondre événements incompatibles et événements indépendants.",
+      "Appliquer la formule des probabilités totales avec une famille qui n'est pas un système complet.",
+      "Conclure à l'indépendance mutuelle à partir de l'indépendance deux à deux.",
+      "Calculer directement « au moins un » au lieu de passer à l'événement contraire."
+    ],
+    "flash": [
+      {
+        "q": "Combien de tirages de $p$ boules parmi $n$ : avec remise ? sans remise ? simultanés ?",
+        "r": "$n^p$ ; $\\frac{n!}{(n-p)!}$ ; $\\binom np$."
+      },
+      {
+        "q": "Formule des probabilités totales ?",
+        "r": "Pour un système complet $(A_k)$ : $P(B)=\\sum P(A_k)P_{A_k}(B)$."
+      },
+      {
+        "q": "Formule de Bayes ?",
+        "r": "$P_B(A)=\\frac{P(A)P_A(B)}{P(A)P_A(B)+P(\\overline A)P_{\\overline A}(B)}$."
+      },
+      {
+        "q": "Incompatibles et indépendants, est-ce la même chose ?",
+        "r": "Non : deux événements incompatibles de probabilités non nulles ne sont jamais indépendants."
+      },
+      {
+        "q": "Qu'est-ce que la $\\sigma$-additivité ?",
+        "r": "$P\\left(\\bigcup A_n\\right)=\\sum P(A_n)$ pour des événements deux à deux incompatibles."
+      },
+      {
+        "q": "Continuité monotone ?",
+        "r": "Suite croissante : $P\\left(\\bigcup A_n\\right)=\\lim P(A_n)$ ; décroissante : $P\\left(\\bigcap A_n\\right)=\\lim P(A_n)$."
+      },
+      {
+        "q": "Indépendance mutuelle de $A_1,\\dots,A_n$ ?",
+        "r": "$P\\left(\\bigcap_{i\\in I}A_i\\right)=\\prod_{i\\in I}P(A_i)$ pour toute partie $I$."
+      },
+      {
+        "q": "Probabilité d'au moins un succès en $n$ épreuves indépendantes ?",
+        "r": "$1-(1-p)^n$."
+      }
+    ]
+  },
+  {
+    "id": "va",
+    "num": 12,
+    "bilan": {
+      "doc": "bilan-va",
+      "corrige": 2,
+      "duree": 20
+    },
+    "titre": "Variables aléatoires discrètes",
+    "accroche": "Résumer une expérience aléatoire par un nombre : sa loi, son espérance et sa variance ; reconnaître les lois de Bernoulli, binomiale, géométrique et de Poisson ; étudier plusieurs variables ensemble, et majorer un écart à la moyenne.",
+    "statut": "complet",
+    "td": {
+      "doc": "td-va",
+      "corrections": "td-va-corrections"
+    },
+    "prerequis": [
+      "Espaces probabilisés (chapitre 11) : systèmes complets, probabilités totales, indépendance.",
+      "Séries (chapitres 7 et 8) : séries géométriques et dérivées, série de l'exponentielle.",
+      "Sommes $\\sum k$, $\\sum k^2$ et binôme de Newton."
+    ],
+    "cours": {
+      "doc": "livre-va",
+      "debut": 4,
+      "fin": 10,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Variable aléatoire discrète, loi",
+          "page": 4
+        },
+        {
+          "num": "1.2",
+          "titre": "Espérance, théorème de transfert, variance",
+          "page": 5
+        },
+        {
+          "num": "1.3",
+          "titre": "Lois finies usuelles",
+          "page": 6
+        },
+        {
+          "num": "1.4",
+          "titre": "Lois géométrique et de Poisson",
+          "page": 7
+        },
+        {
+          "num": "1.5",
+          "titre": "Couples, indépendance, covariance",
+          "page": 7
+        },
+        {
+          "num": "1.6",
+          "titre": "Fonctions génératrices, inégalités",
+          "page": 8
+        },
+        {
+          "num": "1.7",
+          "titre": "Quelle méthode ? Synthèse",
+          "page": 9
+        }
+      ],
+      "corriges": {
+        "debut": 11,
+        "fin": 11
+      }
+    },
+    "fiche": {
+      "doc": "fiche-va",
+      "debut": 1,
+      "fin": 1,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Variable aléatoire discrète, loi",
+          "page": 1
+        },
+        {
+          "num": "1.2",
+          "titre": "Espérance, théorème de transfert, variance",
+          "page": 1
+        },
+        {
+          "num": "1.3",
+          "titre": "Lois finies usuelles",
+          "page": 1
+        },
+        {
+          "num": "1.4",
+          "titre": "Lois géométrique et de Poisson",
+          "page": 1
+        },
+        {
+          "num": "1.5",
+          "titre": "Couples, indépendance, covariance",
+          "page": 1
+        },
+        {
+          "num": "1.6",
+          "titre": "Fonctions génératrices, inégalités",
+          "page": 1
+        },
+        {
+          "num": "1.7",
+          "titre": "Quelle méthode ? Synthèse",
+          "page": 1
+        }
+      ]
+    },
+    "presentation": {
+      "doc": "presentation-va",
+      "debut": 1,
+      "fin": 49,
+      "statique": {
+        "doc": "presentation-va-statique",
+        "debut": 1,
+        "fin": 26
+      },
+      "exercices": 5,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Variable aléatoire discrète, loi",
+          "page": 3,
+          "pageStatique": 3
+        },
+        {
+          "num": "1.2",
+          "titre": "Espérance, théorème de transfert, variance",
+          "page": 11,
+          "pageStatique": 7
+        },
+        {
+          "num": "1.3",
+          "titre": "Lois finies usuelles",
+          "page": 19,
+          "pageStatique": 11
+        },
+        {
+          "num": "1.4",
+          "titre": "Lois géométrique et de Poisson",
+          "page": 22,
+          "pageStatique": 13
+        },
+        {
+          "num": "1.5",
+          "titre": "Couples, indépendance, covariance",
+          "page": 30,
+          "pageStatique": 17
+        },
+        {
+          "num": "1.6",
+          "titre": "Fonctions génératrices, inégalités",
+          "page": 39,
+          "pageStatique": 21
+        },
+        {
+          "num": "1.7",
+          "titre": "Synthèse",
+          "page": 47,
+          "pageStatique": 25
+        }
+      ]
+    },
+    "erreurs": [
+      "Oublier de donner $X(\\Omega)$, ou donner une loi dont la somme ne vaut pas $1$.",
+      "Écrire $V(X+Y)=V(X)+V(Y)$ sans indépendance, ou $V(aX)=aV(X)$.",
+      "Confondre la loi géométrique (rang du premier succès, valeurs dans $\\mathbb N^*$) avec le nombre d'échecs avant le premier succès.",
+      "Conclure à l'indépendance à partir d'une covariance nulle.",
+      "Chercher la loi de $f(X)$ alors que le théorème de transfert donne directement $E(f(X))$.",
+      "Calculer la loi d'un maximum directement au lieu de passer par $P(X\\leq k)$."
+    ],
+    "flash": [
+      {
+        "q": "Espérance et variance de $\\mathscr B(n,p)$ ?",
+        "r": "$np$ et $np(1-p)$."
+      },
+      {
+        "q": "Espérance et variance de $\\mathscr G(p)$ ?",
+        "r": "$\\frac1p$ et $\\frac{1-p}{p^2}$."
+      },
+      {
+        "q": "Espérance et variance de $\\mathscr P(\\lambda)$ ?",
+        "r": "$\\lambda$ et $\\lambda$."
+      },
+      {
+        "q": "Théorème de transfert ?",
+        "r": "$E(f(X))=\\sum f(x)P(X=x)$, sans chercher la loi de $f(X)$."
+      },
+      {
+        "q": "Formule de Koenig-Huygens ?",
+        "r": "$V(X)=E(X^2)-E(X)^2$."
+      },
+      {
+        "q": "Variance d'une somme ?",
+        "r": "$V(X+Y)=V(X)+V(Y)+2\\operatorname{cov}(X,Y)$."
+      },
+      {
+        "q": "Comment obtenir la loi d'un maximum ?",
+        "r": "Calculer $P(X\\leq k)$, puis $P(X=k)=P(X\\leq k)-P(X\\leq k-1)$."
+      },
+      {
+        "q": "Inégalité de Bienaymé-Tchebychev ?",
+        "r": "$P(|X-E(X)|\\geq\\varepsilon)\\leq\\frac{V(X)}{\\varepsilon^2}$."
+      }
+    ]
   }
 ];

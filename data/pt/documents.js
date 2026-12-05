@@ -9,22 +9,22 @@ LC.documents = {
   /* ---- Documents complets ---- */
   "livret-pt": {
     "titre": "Livret complet PT",
-    "sousTitre": "Tous les cours : rappels de première année (chapitres 0.x), puis chapitres 1 à 10",
+    "sousTitre": "Tous les cours : rappels de première année (chapitres 0.x), puis chapitres 1 à 12",
     "type": "complet",
     "fichier": "docs/pt/livres/livret-complet-PT.pdf",
-    "pages": 277,
+    "pages": 300,
     "version": "v1",
-    "maj": "2026-12-02",
-    "description": "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (calculs algébriques ; nombres réels et suites ; limites et continuité ; dérivabilité ; primitives et équations différentielles ; relations de comparaison et développements limités), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières, espaces préhilbertiens, isométries d'un espace euclidien. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py)."
+    "maj": "2026-12-05",
+    "description": "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (calculs algébriques ; nombres réels et suites ; limites et continuité ; dérivabilité ; primitives et équations différentielles ; relations de comparaison et développements limités), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières, espaces préhilbertiens, isométries d'un espace euclidien, espaces probabilisés, variables aléatoires discrètes. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py)."
   },
   "presentations-pt": {
     "titre": "Présentations complètes PT",
-    "sousTitre": "Toutes les présentations (rappels de première année, chapitres 1 à 5 et 7 à 10)",
+    "sousTitre": "Toutes les présentations (rappels de première année, chapitres 1 à 5 et 7 à 12)",
     "type": "complet",
     "fichier": "docs/pt/presentations/presentations-completes-PT.pdf",
-    "pages": 1117,
+    "pages": 1218,
     "version": "v1",
-    "maj": "2026-12-02",
+    "maj": "2026-12-05",
     "description": "Les présentations de tous les chapitres réunies en un seul PDF, avec un sommaire et des signets. En séance, on utilise la présentation du chapitre."
   },
   "presentations-pt-statique": {
@@ -32,9 +32,9 @@ LC.documents = {
     "sousTitre": "Une page par diapositive, pour réviser ou imprimer",
     "type": "complet",
     "fichier": "docs/pt/presentations/presentations-completes-PT-sans-animations.pdf",
-    "pages": 527,
+    "pages": 580,
     "version": "v1",
-    "maj": "2026-12-02",
+    "maj": "2026-12-05",
     "description": "La même présentation complète, chaque diapositive dans son état final."
   },
   /* ---- Chapitre 0.1 — Calculs algébriques ---- */
@@ -911,6 +911,118 @@ LC.documents = {
     "maj": "2026-12-02",
     "description": "Vrai ou faux (déterminant et orthogonalité, projection, angle d'une rotation, composée de réflexions), deux isométries du plan, une réflexion et une rotation de l'espace, écrire une rotation ; corrigé et grille de diagnostic."
   },
+  /* ---- Chapitre 11 — Espaces probabilisés ---- */
+  "livre-probas": {
+    "titre": "Espaces probabilisés",
+    "sousTitre": "Chapitre 11 · livret : cours, méthodes, exercices corrigés",
+    "type": "cours",
+    "fichier": "docs/pt/livres/livre-probas.pdf",
+    "source": "docs/pt/sources/livre-probas.tex",
+    "pages": 12,
+    "version": "v1",
+    "maj": "2026-12-05",
+    "description": "Dénombrement et probabilité uniforme, probabilités conditionnelles, composées, totales, formule de Bayes, univers dénombrable et σ-additivité, systèmes complets, continuité monotone, indépendance mutuelle et loi binomiale. Exercices corrigés à la fin."
+  },
+  "presentation-probas": {
+    "titre": "Présentation — Espaces probabilisés",
+    "sousTitre": "Chapitre 11 · Support de deux séances · 5 exercices intégrés",
+    "type": "presentation",
+    "fichier": "docs/pt/presentations/presentation-probas.pdf",
+    "source": "docs/pt/sources/presentation-probas.tex",
+    "pages": 52,
+    "version": "v1",
+    "maj": "2026-12-05",
+    "description": "Les sept parties du livret avec animations, et cinq exercices : un code à quatre chiffres, deux machines (Bayes), une suite de probabilités, un premier pile de rang pair, au moins un succès."
+  },
+  "presentation-probas-statique": {
+    "titre": "Présentation — Espaces probabilisés (sans animations)",
+    "sousTitre": "Une page par diapositive",
+    "type": "presentation",
+    "fichier": "docs/pt/presentations/presentation-probas-sans-animations.pdf",
+    "source": "docs/pt/sources/presentation-probas.tex",
+    "pages": 27,
+    "version": "v1",
+    "maj": "2026-12-05",
+    "description": "La même présentation, une page par diapositive : pour relire ou imprimer."
+  },
+  "fiche-probas": {
+    "titre": "Fiche de référence — Espaces probabilisés",
+    "sousTitre": "Chapitre 11 · imprimable",
+    "type": "fiche",
+    "fichier": "docs/pt/fiches/fiche-probas.pdf",
+    "source": "docs/pt/sources/fiche-probas.tex",
+    "pages": 1,
+    "version": "v1",
+    "maj": "2026-12-05",
+    "description": "Dénombrement, conditionnement, probabilités composées et totales, Bayes, σ-additivité, continuité monotone, indépendance, choix de la méthode, pièges."
+  },
+  "bilan-probas": {
+    "titre": "Exercice bilan — Espaces probabilisés",
+    "sousTitre": "Chapitre 11 · 20 min · énoncé, corrigé détaillé, notions évaluées",
+    "type": "bilan",
+    "fichier": "docs/pt/bilans/bilan-probas.pdf",
+    "source": "docs/pt/sources/exercices-bilan.tex",
+    "pages": 2,
+    "version": "v1",
+    "maj": "2026-12-05",
+    "description": "Vrai ou faux (incompatibles et indépendants, conditionnement, indépendance mutuelle, continuité), un dénombrement, Bayes, une suite de probabilités, un premier succès de rang multiple de 3 ; corrigé et grille de diagnostic."
+  },
+  /* ---- Chapitre 12 — Variables aléatoires discrètes ---- */
+  "livre-va": {
+    "titre": "Variables aléatoires discrètes",
+    "sousTitre": "Chapitre 12 · livret : cours, méthodes, exercices corrigés",
+    "type": "cours",
+    "fichier": "docs/pt/livres/livre-va.pdf",
+    "source": "docs/pt/sources/livre-va.tex",
+    "pages": 11,
+    "version": "v1",
+    "maj": "2026-12-05",
+    "description": "Loi, espérance, théorème de transfert, variance, lois usuelles (uniforme, Bernoulli, binomiale, géométrique, Poisson), couples et covariance, fonctions génératrices, inégalités de Markov et de Bienaymé-Tchebychev, loi faible des grands nombres. Exercices corrigés à la fin."
+  },
+  "presentation-va": {
+    "titre": "Présentation — Variables aléatoires discrètes",
+    "sousTitre": "Chapitre 12 · Support de deux séances · 5 exercices intégrés",
+    "type": "presentation",
+    "fichier": "docs/pt/presentations/presentation-va.pdf",
+    "source": "docs/pt/sources/presentation-va.tex",
+    "pages": 49,
+    "version": "v1",
+    "maj": "2026-12-05",
+    "description": "Les sept parties du livret avec animations, et cinq exercices : le minimum de deux dés, un jeu de dé, un tireur (loi géométrique), minimum et maximum en couple, somme de deux lois de Poisson."
+  },
+  "presentation-va-statique": {
+    "titre": "Présentation — Variables aléatoires discrètes (sans animations)",
+    "sousTitre": "Une page par diapositive",
+    "type": "presentation",
+    "fichier": "docs/pt/presentations/presentation-va-sans-animations.pdf",
+    "source": "docs/pt/sources/presentation-va.tex",
+    "pages": 26,
+    "version": "v1",
+    "maj": "2026-12-05",
+    "description": "La même présentation, une page par diapositive : pour relire ou imprimer."
+  },
+  "fiche-va": {
+    "titre": "Fiche de référence — Variables aléatoires",
+    "sousTitre": "Chapitre 12 · imprimable",
+    "type": "fiche",
+    "fichier": "docs/pt/fiches/fiche-va.pdf",
+    "source": "docs/pt/sources/fiche-va.tex",
+    "pages": 1,
+    "version": "v1",
+    "maj": "2026-12-05",
+    "description": "Loi, espérance, transfert, variance, lois usuelles et leurs moments, couples, covariance, fonctions génératrices, Bienaymé-Tchebychev, choix de la méthode, pièges."
+  },
+  "bilan-va": {
+    "titre": "Exercice bilan — Variables aléatoires discrètes",
+    "sousTitre": "Chapitre 12 · 20 min · énoncé, corrigé détaillé, notions évaluées",
+    "type": "bilan",
+    "fichier": "docs/pt/bilans/bilan-va.pdf",
+    "source": "docs/pt/sources/exercices-bilan.tex",
+    "pages": 2,
+    "version": "v1",
+    "maj": "2026-12-05",
+    "description": "Vrai ou faux (variance d'une somme, covariance, lois géométrique et de Poisson), loi d'un maximum, un transfert, une covariance, Bienaymé-Tchebychev ; corrigé et grille de diagnostic."
+  },
   /* ---- Autres documents ---- */
   "revision": {
     "titre": "Livret de révision — devoir de courbes",
@@ -1230,6 +1342,28 @@ LC.documents = {
     "pages": 9,
     "version": "v1",
     "maj": "2026-12-02",
+    "description": "Les cinq problèmes à travailler en séance après le cours, de la mise en application au niveau DS et concours, avec indications et corrections détaillées."
+  },
+  "selection-probas": {
+    "titre": "Sélection — Espaces probabilisés",
+    "sousTitre": "5 problèmes après le cours : énoncés, indications, corrections",
+    "type": "selection",
+    "fichier": "docs/pt/selection/Selection_probas.pdf",
+    "source": "docs/pt/sources/selection/Selection_probas.tex",
+    "pages": 9,
+    "version": "v1",
+    "maj": "2026-12-05",
+    "description": "Les cinq problèmes à travailler en séance après le cours, de la mise en application au niveau DS et concours, avec indications et corrections détaillées."
+  },
+  "selection-va": {
+    "titre": "Sélection — Variables aléatoires discrètes",
+    "sousTitre": "5 problèmes après le cours : énoncés, indications, corrections",
+    "type": "selection",
+    "fichier": "docs/pt/selection/Selection_va.pdf",
+    "source": "docs/pt/sources/selection/Selection_va.tex",
+    "pages": 9,
+    "version": "v1",
+    "maj": "2026-12-05",
     "description": "Les cinq problèmes à travailler en séance après le cours, de la mise en application au niveau DS et concours, avec indications et corrections détaillées."
   },
   /* ---- TD (générés par td/build_td.py) ---- */
@@ -1605,6 +1739,50 @@ LC.documents = {
     "pages": 7,
     "version": "v1",
     "maj": "2026-12-02",
+    "description": "Les corrections détaillées des 20 exercices du TD, dans le même ordre et avec les mêmes numéros."
+  },
+  "td-probas": {
+    "titre": "TD — Espaces probabilisés",
+    "sousTitre": "Chapitre 11 · 20 exercices · énoncés",
+    "type": "td",
+    "fichier": "docs/pt/td/TD_probas.pdf",
+    "source": "docs/pt/sources/td/TD_probas.tex",
+    "pages": 9,
+    "version": "v1",
+    "maj": "2026-12-05",
+    "description": "Tous les exercices du livret (fin de chaque partie du cours) et tous les exercices du TD de la classe, en quatre parties de difficulté croissante. Sans les corrections."
+  },
+  "td-probas-corrections": {
+    "titre": "TD — Espaces probabilisés : corrections",
+    "sousTitre": "Chapitre 11 · corrections détaillées",
+    "type": "td",
+    "fichier": "docs/pt/td/TD_probas_corrections.pdf",
+    "source": "docs/pt/sources/td/TD_probas_corrections.tex",
+    "pages": 7,
+    "version": "v1",
+    "maj": "2026-12-05",
+    "description": "Les corrections détaillées des 20 exercices du TD, dans le même ordre et avec les mêmes numéros."
+  },
+  "td-va": {
+    "titre": "TD — Variables aléatoires discrètes",
+    "sousTitre": "Chapitre 12 · 20 exercices · énoncés",
+    "type": "td",
+    "fichier": "docs/pt/td/TD_va.pdf",
+    "source": "docs/pt/sources/td/TD_va.tex",
+    "pages": 8,
+    "version": "v1",
+    "maj": "2026-12-05",
+    "description": "Tous les exercices du livret (fin de chaque partie du cours) et tous les exercices du TD de la classe, en quatre parties de difficulté croissante. Sans les corrections."
+  },
+  "td-va-corrections": {
+    "titre": "TD — Variables aléatoires discrètes : corrections",
+    "sousTitre": "Chapitre 12 · corrections détaillées",
+    "type": "td",
+    "fichier": "docs/pt/td/TD_va_corrections.pdf",
+    "source": "docs/pt/sources/td/TD_va_corrections.tex",
+    "pages": 5,
+    "version": "v1",
+    "maj": "2026-12-05",
     "description": "Les corrections détaillées des 20 exercices du TD, dans le même ordre et avec les mêmes numéros."
   }
 };

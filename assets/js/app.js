@@ -98,7 +98,7 @@ function ressourcesChapitre(C) {
     desc: `Les diapositives de la séance${C.presentation.exercices ? `, avec ${C.presentation.exercices} exercices` : ''}. <a href="${slidesUrl(C.presentation.statique.doc, C.presentation.statique.debut)}">Version sans animations</a>`,
     actions: [['Voir', slidesUrl(C.presentation.doc, C.presentation.debut)]] });
   if (C.fiche) R.push({ cle: 'fiche', groupe: 'apprendre', nom: 'Fiche', doc: C.fiche.doc,
-    desc: `L'essentiel en ${d(C.fiche.doc).pages} pages, à imprimer.`,
+    desc: `L'essentiel en ${d(C.fiche.doc).pages > 1 ? d(C.fiche.doc).pages + ' pages' : 'une page'}, à imprimer.`,
     actions: [['Lire', lecteurUrl(C.fiche.doc, 1)]] });
   if (C.bilan) R.push({ cle: 'bilan', groupe: 'entrainer', nom: 'Exercice bilan', doc: C.bilan.doc,
     desc: `${C.bilan.duree} min, sans document.`,
@@ -125,6 +125,7 @@ const GROUPES = [
   ['algebre', 'Algèbre', 'Espaces vectoriels et matrices, le déterminant et la réduction, puis les espaces euclidiens et leurs isométries.', c => ['al', 'determinants', 'red', 'prehilbert', 'isometries'].includes(c.id)],
   ['analyse', 'Analyse', 'Séries numériques, séries entières et équations différentielles.', c => ['series', 'se', 'ed'].includes(c.id)],
   ['geometrie', 'Géométrie', 'Courbes paramétrées, propriétés métriques et enveloppes.', c => ['courbes', 'metrique'].includes(c.id)],
+  ['probabilites', 'Probabilités', 'Espaces probabilisés, puis variables aléatoires discrètes.', c => ['probas', 'va'].includes(c.id)],
 ];
 function groupesChapitres() {
   const groupes = GROUPES.map(([id, titre, desc]) => ({ id, titre, desc, chap: [] }));

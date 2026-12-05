@@ -1,6 +1,288 @@
 /* Le Collé PT — sélection de 5 problèmes par chapitre (généré par outils/td/integrer_selection.py) */
 window.LC = window.LC || {};
 LC.selection = {
+ "va": {
+  "doc": "selection-va",
+  "problemes": [
+   {
+    "id": "vat-3",
+    "num": 1,
+    "etape": "Mise en application",
+    "titre": "Des pièces défectueuses",
+    "difficulte": 1,
+    "duree": 15,
+    "origine": "TD de la classe, exercice 3 · TD complet, exercice 2",
+    "notions": [
+     "loi finie",
+     "dénombrement",
+     "espérance",
+     "variance"
+    ],
+    "objectifs": "Déterminer une loi par dénombrement, puis calculer espérance et variance avec Koenig-Huygens.",
+    "prerequis": [
+     "Coefficients binomiaux",
+     "Formule de Koenig-Huygens"
+    ],
+    "indications": [
+     "$N(\\Omega)=\\{0,1,2\\}$ ; $P(N=k)=\\frac{\\binom3k\\binom7{2-k}}{\\binom{10}2}$.",
+     "$V(N)=E(N^2)-E(N)^2$."
+    ],
+    "page": 2,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "vat-6",
+    "num": 2,
+    "etape": "Méthodes classiques",
+    "titre": "Maximum et minimum de deux dés",
+    "difficulte": 2,
+    "duree": 30,
+    "origine": "TD de la classe, exercice 6 · TD complet, exercice 8",
+    "notions": [
+     "loi d'un maximum",
+     "loi d'un minimum",
+     "espérance",
+     "variance"
+    ],
+    "objectifs": "Obtenir la loi d'un maximum par $P(X\\leq k)$ et celle d'un minimum par $P(Y>k)$ : la méthode à connaître.",
+    "prerequis": [
+     "Indépendance",
+     "Espérance, variance"
+    ],
+    "indications": [
+     "$[X\\leq k]=[X_1\\leq k]\\cap[X_2\\leq k]$.",
+     "$P(X=k)=P(X\\leq k)-P(X\\leq k-1)$.",
+     "Pour $Y$ : $[Y>x]=[X_1>x]\\cap[X_2>x]$."
+    ],
+    "page": 3,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "vat-15",
+    "num": 3,
+    "etape": "Approfondissement",
+    "titre": "Loi géométrique",
+    "difficulte": 2,
+    "duree": 25,
+    "origine": "TD de la classe, exercice 15 · TD complet, exercice 9",
+    "notions": [
+     "loi géométrique",
+     "rang du deuxième succès",
+     "série dérivée"
+    ],
+    "objectifs": "Reconnaître une loi géométrique, puis étudier le rang du deuxième succès.",
+    "prerequis": [
+     "Loi géométrique",
+     "Dérivées de la série géométrique"
+    ],
+    "indications": [
+     "1. Rang du premier succès, $p=\\frac a{a+b}$.",
+     "2. Une blanche parmi les $k-1$ premiers tirages, puis une blanche : $(k-1)p^2q^{k-2}$.",
+     "2. $\\sum_{k\\geq2}k(k-1)q^{k-2}=\\frac2{(1-q)^3}$."
+    ],
+    "page": 4,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "vat-27",
+    "num": 4,
+    "etape": "Problème de synthèse",
+    "titre": "Un couple",
+    "difficulte": 2,
+    "duree": 30,
+    "origine": "TD de la classe, exercice 27 · TD complet, exercice 17",
+    "notions": [
+     "loi conjointe",
+     "lois marginales",
+     "indépendance",
+     "loi conditionnelle"
+    ],
+    "objectifs": "Étudier complètement un couple de variables : tableau, marginales, indépendance, lois conditionnelles, fonctions du couple.",
+    "prerequis": [
+     "Probabilités totales",
+     "Loi conditionnelle"
+    ],
+    "indications": [
+     "2. Sommer les lignes et les colonnes du tableau.",
+     "3. Une seule case suffit pour nier l'indépendance.",
+     "6. Regrouper les cases qui donnent le même couple $(U,V)$."
+    ],
+    "page": 5,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "vat-24",
+    "num": 5,
+    "etape": "Niveau DS / concours",
+    "titre": "Des clients qui achètent",
+    "difficulte": 3,
+    "duree": 25,
+    "origine": "TD de la classe, exercice 24 · TD complet, exercice 18",
+    "notions": [
+     "probabilités totales",
+     "loi de Poisson",
+     "loi binomiale"
+    ],
+    "objectifs": "Obtenir une loi en conditionnant par une autre variable : un résultat qui revient dans les sujets de concours.",
+    "prerequis": [
+     "Probabilités totales",
+     "Lois binomiale et de Poisson",
+     "Série exponentielle"
+    ],
+    "indications": [
+     "Sachant $N=n$ clients, le nombre d'achats suit $\\mathscr B(n,p)$.",
+     "Faire sortir $\\frac{(\\lambda p)^k}{k!}$ et reconnaître $\\sum\\frac{(\\lambda q)^m}{m!}=e^{\\lambda q}$."
+    ],
+    "page": 6,
+    "pageIndication": 7,
+    "pageCorrige": 9
+   }
+  ]
+ },
+ "probas": {
+  "doc": "selection-probas",
+  "problemes": [
+   {
+    "id": "pbt-4",
+    "num": 1,
+    "etape": "Mise en application",
+    "titre": "Quatre urnes",
+    "difficulte": 1,
+    "duree": 15,
+    "origine": "TD de la classe, exercice 4 · TD complet, exercice 3",
+    "notions": [
+     "probabilités totales",
+     "formule de Bayes",
+     "système complet"
+    ],
+    "objectifs": "Appliquer la formule des probabilités totales sur un système complet, puis remonter à la cause avec la formule de Bayes.",
+    "prerequis": [
+     "Probabilités conditionnelles",
+     "Formule des probabilités totales",
+     "Formule de Bayes"
+    ],
+    "indications": [
+     "1. Système complet : les quatre urnes, chacune de probabilité $\\frac14$.",
+     "2. $P_B(U_3)=\\frac{P(U_3)P_{U_3}(B)}{P(B)}$, avec $P(B)$ trouvé en 1."
+    ],
+    "page": 2,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "pbt-1",
+    "num": 2,
+    "etape": "Méthodes classiques",
+    "titre": "Mains de cartes",
+    "difficulte": 2,
+    "duree": 30,
+    "origine": "TD de la classe, exercice 1 · TD complet, exercice 9",
+    "notions": [
+     "combinaisons",
+     "dénombrement",
+     "probabilité uniforme"
+    ],
+    "objectifs": "Dénombrer des mains de cartes en construisant chaque main étape par étape, sans compter deux fois.",
+    "prerequis": [
+     "Coefficients binomiaux",
+     "Probabilité uniforme"
+    ],
+    "indications": [
+     "$\\binom{32}5$ mains équiprobables ; pour « exactement deux rois », choisir les autres cartes parmi les non-rois.",
+     "4. Choisir d'abord les deux valeurs des paires : $\\binom82$.",
+     "5. Les deux cartes restantes ont deux valeurs différentes, différentes de celle du brelan."
+    ],
+    "page": 3,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "pbt-2",
+    "num": 3,
+    "etape": "Approfondissement",
+    "titre": "Deux pièces",
+    "difficulte": 2,
+    "duree": 20,
+    "origine": "TD de la classe, exercice 2 · TD complet, exercice 11",
+    "notions": [
+     "probabilités totales",
+     "suite arithmético-géométrique"
+    ],
+    "objectifs": "Obtenir une relation de récurrence sur une suite de probabilités par les probabilités totales, puis la résoudre.",
+    "prerequis": [
+     "Formule des probabilités totales",
+     "Suites arithmético-géométriques"
+    ],
+    "indications": [
+     "1. On joue avec $A$ au lancer $n+1$ : on jouait avec $A$ et face, ou avec $B$ et pile.",
+     "1. Point fixe $\\ell=\\frac\\ell6+\\frac13$.",
+     "2. Probabilités totales sur la pièce utilisée au lancer $n$."
+    ],
+    "page": 4,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "pbt-8",
+    "num": 4,
+    "etape": "Problème de synthèse",
+    "titre": "Deux urnes et trois tirages",
+    "difficulte": 2,
+    "duree": 25,
+    "origine": "TD de la classe, exercice 8 · TD complet, exercice 13",
+    "notions": [
+     "probabilités totales",
+     "formule de Bayes",
+     "indépendance conditionnelle"
+    ],
+    "objectifs": "Conditionner par la première étape, et voir que deux tirages peuvent être indépendants sachant l'urne sans l'être tout court.",
+    "prerequis": [
+     "Formule des probabilités totales",
+     "Formule de Bayes"
+    ],
+    "indications": [
+     "1. Conditionner par la couleur du tirage 1 : $P(R_1)=\\frac23$.",
+     "1.(c) Sachant l'urne, les tirages 2 et 3 sont indépendants.",
+     "3. Bayes avec l'événement $N_2\\cap N_3$."
+    ],
+    "page": 5,
+    "pageIndication": 7,
+    "pageCorrige": 9
+   },
+   {
+    "id": "pbt-24",
+    "num": 5,
+    "etape": "Niveau DS / concours",
+    "titre": "Un jeu alterné",
+    "difficulte": 2,
+    "duree": 25,
+    "origine": "TD de la classe, exercice 24 · TD complet, exercice 17",
+    "notions": [
+     "$\\sigma$-additivité",
+     "série géométrique",
+     "arrêt presque sûr"
+    ],
+    "objectifs": "Calculer les chances de chaque joueur dans un jeu qui peut durer indéfiniment, en découpant selon le premier succès.",
+    "prerequis": [
+     "$\\sigma$-additivité",
+     "Somme d'une série géométrique",
+     "Indépendance"
+    ],
+    "indications": [
+     "1. $A$ gagne à son $n$-ième lancer : $2n-2$ échecs puis un succès.",
+     "2. Sommer : $\\sum q^{2n-2}p=\\frac p{1-q^2}$, puis simplifier $1-q^2=p(2-p)$.",
+     "4. Comparer $\\frac1{2-p}$ à $\\frac12$."
+    ],
+    "page": 6,
+    "pageIndication": 7,
+    "pageCorrige": 9
+   }
+  ]
+ },
  "isometries": {
   "doc": "selection-isometries",
   "problemes": [

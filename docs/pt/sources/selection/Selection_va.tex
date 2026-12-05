@@ -1,0 +1,476 @@
+\documentclass[a4paper,11pt]{article}
+
+% ============================================================
+%  Le Collé — Séance 1 : Déterminants, courbes paramétrées
+%  © 2026 Ahmed Amine Ouqlani
+% ============================================================
+
+% ---------- Polices ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}          % texte et mathématiques : Palatino
+\usepackage[scaled=0.88]{helvet}   % titres et repères : linéale
+\linespread{1.07}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,stmaryrd}
+\usepackage{microtype}
+
+% ---------- Mise en page ----------
+\usepackage[a4paper,top=2.3cm,bottom=2.3cm,left=2.4cm,right=2.4cm,
+            headheight=14pt,headsep=0.8cm,footskip=1.1cm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em plus 0.15em minus 0.1em}
+\raggedbottom
+\emergencystretch=1.5em
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+
+% ---------- Couleurs : un bleu de nuit, un ocre, des gris ----------
+\usepackage{xcolor}
+\definecolor{Ink}{HTML}{1C2533}
+\definecolor{Bleu}{HTML}{1F3A5F}
+\definecolor{BleuMoyen}{HTML}{4A6A8F}
+\definecolor{BleuClair}{HTML}{9DB2C9}
+\definecolor{Fond}{HTML}{F2F4F7}
+\definecolor{Ocre}{HTML}{B07A26}
+\definecolor{Brique}{HTML}{A23B2A}
+\definecolor{Gris}{HTML}{5E6672}
+\definecolor{Filet}{HTML}{C5CCD6}
+
+% ---------- Packages ----------
+\usepackage{enumitem}
+\setlist{itemsep=0.25em,topsep=0.35em,parsep=0pt}
+\setlist[itemize]{label=\textcolor{BleuMoyen}{\small\textbullet},leftmargin=1.4em}
+\setlist[enumerate]{leftmargin=1.8em,label=\textsf{\small\color{Bleu}\arabic*.}}
+\usepackage{booktabs,array,multicol}
+\usepackage{needspace,float}
+\usepackage[font=small,labelfont={sf,color=Bleu},labelsep=period,skip=6pt]{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.markings}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{tkz-tab}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec,titletoc}
+\usepackage{fancyhdr,lastpage,etoolbox}
+\usepackage[colorlinks=true,linkcolor=Bleu,urlcolor=Bleu,citecolor=Bleu,
+            pdftitle={Le Collé — Variables aléatoires discrètes : sélection de 5 problèmes},pdfauthor={Ahmed Amine Ouqlani}]{hyperref}
+
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+% ---------- Titres ----------
+% Chapitres (sections) : grand numéro, titre en linéale, filet ocre
+\titleformat{\section}[display]
+  {\normalfont\sffamily\color{Ink}}
+  {{\small\color{Gris}\textls[200]{\MakeUppercase{Chapitre}}}\\[-0.2em]%
+   {\fontsize{64}{64}\selectfont\color{BleuClair}\thesection}}
+  {0.4em}
+  {\fontsize{25}{30}\selectfont\bfseries}
+  [\vspace{0.5em}{\color{Ocre}\rule{3.2cm}{1.4pt}}]
+\titlespacing*{\section}{0pt}{0pt}{1.6em}
+\titleformat{name=\section,numberless}[display]
+  {\normalfont\sffamily\color{Ink}}{}{0pt}{\fontsize{25}{30}\selectfont\bfseries}
+  [\vspace{0.5em}{\color{Ocre}\rule{3.2cm}{1.4pt}}]
+\titlespacing*{name=\section,numberless}{0pt}{0pt}{1.6em}
+
+\titleformat{\subsection}
+  {\needspace{5\baselineskip}\normalfont\sffamily\Large\bfseries\color{Ink}}
+  {\color{Bleu}\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{1.8em}{0.5em}
+\titleformat{\subsubsection}
+  {\needspace{5\baselineskip}\normalfont\sffamily\large\bfseries\color{Ink}}
+  {\color{Bleu}\thesubsubsection}{0.7em}{}
+\titlespacing*{\subsubsection}{0pt}{1.6em}{0.4em}
+\titleformat{\paragraph}[runin]{\normalfont\sffamily\bfseries\color{Ink}}{}{0pt}{}[.]
+\titlespacing*{\paragraph}{0pt}{0.9em}{0.6em}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+% ---------- Table des matières ----------
+\titlecontents{section}[0pt]{\addvspace{0.7em}\sffamily\bfseries\color{Ink}}
+  {\makebox[2.2em][l]{\color{Bleu}\thecontentslabel}}{}{\hfill\contentspage}[\addvspace{0.2em}]
+\titlecontents{subsection}[2.2em]{\small\linespread{1}\selectfont}
+  {\makebox[2.6em][l]{\color{Gris}\thecontentslabel}}{}{\titlerule*[0.7pc]{.}\contentspage}
+
+% ---------- En-têtes et pieds de page ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad#1}{}}
+\fancyhead[L]{\footnotesize\sffamily\color{Gris}\leftmark}
+\fancyhead[R]{\footnotesize\sffamily\scshape\color{Gris}Le Collé}
+\fancyfoot[C]{\small\sffamily\color{Ink}\thepage}
+\fancyfoot[L]{\scriptsize\sffamily\hyperlink{toc}{\color{Filet}sommaire}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{Filet}\hrule height\headrulewidth width\headwidth}}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\sffamily\color{Ink}\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- Énoncés ----------
+\newtheoremstyle{enonce}{0pt}{0pt}{}{}{\sffamily\bfseries\color{Bleu}}{.}{0.5em}
+  {\thmname{#1}\thmnumber{~#2}\thmnote{\ \normalfont\sffamily\color{Ink}(#3)}}
+\newtheoremstyle{exemple}{0.9em}{0.9em}{}{}{\sffamily\bfseries\color{BleuMoyen}}{.}{0.5em}
+  {\thmname{#1}\thmnumber{~#2}\thmnote{\ \normalfont\sffamily\color{Ink}(#3)}}
+\newtheoremstyle{remarque}{0.7em}{0.7em}{}{}{\sffamily\itshape}{.}{0.5em}{\thmname{#1}\thmnote{\ (#3)}}
+\theoremstyle{enonce}
+\newtheorem{definition}{Définition}[section]
+\newtheorem{theoreme}[definition]{Théorème}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{corollaire}[definition]{Corollaire}
+\theoremstyle{exemple}
+\newtheorem{exemple}[definition]{Exemple}
+\theoremstyle{remarque}
+\newtheorem*{remarque}{Remarque}
+
+\tcbset{
+  defi/.style={enhanced,breakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+     borderline west={1.2pt}{0pt}{Bleu},left=11pt,right=4pt,top=3pt,bottom=3pt,
+     before skip=1.1em,after skip=1.1em},
+  thm/.style={enhanced,breakable,colback=Fond,colframe=Fond,boxrule=0pt,arc=0pt,
+     borderline west={2.4pt}{0pt}{Bleu},left=11pt,right=8pt,top=6pt,bottom=6pt,
+     before skip=1.2em,after skip=1.2em}}
+\tcolorboxenvironment{definition}{defi}
+\tcolorboxenvironment{theoreme}{thm}
+\tcolorboxenvironment{proposition}{thm}
+\tcolorboxenvironment{corollaire}{thm}
+
+\renewcommand{\proofname}{Démonstration}
+\renewcommand{\qedsymbol}{\textcolor{BleuClair}{$\blacksquare$}}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont
+  \topsep0.5em\relax\trivlist\item[\hskip\labelsep\sffamily\itshape\color{Gris}#1.]\ignorespaces}
+  {\popQED\endtrivlist\@endpefalse}
+\makeatother
+
+% ---------- Méthode : filets haut et bas, titre en bandeau ----------
+\makeatletter\newcommand{\methlabelfix}{\protected@edef\@currentlabel{\thetcbcounter}}\makeatother
+\newtcolorbox[auto counter,number within=section]{methode}[2][]{%
+  enhanced,unbreakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+  borderline north={0.9pt}{0pt}{Bleu},borderline south={0.9pt}{0pt}{Bleu},
+  left=4pt,right=4pt,top=8pt,bottom=8pt,before skip=1.4em,after skip=1.4em,
+  before upper={\methlabelfix\phantomsection\addcontentsline{met}{metentry}{\protect\makebox[2.6em][l]{\thetcbcounter}#2}%
+     {\sffamily\bfseries\small\color{white}\colorbox{Bleu}{\strut\ MÉTHODE~\thetcbcounter\ }}%
+     \ \ {\sffamily\bfseries\color{Bleu}#2}\par\smallskip},#1}
+
+% ---------- Repères pédagogiques : un filet de couleur, un mot-clé ----------
+\newcommand{\definirbloc}[3]{% nom, couleur, libellé
+  \newtcolorbox{#1}[1][]{enhanced,breakable,blanker,
+    borderline west={1.4pt}{0pt}{#2},left=10pt,right=2pt,top=1pt,bottom=1pt,
+    before skip=1em,after skip=1em,
+    before upper={{\sffamily\bfseries\footnotesize\color{#2}\textls[120]{\MakeUppercase{#3}}}\quad},##1}}
+\definirbloc{reflexe}{Bleu}{Réflexe}
+\definirbloc{astuce}{Ocre}{Astuce}
+\definirbloc{attention}{Brique}{Attention}
+\definirbloc{enpratique}{BleuMoyen}{En pratique}
+\definirbloc{plusloin}{Gris}{Pour aller plus loin}
+\definirbloc{strategie}{Bleu}{Stratégie}
+\definirbloc{lecture}{BleuMoyen}{Lire le schéma}
+% compatibilité avec les parties reprises
+\newenvironment{garde}{\begin{attention}}{\end{attention}}
+\newenvironment{complementHP}{\begin{plusloin}}{\end{plusloin}}
+\newenvironment{interpretation}{\begin{enpratique}}{\end{enpratique}}
+
+% ---------- Exercices, corrigés ----------
+\newcounter{exo}[section]
+\renewcommand{\theexo}{\thesection.\arabic{exo}}
+\newcommand{\niveau}[1]{{\color{Ocre}\footnotesize
+  \ifcase#1\or$\bullet\circ\circ\circ\circ$\or$\bullet\bullet\circ\circ\circ$\or$\bullet\bullet\bullet\circ\circ$%
+  \or$\bullet\bullet\bullet\bullet\circ$\or$\bullet\bullet\bullet\bullet\bullet$\fi}}
+\newcommand{\serie}[1]{\par\needspace{8\baselineskip}\vspace{1.5em}%
+  \noindent{\sffamily\bfseries\color{Bleu}#1}\par\nobreak\vspace{-0.4em}%
+  \noindent{\color{Filet}\rule{\linewidth}{0.4pt}}\par\nobreak\vspace{0.1em}}
+\newenvironment{exo}[3]{%
+  \par\needspace{5\baselineskip}\vspace{0.75em}\refstepcounter{exo}\label{e:#1}%
+  \def\exolab{#1}%
+  \noindent{\sffamily\bfseries\color{Bleu}Exercice~\theexo}\quad\niveau{#2}%
+  \hfill{\footnotesize\sffamily\color{Gris}#3}\par\nobreak\vspace{0.15em}}%
+  {\par\nopagebreak\noindent\hfill{\scriptsize\sffamily\hyperref[c:\exolab]{\color{Gris}corrigé p.~\pageref{c:\exolab}}}\par}
+\newenvironment{corrige}[1]{%
+  \par\needspace{6\baselineskip}\vspace{1em}\phantomsection\label{c:#1}%
+  \noindent{\sffamily\bfseries\color{Bleu}Exercice~\ref{e:#1}}\quad
+  {\scriptsize\sffamily\hyperref[e:#1]{\color{Gris}énoncé p.~\pageref{e:#1}}}\par\nobreak\vspace{0.2em}}%
+  {\hfill\textcolor{BleuClair}{$\square$}\par}
+\newcommand{\etape}[1]{\par\smallskip\noindent{\sffamily\bfseries\small\color{BleuMoyen}#1.}\ }
+\newenvironment{solution}{\par\noindent{\sffamily\bfseries\small\color{BleuMoyen}Solution.}\ }{\hfill\textcolor{BleuClair}{$\square$}\par}
+\newcommand{\chercher}{\par\smallskip\noindent{\color{Filet}\rule[0.5ex]{1.2cm}{0.4pt}}\
+  {\footnotesize\sffamily\itshape\color{Gris}laisser chercher l'étudiant avant de poursuivre}\par\smallskip}
+
+% ---------- Guide de séance ----------
+
+\newcommand{\marge}[1]{\leavevmode\marginpar{\raggedleft\scriptsize\sffamily\color{Gris}\textls[100]{\MakeUppercase{#1}}}\ignorespaces}
+\newcommand{\Etape}[4]{%
+  \subsection[Étape #1 --- #3 {\color{Gris}(#2)}]{#3}\label{etape:#1}%
+  \noindent{\small\sffamily\color{Gris}{\color{Ocre}\bfseries Étape #1}\quad·\quad #2\quad·\quad #4}\par\medskip}
+\newcommand{\question}[1]{\par\smallskip\noindent{\sffamily\bfseries\small\color{BleuMoyen}Question.}\ \textit{#1}\par\smallskip}
+\newcommand{\rappel}[1]{\par\smallskip\noindent\phantomsection\addcontentsline{rap}{rapentry}{#1}%
+  {\sffamily\bfseries\scriptsize\colorbox{Fond}{\color{Gris}\strut RAPPEL}}\ {\sffamily\small\color{Gris}#1.}\ }
+\newcommand{\pourquoi}{\par\noindent{\sffamily\bfseries\small\color{Ocre}Pourquoi ?}\ }
+
+% Ouverture de chapitre : \ouverture{objectifs}{prérequis}{durée}
+\newcommand{\ouverture}[3]{%
+  \begin{tcolorbox}[enhanced,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,left=12pt,right=12pt,top=10pt,bottom=10pt,
+     before skip=1.2em,after skip=1.6em]
+  \begin{minipage}[t]{0.56\linewidth}
+  {\sffamily\bfseries\small\color{Bleu}OBJECTIFS}\par\vspace{0.3em}\small #1
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}
+  {\sffamily\bfseries\small\color{Bleu}PRÉREQUIS}\par\vspace{0.3em}\small #2
+  \ifx\relax#3\relax\else\par\vspace{0.6em}{\sffamily\bfseries\small\color{Bleu}DURÉE}\par\vspace{0.2em}\small #3\fi
+  \end{minipage}
+  \end{tcolorbox}}
+% Fin de chapitre
+\newenvironment{essentiel}{\par\needspace{12\baselineskip}\vspace{1.5em}%
+  \begin{tcolorbox}[enhanced,unbreakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+   borderline north={1.4pt}{0pt}{Ocre},left=2pt,right=2pt,top=8pt,bottom=4pt]
+  {\sffamily\bfseries\color{Ocre}L'ESSENTIEL DU CHAPITRE}\par\medskip}{\end{tcolorbox}}
+
+% ---------- Notations ----------
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Mn}[1]{\mathcal{M}_{n}(#1)}
+\newcommand{\GLn}[1]{\mathrm{GL}_n(#1)}
+\newcommand{\LE}{\mathcal{L}(E)}
+\newcommand{\rg}{\operatorname{rg}}
+\newcommand{\vect}{\operatorname{Vect}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\sh}{\operatorname{sh}}
+\newcommand{\ch}{\operatorname{ch}}
+\renewcommand{\th}{\operatorname{th}}
+\DeclareMathOperator{\argsh}{argsh}
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+\newcommand{\ve}[1]{\vec{#1}}
+\newcommand{\ient}[2]{\llbracket #1,#2\rrbracket}
+\newcommand{\dt}[1]{\left|\begin{matrix}#1\end{matrix}\right|}
+\newcommand{\dis}{\displaystyle}
+
+% ---------- Figures ----------
+\pgfplotsset{trig format plots=rad}
+\pgfplotsset{courbe/.style={axis lines=middle,axis equal image,
+  axis line style={Gris,-{Stealth[length=5pt]}},
+  xlabel={$x$},ylabel={$y$},ticklabel style={font=\scriptsize\sffamily,color=Gris},
+  every axis x label/.style={at={(ticklabel* cs:1)},anchor=west,font=\small},
+  every axis y label/.style={at={(ticklabel* cs:1)},anchor=south,font=\small},
+  samples=300,smooth,width=0.6\linewidth}}
+\tikzset{arcetude/.style={Bleu,line width=1.25pt},
+         reste/.style={BleuClair,line width=1pt},
+         tgte/.style={Ocre,line width=0.9pt},
+         asy/.style={Gris,dashed,line width=0.6pt},
+         pt/.style={circle,fill=Ink,inner sep=1.2pt}}
+
+% ---------- Navigation ----------
+\makeatletter
+\newcommand*\l@rapentry{\@dottedtocline{1}{0em}{0em}}
+\newcommand*\l@metentry{\@dottedtocline{1}{0em}{0em}}
+\newcommand{\listemethodes}{\@starttoc{met}}
+\newcommand{\listerappels}{\@starttoc{rap}}
+\makeatother
+% onglets de chapitre sur le bord droit
+\usepackage{eso-pic}
+\newif\ifonglets \ongletsfalse
+\newcommand{\dessineronglet}{%
+  \edef\ongcol{\ifnum\value{section}=3 Ocre\else Bleu\fi}%
+  \edef\ongnum{\the\value{section}}%
+  \pgfmathsetmacro{\ongy}{3.2+2.3*(\ongnum-1)}%
+  \begin{tikzpicture}[remember picture,overlay]
+  \fill[\ongcol] ([xshift=-0.75cm,yshift=-\ongy cm]current page.north east)
+     rectangle ([yshift=-\ongy cm-1.9cm]current page.north east);
+  \node[text=white,font=\sffamily\bfseries\large] at ([xshift=-0.37cm,yshift=-\ongy cm-0.95cm]current page.north east)
+     {\ongnum};
+  \end{tikzpicture}}
+\AddToShipoutPictureBG{\ifonglets\ifnum\value{section}>0 \dessineronglet\fi\fi}
+% blocs de navigation et d'enseignement
+\definirbloc{commencer}{Gris}{Si vous commencez ici}
+\definirbloc{horsprogramme}{Brique}{Hors programme}
+\newcommand{\HP}{\,{\sffamily\bfseries\scriptsize\textcolor{Brique}{[HP]}}}
+\newcommand{\source}[1]{{\footnotesize\sffamily\color{Gris}\,(#1)}}
+\newcommand{\coupdepouce}[1]{\par\vspace{-0.2em}\noindent{\footnotesize\sffamily\color{Gris}%
+  \textbf{Coup de pouce} (à donner si l'étudiant bloque) : #1}\par}
+\newcommand{\pointarret}[1]{\par\vspace{1em}\noindent{\color{Filet}\rule[0.5ex]{\linewidth}{0.4pt}}\par\nobreak
+  \noindent{\footnotesize\sffamily\color{Ocre}\bfseries POINT D'ARRÊT POSSIBLE}\quad{\footnotesize\sffamily\color{Gris}#1}\par\vspace{0.6em}}
+\newcommand{\demarche}[1]{\noindent{\sffamily\bfseries\small\color{BleuMoyen}Démarche.}\ \textit{#1}\par\smallskip}
+
+% ---------- Corrigés : idées, astuces, pièges, à retenir ----------
+\newcommand{\choix}[1]{\par\noindent{\sffamily\bfseries\small\color{BleuMoyen}Choix de la méthode.}\ #1\par\smallskip}
+\newcommand{\gain}[1]{\par\noindent{\sffamily\bfseries\small\color{Ocre}Astuce.}\ #1\par}
+\newcommand{\piege}[1]{\par\noindent{\sffamily\bfseries\small\color{Brique}Piège.}\ #1\par}
+\newtcolorbox{retenirbox}{enhanced,breakable,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,
+  borderline west={2pt}{0pt}{Ocre},left=8pt,right=6pt,top=4pt,bottom=4pt,before skip=0.7em,after skip=0.5em}
+\newcommand{\retenir}[1]{\begin{retenirbox}{\sffamily\bfseries\footnotesize\color{Ocre}À RETENIR}\quad #1\end{retenirbox}}
+\newcommand{\TD}[1]{{\color{Ocre}\bfseries TD\,#1}\ ·\ }
+\newcommand{\q}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{Bleu}#1}\ }
+\providecommand{\ev}[1]{\overline{#1}}\providecommand{\Card}{\operatorname{Card}}\providecommand{\Q}{\mathbb{Q}}\providecommand{\cov}{\operatorname{cov}}
+\providecommand{\iddots}{\mathinner{\mkern1mu\raise1pt\hbox{.}\mkern2mu\raise4pt\hbox{.}\mkern2mu\raise7pt\hbox{.}\mkern1mu}}
+
+\providecommand{\Ker}{\operatorname{Ker}}\renewcommand{\Im}{\operatorname{Im}}\providecommand{\tr}{\operatorname{tr}}\providecommand{\Sp}{\operatorname{Sp}}
+
+% ================================================================ TD : mise en page propre au livret d'exercices
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{Gris}Sélection · Variables aléatoires discrètes}
+\fancyhead[R]{\footnotesize\sffamily\scshape\color{Gris}Le Collé}
+\fancyfoot[C]{\small\sffamily\color{Ink}\thepage\,/\,\pageref{LastPage}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\sffamily\color{Ink}\thepage\,/\,\pageref{LastPage}}\renewcommand{\headrulewidth}{0pt}}
+\makeatletter
+\newcommand{\partie}[3]{% numéro, titre, description
+  \par\needspace{10\baselineskip}\vspace{1.4em}\phantomsection\label{partie:#1}\pdfbookmark[0]{Partie #1}{partie.#1}%
+  {\sffamily\small\color{Gris}\textls[200]{PARTIE #1}}\par\nobreak\vspace{0.1em}
+  {\sffamily\bfseries\LARGE\color{Ink}#2}\par\nobreak\vspace{0.3em}
+  {\color{Ocre}\rule{2.6cm}{1.2pt}}\par\nobreak\vspace{0.2em}
+  {\small\color{Gris}#3}\par\nobreak\vspace{0.6em}}
+\newcommand{\exercice}[7]{% numéro, difficulté, titre, origine, notions, identifiant, page du corrigé
+  \par\needspace{8\baselineskip}\vspace{1.1em}\phantomsection
+  \def\@currentlabel{#1}\label{e:#6}\pdfbookmark[1]{Exercice #1}{e.#6}%
+  \noindent{\sffamily\bfseries\large\color{Bleu}Exercice~#1}\quad\niveau{#2}\hfill{\footnotesize\sffamily\color{Gris}#4}\par\nobreak
+  \vspace{0.1em}\noindent{\sffamily\bfseries\color{Ink}#3}\par\nobreak
+  \vspace{0.1em}\noindent{\footnotesize\sffamily\color{Gris}Notions : #5.\hfill\mbox{corrigé p.~#7}\par}\nobreak
+  \vspace{0.35em}}
+\newcommand{\renvoi}[1]{\par\nopagebreak\vspace{0.2em}\noindent\hfill{\scriptsize\sffamily\color{Gris}#1}\par}
+\newcommand{\place}{\par\vspace{1.6cm plus 0.6cm minus 0.6cm}}
+\newcommand{\correction}[4]{% numéro, titre, identifiant, renvoi
+  \par\needspace{7\baselineskip}\vspace{1.3em}\phantomsection
+  \def\@currentlabel{#1}\label{e:#3}\pdfbookmark[1]{Exercice #1}{c.#3}%
+  {\color{Filet}\hrule height 0.4pt}\vspace{0.5em}
+  \noindent{\sffamily\bfseries\large\color{Bleu}Exercice~#1}\quad{\sffamily\bfseries\color{Ink}#2}\hfill{\scriptsize\sffamily\color{Gris}#4}\par\nobreak
+  \vspace{0.4em}}
+\newcommand{\sommaireligne}[3]{\noindent\hbox to 2.2em{\hfill\sffamily\color{Bleu}#1.}\enspace\begin{minipage}[t]{0.8\linewidth}\raggedright#2\end{minipage}\hfill\pageref{e:#3}\par}
+\makeatother
+\setlength{\parskip}{0.5em plus 0.15em minus 0.1em}
+
+\makeatletter
+\newcommand{\probleme}[7]{% numéro, étape, titre, difficulté, origine, durée, identifiant
+  \clearpage\phantomsection\label{p:#7}\pdfbookmark[1]{Problème #1 — #2}{p.#7}%
+  {\sffamily\small\color{Gris}\textls[150]{PROBLÈME #1\ \ ·\ \ \MakeUppercase{#2}}}\par\nobreak\vspace{0.15em}
+  {\sffamily\bfseries\LARGE\color{Ink}#3}\par\nobreak\vspace{0.3em}
+  {\color{Ocre}\rule{2.6cm}{1.2pt}}\par\nobreak\vspace{0.2em}
+  \noindent{\footnotesize\sffamily\color{Gris}Difficulté~\niveau{#4}\quad·\quad durée indicative : #6\quad·\quad #5}\par\nobreak\vspace{0.3em}}
+\newcommand{\fichepb}[3]{% notions, objectifs, prérequis
+  {\small\setlength{\parskip}{0.15em}%
+  \noindent\hangindent=2.4cm\hangafter=1\makebox[2.4cm][l]{\sffamily\textcolor{Bleu}{Notions}}#1\par
+  \noindent\hangindent=2.4cm\hangafter=1\makebox[2.4cm][l]{\sffamily\textcolor{Bleu}{Objectifs}}#2\par
+  \noindent\hangindent=2.4cm\hangafter=1\makebox[2.4cm][l]{\sffamily\textcolor{Bleu}{Prérequis}}#3\par}
+  \vspace{0.4em}{\color{Filet}\hrule height 0.4pt}\vspace{0.6em}}
+\newcommand{\titresection}[2]{% titre, texte
+  \clearpage\phantomsection\pdfbookmark[0]{#1}{s.#1}%
+  {\sffamily\bfseries\fontsize{24}{28}\selectfont\color{Ink}#1}\par\vspace{0.3em}
+  {\color{Ocre}\rule{3.2cm}{1.4pt}}\par\vspace{0.5em}{\small\color{Gris}#2}\par\vspace{0.6em}}
+\newcommand{\soustitre}[3]{% numéro, titre, label
+  \par\needspace{6\baselineskip}\vspace{1em}\phantomsection\label{#3}%
+  {\color{Filet}\hrule height 0.4pt}\vspace{0.5em}
+  \noindent{\sffamily\bfseries\large\color{Bleu}Problème~#1}\quad{\sffamily\bfseries\color{Ink}#2}\par\nobreak\vspace{0.3em}}
+\makeatother
+
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\small\color{Gris}\textls[150]{LE COLLÉ · MATHÉMATIQUES PT · CHAPITRE 12}}\par\vspace{0.2em}
+{\sffamily\bfseries\fontsize{26}{30}\selectfont\color{Ink}Sélection --- Variables aléatoires}\par\vspace{0.3em}
+{\sffamily\Large\color{BleuMoyen}Cinq problèmes à travailler après le cours}\par\vspace{0.4em}
+{\color{Ocre}\rule{3.2cm}{1.4pt}}\par\vspace{0.8em}
+{\small Ces cinq problèmes sont la sélection principale pour les séances, \emph{après} l'explication du cours.
+Ils vont de la mise en application au niveau des devoirs et des concours ; chacun réunit plusieurs résultats du chapitre.
+Ils complètent le TD complet et le livre, qu'ils ne remplacent pas.
+
+\textbf{Mode d'emploi.} Les traiter dans l'ordre. Pour chaque problème : lire l'en-tête (notions, objectifs, prérequis),
+chercher au brouillon, puis rédiger. En cas de blocage, lire \emph{une seule} indication (page des indications), puis reprendre.
+Ne lire la correction qu'une fois le problème terminé ou après un vrai effort : elle explique le \emph{choix de la méthode}
+avant les calculs. L'origine de chaque problème est indiquée en tête ; les problèmes « d'après » un concours sont des
+adaptations rédigées par Le Collé, pas les énoncés officiels.}
+\vspace{1.2em}
+{\small\renewcommand{\arraystretch}{1.45}\setlength{\tabcolsep}{4pt}\noindent\begin{tabular}{@{}r>{\raggedright\arraybackslash\sffamily\footnotesize}p{2.9cm}>{\raggedright\arraybackslash}p{6.1cm}ll@{\hspace{6pt}}ccc@{}}
+& & & & & {\footnotesize\sffamily énoncé} & {\footnotesize\sffamily indic.} & {\footnotesize\sffamily corrigé}\\\hline
+1 & \textcolor{Gris}{Mise en application} & Des pièces défectueuses & \niveau{1} & 15\,min & \pageref{p:vat-3} & \pageref{i:vat-3} & \pageref{c:vat-3}\\
+2 & \textcolor{Gris}{Méthodes classiques} & Maximum et minimum de deux dés & \niveau{2} & 30\,min & \pageref{p:vat-6} & \pageref{i:vat-6} & \pageref{c:vat-6}\\
+3 & \textcolor{Gris}{Approfondissement} & Loi géométrique & \niveau{2} & 25\,min & \pageref{p:vat-15} & \pageref{i:vat-15} & \pageref{c:vat-15}\\
+4 & \textcolor{Gris}{Problème de synthèse} & Un couple & \niveau{2} & 30\,min & \pageref{p:vat-27} & \pageref{i:vat-27} & \pageref{c:vat-27}\\
+5 & \textcolor{Gris}{Niveau DS / concours} & Des clients qui achètent & \niveau{3} & 25\,min & \pageref{p:vat-24} & \pageref{i:vat-24} & \pageref{c:vat-24}\\
+\end{tabular}}
+\probleme{1}{Mise en application}{Des pièces défectueuses}{1}{TD de la classe, exercice 3 · TD complet, exercice~2}{15\,min}{vat-3}
+\fichepb{loi finie, dénombrement, espérance, variance.}{Déterminer une loi par dénombrement, puis calculer espérance et variance avec Koenig-Huygens.}{Coefficients binomiaux ; Formule de Koenig-Huygens.}
+On tire simultanément deux pièces dans un lot de dix dont trois sont défectueuses. $N$ est le nombre de pièces défectueuses obtenues. Déterminer la loi de $N$,
+son espérance et sa variance.
+\par\vspace{0.8em}\noindent\hfill{\scriptsize\sffamily\color{Gris}indications p.~\pageref{i:vat-3} · correction p.~\pageref{c:vat-3}}
+\probleme{2}{Méthodes classiques}{Maximum et minimum de deux dés}{2}{TD de la classe, exercice 6 · TD complet, exercice~8}{30\,min}{vat-6}
+\fichepb{loi d'un maximum, loi d'un minimum, espérance, variance.}{Obtenir la loi d'un maximum par $P(X\leq k)$ et celle d'un minimum par $P(Y>k)$ : la méthode à connaître.}{Indépendance ; Espérance, variance.}
+On lance deux dés équilibrés à $6$ faces de manière indépendante ; $X_1$ et $X_2$ sont leurs numéros, $X=\max(X_1,X_2)$ et $Y=\min(X_1,X_2)$.
+\q{1.} Décrire $\Omega$ et son cardinal.\quad \q{2.} (a) Décrire $[X=1]$ et $X^{-1}(\{3\})$. (b) Que dire de la famille $([X=1],\dots,[X=6])$ ?
+(c) Calculer $P(X\leq k)$ pour $k\in\ient16$ et en déduire la loi de $X$. (d) Calculer $E(X)$ et $V(X)$. (e) Déterminer $P(Y>x)$, puis la loi de $Y$. (f) $E(Y)$, $V(Y)$.
+\par\vspace{0.8em}\noindent\hfill{\scriptsize\sffamily\color{Gris}indications p.~\pageref{i:vat-6} · correction p.~\pageref{c:vat-6}}
+\probleme{3}{Approfondissement}{Loi géométrique}{2}{TD de la classe, exercice 15 · TD complet, exercice~9}{25\,min}{vat-15}
+\fichepb{loi géométrique, rang du deuxième succès, série dérivée.}{Reconnaître une loi géométrique, puis étudier le rang du deuxième succès.}{Loi géométrique ; Dérivées de la série géométrique.}
+Une urne contient $a$ boules blanches et $b$ noires. On effectue des tirages successifs avec remise.
+\q{1.} $X_1$ est le rang de la première boule blanche. Reconnaître sa loi et donner sans calcul $E(X_1)$ et $V(X_1)$.
+\q{2.} $X_2$ est le rang de la deuxième boule blanche. Déterminer sa loi et son espérance.\quad \q{3.} Comparer $E(X_1)$ et $E(X_2)$.
+\par\vspace{0.8em}\noindent\hfill{\scriptsize\sffamily\color{Gris}indications p.~\pageref{i:vat-15} · correction p.~\pageref{c:vat-15}}
+\probleme{4}{Problème de synthèse}{Un couple}{2}{TD de la classe, exercice 27 · TD complet, exercice~17}{30\,min}{vat-27}
+\fichepb{loi conjointe, lois marginales, indépendance, loi conditionnelle.}{Étudier complètement un couple de variables : tableau, marginales, indépendance, lois conditionnelles, fonctions du couple.}{Probabilités totales ; Loi conditionnelle.}
+On considère le couple $(X,Y)$ avec $X(\Omega)=\ient13$, $Y(\Omega)=\ient03$ et $P(X=i,Y=j)=\frac{i+2j}{60}$.
+\q{1.} Construire le tableau de la loi du couple.\quad \q{2.} Déterminer les lois marginales.\quad \q{3.} $X$ et $Y$ sont-elles indépendantes ?
+\q{4.} Calculer $E(X)$ et $V(X)$.\quad \q{5.} Lois conditionnelles de $X$ sachant $[Y=0]$ et de $Y$ sachant $[X=1]$.
+\q{6.} Soient $U=XY$ et $V=\min(X,Y)$ : loi conjointe de $U$ et $V$.\quad \q{7.} Lois de $U$ et de $V$ ; sont-elles indépendantes ?
+\par\vspace{0.8em}\noindent\hfill{\scriptsize\sffamily\color{Gris}indications p.~\pageref{i:vat-27} · correction p.~\pageref{c:vat-27}}
+\probleme{5}{Niveau DS / concours}{Des clients qui achètent}{3}{TD de la classe, exercice 24 · TD complet, exercice~18}{25\,min}{vat-24}
+\fichepb{probabilités totales, loi de Poisson, loi binomiale.}{Obtenir une loi en conditionnant par une autre variable : un résultat qui revient dans les sujets de concours.}{Probabilités totales ; Lois binomiale et de Poisson ; Série exponentielle.}
+Le nombre de clients quotidiens d'un magasin suit une loi de Poisson de paramètre $\lambda>0$. Chaque client achète avec probabilité $p$, indépendamment. $X$ est le
+nombre d'achats effectués sur un jour. Déterminer la loi et l'espérance de $X$.
+\par\vspace{0.8em}\noindent\hfill{\scriptsize\sffamily\color{Gris}indications p.~\pageref{i:vat-24} · correction p.~\pageref{c:vat-24}}
+\titresection{Indications}{Une indication par question délicate. N\'en lire qu\'une à la fois, puis reprendre la recherche.}
+\soustitre{1}{Des pièces défectueuses}{i:vat-3}
+\begin{itemize}[leftmargin=1.2em,itemsep=0.25em]\item $N(\Omega)=\{0,1,2\}$ ; $P(N=k)=\frac{\binom3k\binom7{2-k}}{\binom{10}2}$.
+\item $V(N)=E(N^2)-E(N)^2$.
+\end{itemize}
+\soustitre{2}{Maximum et minimum de deux dés}{i:vat-6}
+\begin{itemize}[leftmargin=1.2em,itemsep=0.25em]\item $[X\leq k]=[X_1\leq k]\cap[X_2\leq k]$.
+\item $P(X=k)=P(X\leq k)-P(X\leq k-1)$.
+\item Pour $Y$ : $[Y>x]=[X_1>x]\cap[X_2>x]$.
+\end{itemize}
+\soustitre{3}{Loi géométrique}{i:vat-15}
+\begin{itemize}[leftmargin=1.2em,itemsep=0.25em]\item 1. Rang du premier succès, $p=\frac a{a+b}$.
+\item 2. Une blanche parmi les $k-1$ premiers tirages, puis une blanche : $(k-1)p^2q^{k-2}$.
+\item 2. $\sum_{k\geq2}k(k-1)q^{k-2}=\frac2{(1-q)^3}$.
+\end{itemize}
+\soustitre{4}{Un couple}{i:vat-27}
+\begin{itemize}[leftmargin=1.2em,itemsep=0.25em]\item 2. Sommer les lignes et les colonnes du tableau.
+\item 3. Une seule case suffit pour nier l'indépendance.
+\item 6. Regrouper les cases qui donnent le même couple $(U,V)$.
+\end{itemize}
+\soustitre{5}{Des clients qui achètent}{i:vat-24}
+\begin{itemize}[leftmargin=1.2em,itemsep=0.25em]\item Sachant $N=n$ clients, le nombre d'achats suit $\mathscr B(n,p)$.
+\item Faire sortir $\frac{(\lambda p)^k}{k!}$ et reconnaître $\sum\frac{(\lambda q)^m}{m!}=e^{\lambda q}$.
+\end{itemize}
+\titresection{Corrections}{Chaque correction commence par le choix de la méthode ; les encadrés résument ce qui resservira. Les renvois « méthode~1.4 du livret » désignent le livret du chapitre.}
+\soustitre{1}{Des pièces défectueuses}{c:vat-3}
+$N(\Omega)=\{0,1,2\}$ et $P(N=k)=\frac{\binom3k\binom7{2-k}}{\binom{10}2}$ : $P(N=0)=\frac{21}{45}=\frac7{15}$, $P(N=1)=\frac{21}{45}=\frac7{15}$, $P(N=2)=\frac3{45}=\frac1{15}$.
+$E(N)=\frac7{15}+\frac2{15}=\frac35$, $E(N^2)=\frac7{15}+\frac4{15}=\frac{11}{15}$, $V(N)=\frac{11}{15}-\frac9{25}=\frac{28}{75}$.
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\soustitre{2}{Maximum et minimum de deux dés}{c:vat-6}
+\q{1.} $\Omega=\ient16^2$, $36$ couples équiprobables.
+\q{2.(a)} $[X=1]=\{(1,1)\}$ ; $X^{-1}(\{3\})=\{(1,3),(2,3),(3,3),(3,1),(3,2)\}$. (b) C'est un système complet d'événements.
+(c) $[X\leq k]=[X_1\leq k]\cap[X_2\leq k]$ : $P(X\leq k)=\frac{k^2}{36}$, et $P(X=k)=\frac{k^2-(k-1)^2}{36}=\frac{2k-1}{36}$ (exemple~1.3 du livret).
+(d) $E(X)=\sum\frac{k(2k-1)}{36}=\frac{161}{36}$ ; $E(X^2)=\sum\frac{k^2(2k-1)}{36}=\frac{791}{36}$ ; $V(X)=\frac{791}{36}-\frac{161^2}{36^2}=\frac{2555}{1296}$.
+(e) $P(Y>x)=\left(\frac{6-x}6\right)^2$ pour $x\in\ient06$, d'où $P(Y=k)=\frac{(7-k)^2-(6-k)^2}{36}=\frac{13-2k}{36}$.
+(f) $Y=7-X'$ où $X'$ est le max des dés $7-X_1$, $7-X_2$, de même loi que $X$ : $E(Y)=7-\frac{161}{36}=\frac{91}{36}$ et $V(Y)=V(X)=\frac{2555}{1296}$.
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\soustitre{3}{Loi géométrique}{c:vat-15}
+Avec $p=\frac a{a+b}$ et $q=\frac b{a+b}$.
+\q{1.} $X_1\sim\mathscr G(p)$ : $E(X_1)=\frac{a+b}a$, $V(X_1)=\frac q{p^2}=\frac{b(a+b)}{a^2}$.
+\q{2.} $[X_2=k]$, $k\geq2$ : exactement une blanche parmi les $k-1$ premiers tirages, puis une blanche : $P(X_2=k)=(k-1)p^2q^{k-2}$. Alors
+$E(X_2)=p^2\sum_{k\geq2}k(k-1)q^{k-2}=p^2\cdot\frac2{(1-q)^3}=\frac2p$.
+\q{3.} $E(X_2)=2E(X_1)$ : on attend en moyenne deux fois plus longtemps la deuxième blanche, ce que confirme l'écriture $X_2=X_1+(X_2-X_1)$, somme de deux géométriques.
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\soustitre{4}{Un couple}{c:vat-27}
+\q{1--2.} Le tableau a pour cases $\frac{i+2j}{60}$ (total $1$). Marginales : $P(X=i)=\sum_j\frac{i+2j}{60}=\frac{i+3}{15}$, soit $\frac4{15},\frac13,\frac25$ ;
+$P(Y=j)=\sum_i\frac{i+2j}{60}=\frac{1+j}{10}$, soit $\frac1{10},\frac15,\frac3{10},\frac25$.
+\q{3.} $P(X=1,Y=0)=\frac1{60}\neq\frac4{15}\cdot\frac1{10}$ : non indépendantes.
+\q{4.} $E(X)=\frac{4+10+18}{15}=\frac{32}{15}$, $E(X^2)=\frac{4+20+54}{15}=\frac{26}5$, $V(X)=\frac{26}5-\frac{1024}{225}=\frac{146}{225}$ (et $E(Y)=2$, $V(Y)=1$).
+\q{5.} $P_{[Y=0]}(X=i)=\frac{i/60}{1/10}=\frac i6$ ; $P_{[X=1]}(Y=j)=\frac{(1+2j)/60}{4/15}=\frac{1+2j}{16}$.
+\q{6--7.} En regroupant les cases : $(U,V)$ vaut $(0,0)$ avec probabilité $\frac1{10}$, $(1,1)$ : $\frac1{20}$, $(2,1)$ : $\frac3{20}$, $(3,1)$ : $\frac15$, $(4,2)$ : $\frac1{10}$,
+$(6,2)$ : $\frac14$, $(9,3)$ : $\frac3{20}$. Loi de $V$ : $0,1,2,3$ avec $\frac1{10},\frac25,\frac7{20},\frac3{20}$ ; $U$ a pour loi les probabilités ci-dessus. Non indépendantes :
+$P(U=0,V=1)=0\neq P(U=0)P(V=1)$.
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\soustitre{5}{Des clients qui achètent}{c:vat-24}
+Probabilités totales sur le nombre $N$ de clients (sachant $N=n$, $X\sim\mathscr B(n,p)$) :
+\[P(X=k)=\sum_{n\geq k}e^{-\lambda}\frac{\lambda^n}{n!}\binom nkp^kq^{n-k}=e^{-\lambda}\frac{(\lambda p)^k}{k!}\sum_{n\geq k}\frac{(\lambda q)^{n-k}}{(n-k)!}=e^{-\lambda p}\frac{(\lambda p)^k}{k!}.\]
+Donc $X\sim\mathscr P(\lambda p)$ et $E(X)=\lambda p$.
+\par\hfill\textcolor{BleuClair}{$\square$}\par
+\end{document}

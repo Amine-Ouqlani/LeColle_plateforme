@@ -1,0 +1,218 @@
+% =====================================================================
+%  TD Espaces probabilisés (chapitre 11)
+%  Sélection de 15 exercices du TD 9 de la classe (énoncés repris, corrigés Le Collé).
+%  Identifiants pbt-k : k = numéro de l'exercice dans le TD de la classe.
+%  Probabilités vérifiées par calcul exact (sympy) et, pour les cartes, par dénombrement exhaustif.
+% =====================================================================
+
+\begin{exo}{pbt-1}{2}{combinaisons}
+On tire simultanément $5$ cartes d'un jeu de $32$ cartes ($8$ valeurs, $4$ couleurs). Déterminer la probabilité de tirer :
+\q{1.} le valet de trèfle et la dame de cœur ;\quad \q{2.} exactement deux rois ;\quad \q{3.} exactement deux as et deux rois ;
+\q{4.} une double paire (deux paires de valeurs différentes et une cinquième carte d'une troisième valeur) ;
+\q{5.} un brelan (trois cartes de même valeur, pas plus, et pas un full) ;\quad \q{6.} trois as et deux rois ;
+\q{7.} un full (trois cartes de même valeur et deux autres de même valeur).
+\end{exo}
+
+\begin{corrige}{pbt-1}
+\choix{tirage simultané : $\Card\Omega=\binom{32}5=201\,376$ mains équiprobables ; on construit chaque main favorable étape par étape (méthode~\ref{m:denombrer}).}
+\q{1.} Les deux cartes imposées, puis $3$ cartes parmi les $30$ autres : $\binom{30}3=4060$, probabilité $\frac{4060}{201376}=\frac5{248}\approx0{,}020$.
+\q{2.} $\binom42$ rois, puis $3$ cartes parmi les $28$ non-rois : $6\times3276=19\,656$, probabilité $\frac{351}{3596}\approx0{,}098$.
+\q{3.} $\binom42\binom42$ pour les as et les rois, puis une carte parmi les $24$ autres : $864$, probabilité $\frac{27}{6293}\approx0{,}0043$.
+\q{4.} Les deux valeurs des paires $\binom82$, une paire dans chacune $\binom42^2$, puis une carte d'une autre valeur ($24$ choix) : $28\times36\times24=24\,192$,
+probabilité $\frac{108}{899}\approx0{,}120$.
+\q{5.} La valeur du brelan ($8$), trois cartes ($\binom43=4$), puis deux cartes de deux valeurs \emph{différentes} parmi les $7$ autres : $\binom72\times4\times4$.
+Total $10\,752$, probabilité $\frac{48}{899}\approx0{,}053$.
+\q{6.} $\binom43\binom42=24$, probabilité $\frac{3}{25172}\approx1{,}2\cdot10^{-4}$.
+\q{7.} Valeur du brelan ($8$), trois cartes ($4$), valeur de la paire ($7$), deux cartes ($6$) : $1344$, probabilité $\frac6{899}\approx0{,}0067$.
+\retenir{pour « exactement deux rois », les trois autres cartes sont choisies parmi les non-rois : sinon on compterait aussi trois ou quatre rois.}
+\end{corrige}
+
+\begin{exo}{pbt-2}{2}{probabilités totales et suites}
+On dispose de deux pièces : la pièce $A$ donne face avec probabilité $\frac12$, la pièce $B$ avec probabilité $\frac23$. On choisit une pièce au hasard et on la
+lance. Si l'on obtient face, on conserve la pièce que l'on vient de lancer, sinon on change de pièce.
+\q{1.} On note $p_n$ la probabilité de jouer avec la pièce $A$ au $n$-ième lancer. Calculer $p_n$ pour $n\in\N^*$.
+\q{2.} En déduire la probabilité d'obtenir face au $n$-ième lancer.
+\end{exo}
+
+\begin{corrige}{pbt-2}
+\choix{probabilités totales sur le système complet $(A_n,\ev{A_n})$, « on joue avec $A$ » au lancer $n$.}
+\q{1.} On joue avec $A$ au lancer $n+1$ si l'on jouait avec $A$ et que l'on a obtenu face, ou si l'on jouait avec $B$ et que l'on a obtenu pile :
+\[p_{n+1}=\frac12p_n+\frac13(1-p_n)=\frac16p_n+\frac13.\]
+Le point fixe vérifie $\ell=\frac\ell6+\frac13$, soit $\ell=\frac25$ ; alors $p_n-\frac25=\left(\frac16\right)^{n-1}\left(p_1-\frac25\right)$ et, avec $p_1=\frac12$ :
+$p_n=\frac25+\frac1{10}\left(\frac16\right)^{n-1}$.
+\q{2.} Probabilités totales : $P(F_n)=\frac12p_n+\frac23(1-p_n)=\frac23-\frac{p_n}6=\frac35-\frac1{10}\left(\frac16\right)^{n}$, qui tend vers $\frac35$.
+\end{corrige}
+
+\begin{exo}{pbt-3}{1}{deux fournisseurs}
+Un chef d'entreprise fait appel à deux fournisseurs $A$ et $B$. S'il commande chez $B$ le jour $n$, il commande le jour $n+1$ chez $A$ avec probabilité $\frac12$ ;
+s'il commande chez $A$ le jour $n$, il commande le jour $n+1$ chez $A$ avec probabilité $\frac14$. On note $A_n$ : « la commande est effectuée chez $A$ le jour
+$n$ » et $p_n=P(A_n)$.
+\q{1.} Calculer $p_{n+1}$ en fonction de $p_n$, puis $p_n$ en fonction de $p_1$ et de $n$.\quad \q{2.} Donner la limite de $p_n$.
+\end{exo}
+
+\begin{corrige}{pbt-3}
+\q{1.} Probabilités totales sur $(A_n,\ev{A_n})$ : $p_{n+1}=\frac14p_n+\frac12(1-p_n)=-\frac14p_n+\frac12$. Point fixe $\frac25$, donc
+$p_n=\frac25+\left(p_1-\frac25\right)\left(-\frac14\right)^{n-1}$.
+\q{2.} $\left|-\frac14\right|<1$ : $p_n\to\frac25$, quel que soit $p_1$.
+\end{corrige}
+
+\begin{exo}{pbt-4}{1}{quatre urnes}
+Quatre urnes contiennent : urne 1 : $3$ rouges, $2$ blanches, $3$ noires ; urne 2 : $4$ rouges, $3$ blanches, $1$ noire ; urne 3 : $2$ rouges, $1$ blanche,
+$1$ noire ; urne 4 : $1$ rouge, $6$ blanches, $2$ noires. On choisit une urne au hasard et on tire une boule dans celle-ci.
+\q{1.} Calculer la probabilité que cette boule ne soit pas blanche.\quad \q{2.} Si la boule est blanche, quelle est la probabilité qu'elle vienne de l'urne 3 ?
+\end{exo}
+
+\begin{corrige}{pbt-4}
+\q{1.} Probabilités totales sur $(U_1,\dots,U_4)$ : $P(B)=\frac14\left(\frac28+\frac38+\frac14+\frac69\right)=\frac{37}{96}$, donc $P(\ev B)=\frac{59}{96}$.
+\q{2.} Bayes : $P_B(U_3)=\frac{\frac14\cdot\frac14}{37/96}=\frac6{37}$.
+\end{corrige}
+
+\begin{exo}{pbt-5}{2}{triplets croissants}
+Une urne contient $8$ boules numérotées de $1$ à $8$. On tire trois fois de suite une boule avec remise. Quelle est la probabilité d'obtenir trois nombres
+\q{1.} dans un ordre strictement croissant ?\quad \q{2.} dans un ordre croissant (au sens large) ?
+\end{exo}
+
+\begin{corrige}{pbt-5}
+\choix{$8^3=512$ listes équiprobables ; un triplet croissant est déterminé par l'ensemble de ses valeurs.}
+\q{1.} À toute partie à $3$ éléments de $\ient18$ correspond exactement un triplet strictement croissant : $\binom83=56$ cas, probabilité $\frac{56}{512}=\frac7{64}$.
+\q{2.} Les triplets $a\leq b\leq c$ correspondent aux triplets strictement croissants $a<b+1<c+2$ de $\ient1{10}$ : $\binom{10}3=120$ cas, probabilité
+$\frac{120}{512}=\frac{15}{64}$.
+\retenir{le décalage $(a,b,c)\mapsto(a,b+1,c+2)$ transforme « croissant au sens large » en « strictement croissant ».}
+\end{corrige}
+
+\begin{exo}{pbt-6}{2}{qui croire ?}
+Une urne contient $3$ boules noires et $7$ blanches. On tire une boule ; Blaise et Pierre regardent sa couleur puis, sans se consulter, annoncent une couleur.
+Blaise ment une fois sur $20$, Pierre une fois sur $10$. Blaise annonce « noire » et Pierre « blanche ». Qui croire ?
+\end{exo}
+
+\begin{corrige}{pbt-6}
+\choix{formule de Bayes, l'annonce $A$ (« Blaise dit noire et Pierre dit blanche ») étant observée ; les mensonges sont indépendants.}
+$P(N\cap A)=\frac3{10}\cdot\frac{19}{20}\cdot\frac1{10}=\frac{57}{2000}$ (Blaise dit vrai, Pierre ment) et $P(\ev N\cap A)=\frac7{10}\cdot\frac1{20}\cdot\frac9{10}=\frac{63}{2000}$.
+Donc $P_A(N)=\frac{57}{57+63}=\frac{19}{40}<\frac12$ : il vaut (un peu) mieux croire Pierre, car les boules blanches sont plus nombreuses.
+\end{corrige}
+
+\begin{exo}{pbt-8}{2}{deux urnes et trois tirages}
+Une urne $A$ contient deux boules rouges et une noire, une urne $B$ une rouge et deux noires. Tirage 1 : on tire une boule de $A$, on note sa couleur et on la
+remet. Tirages 2 et 3 : si la boule du tirage 1 est rouge, on effectue deux tirages avec remise dans $A$ ; sinon, dans $B$.
+\q{1.} Déterminer les probabilités : (a) le tirage 2 donne une noire ; (b) le tirage 3 donne une noire ; (c) les tirages 2 et 3 donnent une noire.
+\q{2.} Le second tirage a donné une noire : probabilité que le troisième en donne une ?
+\q{3.} Probabilité que le premier tirage ait donné une noire si les deux derniers ont donné une noire ?
+\end{exo}
+
+\begin{corrige}{pbt-8}
+\choix{probabilités totales sur le résultat du tirage 1 : $P(R_1)=\frac23$, $P(N_1)=\frac13$.}
+\q{1.} (a) $P(N_2)=\frac23\cdot\frac13+\frac13\cdot\frac23=\frac49$ ; (b) de même $P(N_3)=\frac49$ ; (c) sachant l'urne, les tirages 2 et 3 sont indépendants :
+$P(N_2\cap N_3)=\frac23\cdot\frac19+\frac13\cdot\frac49=\frac29$.
+\q{2.} $P_{N_2}(N_3)=\frac{2/9}{4/9}=\frac12\neq P(N_3)$ : $N_2$ et $N_3$ ne sont pas indépendants (ils renseignent tous deux sur l'urne).
+\q{3.} Bayes : $P_{N_2\cap N_3}(N_1)=\frac{\frac13\cdot\frac49}{2/9}=\frac23$.
+\end{corrige}
+
+\begin{exo}{pbt-9}{1}{un test de dépistage}
+Une maladie touche en moyenne un individu sur $5000$. Pour un malade, la probabilité d'être positif au test est $\frac{998}{1000}$ ; pour une personne saine,
+la probabilité d'être négative est $\frac{2999}{3000}$.
+\q{1.} Le test est-il fiable pour dépister les malades ?\quad \q{2.} Est-il fiable pour dépister les personnes saines ?
+\end{exo}
+
+\begin{corrige}{pbt-9}
+\q{1.} C'est l'exemple~\ref{x:test} : $P_T(M)=\frac{2994}{7993}\approx0{,}37$. Un résultat positif n'indique la maladie qu'une fois sur trois : il faut un second test.
+\q{2.} $P(\ev T)=1-P(T)$ et $P_{\ev T}(\ev M)=\frac{\frac{4999}{5000}\cdot\frac{2999}{3000}}{P(\ev T)}\approx0{,}9999996$ : un résultat négatif est très fiable.
+\end{corrige}
+
+\begin{exo}{pbt-11}{3}{indépendance}
+On effectue $n\geq2$ tirages avec remise dans une urne contenant autant de boules blanches que de rouges. Soit $A$ : « on tire au moins deux rouges » et $B$ :
+« on tire des boules des deux couleurs ». Montrer que $A$ et $B$ sont indépendants si et seulement si $n=3$.
+\end{exo}
+
+\begin{corrige}{pbt-11}
+Chaque tirage donne rouge avec probabilité $\frac12$, indépendamment. $P(\ev A)=P(0\text{ ou }1\text{ rouge})=\frac{1+n}{2^n}$, $P(\ev B)=P(\text{tout rouge ou tout blanc})=\frac2{2^n}$,
+et $A\cap B$ = « au moins deux rouges et au moins une blanche », de probabilité $1-\frac{n+1}{2^n}-\frac1{2^n}=1-\frac{n+2}{2^n}$. Avec $x=2^n$ :
+\[P(A)P(B)=1-\frac{n+3}x+\frac{2(n+1)}{x^2},\qquad\text{donc}\qquad P(A)P(B)=P(A\cap B)\iff\frac{2(n+1)}{x^2}=\frac1x\iff2^{n-1}=n+1.\]
+Pour $n=2$ : $2\neq3$ ; pour $n=3$ : $4=4$ ; pour $n\geq4$, $2^{n-1}>n+1$ (récurrence : $2^n=2\cdot2^{n-1}>2(n+1)>n+2$). Seul $n=3$ convient.
+\end{corrige}
+
+\begin{exo}{pbt-12}{1}{au moins une panne}
+L'utilisation d'une machine grille son moteur avec probabilité $\frac1{1000}$, indépendamment d'une utilisation à l'autre. Trouver le nombre $n$ d'utilisations
+pour lequel on est certain, avec une probabilité d'au moins $90\,\%$, que le moteur aura grillé au cours de l'une de ces $n$ utilisations.
+\end{exo}
+
+\begin{corrige}{pbt-12}
+\choix{« au moins une » : passer au contraire (méthode~\ref{m:aumoins}).}
+$P=1-\left(\frac{999}{1000}\right)^n\geq0{,}9\iff n\ln\frac{999}{1000}\leq\ln0{,}1\iff n\geq\frac{\ln10}{\ln(1000/999)}\approx2301{,}4$ (le logarithme négatif change le sens).
+Il faut $n=2302$ utilisations.
+\end{corrige}
+
+\begin{exo}{pbt-14}{1}{traduire en ensembles}
+Écrire à l'aide des opérations ensemblistes (et d'éventuels quantificateurs) et des événements $A$, $B$, $C$ et $A_1,A_2,\dots$ :
+\q{1.} l'un au moins des événements $A$ ou $B$ se réalise ;\quad \q{2.} l'un et un seul des événements $A$ ou $B$ se réalise ;\quad \q{3.} $A$ et $B$ mais pas $C$ ;
+\q{4.} tous les $A_n$ se réalisent ;\quad \q{5.} une infinité de $A_n$ se réalisent ;\quad \q{6.} seul un nombre fini de $A_n$ se réalisent ;
+\q{7.} une infinité de $A_n$ ne se réalisent pas ;\quad \q{8.} tous les $A_n$ se réalisent à partir d'un certain rang.
+\end{exo}
+
+\begin{corrige}{pbt-14}
+\q{1.} $A\cup B$.\quad \q{2.} $(A\cap\ev B)\cup(\ev A\cap B)$.\quad \q{3.} $A\cap B\cap\ev C$.\quad \q{4.} $\bigcap_{n\geq1}A_n$.
+\q{5.} Pour tout rang $N$, il existe $n\geq N$ tel que $A_n$ se réalise : $\bigcap_{N\geq1}\bigcup_{n\geq N}A_n$.
+\q{6.} C'est le contraire de 5 : $\bigcup_{N\geq1}\bigcap_{n\geq N}\ev{A_n}$.
+\q{7.} $\bigcap_{N\geq1}\bigcup_{n\geq N}\ev{A_n}$.\quad \q{8.} Contraire de 7 : $\bigcup_{N\geq1}\bigcap_{n\geq N}A_n$.
+\retenir{« pour tout » se traduit par $\bigcap$, « il existe » par $\bigcup$ ; le contraire échange les deux.}
+\end{corrige}
+
+\begin{exo}{pbt-16}{1}{$\sigma$-additivité}
+On lance un dé équilibré à $6$ faces indéfiniment, les lancers étant indépendants. On note, pour $n\geq1$, $A_n$ : « le joueur obtient son premier $6$ au $n$-ième
+lancer », et $C$ : « le joueur n'obtient jamais $6$ ».
+\q{1.} Justifier que $(C,A_n,n\in\N^*)$ est un système complet.
+\q{2.} Montrer que $P(C)=1-\sum_{n\geq1}P(A_n)$, en justifiant la convergence de la série.\quad \q{3.} En déduire que $C$ est négligeable.
+\end{exo}
+
+\begin{corrige}{pbt-16}
+\q{1.} Ces événements sont deux à deux incompatibles (le premier $6$ a un seul rang) et leur réunion est $\Omega$ : ou bien le $6$ n'apparaît jamais, ou bien il
+apparaît une première fois à un certain rang $n$.
+\q{2.} Par $\sigma$-additivité, $1=P(\Omega)=P(C)+\sum_{n\geq1}P(A_n)$, la série convergeant (série de termes positifs dont les sommes partielles sont majorées par $1$).
+\q{3.} $P(A_n)=\left(\frac56\right)^{n-1}\frac16$ et $\sum_{n\geq1}P(A_n)=\frac16\cdot\frac1{1-5/6}=1$, donc $P(C)=0$.
+\end{corrige}
+
+\begin{exo}{pbt-24}{2}{un jeu alterné}
+Deux joueurs $A$ et $B$ lancent à tour de rôle et indépendamment une pièce donnant face avec probabilité $p\in\,]0,1[$. $A$ commence ; le premier qui obtient
+face gagne, et le jeu s'arrête.
+\q{1.} Probabilité que $A$ gagne à son $n$-ième lancer ?\quad \q{2.} Probabilité que $A$ gagne ?\quad \q{3.} Probabilité que le jeu ne s'arrête pas ?
+\q{4.} Existe-t-il une valeur de $p$ pour laquelle le jeu est équitable ?
+\end{exo}
+
+\begin{corrige}{pbt-24}
+Avec $q=1-p$. \q{1.} $A$ gagne à son $n$-ième lancer si les $2n-2$ premiers lancers donnent pile puis le suivant face : $q^{2n-2}p$.
+\q{2.} $\sigma$-additivité : $P(A)=\sum_{n\geq1}q^{2n-2}p=\frac p{1-q^2}=\frac1{2-p}$ (car $1-q^2=p(2-p)$). De même $P(B)=\sum_{n\geq1}q^{2n-1}p=\frac{1-p}{2-p}$.
+\q{3.} $P(A)+P(B)=1$ : le jeu s'arrête presque sûrement ; « ne pas s'arrêter » est négligeable.
+\q{4.} $P(A)=\frac1{2-p}>\frac12$ pour tout $p\in\,]0,1[$ : le jeu n'est jamais équitable, $A$ est toujours avantagé.
+\end{corrige}
+
+\begin{exo}{pbt-25}{2}{somme 5 ou 7}
+On lance simultanément deux dés jusqu'à ce qu'une somme de $5$ ou de $7$ apparaisse.
+\q{1.} Soit $E_n$ : « une somme $5$ apparaît au $n$-ième double lancer, et ni $5$ ni $7$ aux $n-1$ premiers ». Calculer $P(E_n)$.
+\q{2.} Probabilité que le jeu s'arrête sur une somme $5$ ?\quad \q{3.} Sur une somme $7$ ?\quad \q{4.} Probabilité que le jeu ne s'arrête jamais ?
+\end{exo}
+
+\begin{corrige}{pbt-25}
+Sur $36$ résultats équiprobables, la somme $5$ en compte $4$, la somme $7$ en compte $6$, donc « ni $5$ ni $7$ » a pour probabilité $\frac{26}{36}=\frac{13}{18}$.
+\q{1.} Par indépendance : $P(E_n)=\left(\frac{13}{18}\right)^{n-1}\frac19$.
+\q{2.} Les $E_n$ sont incompatibles : $\sum_{n\geq1}P(E_n)=\frac19\cdot\frac{1}{1-13/18}=\frac25$.
+\q{3.} De même avec $\frac16$ : $\frac16\cdot\frac{18}5=\frac35$.\quad \q{4.} $1-\frac25-\frac35=0$ : le jeu s'arrête presque sûrement.
+\retenir{le jeu s'arrête sur $5$ avec probabilité $\frac{P(5)}{P(5)+P(7)}=\frac{4}{10}$ : seuls comptent les résultats qui arrêtent le jeu.}
+\end{corrige}
+
+\begin{exo}{pbt-26}{3}{indépendance mutuelle}
+On lance une pièce équilibrée $n\geq2$ fois, de manière indépendante. Pour $k\in\ient1n$, $A_k$ : « on obtient pile au $k$-ième lancer », et $A_{n+1}$ : « le
+nombre de piles obtenus en $n$ lancers est pair ».
+\q{1.} Déterminer $P(A_k)$ pour $k\in\ient1{n+1}$.
+\q{2.} (a) Déterminer $P\big(\bigcap_{k=1}^{n+1}A_k\big)$. (b) En déduire que $A_1,\dots,A_{n+1}$ ne sont pas mutuellement indépendants.
+\q{3.} Montrer que toute sous-famille de $n$ événements parmi $A_1,\dots,A_{n+1}$ est formée d'événements mutuellement indépendants.
+\end{exo}
+
+\begin{corrige}{pbt-26}
+\q{1.} $P(A_k)=\frac12$ pour $k\leq n$. Pour $A_{n+1}$ : le dernier lancer rend la parité paire ou impaire selon les $n-1$ premiers, avec probabilité $\frac12$ dans
+chaque cas ; donc $P(A_{n+1})=\frac12$.
+\q{2.} (a) L'intersection est « $n$ piles, et $n$ pair » : probabilité $\frac1{2^n}$ si $n$ est pair, $0$ si $n$ est impair. (b) Dans les deux cas c'est différent de
+$\prod P(A_k)=\frac1{2^{n+1}}$.
+\q{3.} Une sous-famille de $n$ événements omet un événement. Si elle omet $A_{n+1}$, ce sont les $A_1,\dots,A_n$, mutuellement indépendants par hypothèse. Sinon elle
+omet un $A_j$, $j\leq n$ ; pour $I\subset\ient1n\setminus\{j\}$, l'événement $\bigcap_{i\in I}A_i\cap A_{n+1}$ fixe les lancers de $I$ ; quels que soient les autres
+lancers sauf le $j$-ième, exactement une valeur du lancer $j$ rend la parité paire : sa probabilité est $\frac1{2^{|I|}}\cdot\frac12$. Les produits sont donc respectés.
+\retenir{l'indépendance mutuelle doit être vérifiée pour \emph{toutes} les sous-familles ; ici tout marche, sauf la famille entière.}
+\end{corrige}

@@ -1,0 +1,489 @@
+\documentclass[a4paper,11pt]{article}
+
+% ============================================================
+%  Le Collé — Séance 1 : Déterminants, courbes paramétrées
+%  © 2026 Ahmed Amine Ouqlani
+% ============================================================
+
+% ---------- Polices ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}          % texte et mathématiques : Palatino
+\usepackage[scaled=0.88]{helvet}   % titres et repères : linéale
+\linespread{1.07}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,stmaryrd}
+\usepackage{microtype}
+
+% ---------- Mise en page ----------
+\usepackage[a4paper,top=2.3cm,bottom=2.3cm,left=2.4cm,right=2.4cm,
+            headheight=14pt,headsep=0.8cm,footskip=1.1cm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em plus 0.15em minus 0.1em}
+\raggedbottom
+\emergencystretch=1.5em
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+
+% ---------- Couleurs : un bleu de nuit, un ocre, des gris ----------
+\usepackage{xcolor}
+\definecolor{Ink}{HTML}{1C2533}
+\definecolor{Bleu}{HTML}{1F3A5F}
+\definecolor{BleuMoyen}{HTML}{4A6A8F}
+\definecolor{BleuClair}{HTML}{9DB2C9}
+\definecolor{Fond}{HTML}{F2F4F7}
+\definecolor{Ocre}{HTML}{B07A26}
+\definecolor{Brique}{HTML}{A23B2A}
+\definecolor{Gris}{HTML}{5E6672}
+\definecolor{Filet}{HTML}{C5CCD6}
+
+% ---------- Packages ----------
+\usepackage{enumitem}
+\setlist{itemsep=0.25em,topsep=0.35em,parsep=0pt}
+\setlist[itemize]{label=\textcolor{BleuMoyen}{\small\textbullet},leftmargin=1.4em}
+\setlist[enumerate]{leftmargin=1.8em,label=\textsf{\small\color{Bleu}\arabic*.}}
+\usepackage{booktabs,array,multicol}
+\usepackage{needspace,float}
+\usepackage[font=small,labelfont={sf,color=Bleu},labelsep=period,skip=6pt]{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.markings}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{tkz-tab}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec,titletoc}
+\usepackage{fancyhdr,lastpage,etoolbox}
+\usepackage[colorlinks=true,linkcolor=Bleu,urlcolor=Bleu,citecolor=Bleu,
+            pdftitle={Le Collé — TD Espaces probabilisés (énoncés)},pdfauthor={Ahmed Amine Ouqlani}]{hyperref}
+
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+% ---------- Titres ----------
+% Chapitres (sections) : grand numéro, titre en linéale, filet ocre
+\titleformat{\section}[display]
+  {\normalfont\sffamily\color{Ink}}
+  {{\small\color{Gris}\textls[200]{\MakeUppercase{Chapitre}}}\\[-0.2em]%
+   {\fontsize{64}{64}\selectfont\color{BleuClair}\thesection}}
+  {0.4em}
+  {\fontsize{25}{30}\selectfont\bfseries}
+  [\vspace{0.5em}{\color{Ocre}\rule{3.2cm}{1.4pt}}]
+\titlespacing*{\section}{0pt}{0pt}{1.6em}
+\titleformat{name=\section,numberless}[display]
+  {\normalfont\sffamily\color{Ink}}{}{0pt}{\fontsize{25}{30}\selectfont\bfseries}
+  [\vspace{0.5em}{\color{Ocre}\rule{3.2cm}{1.4pt}}]
+\titlespacing*{name=\section,numberless}{0pt}{0pt}{1.6em}
+
+\titleformat{\subsection}
+  {\needspace{5\baselineskip}\normalfont\sffamily\Large\bfseries\color{Ink}}
+  {\color{Bleu}\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{1.8em}{0.5em}
+\titleformat{\subsubsection}
+  {\needspace{5\baselineskip}\normalfont\sffamily\large\bfseries\color{Ink}}
+  {\color{Bleu}\thesubsubsection}{0.7em}{}
+\titlespacing*{\subsubsection}{0pt}{1.6em}{0.4em}
+\titleformat{\paragraph}[runin]{\normalfont\sffamily\bfseries\color{Ink}}{}{0pt}{}[.]
+\titlespacing*{\paragraph}{0pt}{0.9em}{0.6em}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+% ---------- Table des matières ----------
+\titlecontents{section}[0pt]{\addvspace{0.7em}\sffamily\bfseries\color{Ink}}
+  {\makebox[2.2em][l]{\color{Bleu}\thecontentslabel}}{}{\hfill\contentspage}[\addvspace{0.2em}]
+\titlecontents{subsection}[2.2em]{\small\linespread{1}\selectfont}
+  {\makebox[2.6em][l]{\color{Gris}\thecontentslabel}}{}{\titlerule*[0.7pc]{.}\contentspage}
+
+% ---------- En-têtes et pieds de page ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad#1}{}}
+\fancyhead[L]{\footnotesize\sffamily\color{Gris}\leftmark}
+\fancyhead[R]{\footnotesize\sffamily\scshape\color{Gris}Le Collé}
+\fancyfoot[C]{\small\sffamily\color{Ink}\thepage}
+\fancyfoot[L]{\scriptsize\sffamily\hyperlink{toc}{\color{Filet}sommaire}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{Filet}\hrule height\headrulewidth width\headwidth}}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\sffamily\color{Ink}\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- Énoncés ----------
+\newtheoremstyle{enonce}{0pt}{0pt}{}{}{\sffamily\bfseries\color{Bleu}}{.}{0.5em}
+  {\thmname{#1}\thmnumber{~#2}\thmnote{\ \normalfont\sffamily\color{Ink}(#3)}}
+\newtheoremstyle{exemple}{0.9em}{0.9em}{}{}{\sffamily\bfseries\color{BleuMoyen}}{.}{0.5em}
+  {\thmname{#1}\thmnumber{~#2}\thmnote{\ \normalfont\sffamily\color{Ink}(#3)}}
+\newtheoremstyle{remarque}{0.7em}{0.7em}{}{}{\sffamily\itshape}{.}{0.5em}{\thmname{#1}\thmnote{\ (#3)}}
+\theoremstyle{enonce}
+\newtheorem{definition}{Définition}[section]
+\newtheorem{theoreme}[definition]{Théorème}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{corollaire}[definition]{Corollaire}
+\theoremstyle{exemple}
+\newtheorem{exemple}[definition]{Exemple}
+\theoremstyle{remarque}
+\newtheorem*{remarque}{Remarque}
+
+\tcbset{
+  defi/.style={enhanced,breakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+     borderline west={1.2pt}{0pt}{Bleu},left=11pt,right=4pt,top=3pt,bottom=3pt,
+     before skip=1.1em,after skip=1.1em},
+  thm/.style={enhanced,breakable,colback=Fond,colframe=Fond,boxrule=0pt,arc=0pt,
+     borderline west={2.4pt}{0pt}{Bleu},left=11pt,right=8pt,top=6pt,bottom=6pt,
+     before skip=1.2em,after skip=1.2em}}
+\tcolorboxenvironment{definition}{defi}
+\tcolorboxenvironment{theoreme}{thm}
+\tcolorboxenvironment{proposition}{thm}
+\tcolorboxenvironment{corollaire}{thm}
+
+\renewcommand{\proofname}{Démonstration}
+\renewcommand{\qedsymbol}{\textcolor{BleuClair}{$\blacksquare$}}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont
+  \topsep0.5em\relax\trivlist\item[\hskip\labelsep\sffamily\itshape\color{Gris}#1.]\ignorespaces}
+  {\popQED\endtrivlist\@endpefalse}
+\makeatother
+
+% ---------- Méthode : filets haut et bas, titre en bandeau ----------
+\makeatletter\newcommand{\methlabelfix}{\protected@edef\@currentlabel{\thetcbcounter}}\makeatother
+\newtcolorbox[auto counter,number within=section]{methode}[2][]{%
+  enhanced,unbreakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+  borderline north={0.9pt}{0pt}{Bleu},borderline south={0.9pt}{0pt}{Bleu},
+  left=4pt,right=4pt,top=8pt,bottom=8pt,before skip=1.4em,after skip=1.4em,
+  before upper={\methlabelfix\phantomsection\addcontentsline{met}{metentry}{\protect\makebox[2.6em][l]{\thetcbcounter}#2}%
+     {\sffamily\bfseries\small\color{white}\colorbox{Bleu}{\strut\ MÉTHODE~\thetcbcounter\ }}%
+     \ \ {\sffamily\bfseries\color{Bleu}#2}\par\smallskip},#1}
+
+% ---------- Repères pédagogiques : un filet de couleur, un mot-clé ----------
+\newcommand{\definirbloc}[3]{% nom, couleur, libellé
+  \newtcolorbox{#1}[1][]{enhanced,breakable,blanker,
+    borderline west={1.4pt}{0pt}{#2},left=10pt,right=2pt,top=1pt,bottom=1pt,
+    before skip=1em,after skip=1em,
+    before upper={{\sffamily\bfseries\footnotesize\color{#2}\textls[120]{\MakeUppercase{#3}}}\quad},##1}}
+\definirbloc{reflexe}{Bleu}{Réflexe}
+\definirbloc{astuce}{Ocre}{Astuce}
+\definirbloc{attention}{Brique}{Attention}
+\definirbloc{enpratique}{BleuMoyen}{En pratique}
+\definirbloc{plusloin}{Gris}{Pour aller plus loin}
+\definirbloc{strategie}{Bleu}{Stratégie}
+\definirbloc{lecture}{BleuMoyen}{Lire le schéma}
+% compatibilité avec les parties reprises
+\newenvironment{garde}{\begin{attention}}{\end{attention}}
+\newenvironment{complementHP}{\begin{plusloin}}{\end{plusloin}}
+\newenvironment{interpretation}{\begin{enpratique}}{\end{enpratique}}
+
+% ---------- Exercices, corrigés ----------
+\newcounter{exo}[section]
+\renewcommand{\theexo}{\thesection.\arabic{exo}}
+\newcommand{\niveau}[1]{{\color{Ocre}\footnotesize
+  \ifcase#1\or$\bullet\circ\circ\circ\circ$\or$\bullet\bullet\circ\circ\circ$\or$\bullet\bullet\bullet\circ\circ$%
+  \or$\bullet\bullet\bullet\bullet\circ$\or$\bullet\bullet\bullet\bullet\bullet$\fi}}
+\newcommand{\serie}[1]{\par\needspace{8\baselineskip}\vspace{1.5em}%
+  \noindent{\sffamily\bfseries\color{Bleu}#1}\par\nobreak\vspace{-0.4em}%
+  \noindent{\color{Filet}\rule{\linewidth}{0.4pt}}\par\nobreak\vspace{0.1em}}
+\newenvironment{exo}[3]{%
+  \par\needspace{5\baselineskip}\vspace{0.75em}\refstepcounter{exo}\label{e:#1}%
+  \def\exolab{#1}%
+  \noindent{\sffamily\bfseries\color{Bleu}Exercice~\theexo}\quad\niveau{#2}%
+  \hfill{\footnotesize\sffamily\color{Gris}#3}\par\nobreak\vspace{0.15em}}%
+  {\par\nopagebreak\noindent\hfill{\scriptsize\sffamily\hyperref[c:\exolab]{\color{Gris}corrigé p.~\pageref{c:\exolab}}}\par}
+\newenvironment{corrige}[1]{%
+  \par\needspace{6\baselineskip}\vspace{1em}\phantomsection\label{c:#1}%
+  \noindent{\sffamily\bfseries\color{Bleu}Exercice~\ref{e:#1}}\quad
+  {\scriptsize\sffamily\hyperref[e:#1]{\color{Gris}énoncé p.~\pageref{e:#1}}}\par\nobreak\vspace{0.2em}}%
+  {\hfill\textcolor{BleuClair}{$\square$}\par}
+\newcommand{\etape}[1]{\par\smallskip\noindent{\sffamily\bfseries\small\color{BleuMoyen}#1.}\ }
+\newenvironment{solution}{\par\noindent{\sffamily\bfseries\small\color{BleuMoyen}Solution.}\ }{\hfill\textcolor{BleuClair}{$\square$}\par}
+\newcommand{\chercher}{\par\smallskip\noindent{\color{Filet}\rule[0.5ex]{1.2cm}{0.4pt}}\
+  {\footnotesize\sffamily\itshape\color{Gris}laisser chercher l'étudiant avant de poursuivre}\par\smallskip}
+
+% ---------- Guide de séance ----------
+
+\newcommand{\marge}[1]{\leavevmode\marginpar{\raggedleft\scriptsize\sffamily\color{Gris}\textls[100]{\MakeUppercase{#1}}}\ignorespaces}
+\newcommand{\Etape}[4]{%
+  \subsection[Étape #1 --- #3 {\color{Gris}(#2)}]{#3}\label{etape:#1}%
+  \noindent{\small\sffamily\color{Gris}{\color{Ocre}\bfseries Étape #1}\quad·\quad #2\quad·\quad #4}\par\medskip}
+\newcommand{\question}[1]{\par\smallskip\noindent{\sffamily\bfseries\small\color{BleuMoyen}Question.}\ \textit{#1}\par\smallskip}
+\newcommand{\rappel}[1]{\par\smallskip\noindent\phantomsection\addcontentsline{rap}{rapentry}{#1}%
+  {\sffamily\bfseries\scriptsize\colorbox{Fond}{\color{Gris}\strut RAPPEL}}\ {\sffamily\small\color{Gris}#1.}\ }
+\newcommand{\pourquoi}{\par\noindent{\sffamily\bfseries\small\color{Ocre}Pourquoi ?}\ }
+
+% Ouverture de chapitre : \ouverture{objectifs}{prérequis}{durée}
+\newcommand{\ouverture}[3]{%
+  \begin{tcolorbox}[enhanced,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,left=12pt,right=12pt,top=10pt,bottom=10pt,
+     before skip=1.2em,after skip=1.6em]
+  \begin{minipage}[t]{0.56\linewidth}
+  {\sffamily\bfseries\small\color{Bleu}OBJECTIFS}\par\vspace{0.3em}\small #1
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}
+  {\sffamily\bfseries\small\color{Bleu}PRÉREQUIS}\par\vspace{0.3em}\small #2
+  \ifx\relax#3\relax\else\par\vspace{0.6em}{\sffamily\bfseries\small\color{Bleu}DURÉE}\par\vspace{0.2em}\small #3\fi
+  \end{minipage}
+  \end{tcolorbox}}
+% Fin de chapitre
+\newenvironment{essentiel}{\par\needspace{12\baselineskip}\vspace{1.5em}%
+  \begin{tcolorbox}[enhanced,unbreakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+   borderline north={1.4pt}{0pt}{Ocre},left=2pt,right=2pt,top=8pt,bottom=4pt]
+  {\sffamily\bfseries\color{Ocre}L'ESSENTIEL DU CHAPITRE}\par\medskip}{\end{tcolorbox}}
+
+% ---------- Notations ----------
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Mn}[1]{\mathcal{M}_{n}(#1)}
+\newcommand{\GLn}[1]{\mathrm{GL}_n(#1)}
+\newcommand{\LE}{\mathcal{L}(E)}
+\newcommand{\rg}{\operatorname{rg}}
+\newcommand{\vect}{\operatorname{Vect}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\sh}{\operatorname{sh}}
+\newcommand{\ch}{\operatorname{ch}}
+\renewcommand{\th}{\operatorname{th}}
+\DeclareMathOperator{\argsh}{argsh}
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+\newcommand{\ve}[1]{\vec{#1}}
+\newcommand{\ient}[2]{\llbracket #1,#2\rrbracket}
+\newcommand{\dt}[1]{\left|\begin{matrix}#1\end{matrix}\right|}
+\newcommand{\dis}{\displaystyle}
+
+% ---------- Figures ----------
+\pgfplotsset{trig format plots=rad}
+\pgfplotsset{courbe/.style={axis lines=middle,axis equal image,
+  axis line style={Gris,-{Stealth[length=5pt]}},
+  xlabel={$x$},ylabel={$y$},ticklabel style={font=\scriptsize\sffamily,color=Gris},
+  every axis x label/.style={at={(ticklabel* cs:1)},anchor=west,font=\small},
+  every axis y label/.style={at={(ticklabel* cs:1)},anchor=south,font=\small},
+  samples=300,smooth,width=0.6\linewidth}}
+\tikzset{arcetude/.style={Bleu,line width=1.25pt},
+         reste/.style={BleuClair,line width=1pt},
+         tgte/.style={Ocre,line width=0.9pt},
+         asy/.style={Gris,dashed,line width=0.6pt},
+         pt/.style={circle,fill=Ink,inner sep=1.2pt}}
+
+% ---------- Navigation ----------
+\makeatletter
+\newcommand*\l@rapentry{\@dottedtocline{1}{0em}{0em}}
+\newcommand*\l@metentry{\@dottedtocline{1}{0em}{0em}}
+\newcommand{\listemethodes}{\@starttoc{met}}
+\newcommand{\listerappels}{\@starttoc{rap}}
+\makeatother
+% onglets de chapitre sur le bord droit
+\usepackage{eso-pic}
+\newif\ifonglets \ongletsfalse
+\newcommand{\dessineronglet}{%
+  \edef\ongcol{\ifnum\value{section}=3 Ocre\else Bleu\fi}%
+  \edef\ongnum{\the\value{section}}%
+  \pgfmathsetmacro{\ongy}{3.2+2.3*(\ongnum-1)}%
+  \begin{tikzpicture}[remember picture,overlay]
+  \fill[\ongcol] ([xshift=-0.75cm,yshift=-\ongy cm]current page.north east)
+     rectangle ([yshift=-\ongy cm-1.9cm]current page.north east);
+  \node[text=white,font=\sffamily\bfseries\large] at ([xshift=-0.37cm,yshift=-\ongy cm-0.95cm]current page.north east)
+     {\ongnum};
+  \end{tikzpicture}}
+\AddToShipoutPictureBG{\ifonglets\ifnum\value{section}>0 \dessineronglet\fi\fi}
+% blocs de navigation et d'enseignement
+\definirbloc{commencer}{Gris}{Si vous commencez ici}
+\definirbloc{horsprogramme}{Brique}{Hors programme}
+\newcommand{\HP}{\,{\sffamily\bfseries\scriptsize\textcolor{Brique}{[HP]}}}
+\newcommand{\source}[1]{{\footnotesize\sffamily\color{Gris}\,(#1)}}
+\newcommand{\coupdepouce}[1]{\par\vspace{-0.2em}\noindent{\footnotesize\sffamily\color{Gris}%
+  \textbf{Coup de pouce} (à donner si l'étudiant bloque) : #1}\par}
+\newcommand{\pointarret}[1]{\par\vspace{1em}\noindent{\color{Filet}\rule[0.5ex]{\linewidth}{0.4pt}}\par\nobreak
+  \noindent{\footnotesize\sffamily\color{Ocre}\bfseries POINT D'ARRÊT POSSIBLE}\quad{\footnotesize\sffamily\color{Gris}#1}\par\vspace{0.6em}}
+\newcommand{\demarche}[1]{\noindent{\sffamily\bfseries\small\color{BleuMoyen}Démarche.}\ \textit{#1}\par\smallskip}
+
+% ---------- Corrigés : idées, astuces, pièges, à retenir ----------
+\newcommand{\choix}[1]{\par\noindent{\sffamily\bfseries\small\color{BleuMoyen}Choix de la méthode.}\ #1\par\smallskip}
+\newcommand{\gain}[1]{\par\noindent{\sffamily\bfseries\small\color{Ocre}Astuce.}\ #1\par}
+\newcommand{\piege}[1]{\par\noindent{\sffamily\bfseries\small\color{Brique}Piège.}\ #1\par}
+\newtcolorbox{retenirbox}{enhanced,breakable,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,
+  borderline west={2pt}{0pt}{Ocre},left=8pt,right=6pt,top=4pt,bottom=4pt,before skip=0.7em,after skip=0.5em}
+\newcommand{\retenir}[1]{\begin{retenirbox}{\sffamily\bfseries\footnotesize\color{Ocre}À RETENIR}\quad #1\end{retenirbox}}
+\newcommand{\TD}[1]{{\color{Ocre}\bfseries TD\,#1}\ ·\ }
+\newcommand{\q}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{Bleu}#1}\ }
+\providecommand{\ev}[1]{\overline{#1}}\providecommand{\Card}{\operatorname{Card}}\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\iddots}{\mathinner{\mkern1mu\raise1pt\hbox{.}\mkern2mu\raise4pt\hbox{.}\mkern2mu\raise7pt\hbox{.}\mkern1mu}}
+
+\providecommand{\Ker}{\operatorname{Ker}}\renewcommand{\Im}{\operatorname{Im}}\providecommand{\tr}{\operatorname{tr}}\providecommand{\Sp}{\operatorname{Sp}}
+
+% ================================================================ TD : mise en page propre au livret d'exercices
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{Gris}TD · Espaces probabilisés · énoncés}
+\fancyhead[R]{\footnotesize\sffamily\scshape\color{Gris}Le Collé}
+\fancyfoot[C]{\small\sffamily\color{Ink}\thepage\,/\,\pageref{LastPage}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\sffamily\color{Ink}\thepage\,/\,\pageref{LastPage}}\renewcommand{\headrulewidth}{0pt}}
+\makeatletter
+\newcommand{\partie}[3]{% numéro, titre, description
+  \par\needspace{10\baselineskip}\vspace{1.4em}\phantomsection\label{partie:#1}\pdfbookmark[0]{Partie #1}{partie.#1}%
+  {\sffamily\small\color{Gris}\textls[200]{PARTIE #1}}\par\nobreak\vspace{0.1em}
+  {\sffamily\bfseries\LARGE\color{Ink}#2}\par\nobreak\vspace{0.3em}
+  {\color{Ocre}\rule{2.6cm}{1.2pt}}\par\nobreak\vspace{0.2em}
+  {\small\color{Gris}#3}\par\nobreak\vspace{0.6em}}
+\newcommand{\exercice}[7]{% numéro, difficulté, titre, origine, notions, identifiant, page du corrigé
+  \par\needspace{8\baselineskip}\vspace{1.1em}\phantomsection
+  \def\@currentlabel{#1}\label{e:#6}\pdfbookmark[1]{Exercice #1}{e.#6}%
+  \noindent{\sffamily\bfseries\large\color{Bleu}Exercice~#1}\quad\niveau{#2}\hfill{\footnotesize\sffamily\color{Gris}#4}\par\nobreak
+  \vspace{0.1em}\noindent{\sffamily\bfseries\color{Ink}#3}\par\nobreak
+  \vspace{0.1em}\noindent{\footnotesize\sffamily\color{Gris}Notions : #5.\hfill\mbox{corrigé p.~#7}\par}\nobreak
+  \vspace{0.35em}}
+\newcommand{\renvoi}[1]{\par\nopagebreak\vspace{0.2em}\noindent\hfill{\scriptsize\sffamily\color{Gris}#1}\par}
+\newcommand{\place}{\par\vspace{1.6cm plus 0.6cm minus 0.6cm}}
+\newcommand{\correction}[4]{% numéro, titre, identifiant, renvoi
+  \par\needspace{7\baselineskip}\vspace{1.3em}\phantomsection
+  \def\@currentlabel{#1}\label{e:#3}\pdfbookmark[1]{Exercice #1}{c.#3}%
+  {\color{Filet}\hrule height 0.4pt}\vspace{0.5em}
+  \noindent{\sffamily\bfseries\large\color{Bleu}Exercice~#1}\quad{\sffamily\bfseries\color{Ink}#2}\hfill{\scriptsize\sffamily\color{Gris}#4}\par\nobreak
+  \vspace{0.4em}}
+\newcommand{\sommaireligne}[3]{\noindent\hbox to 2.2em{\hfill\sffamily\color{Bleu}#1.}\enspace\begin{minipage}[t]{0.8\linewidth}\raggedright#2\end{minipage}\hfill\pageref{e:#3}\par}
+\makeatother
+\setlength{\parskip}{0.5em plus 0.15em minus 0.1em}
+
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\small\color{Gris}\textls[150]{LE COLLÉ · MATHÉMATIQUES PT · CHAPITRE 11}}\par\vspace{0.2em}
+{\sffamily\bfseries\fontsize{26}{30}\selectfont\color{Ink}TD --- Espaces probabilisés}\par\vspace{0.3em}
+{\sffamily\Large\color{BleuMoyen}Énoncés}\par\vspace{0.4em}
+{\color{Ocre}\rule{3.2cm}{1.4pt}}\par\vspace{0.8em}
+{\small Ce livret rassemble 20 exercices, classés en quatre parties, du plus direct au plus exigeant.
+Il reprend \textbf{tous les exercices du livret} (proposés à la fin de chaque partie du cours) et \textbf{tous les exercices du TD de la
+classe}, avec leurs énoncés d'origine et des corrigés rédigés par Le Collé. L'origine de chaque exercice est indiquée en haut à droite :
+\emph{« Livret, exercice~1.5 »} ou \emph{« TD de la classe, exercice~7 »}. La difficulté va de \niveau{1} à \niveau{5}.
+Les corrections sont dans un livret séparé, \texttt{TD\_probas\_corrections.pdf} ; la page de chaque correction est indiquée en tête de l'énoncé.}
+
+\vspace{0.6em}{\sffamily\bfseries\color{Bleu}Sommaire}\par\vspace{0.2em}{\small\setlength{\parskip}{1.5pt}\setlength{\columnsep}{1.2cm}\begin{multicols}{2}\raggedcolumns
+\vspace{0.5em}\noindent\begin{minipage}[t]{0.86\linewidth}\raggedright\leavevmode\sffamily\bfseries\color{Ink}I. Applications directes du cours\end{minipage}\hfill\pageref{partie:I}\par\vspace{0.15em}
+\sommaireligne{1}{Tirages successifs sans remise}{pb-urne}
+\sommaireligne{2}{Deux fournisseurs}{pbt-3}
+\sommaireligne{3}{Quatre urnes}{pbt-4}
+\sommaireligne{4}{Un test de dépistage}{pbt-9}
+\sommaireligne{5}{Au moins une panne}{pbt-12}
+\sommaireligne{6}{Traduire en ensembles}{pbt-14}
+\sommaireligne{7}{$\sigma$-additivité}{pbt-16}
+\sommaireligne{8}{Deux urnes}{pb-bayes}
+\vspace{0.5em}\noindent\begin{minipage}[t]{0.86\linewidth}\raggedright\leavevmode\sffamily\bfseries\color{Ink}II. Exercices classiques et méthodes incontournables\end{minipage}\hfill\pageref{partie:II}\par\vspace{0.15em}
+\sommaireligne{9}{Combinaisons}{pbt-1}
+\sommaireligne{10}{Triplets croissants}{pbt-5}
+\sommaireligne{11}{Deux pièces}{pbt-2}
+\sommaireligne{12}{Qui croire ?}{pbt-6}
+\sommaireligne{13}{Deux urnes et trois tirages}{pbt-8}
+\sommaireligne{14}{Au moins un 6}{pb-aumoins}
+\sommaireligne{15}{Un QCM au hasard}{pb-binom}
+\sommaireligne{16}{Un jeu alterné}{pb-jeu}
+\vspace{0.5em}\noindent\begin{minipage}[t]{0.86\linewidth}\raggedright\leavevmode\sffamily\bfseries\color{Ink}III. Exercices de synthèse et approfondissement\end{minipage}\hfill\pageref{partie:III}\par\vspace{0.15em}
+\sommaireligne{17}{Un jeu alterné}{pbt-24}
+\sommaireligne{18}{Somme 5 ou 7}{pbt-25}
+\vspace{0.5em}\noindent\begin{minipage}[t]{0.86\linewidth}\raggedright\leavevmode\sffamily\bfseries\color{Ink}IV. Exercices difficiles et type concours\end{minipage}\hfill\pageref{partie:IV}\par\vspace{0.15em}
+\sommaireligne{19}{Indépendance}{pbt-11}
+\sommaireligne{20}{Indépendance mutuelle}{pbt-26}
+\end{multicols}}
+\clearpage
+\partie{I}{Applications directes du cours}{Dénombrer, conditionner, probabilités totales et Bayes, traduire en ensembles, $\sigma$-additivité.}
+\exercice{1}{1}{Tirages successifs sans remise}{Livret, exercice 1.1}{dénombrement, arrangements}{pb-urne}{1}
+On reprend l'urne de l'exemple~1.3 du livret, et l'on tire successivement et sans remise trois boules. Calculer la probabilité qu'elles soient de la
+même couleur, puis de trois couleurs différentes. Comparer avec le tirage simultané.
+\place
+\exercice{2}{1}{Deux fournisseurs}{TD de la classe, exercice 3}{probabilités totales, suite arithmético-géométrique}{pbt-3}{1}
+Un chef d'entreprise fait appel à deux fournisseurs $A$ et $B$. S'il commande chez $B$ le jour $n$, il commande le jour $n+1$ chez $A$ avec probabilité $\frac12$ ;
+s'il commande chez $A$ le jour $n$, il commande le jour $n+1$ chez $A$ avec probabilité $\frac14$. On note $A_n$ : « la commande est effectuée chez $A$ le jour
+$n$ » et $p_n=P(A_n)$.
+\q{1.} Calculer $p_{n+1}$ en fonction de $p_n$, puis $p_n$ en fonction de $p_1$ et de $n$.\quad \q{2.} Donner la limite de $p_n$.
+\place
+\exercice{3}{1}{Quatre urnes}{TD de la classe, exercice 4}{probabilités totales, formule de Bayes}{pbt-4}{1}
+Quatre urnes contiennent : urne 1 : $3$ rouges, $2$ blanches, $3$ noires ; urne 2 : $4$ rouges, $3$ blanches, $1$ noire ; urne 3 : $2$ rouges, $1$ blanche,
+$1$ noire ; urne 4 : $1$ rouge, $6$ blanches, $2$ noires. On choisit une urne au hasard et on tire une boule dans celle-ci.
+\q{1.} Calculer la probabilité que cette boule ne soit pas blanche.\quad \q{2.} Si la boule est blanche, quelle est la probabilité qu'elle vienne de l'urne 3 ?
+\place
+\exercice{4}{1}{Un test de dépistage}{TD de la classe, exercice 9}{formule de Bayes}{pbt-9}{2}
+Une maladie touche en moyenne un individu sur $5000$. Pour un malade, la probabilité d'être positif au test est $\frac{998}{1000}$ ; pour une personne saine,
+la probabilité d'être négative est $\frac{2999}{3000}$.
+\q{1.} Le test est-il fiable pour dépister les malades ?\quad \q{2.} Est-il fiable pour dépister les personnes saines ?
+\place
+\exercice{5}{1}{Au moins une panne}{TD de la classe, exercice 12}{événement contraire, logarithme}{pbt-12}{2}
+L'utilisation d'une machine grille son moteur avec probabilité $\frac1{1000}$, indépendamment d'une utilisation à l'autre. Trouver le nombre $n$ d'utilisations
+pour lequel on est certain, avec une probabilité d'au moins $90\,\%$, que le moteur aura grillé au cours de l'une de ces $n$ utilisations.
+\place
+\exercice{6}{1}{Traduire en ensembles}{TD de la classe, exercice 14}{langage ensembliste}{pbt-14}{2}
+Écrire à l'aide des opérations ensemblistes (et d'éventuels quantificateurs) et des événements $A$, $B$, $C$ et $A_1,A_2,\dots$ :
+\q{1.} l'un au moins des événements $A$ ou $B$ se réalise ;\quad \q{2.} l'un et un seul des événements $A$ ou $B$ se réalise ;\quad \q{3.} $A$ et $B$ mais pas $C$ ;
+\q{4.} tous les $A_n$ se réalisent ;\quad \q{5.} une infinité de $A_n$ se réalisent ;\quad \q{6.} seul un nombre fini de $A_n$ se réalisent ;
+\q{7.} une infinité de $A_n$ ne se réalisent pas ;\quad \q{8.} tous les $A_n$ se réalisent à partir d'un certain rang.
+\place
+\exercice{7}{1}{$\sigma$-additivité}{TD de la classe, exercice 16}{système complet, $\sigma$-additivité}{pbt-16}{2}
+On lance un dé équilibré à $6$ faces indéfiniment, les lancers étant indépendants. On note, pour $n\geq1$, $A_n$ : « le joueur obtient son premier $6$ au $n$-ième
+lancer », et $C$ : « le joueur n'obtient jamais $6$ ».
+\q{1.} Justifier que $(C,A_n,n\in\N^*)$ est un système complet.
+\q{2.} Montrer que $P(C)=1-\sum_{n\geq1}P(A_n)$, en justifiant la convergence de la série.\quad \q{3.} En déduire que $C$ est négligeable.
+\place
+\exercice{8}{2}{Deux urnes}{Livret, exercice 1.2}{probabilités totales, formule de Bayes}{pb-bayes}{3}
+Une urne $U_1$ contient $2$ boules blanches et $3$ noires, une urne $U_2$ contient $4$ blanches et $1$ noire. On lance un dé équilibré : si l'on obtient
+$1$ ou $2$, on tire une boule dans $U_1$, sinon dans $U_2$.
+\q{1.} Calculer la probabilité de tirer une boule blanche.\quad \q{2.} La boule est blanche : quelle est la probabilité qu'elle vienne de $U_1$ ?
+\place
+\clearpage
+\partie{II}{Exercices classiques et méthodes incontournables}{Jeux de cartes, triplets croissants, suites de probabilités, formule de Bayes, au moins un succès, loi binomiale, jeu alterné.}
+\exercice{9}{2}{Combinaisons}{TD de la classe, exercice 1}{dénombrement, combinaisons}{pbt-1}{3}
+On tire simultanément $5$ cartes d'un jeu de $32$ cartes ($8$ valeurs, $4$ couleurs). Déterminer la probabilité de tirer :
+\q{1.} le valet de trèfle et la dame de cœur ;\quad \q{2.} exactement deux rois ;\quad \q{3.} exactement deux as et deux rois ;
+\q{4.} une double paire (deux paires de valeurs différentes et une cinquième carte d'une troisième valeur) ;
+\q{5.} un brelan (trois cartes de même valeur, pas plus, et pas un full) ;\quad \q{6.} trois as et deux rois ;
+\q{7.} un full (trois cartes de même valeur et deux autres de même valeur).
+\place
+\exercice{10}{2}{Triplets croissants}{TD de la classe, exercice 5}{dénombrement}{pbt-5}{3}
+Une urne contient $8$ boules numérotées de $1$ à $8$. On tire trois fois de suite une boule avec remise. Quelle est la probabilité d'obtenir trois nombres
+\q{1.} dans un ordre strictement croissant ?\quad \q{2.} dans un ordre croissant (au sens large) ?
+\place
+\exercice{11}{2}{Deux pièces}{TD de la classe, exercice 2}{probabilités totales, suite arithmético-géométrique}{pbt-2}{4}
+On dispose de deux pièces : la pièce $A$ donne face avec probabilité $\frac12$, la pièce $B$ avec probabilité $\frac23$. On choisit une pièce au hasard et on la
+lance. Si l'on obtient face, on conserve la pièce que l'on vient de lancer, sinon on change de pièce.
+\q{1.} On note $p_n$ la probabilité de jouer avec la pièce $A$ au $n$-ième lancer. Calculer $p_n$ pour $n\in\N^*$.
+\q{2.} En déduire la probabilité d'obtenir face au $n$-ième lancer.
+\place
+\exercice{12}{2}{Qui croire ?}{TD de la classe, exercice 6}{formule de Bayes, indépendance}{pbt-6}{4}
+Une urne contient $3$ boules noires et $7$ blanches. On tire une boule ; Blaise et Pierre regardent sa couleur puis, sans se consulter, annoncent une couleur.
+Blaise ment une fois sur $20$, Pierre une fois sur $10$. Blaise annonce « noire » et Pierre « blanche ». Qui croire ?
+\place
+\exercice{13}{2}{Deux urnes et trois tirages}{TD de la classe, exercice 8}{probabilités totales, formule de Bayes}{pbt-8}{4}
+Une urne $A$ contient deux boules rouges et une noire, une urne $B$ une rouge et deux noires. Tirage 1 : on tire une boule de $A$, on note sa couleur et on la
+remet. Tirages 2 et 3 : si la boule du tirage 1 est rouge, on effectue deux tirages avec remise dans $A$ ; sinon, dans $B$.
+\q{1.} Déterminer les probabilités : (a) le tirage 2 donne une noire ; (b) le tirage 3 donne une noire ; (c) les tirages 2 et 3 donnent une noire.
+\q{2.} Le second tirage a donné une noire : probabilité que le troisième en donne une ?
+\q{3.} Probabilité que le premier tirage ait donné une noire si les deux derniers ont donné une noire ?
+\place
+\exercice{14}{2}{Au moins un 6}{Livret, exercice 1.4}{événement contraire, logarithme}{pb-aumoins}{4}
+Combien de fois faut-il lancer un dé équilibré pour que la probabilité d'obtenir au moins un $6$ dépasse $\frac12$ ? $0{,}99$ ?
+\place
+\exercice{15}{2}{Un QCM au hasard}{Livret, exercice 1.5}{loi binomiale}{pb-binom}{5}
+Un QCM compte $10$ questions à $4$ réponses dont une seule juste ; un élève répond au hasard, indépendamment d'une question à l'autre. Quelle
+est la probabilité qu'il ait au moins $5$ bonnes réponses ? Combien de bonnes réponses obtient-il en moyenne ?
+\place
+\exercice{16}{2}{Un jeu alterné}{Livret, exercice 1.3}{$\sigma$-additivité, série géométrique}{pb-jeu}{5}
+Deux joueurs $A$ et $B$ lancent à tour de rôle un dé équilibré, $A$ commence ; le premier qui obtient $6$ gagne. Calculer la probabilité que $A$ gagne,
+puis que $B$ gagne. Le jeu peut-il ne jamais s'arrêter ?
+\place
+\clearpage
+\partie{III}{Exercices de synthèse et approfondissement}{Des jeux qui peuvent durer indéfiniment.}
+\exercice{17}{2}{Un jeu alterné}{TD de la classe, exercice 24}{$\sigma$-additivité, série géométrique}{pbt-24}{5}
+Deux joueurs $A$ et $B$ lancent à tour de rôle et indépendamment une pièce donnant face avec probabilité $p\in\,]0,1[$. $A$ commence ; le premier qui obtient
+face gagne, et le jeu s'arrête.
+\q{1.} Probabilité que $A$ gagne à son $n$-ième lancer ?\quad \q{2.} Probabilité que $A$ gagne ?\quad \q{3.} Probabilité que le jeu ne s'arrête pas ?
+\q{4.} Existe-t-il une valeur de $p$ pour laquelle le jeu est équitable ?
+\place
+\exercice{18}{2}{Somme 5 ou 7}{TD de la classe, exercice 25}{$\sigma$-additivité, indépendance}{pbt-25}{6}
+On lance simultanément deux dés jusqu'à ce qu'une somme de $5$ ou de $7$ apparaisse.
+\q{1.} Soit $E_n$ : « une somme $5$ apparaît au $n$-ième double lancer, et ni $5$ ni $7$ aux $n-1$ premiers ». Calculer $P(E_n)$.
+\q{2.} Probabilité que le jeu s'arrête sur une somme $5$ ?\quad \q{3.} Sur une somme $7$ ?\quad \q{4.} Probabilité que le jeu ne s'arrête jamais ?
+\place
+\clearpage
+\partie{IV}{Exercices difficiles et type concours}{Indépendance : une condition exacte, et l'indépendance mutuelle.}
+\exercice{19}{3}{Indépendance}{TD de la classe, exercice 11}{indépendance, loi binomiale}{pbt-11}{6}
+On effectue $n\geq2$ tirages avec remise dans une urne contenant autant de boules blanches que de rouges. Soit $A$ : « on tire au moins deux rouges » et $B$ :
+« on tire des boules des deux couleurs ». Montrer que $A$ et $B$ sont indépendants si et seulement si $n=3$.
+\place
+\exercice{20}{3}{Indépendance mutuelle}{TD de la classe, exercice 26}{indépendance mutuelle, parité}{pbt-26}{6}
+On lance une pièce équilibrée $n\geq2$ fois, de manière indépendante. Pour $k\in\ient1n$, $A_k$ : « on obtient pile au $k$-ième lancer », et $A_{n+1}$ : « le
+nombre de piles obtenus en $n$ lancers est pair ».
+\q{1.} Déterminer $P(A_k)$ pour $k\in\ient1{n+1}$.
+\q{2.} (a) Déterminer $P\big(\bigcap_{k=1}^{n+1}A_k\big)$. (b) En déduire que $A_1,\dots,A_{n+1}$ ne sont pas mutuellement indépendants.
+\q{3.} Montrer que toute sous-famille de $n$ événements parmi $A_1,\dots,A_{n+1}$ est formée d'événements mutuellement indépendants.
+\place
+\end{document}

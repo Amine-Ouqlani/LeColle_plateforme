@@ -58,6 +58,10 @@ CHAPITRES = [
          livret='livre-prehilbertiens', presentation='presentation-prehilbertiens', fiche='fiche-prehilbertiens'),
     dict(num=10, id='isometries', titre="Isométries d'un espace euclidien",
          livret='livre-isometries', presentation='presentation-isometries', fiche='fiche-isometries'),
+    dict(num=11, id='probas', titre='Espaces probabilisés',
+         livret='livre-probas', presentation='presentation-probas', fiche='fiche-probas'),
+    dict(num=12, id='va', titre='Variables aléatoires discrètes',
+         livret='livre-va', presentation='presentation-va', fiche='fiche-va'),
 ]
 LIVRET_PT = 'docs/pt/livres/livret-complet-PT.pdf'
 PRES_PT = 'docs/pt/presentations/presentations-completes-PT.pdf'
@@ -175,8 +179,10 @@ COULEURS = r'''\definecolor{Ink}{HTML}{1C2533}\definecolor{Bleu}{HTML}{1F3A5F}\d
 def couverture_livret(debuts):
     lignes = '\n'.join(
         r'{\color{BleuClair}\sffamily\bfseries' + (r'\Huge ' if len(CHAPITRES) <= 14 else r'\LARGE ') + str(c['num']) + r'} & {\sffamily\bfseries' + (r'\Large' if len(CHAPITRES) <= 14 else r'\large') + r'\color{Ink}' + c['titre'] +
-        r'}\newline{\small\color{Gris}livret ' + 'du chapitre' +
-        r' · ' + str(npages(os.path.join(BUILD, c['livret'] + '.pdf'))) + r' pages} & {\sffamily\Large\color{Bleu}' + str(d) + r'}\\['
+        ((r'}\newline{\small\color{Gris}livret du chapitre · ' + str(npages(os.path.join(BUILD, c['livret'] + '.pdf'))) + r' pages}')
+         if len(CHAPITRES) <= 16 else
+         (r'}\quad{\small\color{Gris}' + str(npages(os.path.join(BUILD, c['livret'] + '.pdf'))) + r' p.}')) +
+        r' & {\sffamily\Large\color{Bleu}' + str(d) + r'}\\['
         + ('0.9cm' if len(CHAPITRES) <= 14 else '0.1cm') + ']'
         for c, d in zip(CHAPITRES, debuts))
     tex = r'''\documentclass[a4paper,11pt]{article}

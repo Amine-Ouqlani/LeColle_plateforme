@@ -1,0 +1,183 @@
+% =====================================================================
+%  TD Variables aléatoires discrètes (chapitre 12)
+%  Sélection de 15 exercices du TD 14 de la classe (énoncés repris, corrigés Le Collé).
+%  Identifiants vat-k : k = numéro de l'exercice dans le TD de la classe.
+%  Lois, espérances et variances vérifiées par calcul exact (sympy).
+% =====================================================================
+
+\begin{exo}{vat-2}{1}{une loi proportionnelle}
+Soient $n\in\N^*$ et $\lambda\in\R_+$. On considère une variable $X$ à valeurs dans $\ient1n$ telle que $P(X=k)=\lambda k$ pour tout $k$. Déterminer $\lambda$, puis $E(X)$ et $V(X)$.
+\end{exo}
+
+\begin{corrige}{vat-2}
+\q{$\lambda$.} $\sum_{k=1}^n\lambda k=\lambda\frac{n(n+1)}2=1$, donc $\lambda=\frac2{n(n+1)}$.
+\q{$E(X)$.} $\lambda\sum k^2=\frac2{n(n+1)}\cdot\frac{n(n+1)(2n+1)}6=\frac{2n+1}3$.
+\q{$V(X)$.} $E(X^2)=\lambda\sum k^3=\frac2{n(n+1)}\cdot\frac{n^2(n+1)^2}4=\frac{n(n+1)}2$, donc $V(X)=\frac{n(n+1)}2-\frac{(2n+1)^2}9=\frac{(n-1)(n+2)}{18}$.
+\end{corrige}
+
+\begin{exo}{vat-3}{1}{des pièces défectueuses}
+On tire simultanément deux pièces dans un lot de dix dont trois sont défectueuses. $N$ est le nombre de pièces défectueuses obtenues. Déterminer la loi de $N$,
+son espérance et sa variance.
+\end{exo}
+
+\begin{corrige}{vat-3}
+$N(\Omega)=\{0,1,2\}$ et $P(N=k)=\frac{\binom3k\binom7{2-k}}{\binom{10}2}$ : $P(N=0)=\frac{21}{45}=\frac7{15}$, $P(N=1)=\frac{21}{45}=\frac7{15}$, $P(N=2)=\frac3{45}=\frac1{15}$.
+$E(N)=\frac7{15}+\frac2{15}=\frac35$, $E(N^2)=\frac7{15}+\frac4{15}=\frac{11}{15}$, $V(N)=\frac{11}{15}-\frac9{25}=\frac{28}{75}$.
+\end{corrige}
+
+\begin{exo}{vat-4}{2}{Bienaymé-Tchebychev}
+On lance un dé $N$ fois. Déterminer un nombre de lancers $N$ pour que la fréquence d'apparition du $6$ diffère de $\frac16$ d'au plus $\frac1{100}$ avec un risque inférieur à
+$5\,\%$. On pourra utiliser l'inégalité de Bienaymé-Tchebychev.
+\end{exo}
+
+\begin{corrige}{vat-4}
+\choix{méthode~\ref{m:bt}.}
+Le nombre $S$ de $6$ suit $\mathscr B\left(N,\frac16\right)$ ; la fréquence $F=\frac SN$ vérifie $E(F)=\frac16$ et $V(F)=\frac{(1/6)(5/6)}N=\frac5{36N}$. Par Bienaymé-Tchebychev,
+$P\left(|F-\frac16|\geq\frac1{100}\right)\leq\frac{5/(36N)}{10^{-4}}$, qui est au plus $0{,}05$ dès que $N\geq\frac{5}{36\times10^{-4}\times0{,}05}\approx27\,777{,}8$ : $N=27\,778$ lancers suffisent.
+\end{corrige}
+
+\begin{exo}{vat-6}{2}{maximum et minimum de deux dés}
+On lance deux dés équilibrés à $6$ faces de manière indépendante ; $X_1$ et $X_2$ sont leurs numéros, $X=\max(X_1,X_2)$ et $Y=\min(X_1,X_2)$.
+\q{1.} Décrire $\Omega$ et son cardinal.\quad \q{2.} (a) Décrire $[X=1]$ et $X^{-1}(\{3\})$. (b) Que dire de la famille $([X=1],\dots,[X=6])$ ?
+(c) Calculer $P(X\leq k)$ pour $k\in\ient16$ et en déduire la loi de $X$. (d) Calculer $E(X)$ et $V(X)$. (e) Déterminer $P(Y>x)$, puis la loi de $Y$. (f) $E(Y)$, $V(Y)$.
+\end{exo}
+
+\begin{corrige}{vat-6}
+\q{1.} $\Omega=\ient16^2$, $36$ couples équiprobables.
+\q{2.(a)} $[X=1]=\{(1,1)\}$ ; $X^{-1}(\{3\})=\{(1,3),(2,3),(3,3),(3,1),(3,2)\}$. (b) C'est un système complet d'événements.
+(c) $[X\leq k]=[X_1\leq k]\cap[X_2\leq k]$ : $P(X\leq k)=\frac{k^2}{36}$, et $P(X=k)=\frac{k^2-(k-1)^2}{36}=\frac{2k-1}{36}$ (exemple~\ref{x:max}).
+(d) $E(X)=\sum\frac{k(2k-1)}{36}=\frac{161}{36}$ ; $E(X^2)=\sum\frac{k^2(2k-1)}{36}=\frac{791}{36}$ ; $V(X)=\frac{791}{36}-\frac{161^2}{36^2}=\frac{2555}{1296}$.
+(e) $P(Y>x)=\left(\frac{6-x}6\right)^2$ pour $x\in\ient06$, d'où $P(Y=k)=\frac{(7-k)^2-(6-k)^2}{36}=\frac{13-2k}{36}$.
+(f) $Y=7-X'$ où $X'$ est le max des dés $7-X_1$, $7-X_2$, de même loi que $X$ : $E(Y)=7-\frac{161}{36}=\frac{91}{36}$ et $V(Y)=V(X)=\frac{2555}{1296}$.
+\end{corrige}
+
+\begin{exo}{vat-8}{1}{reconnaître les lois usuelles}
+Reconnaître la loi de $X$ dans chaque expérience.
+\q{1.} Une urne contient $5$ boules numérotées $1$, $5$ numérotées $2$ et $5$ numérotées $3$ ; on tire une boule, $X$ est son numéro.
+\q{2.} On place au hasard une boule dans l'une de trois boîtes numérotées $1$, $2$, $3$ ; $X=1$ si elle est dans la boîte $1$, $0$ sinon.
+\q{3.} On place au hasard $10$ boules dans ces $3$ boîtes ; $X$ est le nombre d'objets dans la boîte $1$.
+\q{4.} On tire avec remise les cartes d'un jeu de $32$ ; $X$ est le rang d'apparition de la première dame.
+\q{5.} On retourne une à une les $32$ cartes d'un jeu mélangé jusqu'à l'as de cœur ; $X$ est le nombre de cartes retournées.
+\q{6.} Filles et garçons naissent avec la même probabilité ; $X$ est le nombre de garçons dans une famille de $3$ enfants.
+\q{7.} $1\,\%$ des candidats n'aiment pas les probabilités ; on en interroge $100$ ; $X$ est le nombre qui ne les apprécient pas.
+\end{exo}
+
+\begin{corrige}{vat-8}
+\q{1.} Uniforme sur $\{1,2,3\}$.\quad \q{2.} Bernoulli $\mathscr B\left(\frac13\right)$.\quad \q{3.} $\mathscr B\left(10,\frac13\right)$ (dix placements indépendants).
+\q{4.} $\mathscr G\left(\frac4{32}\right)=\mathscr G\left(\frac18\right)$ (quatre dames).\quad \q{5.} Uniforme sur $\ient1{32}$ (la position de l'as de cœur dans le paquet).
+\q{6.} $\mathscr B\left(3,\frac12\right)$.\quad \q{7.} $\mathscr B(100\,;\,0{,}01)$, bien approchée par $\mathscr P(1)$ (théorème~\ref{t:approx}).
+\end{corrige}
+
+\begin{exo}{vat-12}{2}{espérance de $\frac1{X+1}$}
+Soient $n\in\N^*$, $p\in\,]0,1[$ et $X\sim\mathscr B(n,p)$. Calculer l'espérance de $\frac1{X+1}$.
+\end{exo}
+
+\begin{corrige}{vat-12}
+C'est l'exemple~\ref{x:transfert} : avec $\frac1{k+1}\binom nk=\frac1{n+1}\binom{n+1}{k+1}$ et le binôme, $E\left(\frac1{X+1}\right)=\frac{1-q^{n+1}}{(n+1)p}$, où $q=1-p$.
+\end{corrige}
+
+\begin{exo}{vat-14}{1}{trouver la constante}
+Déterminer $\lambda$ pour que les suites suivantes définissent la loi d'une variable discrète $X$.
+\q{1.} $X(\Omega)=\ient2{+\infty}$ et $p_n=\frac\lambda{n^2-1}$.\quad \q{2.} $X(\Omega)=\N$ et $p_n=\frac{\lambda n}{2^n}$.
+\end{exo}
+
+\begin{corrige}{vat-14}
+\q{1.} $\frac1{n^2-1}=\frac12\left(\frac1{n-1}-\frac1{n+1}\right)$ : somme télescopique $\sum_{n\geq2}\frac1{n^2-1}=\frac12\left(1+\frac12\right)=\frac34$, donc $\lambda=\frac43$ ($\lambda>0$ assure la positivité).
+\q{2.} $\sum_{n\geq0}nx^n=\frac x{(1-x)^2}$ en $x=\frac12$ : $\sum\frac n{2^n}=2$, donc $\lambda=\frac12$.
+\end{corrige}
+
+\begin{exo}{vat-15}{2}{loi géométrique}
+Une urne contient $a$ boules blanches et $b$ noires. On effectue des tirages successifs avec remise.
+\q{1.} $X_1$ est le rang de la première boule blanche. Reconnaître sa loi et donner sans calcul $E(X_1)$ et $V(X_1)$.
+\q{2.} $X_2$ est le rang de la deuxième boule blanche. Déterminer sa loi et son espérance.\quad \q{3.} Comparer $E(X_1)$ et $E(X_2)$.
+\end{exo}
+
+\begin{corrige}{vat-15}
+Avec $p=\frac a{a+b}$ et $q=\frac b{a+b}$.
+\q{1.} $X_1\sim\mathscr G(p)$ : $E(X_1)=\frac{a+b}a$, $V(X_1)=\frac q{p^2}=\frac{b(a+b)}{a^2}$.
+\q{2.} $[X_2=k]$, $k\geq2$ : exactement une blanche parmi les $k-1$ premiers tirages, puis une blanche : $P(X_2=k)=(k-1)p^2q^{k-2}$. Alors
+$E(X_2)=p^2\sum_{k\geq2}k(k-1)q^{k-2}=p^2\cdot\frac2{(1-q)^3}=\frac2p$.
+\q{3.} $E(X_2)=2E(X_1)$ : on attend en moyenne deux fois plus longtemps la deuxième blanche, ce que confirme l'écriture $X_2=X_1+(X_2-X_1)$, somme de deux géométriques.
+\end{corrige}
+
+\begin{exo}{vat-16}{2}{une fonction génératrice}
+Soit $X$ à valeurs dans $\N$ de fonction génératrice $g(s)=\frac s{2-s^2}$ pour $s\in\,]-\sqrt2,\sqrt2[$.
+\q{1.} Déterminer la loi de $X$.\quad \q{2.} Reconnaître la loi de $Y=\frac12(X+1)$ et en déduire $E(X)$ et $V(X)$.
+\end{exo}
+
+\begin{corrige}{vat-16}
+\q{1.} $g(s)=\frac s2\cdot\frac1{1-s^2/2}=\sum_{k\geq0}\frac{s^{2k+1}}{2^{k+1}}$ : par unicité du développement, $P(X=2k+1)=\frac1{2^{k+1}}$ et $P(X=2k)=0$.
+\q{2.} $Y$ prend la valeur $k+1$ avec probabilité $\frac1{2^{k+1}}$ : $Y\sim\mathscr G\left(\frac12\right)$, $E(Y)=2$, $V(Y)=2$. Comme $X=2Y-1$ : $E(X)=3$, $V(X)=4V(Y)=8$.
+Contrôle : $g'(1)=3$.
+\end{corrige}
+
+\begin{exo}{vat-18}{2}{pair ou impair}
+Le nombre $N$ de clients entrant dans un magasin en une journée suit une loi de Poisson de paramètre $\lambda$. Deux employés parient : $A$ parie que le nombre
+de clients sera pair, $B$ qu'il sera impair. Qui croire ?
+\end{exo}
+
+\begin{corrige}{vat-18}
+$P(N\text{ pair})=e^{-\lambda}\sum_{k\geq0}\frac{\lambda^{2k}}{(2k)!}=e^{-\lambda}\ch\lambda=\frac{1+e^{-2\lambda}}2>\frac12$ : il faut croire $A$ (de peu si $\lambda$ est grand).
+\end{corrige}
+
+\begin{exo}{vat-21}{3}{somme de deux lois de Poisson}
+Soient $X$ et $Y$ indépendantes de lois $\mathscr P(\lambda)$ et $\mathscr P(\mu)$. Déterminer la loi de $X$ sachant $[X+Y=n]$.
+\end{exo}
+
+\begin{corrige}{vat-21}
+$X+Y\sim\mathscr P(\lambda+\mu)$ (théorème~\ref{t:somme}). Pour $k\in\ient0n$, par indépendance :
+\[P_{[X+Y=n]}(X=k)=\frac{P(X=k)P(Y=n-k)}{P(X+Y=n)}=\frac{e^{-\lambda}\frac{\lambda^k}{k!}e^{-\mu}\frac{\mu^{n-k}}{(n-k)!}}{e^{-(\lambda+\mu)}\frac{(\lambda+\mu)^n}{n!}}=\binom nk\left(\frac\lambda{\lambda+\mu}\right)^k\left(\frac\mu{\lambda+\mu}\right)^{n-k}.\]
+Sachant $[X+Y=n]$, $X$ suit la loi $\mathscr B\left(n,\frac\lambda{\lambda+\mu}\right)$.
+\end{corrige}
+
+\begin{exo}{vat-22}{2}{un transfert}
+Soient $p\in\,]0,1[$ et $X\sim\mathscr G(p)$. On pose $Y=\frac1X$. Calculer $E(Y)$.
+\end{exo}
+
+\begin{corrige}{vat-22}
+Transfert : $E(Y)=\sum_{k\geq1}\frac1kq^{k-1}p=\frac pq\sum_{k\geq1}\frac{q^k}k=\frac pq\big(-\ln(1-q)\big)=-\frac{p\ln p}{1-p}$ (DSE de $-\ln(1-x)$, $|q|<1$).
+\end{corrige}
+
+\begin{exo}{vat-24}{3}{des clients qui achètent}
+Le nombre de clients quotidiens d'un magasin suit une loi de Poisson de paramètre $\lambda>0$. Chaque client achète avec probabilité $p$, indépendamment. $X$ est le
+nombre d'achats effectués sur un jour. Déterminer la loi et l'espérance de $X$.
+\end{exo}
+
+\begin{corrige}{vat-24}
+Probabilités totales sur le nombre $N$ de clients (sachant $N=n$, $X\sim\mathscr B(n,p)$) :
+\[P(X=k)=\sum_{n\geq k}e^{-\lambda}\frac{\lambda^n}{n!}\binom nkp^kq^{n-k}=e^{-\lambda}\frac{(\lambda p)^k}{k!}\sum_{n\geq k}\frac{(\lambda q)^{n-k}}{(n-k)!}=e^{-\lambda p}\frac{(\lambda p)^k}{k!}.\]
+Donc $X\sim\mathscr P(\lambda p)$ et $E(X)=\lambda p$.
+\end{corrige}
+
+\begin{exo}{vat-27}{2}{un couple}
+On considère le couple $(X,Y)$ avec $X(\Omega)=\ient13$, $Y(\Omega)=\ient03$ et $P(X=i,Y=j)=\frac{i+2j}{60}$.
+\q{1.} Construire le tableau de la loi du couple.\quad \q{2.} Déterminer les lois marginales.\quad \q{3.} $X$ et $Y$ sont-elles indépendantes ?
+\q{4.} Calculer $E(X)$ et $V(X)$.\quad \q{5.} Lois conditionnelles de $X$ sachant $[Y=0]$ et de $Y$ sachant $[X=1]$.
+\q{6.} Soient $U=XY$ et $V=\min(X,Y)$ : loi conjointe de $U$ et $V$.\quad \q{7.} Lois de $U$ et de $V$ ; sont-elles indépendantes ?
+\end{exo}
+
+\begin{corrige}{vat-27}
+\q{1--2.} Le tableau a pour cases $\frac{i+2j}{60}$ (total $1$). Marginales : $P(X=i)=\sum_j\frac{i+2j}{60}=\frac{i+3}{15}$, soit $\frac4{15},\frac13,\frac25$ ;
+$P(Y=j)=\sum_i\frac{i+2j}{60}=\frac{1+j}{10}$, soit $\frac1{10},\frac15,\frac3{10},\frac25$.
+\q{3.} $P(X=1,Y=0)=\frac1{60}\neq\frac4{15}\cdot\frac1{10}$ : non indépendantes.
+\q{4.} $E(X)=\frac{4+10+18}{15}=\frac{32}{15}$, $E(X^2)=\frac{4+20+54}{15}=\frac{26}5$, $V(X)=\frac{26}5-\frac{1024}{225}=\frac{146}{225}$ (et $E(Y)=2$, $V(Y)=1$).
+\q{5.} $P_{[Y=0]}(X=i)=\frac{i/60}{1/10}=\frac i6$ ; $P_{[X=1]}(Y=j)=\frac{(1+2j)/60}{4/15}=\frac{1+2j}{16}$.
+\q{6--7.} En regroupant les cases : $(U,V)$ vaut $(0,0)$ avec probabilité $\frac1{10}$, $(1,1)$ : $\frac1{20}$, $(2,1)$ : $\frac3{20}$, $(3,1)$ : $\frac15$, $(4,2)$ : $\frac1{10}$,
+$(6,2)$ : $\frac14$, $(9,3)$ : $\frac3{20}$. Loi de $V$ : $0,1,2,3$ avec $\frac1{10},\frac25,\frac7{20},\frac3{20}$ ; $U$ a pour loi les probabilités ci-dessus. Non indépendantes :
+$P(U=0,V=1)=0\neq P(U=0)P(V=1)$.
+\end{corrige}
+
+\begin{exo}{vat-30}{3}{décorrélées mais pas indépendantes}
+Soient $X$ et $Y$ indépendantes de même loi $\mathscr B\left(3,\frac12\right)$, et $Z=X-Y$.
+\q{1.} Déterminer la loi de $Z$.\quad \q{2.} $Z$ et $X$ sont-elles indépendantes ?
+\q{3.} Calculer $\cov(X,Z)$, puis $\cov(X+Y,Z)$. $X+Y$ et $Z$ sont-elles indépendantes ?
+\end{exo}
+
+\begin{corrige}{vat-30}
+\q{1.} $Z(\Omega)=\ient{-3}3$ et $P(Z=k)=\sum_jP(X=j+k)P(Y=j)=\frac1{64}\sum_j\binom3{j+k}\binom3j=\frac1{64}\binom6{3+k}$ (Vandermonde) :
+$\frac1{64},\frac6{64},\frac{15}{64},\frac{20}{64},\frac{15}{64},\frac6{64},\frac1{64}$.
+\q{2.} Non : $P(X=0,Z=3)=0$ alors que $P(X=0)P(Z=3)\neq0$.
+\q{3.} $\cov(X,Z)=\cov(X,X)-\cov(X,Y)=V(X)=\frac34$ ; $\cov(X+Y,Z)=V(X)-V(Y)=0$. Pourtant $X+Y$ et $Z$ ne sont pas indépendantes : $X+Y=0$ impose $X=Y=0$,
+donc $Z=0$, et $P(X+Y=0,Z=1)=0\neq P(X+Y=0)P(Z=1)$.
+\retenir{une covariance nulle n'entraîne pas l'indépendance.}
+\end{corrige}
