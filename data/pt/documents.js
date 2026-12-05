@@ -12,7 +12,7 @@ LC.documents = {
     "sousTitre": "Tous les cours : rappels de première année (chapitres 0.x), puis chapitres 1 à 12",
     "type": "complet",
     "fichier": "docs/pt/livres/livret-complet-PT.pdf",
-    "pages": 300,
+    "pages": 301,
     "version": "v1",
     "maj": "2026-12-05",
     "description": "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (calculs algébriques ; nombres réels et suites ; limites et continuité ; dérivabilité ; primitives et équations différentielles ; relations de comparaison et développements limités), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières, espaces préhilbertiens, isométries d'un espace euclidien, espaces probabilisés, variables aléatoires discrètes. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py)."
@@ -918,7 +918,7 @@ LC.documents = {
     "type": "cours",
     "fichier": "docs/pt/livres/livre-probas.pdf",
     "source": "docs/pt/sources/livre-probas.tex",
-    "pages": 12,
+    "pages": 13,
     "version": "v1",
     "maj": "2026-12-05",
     "description": "Dénombrement et probabilité uniforme, probabilités conditionnelles, composées, totales, formule de Bayes, univers dénombrable et σ-additivité, systèmes complets, continuité monotone, indépendance mutuelle et loi binomiale. Exercices corrigés à la fin."

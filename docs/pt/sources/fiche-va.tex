@@ -121,7 +121,8 @@ $X(\Omega)$ d'abord. Max : $P(X\leq k)$ ; min : $P(X>k)$ ; puis différence. Con
 \begin{FORM}[\livre{th.~1.5, 1.6, prop.~1.8}]
 $E(X)=\sum xP(X=x)$, linéaire ; valeurs dans $\N$ : $E(X)=\sum_{k\geq1}P(X\geq k)$.\\
 Transfert : $E(f(X))=\sum f(x)P(X=x)$.\\
-$V(X)=E(X^2)-E(X)^2$ ;\ $V(aX+b)=a^2V(X)$.
+$V(X)=E(X^2)-E(X)^2$ ;\ $V(aX+b)=a^2V(X)$ ;\ $E(\mathbf 1_A)=P(A)$.\
+Centrée réduite : $\frac{X-E(X)}{\sigma(X)}$ (espérance $0$, variance $1$).
 \end{FORM}
 
 \begin{PIEGE}
@@ -154,7 +155,7 @@ Somme : $P(X+Y=n)=\sum P(X=k)P(Y=n-k)$ ; $\mathscr P(\lambda)+\mathscr P(\mu)=\m
 \end{PROP}
 
 \begin{FORM}[COVARIANCE \livre{déf.~1.19, th.~1.20}]
-$\cov(X,Y)=E(XY)-E(X)E(Y)$ ;\ $V(X+Y)=V(X)+V(Y)+2\cov(X,Y)$ ;\ indépendantes $\Rightarrow\cov=0$ (réciproque fausse).
+$\cov(X,Y)=E(XY)-E(X)E(Y)$ ;\ $V(X+Y)=V(X)+V(Y)+2\cov(X,Y)$ ;\ indépendantes $\Rightarrow\cov=0$ (réciproque fausse) ; $\cov=0$ : décorrélées.
 \end{FORM}
 
 \notion{1.6 Fonctions génératrices, inégalités}\label{n16}

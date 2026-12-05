@@ -3179,21 +3179,21 @@ LC.chapitres = [
         {
           "num": "1.5",
           "titre": "Systèmes complets, continuité monotone",
-          "page": 7
+          "page": 8
         },
         {
           "num": "1.6",
           "titre": "Indépendance mutuelle, loi binomiale",
-          "page": 8
+          "page": 9
         },
         {
           "num": "1.7",
           "titre": "Quelle méthode ? Synthèse",
-          "page": 9
+          "page": 10
         }
       ],
       "corriges": {
-        "debut": 11,
+        "debut": 12,
         "fin": 12
       }
     },

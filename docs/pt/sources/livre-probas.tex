@@ -397,8 +397,16 @@ Soit $E$ un ensemble à $n$ éléments.
 \item \textbf{Arrangements} : il y a $\frac{n!}{(n-p)!}$ listes de $p$ éléments distincts (tirages successifs \emph{sans remise} ; l'ordre compte) ;
 pour $p=n$, $n!$ permutations.
 \item \textbf{Combinaisons} : il y a $\binom np$ parties à $p$ éléments (tirage \emph{simultané} ; l'ordre ne compte pas).
+\item \textbf{Parties} : $E$ a $2^n$ parties ; il y a $n^p$ applications d'un ensemble à $p$ éléments dans $E$, dont $\frac{n!}{(n-p)!}$ injectives.
+\item \textbf{Opérations} : pour $A$, $B$ parties finies, $\Card(A\cup B)=\Card A+\Card B-\Card(A\cap B)$ (et $\Card A+\Card B$ si $A\cap B=\varnothing$) ;
+$\Card(E\setminus A)=n-\Card A$ ; $\Card(A\times B)=\Card A\times\Card B$ ; si $A\subset E$, $\Card A\leq n$, avec égalité si et seulement si $A=E$.
 \end{itemize}
 \end{theoreme}
+
+\begin{remarque}
+Entre deux ensembles finis \emph{de même cardinal}, une application est bijective si et seulement si elle est injective, si et seulement si elle est
+surjective. Et $\sum_{p=0}^n\binom np=2^n$ se lit en comptant les parties de $E$ selon leur nombre d'éléments.
+\end{remarque}
 
 \begin{methode}{Dénombrer : choisir le bon modèle}\label{m:denombrer}
 \begin{enumerate}

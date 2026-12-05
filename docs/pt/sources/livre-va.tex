@@ -393,6 +393,12 @@ Les événements $[X=x]$, $x\in X(\Omega)$, forment un système complet : $\sum_
 positifs de somme $1$ est la loi d'une variable aléatoire.
 \end{theoreme}
 
+\begin{remarque}[notation $X\sim Y$]
+On note $X\sim Y$ quand $X$ et $Y$ ont la même loi, et $X\sim\mathscr B(n,p)$ quand $X$ suit la loi $\mathscr B(n,p)$. Si $X\sim Y$, alors
+$f(X)\sim f(Y)$ pour toute fonction $f$. Si $P(A)>0$, la \emph{loi de $X$ sachant $A$} est la donnée des $P_A(X=x)$, $x\in X(\Omega)$ : c'est la loi
+de $X$ pour la probabilité $P_A$.
+\end{remarque}
+
 \begin{methode}{Déterminer une loi}\label{m:loi}
 \begin{enumerate}
 \item Écrire $X(\Omega)$, l'ensemble des valeurs possibles.
@@ -425,6 +431,11 @@ L'espérance est \emph{linéaire} : $E(aX+bY)=aE(X)+bE(Y)$ ; \emph{positive} : s
 \emph{croissante}. Si $X$ est à valeurs dans $\N$ : $E(X)=\sum_{k\geq1}P(X\geq k)$.
 \end{theoreme}
 
+\begin{remarque}
+Inégalité triangulaire : $|E(X)|\leq E(|X|)$. L'espérance d'une constante $a$ vaut $a$ ; celle de l'indicatrice d'un événement vaut sa
+probabilité : $E(\mathbf 1_A)=P(A)$. C'est ce qui rend efficace l'écriture d'un nombre de succès comme somme d'indicatrices (méthode~\ref{m:moments}).
+\end{remarque}
+
 \begin{theoreme}[de transfert]\label{t:transfert}
 $f(X)$ admet une espérance si et seulement si $\sum f(x_n)P(X=x_n)$ converge absolument, et alors $E(f(X))=\sum_nf(x_n)P(X=x_n)$.
 On n'a pas besoin de la loi de $f(X)$.
@@ -437,6 +448,11 @@ Si $X$ admet un moment d'ordre $2$ ($E(X^2)$ fini) : $V(X)=E\big((X-E(X))^2\big)
 \begin{proposition}[Koenig-Huygens, transformation affine]\label{p:koenig}
 $V(X)=E(X^2)-E(X)^2$ et $V(aX+b)=a^2V(X)$. De plus $V(X)\geq0$, avec égalité si et seulement si $X$ est presque sûrement constante.
 \end{proposition}
+
+\begin{remarque}[variable centrée, réduite]
+$X$ est \emph{centrée} si $E(X)=0$, \emph{réduite} si $V(X)=1$. Si $\sigma(X)>0$, la variable $X^*=\dfrac{X-E(X)}{\sigma(X)}$ est centrée réduite :
+$E(X^*)=\frac{E(X)-E(X)}{\sigma(X)}=0$ par linéarité et $V(X^*)=\frac{V(X)}{\sigma(X)^2}=1$ par la relation $V(aX+b)=a^2V(X)$.
+\end{remarque}
 
 \begin{methode}{Calculer une espérance, une variance}\label{m:moments}
 \begin{itemize}
@@ -516,7 +532,8 @@ $P(X=x_i)=\sum_jP(X=x_i,Y=y_j)$ (probabilités totales sur le système complet $
 \end{definition}
 
 \begin{definition}[indépendance, loi conditionnelle]\label{d:independance}
-$X$ et $Y$ sont \emph{indépendantes} si $P(X=x,Y=y)=P(X=x)P(Y=y)$ pour tous $x,y$. La loi de $X$ sachant $[Y=y]$ est la donnée des $P_{[Y=y]}(X=x)$.
+$X$ et $Y$ sont \emph{indépendantes} si $P(X=x,Y=y)=P(X=x)P(Y=y)$ pour tous $x,y$ ; on note $X\perp\!\!\!\perp Y$. Alors $f(X)$ et $g(Y)$ sont
+indépendantes. La loi de $X$ sachant $[Y=y]$ est la donnée des $P_{[Y=y]}(X=x)$.
 Lemme des coalitions : des fonctions de paquets disjoints de variables indépendantes sont indépendantes.
 \end{definition}
 
@@ -531,7 +548,8 @@ $\cov(X,Y)=E\big((X-E(X))(Y-E(Y))\big)=E(XY)-E(X)E(Y)$. Elle est bilinéaire, sy
 
 \begin{theoreme}[variance d'une somme]\label{t:varsomme}
 $V(X+Y)=V(X)+V(Y)+2\cov(X,Y)$. Si $X$ et $Y$ sont indépendantes, $E(XY)=E(X)E(Y)$, $\cov(X,Y)=0$ et $V(X+Y)=V(X)+V(Y)$.
-De plus $|\cov(X,Y)|\leq\sigma(X)\sigma(Y)$ (Cauchy-Schwarz).
+De plus $|\cov(X,Y)|\leq\sigma(X)\sigma(Y)$ (Cauchy-Schwarz). Deux variables de covariance nulle sont dites \emph{décorrélées} ; pour des variables
+deux à deux décorrélées, $V(X_1+\cdots+X_n)=V(X_1)+\cdots+V(X_n)$.
 \end{theoreme}
 
 \begin{attention}
