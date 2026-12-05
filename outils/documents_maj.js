@@ -105,10 +105,6 @@ nouveau('fiche-isometries', { titre: 'Fiche de référence — Isométries', sou
 nouveau('bilan-isometries', { titre: "Exercice bilan — Isométries d'un espace euclidien", sousTitre: 'Chapitre 10 · 20 min · énoncé, corrigé détaillé, notions évaluées', type: 'bilan',
   fichier: 'docs/pt/bilans/bilan-isometries.pdf', source: 'docs/pt/sources/exercices-bilan.tex',
   description: "Vrai ou faux (déterminant et orthogonalité, projection, angle d'une rotation, composée de réflexions), deux isométries du plan, une réflexion et une rotation de l'espace, écrire une rotation ; corrigé et grille de diagnostic." });
-nouveau('ds3-2026-papier', { titre: 'DS 3 de la classe (30 novembre 2026) : version papier', sousTitre: 'Énoncé annoté · en vert les questions traitées, en rouge les questions non traitées', type: 'devoir',
-  fichier: 'docs/pt/examens/ds3-2026-papier.pdf', source: 'docs/pt/examens/ds3-2026-papier.pdf',
-  description: "L'énoncé du DS 3 tel qu'il a été rendu, scanné et annoté : surligné en vert, les questions traitées ; coche rouge, les questions non traitées, à reprendre en séance avec le corrigé. Exercice 1 : questions 9 et 11 (et 1 à revoir). Exercice 2 : II.2, II.3, III.2, III.3 (a), (b) et (d). Exercice 3 : I.5, II.4, III.2, III.3, III.4, III.6, III.7, III.8." });
-D['ds3-2026-papier'].maj = '2026-12-04';
 ['prehilbert', 'isometries'].forEach(c => [`livre-${c}`, `presentation-${c}`, `presentation-${c}-statique`, `fiche-${c}`, `bilan-${c}`, `td-${c}`, `td-${c}-corrections`, `selection-${c}`]
   .forEach(i => { if (D[i]) D[i].maj = '2026-12-02'; }));
 nouveau('livre-suites', { titre: 'Nombres réels et suites numériques', sousTitre: 'Chapitre 0.2 · rappels de première année · livret : cours, méthodes, exercices corrigés', type: 'cours',

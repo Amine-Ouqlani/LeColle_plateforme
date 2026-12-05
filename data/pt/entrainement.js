@@ -26,11 +26,9 @@ LC.entrainement = [
     description: "Exercice 1 : $u_n=\\int_0^{\\pi/4}\\tan^n$, relation $u_n+u_{n+2}=\\frac1{n+1}$, série divergente et équivalent des sommes partielles, série alternée de somme $\\frac\\pi8+\\frac{\\ln2}4$. Exercice 2 : diagonalisation de $P\\mapsto\\frac12(X^2+1)P''$, résolution de $(1+x^2)y''-2y=0$, solutions de $(1+x^2)y''-3y=0$ développables en série entière. Exercice 3 : matrice tridiagonale, polynôme annulateur, valeurs propres $2\\cos\\frac{k\\pi}{n+1}$ et $\\cos\\frac\\pi5$. Le corrigé écrit toutes les étapes.",
     liens: [
       { label: "Sujet", doc: "ds3-2026-sujet", page: 1 },
-      { label: "Version papier", doc: "ds3-2026-papier", page: 1 },
       { label: "Corrigé", doc: "ds3-2026-corrige", page: 1 }
     ],
     ressources: [
-      { label: "Version papier annotée", doc: "ds3-2026-papier", page: 1, detail: "en vert : traité ; en rouge : non traité. À reprendre : ex. 1 q. 9, 11 ; ex. 2 II.2, II.3, III.2, III.3 ; ex. 3 I.5, II.4, III.2 à III.4, III.6 à III.8" },
       { label: "Corrigé de l'exercice 1", doc: "ds3-2026-corrige", page: 1, detail: "séries alternées, comparaison série-intégrale" },
       { label: "Corrigé de l'exercice 2", doc: "ds3-2026-corrige", page: 5, detail: "diagonalisation, équations différentielles, séries entières" },
       { label: "Corrigé de l'exercice 3", doc: "ds3-2026-corrige", page: 9, detail: "matrice tridiagonale, polynôme annulateur" }
