@@ -125,6 +125,22 @@ CHAPITRES = {
        "Développement asymptotique d'une suite implicite, DL de l'arc sinus, limites de suites par DL.",
        ['dlt-13', 'dlt-20', 'dlt-21']),
     ]},
+  'complexes': {
+    'num': '0.7', 'titre': 'Nombres complexes et trigonométrie', 'court': 'Nombres complexes', 'livre': 'complexes', 'nouveau': True,
+    'parties': [
+      ('I', "Applications directes du cours",
+       "Valeurs remarquables, équations trigonométriques, formes algébrique et trigonométrique, racines carrées.",
+       ['cxn-1', 'cxn-2', 'cx-trig', 'cxn-3', 'cx-module', 'cxn-4', 'cxn-5']),
+      ('II', "Exercices classiques et méthodes incontournables",
+       "Linéariser, développer, sommer ; second degré ; racines de l'unité ; lieux géométriques ; exponentielle complexe.",
+       ['cx-forme', 'cxn-6', 'cx-lin', 'cxn-7', 'cxn-8', 'cx-eq', 'cxn-9', 'cxn-11', 'cxn-12', 'cxn-14']),
+      ('III', "Exercices de synthèse et approfondissement",
+       "Racines n-ièmes et cotangente, triangle rectangle, produit télescopique, géométrie et exponentielle.",
+       ['cxn-10', 'cxn-13', 'cxn-15', 'cx-geo']),
+      ('IV', "Exercices difficiles et type concours",
+       "Une alternative sur le cercle unité, les cordes d'un polygone régulier.",
+       ['cxn-16', 'cxn-17']),
+    ]},
   'al': {
     'num': 1, 'titre': 'Algèbre linéaire', 'court': 'Algèbre linéaire', 'livre': 'al', 'nouveau': True,
     'parties': [
@@ -317,6 +333,30 @@ EXEMPLES = {
 
 # titre, notions, objectif, indication — pour les exercices absents de data/exercices.js
 META = {
+  # ---- Nombres complexes et trigonométrie (livret cx-*, exercices complémentaires cxn-k)
+  'cx-trig': ("Formules et équations trigonométriques", ["formules d'addition", "équations trigonométriques"], "Utiliser les formules d'addition et résoudre $\\cos u=\\cos v$.", "$\\frac\\pi{12}=\\frac\\pi3-\\frac\\pi4$ ; $\\sin x=\\cos\\left(\\frac\\pi2-x\\right)$."),
+  'cx-module': ("Conjugué et module", ["module", "conjugué"], "Traduire une condition sur le module, montrer qu'un complexe est réel.", "$|z|^2=z\\bar z$ ; sur le cercle unité, $\\bar z=\\frac1z$."),
+  'cx-forme': ("Forme trigonométrique", ["forme trigonométrique", "argument"], "Passer par $re^{i\\theta}$ pour une puissance ou un quotient.", "Écrire numérateur et dénominateur sous forme trigonométrique."),
+  'cx-lin': ("Linéariser, développer", ["linéarisation", "formule de Moivre"], "Linéariser une puissance, développer $\\cos n\\theta$.", "Euler et binôme ; Moivre et partie réelle."),
+  'cx-eq': ("Équations dans $\\C$", ["second degré", "racines $n$-ièmes"], "Résoudre une équation du second degré et $z^n=a$.", "Racine carrée de $\\Delta$ par le système ; une solution de $z^n=a$, puis $\\U_n$."),
+  'cx-geo': ("Géométrie et exponentielle", ["alignement", "orthogonalité", "exponentielle complexe"], "Traduire une condition géométrique par un quotient.", "Alignés : quotient réel ; orthogonaux : quotient imaginaire pur."),
+  'cxn-1': ("Cosinus et sinus de $\\frac\\pi8$", ["duplication"], "Obtenir une valeur exacte par la duplication.", "$\\cos^2a=\\frac{1+\\cos2a}2$."),
+  'cxn-2': ("Équations trigonométriques", ["équations trigonométriques", "$a\\cos x+b\\sin x$"], "Résoudre en se ramenant à $\\cos u=\\cos v$.", "$\\sqrt3\\cos x-\\sin x=2\\cos\\left(x+\\frac\\pi6\\right)$."),
+  'cxn-3': ("Calculs sous forme algébrique", ["forme algébrique", "module"], "Calculer produits, quotients et modules.", "Conjugué du dénominateur ; module d'un produit."),
+  'cxn-4': ("Formes trigonométriques", ["forme trigonométrique"], "Écrire un complexe sous la forme $re^{i\\theta}$.", "Mettre $|z|$ en facteur et reconnaître $\\cos\\theta$, $\\sin\\theta$."),
+  'cxn-5': ("Racines carrées", ["racine carrée"], "Calculer une racine carrée sous forme algébrique.", "$x^2-y^2=u$, $x^2+y^2=|u+iv|$, signe de $xy$."),
+  'cxn-6': ("Linéariser pour intégrer", ["linéarisation", "intégrale"], "Linéariser une puissance de cosinus pour l'intégrer.", "Euler et binôme à l'ordre $4$."),
+  'cxn-7': ("$\\cos5\\theta$ et la valeur de $\\cos\\frac\\pi{10}$", ["formule de Moivre", "valeur exacte"], "Développer $\\cos5\\theta$, puis en tirer une valeur exacte.", "$\\cos\\frac\\pi2=0$ ; choisir la racine par un encadrement."),
+  'cxn-8': ("Somme de cosinus en progression", ["somme trigonométrique", "angle moitié"], "Calculer $\\sum\\cos(a+kb)$.", "Partie réelle d'une somme géométrique de raison $e^{ib}$."),
+  'cxn-9': ("Une équation du second degré", ["second degré", "racine carrée"], "Résoudre une équation à coefficients complexes.", "$\\Delta=8-6i$."),
+  'cxn-10': ("Racines $n$-ièmes", ["racines $n$-ièmes", "angle moitié"], "Résoudre $z^n=a$ et $(z+1)^n=(z-1)^n$.", "Se ramener à $\\left(\\frac{z+1}{z-1}\\right)^n=1$."),
+  'cxn-11': ("La valeur de $\\cos\\frac{2\\pi}5$", ["racines de l'unité", "valeur exacte"], "Utiliser la somme des racines cinquièmes de l'unité.", "$a+b=-1$ et $ab=-1$."),
+  'cxn-12': ("Un cercle", ["module", "lieu géométrique"], "Déterminer un lieu défini par une égalité de modules.", "Élever au carré, puis compléter les carrés."),
+  'cxn-13': ("Un triangle rectangle", ["orthogonalité", "lieu géométrique"], "Traduire un angle droit par un quotient imaginaire pur.", "$\\frac{1-z}{z^2-z}=-\\frac1z$."),
+  'cxn-14': ("Exponentielle complexe", ["exponentielle complexe"], "Résoudre $e^z=a$.", "Écrire $a=e^{\\ln r+i\\theta}$ ; poser $Z=e^z$."),
+  'cxn-15': ("Un produit de cosinus", ["duplication", "produit télescopique"], "Calculer un produit par télescopage.", "Multiplier par $\\sin x$ et utiliser $2\\sin a\\cos a=\\sin2a$."),
+  'cxn-16': ("Une alternative", ["module", "angle moitié"], "Raisonner par l'absurde sur le cercle unité.", "$|1+e^{i\\theta}|=2\\left|\\cos\\frac\\theta2\\right|$."),
+  'cxn-17': ("Les cordes d'un polygone régulier", ["racines de l'unité", "somme trigonométrique"], "Calculer une somme de distances.", "$|e^{i\\varphi}-1|=2\\left|\\sin\\frac\\varphi2\\right|$, puis partie imaginaire d'une somme géométrique."),
   # ---- Variables aléatoires (livret va-*, et TD 14 de la classe : vat-k)
   'va-loi': ("La somme de deux dés", ["loi", "linéarité de l'espérance"], "Déterminer une loi finie.", "Compter les couples de somme $s$."),
   'va-transfert': ("Un transfert pour une loi de Poisson", ["théorème de transfert", "série exponentielle"], "Calculer $E(f(X))$ sans la loi de $f(X)$.", "Faire apparaître $\\frac{\\lambda^{k+1}}{(k+1)!}$."),

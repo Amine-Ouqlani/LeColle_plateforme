@@ -171,6 +171,22 @@ nouveau('bilan-dl', { titre: 'Exercice bilan — Relations de comparaison et DL'
   fichier: 'docs/pt/bilans/bilan-dl.pdf', source: 'docs/pt/sources/exercices-bilan.tex',
   description: "Vrai ou faux sur les pièges du chapitre (o local, somme et composition d'équivalents, DL et dérivabilité), trois équivalents, trois limites, un produit de DL, une étude locale complète ; corrigé et grille de diagnostic." });
 ['livre-dl', 'presentation-dl', 'presentation-dl-statique', 'fiche-dl', 'bilan-dl'].forEach(i => { D[i].maj = '2026-11-29'; });
+nouveau('livre-complexes', { titre: 'Nombres complexes et trigonométrie', sousTitre: 'Chapitre 0.7 · rappels de première année · livret : cours, méthodes, exercices corrigés', type: 'cours',
+  fichier: 'docs/pt/livres/livre-complexes.pdf', source: 'docs/pt/sources/livre-complexes.tex',
+  description: "Rappels de PTSI : formules de trigonométrie et équations trigonométriques, forme algébrique, conjugué et module, exponentielle e^(iθ), formes trigonométriques, formules d'Euler et de Moivre, angle moitié, linéarisation et sommes trigonométriques, équations du second degré dans C, racines n-ièmes, exponentielle complexe et géométrie du plan. Exercices corrigés à la fin." });
+nouveau('presentation-complexes', { titre: 'Présentation — Nombres complexes et trigonométrie', sousTitre: 'Chapitre 0.7 · Support de deux séances · 6 exercices intégrés', type: 'presentation',
+  fichier: 'docs/pt/presentations/presentation-complexes.pdf', source: 'docs/pt/sources/presentation-complexes.tex',
+  description: "Les sept parties du livret (§1.1 à §1.7) avec animations, et six exercices à chercher en séance : une valeur exacte et une équation trigonométrique, un quotient et un imaginaire pur, une puissance par la forme trigonométrique, une linéarisation et une somme binomiale, deux équations dans C, un triangle équilatéral et une rotation." });
+nouveau('presentation-complexes-statique', { titre: 'Présentation — Nombres complexes et trigonométrie (sans animations)', sousTitre: 'Une page par diapositive', type: 'presentation',
+  fichier: 'docs/pt/presentations/presentation-complexes-sans-animations.pdf', source: 'docs/pt/sources/presentation-complexes.tex',
+  description: "La même présentation, une page par diapositive : pour relire ou imprimer." });
+nouveau('fiche-complexes', { titre: 'Fiche de référence — Nombres complexes et trigonométrie', sousTitre: 'Chapitre 0.7 · imprimable', type: 'fiche',
+  fichier: 'docs/pt/fiches/fiche-complexes.pdf', source: 'docs/pt/sources/fiche-complexes.tex',
+  description: "Valeurs usuelles et formules de trigonométrie, conjugué et module, forme trigonométrique, Euler et Moivre, angle moitié, linéarisation, second degré, racines de l'unité, exponentielle complexe et géométrie, choix de la méthode, pièges." });
+nouveau('bilan-complexes', { titre: 'Exercice bilan — Nombres complexes et trigonométrie', sousTitre: 'Chapitre 0.7 · 20 min · énoncé, corrigé détaillé, notions évaluées', type: 'bilan',
+  fichier: 'docs/pt/bilans/bilan-complexes.pdf', source: 'docs/pt/sources/exercices-bilan.tex',
+  description: "Vrai ou faux sur les pièges du chapitre (inégalité triangulaire, module positif, cos u = cos v, racines de l'unité), une forme algébrique et une forme trigonométrique, une linéarisation, une équation trigonométrique, deux équations dans C, un alignement ; corrigé et grille de diagnostic." });
+['livre-complexes', 'presentation-complexes', 'presentation-complexes-statique', 'fiche-complexes', 'bilan-complexes', 'selection-complexes', 'td-complexes', 'td-complexes-corrections'].forEach(i => { if (D[i]) D[i].maj = '2026-12-05'; });
 nouveau('livre-al', { titre: 'Algèbre linéaire', sousTitre: 'Chapitre 1 · livret : cours, méthodes, exercices corrigés', type: 'cours',
   fichier: 'docs/pt/livres/livre-algebre-lineaire.pdf', source: 'docs/pt/sources/livre-algebre-lineaire.tex',
   description: "Rappels de première année (rang, changement de base), produit et somme de sous-espaces, somme directe et base adaptée, projecteurs et symétries, hyperplans et systèmes linéaires, trace, sous-espaces stables et matrices par blocs. Exercices corrigés à la fin." });
@@ -269,7 +285,7 @@ D['presentation-red-statique'].titre = 'Présentation — Réduction (sans anima
 D['fiche-red'].titre = 'Fiche de référence — Réduction';
 D['fiche-red'].description = "Éléments propres, polynôme caractéristique, critères de diagonalisation, applications, trigonalisation, pièges ; synthèse « quelle méthode ? ».";
 D['livret-pt'].sousTitre = "Tous les cours : rappels de première année (chapitres 0.x), puis chapitres 1 à 12";
-D['livret-pt'].description = "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (calculs algébriques ; nombres réels et suites ; limites et continuité ; dérivabilité ; primitives et équations différentielles ; relations de comparaison et développements limités), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières, espaces préhilbertiens, isométries d'un espace euclidien, espaces probabilisés, variables aléatoires discrètes. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py).";
+D['livret-pt'].description = "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (calculs algébriques ; nombres réels et suites ; limites et continuité ; dérivabilité ; primitives et équations différentielles ; relations de comparaison et développements limités ; nombres complexes et trigonométrie), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières, espaces préhilbertiens, isométries d'un espace euclidien, espaces probabilisés, variables aléatoires discrètes. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py).";
 D['presentations-pt'].sousTitre = 'Toutes les présentations (rappels de première année, chapitres 1 à 5 et 7 à 12)';
 ['livret-pt', 'presentations-pt', 'presentations-pt-statique'].forEach(i => { D[i].maj = '2026-12-05'; });
 D['volume2'].sousTitre = D['volume2'].sousTitre.replace(/Chapitre \d/, 'Chapitre ' + num.metrique);

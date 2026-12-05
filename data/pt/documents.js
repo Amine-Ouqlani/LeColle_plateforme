@@ -12,17 +12,17 @@ LC.documents = {
     "sousTitre": "Tous les cours : rappels de première année (chapitres 0.x), puis chapitres 1 à 12",
     "type": "complet",
     "fichier": "docs/pt/livres/livret-complet-PT.pdf",
-    "pages": 301,
+    "pages": 317,
     "version": "v1",
     "maj": "2026-12-05",
-    "description": "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (calculs algébriques ; nombres réels et suites ; limites et continuité ; dérivabilité ; primitives et équations différentielles ; relations de comparaison et développements limités), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières, espaces préhilbertiens, isométries d'un espace euclidien, espaces probabilisés, variables aléatoires discrètes. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py)."
+    "description": "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (calculs algébriques ; nombres réels et suites ; limites et continuité ; dérivabilité ; primitives et équations différentielles ; relations de comparaison et développements limités ; nombres complexes et trigonométrie), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières, espaces préhilbertiens, isométries d'un espace euclidien, espaces probabilisés, variables aléatoires discrètes. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py)."
   },
   "presentations-pt": {
     "titre": "Présentations complètes PT",
     "sousTitre": "Toutes les présentations (rappels de première année, chapitres 1 à 5 et 7 à 12)",
     "type": "complet",
     "fichier": "docs/pt/presentations/presentations-completes-PT.pdf",
-    "pages": 1218,
+    "pages": 1278,
     "version": "v1",
     "maj": "2026-12-05",
     "description": "Les présentations de tous les chapitres réunies en un seul PDF, avec un sommaire et des signets. En séance, on utilise la présentation du chapitre."
@@ -32,7 +32,7 @@ LC.documents = {
     "sousTitre": "Une page par diapositive, pour réviser ou imprimer",
     "type": "complet",
     "fichier": "docs/pt/presentations/presentations-completes-PT-sans-animations.pdf",
-    "pages": 580,
+    "pages": 610,
     "version": "v1",
     "maj": "2026-12-05",
     "description": "La même présentation complète, chaque diapositive dans son état final."
@@ -372,6 +372,62 @@ LC.documents = {
     "version": "v1",
     "maj": "2026-11-29",
     "description": "Vrai ou faux sur les pièges du chapitre (o local, somme et composition d'équivalents, DL et dérivabilité), trois équivalents, trois limites, un produit de DL, une étude locale complète ; corrigé et grille de diagnostic."
+  },
+  /* ---- Chapitre 0.7 — Nombres complexes et trigonométrie ---- */
+  "livre-complexes": {
+    "titre": "Nombres complexes et trigonométrie",
+    "sousTitre": "Chapitre 0.7 · rappels de première année · livret : cours, méthodes, exercices corrigés",
+    "type": "cours",
+    "fichier": "docs/pt/livres/livre-complexes.pdf",
+    "source": "docs/pt/sources/livre-complexes.tex",
+    "pages": 16,
+    "version": "v1",
+    "maj": "2026-12-05",
+    "description": "Rappels de PTSI : formules de trigonométrie et équations trigonométriques, forme algébrique, conjugué et module, exponentielle e^(iθ), formes trigonométriques, formules d'Euler et de Moivre, angle moitié, linéarisation et sommes trigonométriques, équations du second degré dans C, racines n-ièmes, exponentielle complexe et géométrie du plan. Exercices corrigés à la fin."
+  },
+  "presentation-complexes": {
+    "titre": "Présentation — Nombres complexes et trigonométrie",
+    "sousTitre": "Chapitre 0.7 · Support de deux séances · 6 exercices intégrés",
+    "type": "presentation",
+    "fichier": "docs/pt/presentations/presentation-complexes.pdf",
+    "source": "docs/pt/sources/presentation-complexes.tex",
+    "pages": 60,
+    "version": "v1",
+    "maj": "2026-12-05",
+    "description": "Les sept parties du livret (§1.1 à §1.7) avec animations, et six exercices à chercher en séance : une valeur exacte et une équation trigonométrique, un quotient et un imaginaire pur, une puissance par la forme trigonométrique, une linéarisation et une somme binomiale, deux équations dans C, un triangle équilatéral et une rotation."
+  },
+  "presentation-complexes-statique": {
+    "titre": "Présentation — Nombres complexes et trigonométrie (sans animations)",
+    "sousTitre": "Une page par diapositive",
+    "type": "presentation",
+    "fichier": "docs/pt/presentations/presentation-complexes-sans-animations.pdf",
+    "source": "docs/pt/sources/presentation-complexes.tex",
+    "pages": 30,
+    "version": "v1",
+    "maj": "2026-12-05",
+    "description": "La même présentation, une page par diapositive : pour relire ou imprimer."
+  },
+  "fiche-complexes": {
+    "titre": "Fiche de référence — Nombres complexes et trigonométrie",
+    "sousTitre": "Chapitre 0.7 · imprimable",
+    "type": "fiche",
+    "fichier": "docs/pt/fiches/fiche-complexes.pdf",
+    "source": "docs/pt/sources/fiche-complexes.tex",
+    "pages": 2,
+    "version": "v1",
+    "maj": "2026-12-05",
+    "description": "Valeurs usuelles et formules de trigonométrie, conjugué et module, forme trigonométrique, Euler et Moivre, angle moitié, linéarisation, second degré, racines de l'unité, exponentielle complexe et géométrie, choix de la méthode, pièges."
+  },
+  "bilan-complexes": {
+    "titre": "Exercice bilan — Nombres complexes et trigonométrie",
+    "sousTitre": "Chapitre 0.7 · 20 min · énoncé, corrigé détaillé, notions évaluées",
+    "type": "bilan",
+    "fichier": "docs/pt/bilans/bilan-complexes.pdf",
+    "source": "docs/pt/sources/exercices-bilan.tex",
+    "pages": 3,
+    "version": "v1",
+    "maj": "2026-12-05",
+    "description": "Vrai ou faux sur les pièges du chapitre (inégalité triangulaire, module positif, cos u = cos v, racines de l'unité), une forme algébrique et une forme trigonométrique, une linéarisation, une équation trigonométrique, deux équations dans C, un alignement ; corrigé et grille de diagnostic."
   },
   /* ---- Chapitre 1 — Algèbre linéaire ---- */
   "livre-al": {
@@ -1234,6 +1290,17 @@ LC.documents = {
     "maj": "2026-11-06",
     "description": "Les cinq problèmes à travailler en séance après le cours, de la mise en application au niveau DS et concours, avec indications et corrections détaillées."
   },
+  "selection-complexes": {
+    "titre": "Sélection — Nombres complexes et trigonométrie",
+    "sousTitre": "5 problèmes après le cours : énoncés, indications, corrections",
+    "type": "selection",
+    "fichier": "docs/pt/selection/Selection_complexes.pdf",
+    "source": "docs/pt/sources/selection/Selection_complexes.tex",
+    "pages": 9,
+    "version": "v1",
+    "maj": "2026-12-05",
+    "description": "Les cinq problèmes à travailler en séance après le cours, de la mise en application au niveau DS et concours, avec indications et corrections détaillées."
+  },
   "selection-al": {
     "titre": "Sélection — Algèbre linéaire",
     "sousTitre": "5 problèmes après le cours : énoncés, indications, corrections",
@@ -1498,6 +1565,28 @@ LC.documents = {
     "version": "v1",
     "maj": "2026-11-07",
     "description": "Les corrections détaillées des 28 exercices du TD, dans le même ordre et avec les mêmes numéros."
+  },
+  "td-complexes": {
+    "titre": "TD — Nombres complexes et trigonométrie",
+    "sousTitre": "Chapitre 0.7 · 23 exercices · énoncés",
+    "type": "td",
+    "fichier": "docs/pt/td/TD_complexes.pdf",
+    "source": "docs/pt/sources/td/TD_complexes.tex",
+    "pages": 8,
+    "version": "v1",
+    "maj": "2026-12-05",
+    "description": "Tous les exercices du livret (fin de chaque partie du cours), complétés par des exercices complémentaires, en quatre parties de difficulté croissante. Sans les corrections."
+  },
+  "td-complexes-corrections": {
+    "titre": "TD — Nombres complexes et trigonométrie : corrections",
+    "sousTitre": "Chapitre 0.7 · corrections détaillées",
+    "type": "td",
+    "fichier": "docs/pt/td/TD_complexes_corrections.pdf",
+    "source": "docs/pt/sources/td/TD_complexes_corrections.tex",
+    "pages": 7,
+    "version": "v1",
+    "maj": "2026-12-05",
+    "description": "Les corrections détaillées des 23 exercices du TD, dans le même ordre et avec les mêmes numéros."
   },
   "td-al": {
     "titre": "TD — Algèbre linéaire",

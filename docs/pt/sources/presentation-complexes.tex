@@ -1,0 +1,496 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+% =====================================================================
+%  Le Collé — thème de présentation (même palette et mêmes notations que la fiche)
+% =====================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=0.92]{helvet}
+\usefonttheme{professionalfonts}
+\usepackage{amsmath,amssymb,mathrsfs,stmaryrd}
+\usepackage{microtype}
+\usepackage{booktabs,array,multicol}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz,pgfplots}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,shapes.misc}
+\pgfplotsset{compat=1.17,trig format plots=rad}
+\usepackage{tkz-tab}
+
+% ---------- palette (identique à la fiche) ----------
+\definecolor{Ink}{HTML}{1C2533}\definecolor{Bleu}{HTML}{1F3A5F}\definecolor{BleuMoyen}{HTML}{4A6A8F}
+\definecolor{BleuClair}{HTML}{9DB2C9}\definecolor{Fond}{HTML}{F2F4F7}\definecolor{Ocre}{HTML}{B07A26}
+\definecolor{Brique}{HTML}{A23B2A}\definecolor{Gris}{HTML}{5E6672}\definecolor{Filet}{HTML}{C5CCD6}
+\definecolor{Vert}{HTML}{2E6B4F}
+
+% ---------- notations (identiques à la fiche) ----------
+\newcommand{\K}{\mathbb{K}}\newcommand{\R}{\mathbb{R}}\newcommand{\C}{\mathbb{C}}\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Mn}[1]{\mathcal{M}_{n}(#1)}\newcommand{\rg}{\operatorname{rg}}\newcommand{\vect}{\operatorname{Vect}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\Id}{\operatorname{Id}}\newcommand{\com}{\operatorname{com}}
+\newcommand{\vv}[1]{\overrightarrow{#1}}\newcommand{\ve}[1]{\vec{#1}}
+\newcommand{\dt}[1]{\left|\begin{matrix}#1\end{matrix}\right|}
+\DeclareRobustCommand{\HP}{{\sffamily\bfseries\scriptsize\textcolor{Brique}{[HP]}}}
+
+% ---------- réglages beamer ----------
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0.85cm,text margin right=0.85cm}
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{structure}{fg=Bleu}
+\setbeamercolor{alerted text}{fg=Brique}
+\setbeamerfont{alerted text}{series=\bfseries}
+\setbeamertemplate{itemize item}{\raisebox{0.15em}{\textcolor{Ocre}{\rule{0.38em}{0.38em}}}}
+\setbeamertemplate{itemize subitem}{\textcolor{BleuMoyen}{\scriptsize\textbullet}}
+\setbeamertemplate{enumerate item}{\textcolor{Bleu}{\sffamily\bfseries\insertenumlabel.}}
+\setlength{\leftmargini}{1.2em}
+\setbeamertemplate{blocks}[default]
+
+% numéro de la partie courante, rappelé dans le titre et le pied de page (renvoi à la fiche)
+\def\fichesec{}\def\chapnom{}
+\newcommand{\chapitre}[1]{\def\chapnom{#1}}
+
+\setbeamertemplate{frametitle}{%
+  \vskip0.28cm
+  \ifx\fichesec\empty\else
+    \tikz[baseline=(b.base)]\node[fill=Ocre,text=white,font=\sffamily\bfseries\scriptsize,inner sep=2.5pt,rounded corners=1pt](b){\fichesec};\hspace{0.45em}%
+  \fi
+  {\color{Bleu}\sffamily\bfseries\Large\insertframetitle}\par
+  \vskip0.06cm{\color{Filet}\rule{\linewidth}{0.5pt}}\vskip-0.2cm}
+
+\setbeamertemplate{footline}{%
+  \hbox to\paperwidth{%
+    \hspace*{0.85cm}{\scriptsize\sffamily\color{Gris}Le Collé\ \ \textcolor{Filet}{|}\ \ \chapnom}\hfill
+    {\scriptsize\sffamily\color{Gris}\ifx\fichesec\empty\else fiche \textbf{\color{Ocre}§\fichesec}\quad\fi\insertframenumber}\hspace*{0.85cm}}%
+  \vskip0.18cm
+  \hbox{\begin{tikzpicture}
+    \fill[Fond] (0,0) rectangle (\paperwidth,2.2pt);
+    \pgfmathsetmacro\prog{min(\insertframenumber/max(\inserttotalframenumber,1),1)}
+    \fill[Ocre] (0,0) rectangle ({\prog*\paperwidth},2.2pt);
+  \end{tikzpicture}}}
+
+% ---------- encadrés : même code couleur que la fiche ----------
+\tcbset{sb/.style={enhanced,arc=1pt,boxrule=0pt,left=6pt,right=6pt,top=3pt,bottom=3pt,before skip=0.14cm,after skip=0.14cm,
+  fontupper=\normalsize\raggedright}}
+\newcommand{\etiq}[2]{{\sffamily\bfseries\scriptsize\color{#1}\MakeUppercase{#2}}\par\vspace{2pt}}
+\newtcolorbox{DEF}[1][Définition]{sb,colback=white,borderline west={2pt}{0pt}{Bleu},before upper={\etiq{Bleu}{#1}}}
+\newtcolorbox{PROP}[1][Propriété]{sb,colback=Fond,borderline west={3pt}{0pt}{Bleu},before upper={\etiq{Bleu}{#1}}}
+\newtcolorbox{FORM}[1][Formule]{sb,colback=white,colframe=BleuMoyen,boxrule=0.6pt,before upper={\etiq{BleuMoyen}{#1}}}
+\newtcolorbox{METH}[1]{sb,colback=white,borderline north={1pt}{0pt}{Bleu},borderline south={1pt}{0pt}{Bleu},
+  before upper={{\sffamily\bfseries\scriptsize\colorbox{Bleu}{\color{white}MÉTHODE}\ \color{Bleu}#1}\par\vspace{3pt}}}
+\newtcolorbox{PIEGE}[1][Piège]{sb,colback=Brique!6,borderline west={2pt}{0pt}{Brique},before upper={\etiq{Brique}{#1}}}
+\newtcolorbox{ASTU}[1][Astuce]{sb,colback=Ocre!8,borderline west={2pt}{0pt}{Ocre},before upper={\etiq{Ocre}{#1}}}
+\newtcolorbox{HPBOX}{sb,colback=white,borderline west={2pt}{0pt}{Brique},before upper={\etiq{Brique}{Hors programme}}}
+\newtcolorbox{ATOI}[1][À toi]{sb,colback=Vert!6,borderline west={2pt}{0pt}{Vert},before upper={\etiq{Vert}{#1}}}
+\newtcolorbox{RETENIR}{sb,colback=Bleu!5,colframe=Bleu,boxrule=0.8pt,left=8pt,
+  before upper={\etiq{Bleu}{À retenir}}}
+\newtcolorbox{EX}[1][Exemple]{sb,colback=white,colframe=Filet,boxrule=0.5pt,before upper={\etiq{Gris}{#1}}}
+
+% complément pédagogique absent du livre : étiquette pointillée
+\DeclareRobustCommand{\ajout}{\tikz[baseline=(a.base)]\node[draw=Gris,dashed,text=Gris,font=\sffamily\scriptsize,inner sep=2pt,rounded corners=1pt](a){complément hors livre};}
+\DeclareRobustCommand{\livre}[1]{{\sffamily\scriptsize\color{Gris}[livre #1]}}
+\newcommand{\rep}[1]{\textcolor{Vert}{#1}}% réponse attendue de l'élève
+
+% ---------- styles de figures (identiques au livre) ----------
+\pgfplotsset{courbe/.style={axis lines=middle,axis equal image,
+  axis line style={Gris,-{Stealth[length=4pt]}},
+  xlabel={$x$},ylabel={$y$},ticklabel style={font=\scriptsize\sffamily,color=Gris},
+  every axis x label/.style={at={(ticklabel* cs:1)},anchor=west,font=\small},
+  every axis y label/.style={at={(ticklabel* cs:1)},anchor=south,font=\small},
+  samples=200,smooth}}
+\pgfplotsset{mini/.style={axis lines=middle,axis line style={Filet},xtick=\empty,ytick=\empty,width=3.9cm,height=3.9cm,
+  xmin=-1.15,xmax=1.15,ymin=-1.15,ymax=1.15,title style={font=\footnotesize\sffamily,yshift=-0.1cm},samples=100}}
+\tikzset{arcetude/.style={Bleu,line width=1.25pt},
+         reste/.style={BleuClair,line width=1pt},
+         tgte/.style={Ocre,line width=1pt},
+         asy/.style={Gris,dashed,line width=0.7pt},
+         pt/.style={circle,fill=Ink,inner sep=1.3pt},
+         >={Stealth[length=5pt]}}
+
+% ---------- diapositives de partie ----------
+% \partie{num}{titre}{question guide}{liste des parties du chapitre via \rm}
+\newcommand{\rmitem}[2]{\def\tmp{#1}%
+  \ifx\tmp\fichesec{\color{Bleu}\bfseries #1\quad #2}\else{\color{Gris!70}#1\quad #2}\fi\par\vspace{2pt}}
+\newcommand{\partie}[4]{%
+  \def\fichesec{#1}\section{#2}%
+  \begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[Bleu] (current page.north west) rectangle ([xshift=6.3cm]current page.south west);
+    \node[anchor=north west,text=white,font=\sffamily\bfseries\fontsize{40}{40}\selectfont] at ([xshift=0.8cm,yshift=-1.2cm]current page.north west) {#1};
+    \node[anchor=north west,text width=4.8cm,align=left,text=white,font=\sffamily\bfseries\Large] at ([xshift=0.8cm,yshift=-2.9cm]current page.north west) {\hyphenpenalty=10000\exhyphenpenalty=10000 #2\par};
+    \node[anchor=south west,text width=4.8cm,text=white!75!Bleu,font=\sffamily\scriptsize] at ([xshift=0.8cm,yshift=0.6cm]current page.south west) {\chapnom\\fiche \textbf{§#1}};
+  \end{tikzpicture}
+  \hspace*{5.5cm}\begin{minipage}{8.4cm}
+  {\sffamily\scriptsize\color{Ocre}\bfseries LA QUESTION}\par\vspace{2pt}
+  {\large #3}\par\vspace{0.7cm}
+  {\sffamily\scriptsize\color{Gris}\bfseries DANS CE CHAPITRE}\par\vspace{4pt}
+  {\sffamily\small #4}
+  \end{minipage}
+  \end{frame}}
+
+
+
+% ---------- exercices en séance : énoncé sur une diapositive, correction sur la suivante ----------
+\newcommand{\badgeexo}[1]{\tikz[baseline=(e.base)]\node[fill=Vert,text=white,font=\sffamily\bfseries\scriptsize,inner sep=2.5pt,rounded corners=1pt](e){EXERCICE #1};\hspace{0.4em}}
+\newcommand{\badgecor}[1]{\tikz[baseline=(e.base)]\node[draw=Vert,line width=0.8pt,text=Vert,font=\sffamily\bfseries\scriptsize,inner sep=2.2pt,rounded corners=1pt](e){CORRECTION #1};\hspace{0.4em}}
+\newtcolorbox{ENONCE}[1][]{sb,colback=Vert!6,borderline west={3pt}{0pt}{Vert},left=9pt,top=5pt,bottom=5pt,
+  before upper={{\sffamily\bfseries\scriptsize\color{Vert}À TOI\ifx\relax#1\relax\else\ \ ·\ \ \MakeUppercase{#1}\fi}\par\vspace{4pt}}}
+\newtcolorbox{INDICE}{sb,colback=white,colframe=Vert!60,boxrule=0.5pt,borderline={0.5pt}{0pt}{Vert!60,dashed},
+  before upper={\etiq{Vert}{Indice (si besoin)}}}
+\newtcolorbox{RAIS}[1][Le raisonnement]{sb,colback=Vert!5,borderline west={2pt}{0pt}{Vert},before upper={\etiq{Vert}{#1}}}
+\newtcolorbox{OUTIL}{sb,colback=Fond,borderline west={2pt}{0pt}{Bleu},before upper={\etiq{Bleu}{Propriété ou méthode utilisée}}}
+\newcommand{\etape}[1]{{\sffamily\bfseries\footnotesize\color{Vert}#1}\ }
+\newcommand{\objectif}[1]{\par\vspace{2pt}{\footnotesize\sffamily\color{Gris}Objectif : #1}}
+\newcommand{\Ker}{\operatorname{Ker}}\renewcommand{\Im}{\operatorname{Im}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GLn}[1]{\mathrm{GL}_n(#1)}
+\providecommand{\N}{\mathbb{N}}\providecommand{\ch}{\operatorname{ch}}\providecommand{\sh}{\operatorname{sh}}
+\providecommand{\ient}[2]{\llbracket #1,#2\rrbracket}
+\title{Le Collé --- Nombres complexes et trigonométrie}
+\providecommand{\dis}{\displaystyle}
+\renewcommand{\Re}{\operatorname{Re}}\providecommand{\U}{\mathbb{U}}
+\begin{document}
+
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Bleu] (current page.north west) rectangle (current page.south east);
+  \node[anchor=north west,text=white!70!Bleu,font=\sffamily\scriptsize] at ([xshift=1cm,yshift=-1.2cm]current page.north west)
+    {LE COLLÉ\ \ ·\ \ MATHÉMATIQUES PT\ \ ·\ \ CHAPITRE 0.7\ \ ·\ \ RAPPELS DE PREMIÈRE ANNÉE};
+  \node[anchor=north west,text=white,font=\sffamily\bfseries\fontsize{26}{30}\selectfont,text width=13cm] at ([xshift=1cm,yshift=-2.1cm]current page.north west)
+    {Nombres complexes et trigonométrie};
+  \fill[Ocre] ([xshift=1cm,yshift=-4.6cm]current page.north west) rectangle ([xshift=4cm,yshift=-4.65cm]current page.north west);
+  \node[anchor=north west,text=white!80!Bleu,font=\normalsize,text width=12.5cm] at ([xshift=1cm,yshift=-5cm]current page.north west)
+    {Présentation pour expliquer, avec six exercices à chercher en séance ;\\ le \textbf{livret} pour relire, la \textbf{fiche} pour réviser.
+     Mêmes parties (§1.1 à §1.7), mêmes notations.};
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Plan : deux séances de 2 h}
+\begin{columns}[T]
+\column{0.58\textwidth}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l l r@{}}
+\multicolumn{3}{@{}l}{\sffamily\bfseries\color{Ocre}Séance 1 --- calculer}\\
+\textbf{\color{Bleu}1.1} & Trigonométrie & \color{Vert}Ex.~1\\
+\textbf{\color{Bleu}1.2} & Forme algébrique, module & \color{Vert}Ex.~2\\
+\textbf{\color{Bleu}1.3} & $e^{i\theta}$, forme trigonométrique & \color{Vert}Ex.~3\\[2pt]
+\multicolumn{3}{@{}l}{\sffamily\bfseries\color{Ocre}Séance 2 --- utiliser}\\
+\textbf{\color{Bleu}1.4} & Trigonométrie par les complexes & \color{Vert}Ex.~4\\
+\textbf{\color{Bleu}1.5} & Équations, racines $n$-ièmes & \color{Vert}Ex.~5\\
+\textbf{\color{Bleu}1.6} & Exponentielle, géométrie & \color{Vert}Ex.~6\\
+\textbf{\color{Bleu}1.7} & Synthèse &
+\end{tabular}
+\column{0.38\textwidth}
+\begin{ASTU}[Le fil du chapitre]
+\small $e^{ia}e^{ib}=e^{i(a+b)}$ : toute la trigonométrie tient dans cette ligne.
+\end{ASTU}
+{\small\color{Gris}Sert partout en PT : équations différentielles, réduction, séries entières, courbes paramétrées.}
+\end{columns}
+\end{frame}
+
+\chapitre{Chapitre 0.7 · Nombres complexes}
+\newcommand{\rmI}{\rmitem{1.1}{Trigonométrie}\rmitem{1.2}{Forme algébrique}\rmitem{1.3}{Forme trigonométrique}
+  \rmitem{1.4}{Linéariser, sommer}\rmitem{1.5}{Équations}\rmitem{1.6}{Géométrie}\rmitem{1.7}{Synthèse}}
+
+\begin{frame}{Le problème : multiplier, c'est tourner}
+\begin{columns}[T]
+\column{0.52\textwidth}
+Un complexe $z=a+ib$ est un point du plan.\\[6pt]
+\pause
+Multiplier par $e^{i\theta}$ fait \textbf{tourner} ce point d'un angle $\theta$ autour de $O$.\\[6pt]
+\pause
+Conséquence : les formules d'addition de $\cos$ et $\sin$ se lisent dans $e^{i(a+b)}=e^{ia}e^{ib}$.
+\column{0.42\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.5]
+\draw[Filet] (-1.2,0)--(1.3,0) (0,-0.3)--(0,1.3);
+\draw[Gris,dashed] (0,0) circle (1);
+\draw[->,Bleu,line width=1pt] (0,0)--(20:1) node[right,font=\small]{$z$};
+\draw[->,Ocre,line width=1pt] (0,0)--(80:1) node[above,font=\small]{$e^{i\theta}z$};
+\draw[Vert,->] (20:0.45) arc (20:80:0.45);
+\node[Vert,font=\small] at (50:0.62) {$\theta$};
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+\partie{1.1}{Trigonométrie}{Quelles formules connaître, et comment résoudre $\cos u=\cos v$ ?}{\rmI}
+
+\begin{frame}{Valeurs, symétries, formules d'addition}
+\begin{PROP}[\livre{prop.~1.1}]
+$\cos\frac\pi6=\frac{\sqrt3}2$, $\cos\frac\pi4=\frac{\sqrt2}2$, $\cos\frac\pi3=\frac12$.\quad $\cos(\pi-x)=-\cos x$, $\sin(\pi-x)=\sin x$, $\cos\left(\frac\pi2-x\right)=\sin x$.
+\end{PROP}
+\pause
+\begin{FORM}[\livre{th.~1.2}]
+$\cos(a+b)=\cos a\cos b-\sin a\sin b$,\quad $\sin(a+b)=\sin a\cos b+\cos a\sin b$,\quad $\tan(a+b)=\dfrac{\tan a+\tan b}{1-\tan a\tan b}$.\\[3pt]
+Duplication : $\cos2a=2\cos^2a-1=1-2\sin^2a$,\quad $\sin2a=2\sin a\cos a$.
+\end{FORM}
+\pause
+\begin{PROP}[\livre{prop.~1.4}]
+$\cos u=\cos v\iff u\equiv v$ ou $u\equiv-v\ [2\pi]$ ;\ $\sin u=\sin v\iff u\equiv v$ ou $u\equiv\pi-v\ [2\pi]$ ;\ $\tan u=\tan v\iff u\equiv v\ [\pi]$.
+\end{PROP}
+\end{frame}
+
+\begin{frame}{\badgeexo{1}Une valeur, une équation}
+\begin{ENONCE}[10 min]
+1. Calculer $\cos\frac{5\pi}{12}$ et $\sin\frac{5\pi}{12}$, en écrivant $\frac{5\pi}{12}=\frac\pi4+\frac\pi6$.\\
+2. Résoudre dans $\R$ : $\sin 2x=\cos x$.
+\objectif{formules d'addition, puis se ramener à des équations de référence.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+2. $\sin2x=2\sin x\cos x$ : factoriser par $\cos x$.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{1}Une valeur, une équation}
+\etape{1.} $\cos\frac{5\pi}{12}=\frac{\sqrt2}2\cdot\frac{\sqrt3}2-\frac{\sqrt2}2\cdot\frac12=\frac{\sqrt6-\sqrt2}4$,\quad $\sin\frac{5\pi}{12}=\frac{\sqrt2}2\cdot\frac12+\frac{\sqrt2}2\cdot\frac{\sqrt3}2=\frac{\sqrt6+\sqrt2}4$.\\[4pt]
+\pause
+\etape{2.} $\cos x\,(2\sin x-1)=0$ : $\cos x=0\iff x\equiv\frac\pi2\ [\pi]$ ;\quad $\sin x=\frac12=\sin\frac\pi6\iff x\equiv\frac\pi6$ ou $x\equiv\frac{5\pi}6\ [2\pi]$.
+\begin{RAIS}[À retenir]
+Ne jamais diviser par $\cos x$ sans vérifier qu'il est non nul : on factorise.
+\end{RAIS}
+\end{frame}
+
+% =====================================================================
+\partie{1.2}{Forme algébrique, conjugué, module}{Comment calculer avec $z=a+ib$ ?}{\rmI}
+
+\begin{frame}{Conjugué et module}
+\begin{DEF}[\livre{déf.~1.6, 1.7, 1.9}]
+$z=a+ib$, $a=\Re z$, $b=\Im z$.\quad $\bar z=a-ib$.\quad $|z|=\sqrt{a^2+b^2}$, d'où $|z|^2=z\bar z$.
+\end{DEF}
+\pause
+\begin{PROP}[\livre{prop.~1.8, 1.10}]
+$\overline{z+z'}=\bar z+\bar z'$, $\overline{zz'}=\bar z\,\bar z'$ ;\quad $\Re z=\frac{z+\bar z}2$, $\Im z=\frac{z-\bar z}{2i}$ ;\quad $z\in\R\iff\bar z=z$ ;\quad $|zz'|=|z||z'|$.
+\end{PROP}
+\pause
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{FORM}[Inégalité triangulaire \livre{th.~1.11}]
+$\big||z|-|z'|\big|\leq|z+z'|\leq|z|+|z'|$.
+\end{FORM}
+\column{0.46\textwidth}
+\begin{METH}{Quotient \livre{méth.~1.2}}
+Multiplier haut et bas par le conjugué du dénominateur.
+\end{METH}
+\end{columns}
+\end{frame}
+
+\begin{frame}{\badgeexo{2}Quotient et imaginaire pur}
+\begin{ENONCE}[10 min]
+1. Écrire $\dfrac{2+i}{3-4i}$ sous forme algébrique.\\
+2. Soit $z$ de module $1$, $z\neq-1$. Montrer que $\dfrac{z-1}{z+1}$ est imaginaire pur.
+\objectif{conjugué du dénominateur ; caractériser un imaginaire pur par $\bar w=-w$.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+2. $|z|=1$ donne $\bar z=\frac1z$.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{2}Quotient et imaginaire pur}
+\etape{1.} $\dfrac{(2+i)(3+4i)}{9+16}=\dfrac{2+11i}{25}$.\\[4pt]
+\pause
+\etape{2.} $w=\frac{z-1}{z+1}$, $\bar w=\frac{\bar z-1}{\bar z+1}=\frac{\frac1z-1}{\frac1z+1}=\frac{1-z}{1+z}=-w$ : $w\in i\R$.
+\begin{RAIS}[À retenir]
+$w\in\R\iff\bar w=w$, $w\in i\R\iff\bar w=-w$ ; sur le cercle unité, $\bar z=1/z$.
+\end{RAIS}
+\end{frame}
+
+% =====================================================================
+\partie{1.3}{Exponentielle \texorpdfstring{$e^{i\theta}$}{e(i theta)}, forme trigonométrique}{Comment écrire $z=re^{i\theta}$, et qu'y gagne-t-on ?}{\rmI}
+
+\begin{frame}{$e^{i\theta}$, Euler, Moivre}
+\begin{DEF}[\livre{déf.~1.14}]
+$e^{i\theta}=\cos\theta+i\sin\theta$ ;\quad $e^{ia}e^{ib}=e^{i(a+b)}$, $|e^{i\theta}|=1$, $\overline{e^{i\theta}}=e^{-i\theta}$.
+\end{DEF}
+\pause
+\begin{FORM}[Euler et Moivre \livre{th.~1.16}]
+$\cos\theta=\dfrac{e^{i\theta}+e^{-i\theta}}2$,\quad $\sin\theta=\dfrac{e^{i\theta}-e^{-i\theta}}{2i}$,\quad $(\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta$.
+\end{FORM}
+\pause
+\begin{PROP}[Argument \livre{déf.~1.17, prop.~1.18}]
+$z\neq0$ s'écrit $z=re^{i\theta}$, $r=|z|$, $\theta$ unique modulo $2\pi$.\quad $\arg(zz')\equiv\arg z+\arg z'$, $\arg\frac1z\equiv-\arg z\ [2\pi]$.
+\end{PROP}
+\end{frame}
+
+\begin{frame}{Deux méthodes à connaître}
+\begin{METH}{Angle moitié \livre{méth.~1.5}}
+$1+e^{i\theta}=e^{i\theta/2}\big(e^{-i\theta/2}+e^{i\theta/2}\big)=2\cos\tfrac\theta2\,e^{i\theta/2}$,\qquad $1-e^{i\theta}=-2i\sin\tfrac\theta2\,e^{i\theta/2}$.
+\end{METH}
+\pause
+\begin{METH}{$a\cos t+b\sin t$ \livre{prop.~1.19}}
+Écrire $a+ib=Re^{i\varphi}$ : alors $a\cos t+b\sin t=\Re\big((a-ib)e^{it}\big)=R\cos(t-\varphi)$.
+\end{METH}
+\pause
+\begin{PIEGE}
+$-2e^{i\pi/5}$ n'est pas sous forme trigonométrique : le module doit être positif. $-2e^{i\pi/5}=2e^{i6\pi/5}$.
+\end{PIEGE}
+\end{frame}
+
+\begin{frame}{\badgeexo{3}Puissance et équation trigonométrique}
+\begin{ENONCE}[10 min]
+1. Calculer $(1+i)^{10}$.\\
+2. Résoudre dans $\R$ : $\cos t+\sqrt3\sin t=\sqrt2$.
+\objectif{passer par la forme trigonométrique.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+1. $1+i=\sqrt2e^{i\pi/4}$.\quad 2. $1+i\sqrt3=2e^{i\pi/3}$.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{3}Puissance et équation trigonométrique}
+\etape{1.} $(1+i)^{10}=2^5e^{10i\pi/4}=32\,e^{i\pi/2}\,e^{2i\pi}=32i$.\\[4pt]
+\pause
+\etape{2.} $\cos t+\sqrt3\sin t=2\cos\left(t-\frac\pi3\right)$. Équation : $\cos\left(t-\frac\pi3\right)=\frac{\sqrt2}2=\cos\frac\pi4$,\\
+donc $t-\frac\pi3\equiv\pm\frac\pi4\ [2\pi]$ :\quad $t\equiv\frac{7\pi}{12}$ ou $t\equiv\frac\pi{12}\ [2\pi]$.
+\begin{RAIS}[À retenir]
+Une combinaison $a\cos t+b\sin t$ est un seul cosinus, d'amplitude $\sqrt{a^2+b^2}$.
+\end{RAIS}
+\end{frame}
+
+% =====================================================================
+\partie{1.4}{Trigonométrie par les complexes}{Comment linéariser $\cos^n$ et calculer $\sum\cos(k\theta)$ ?}{\rmI}
+
+\begin{frame}{Linéariser, développer, sommer}
+\begin{METH}{Linéariser \livre{méth.~1.6}}
+Euler, binôme, puis regrouper $e^{ik\theta}+e^{-ik\theta}=2\cos k\theta$.\quad Ex. : $\cos^3\theta=\frac14\cos3\theta+\frac34\cos\theta$.
+\end{METH}
+\pause
+\begin{METH}{Développer $\cos n\theta$ \livre{méth.~1.7}}
+Moivre : $\cos n\theta=\Re\big((\cos\theta+i\sin\theta)^n\big)$, puis binôme.\quad Ex. : $\cos3\theta=4\cos^3\theta-3\cos\theta$.
+\end{METH}
+\pause
+\begin{METH}{Sommes trigonométriques \livre{méth.~1.8}}
+$\sum\cos k\theta=\Re\sum e^{ik\theta}$ : somme géométrique (ou binôme), puis angle moitié.
+\end{METH}
+\end{frame}
+
+\begin{frame}{\badgeexo{4}Linéarisation et somme binomiale}
+\begin{ENONCE}[12 min]
+1. Linéariser $\cos^2\theta\,\sin^2\theta$.\\
+2. Pour $n\in\N$, calculer $\dis S_n=\sum_{k=0}^n\binom nk\cos(k\theta)$.
+\objectif{Euler et le binôme, puis l'angle moitié.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+1. $\cos\theta\sin\theta=\frac12\sin2\theta$.\quad 2. $S_n=\Re\big((1+e^{i\theta})^n\big)$.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{4}Linéarisation et somme binomiale}
+\etape{1.} $\cos^2\theta\sin^2\theta=\frac14\sin^22\theta=\frac18(1-\cos4\theta)$.\\[4pt]
+\pause
+\etape{2.} $\sum_k\binom nke^{ik\theta}=(1+e^{i\theta})^n=\left(2\cos\frac\theta2\,e^{i\theta/2}\right)^n=2^n\cos^n\frac\theta2\,e^{in\theta/2}$,\\
+d'où, en prenant la partie réelle :\quad $\boxed{S_n=2^n\cos^n\frac\theta2\,\cos\frac{n\theta}2}$.
+\begin{RAIS}[À retenir]
+Une somme de cosinus est la partie réelle d'une somme d'exponentielles, plus facile à calculer.
+\end{RAIS}
+\end{frame}
+
+% =====================================================================
+\partie{1.5}{Équations : second degré, racines \texorpdfstring{$n$}{n}-ièmes}{Comment résoudre $az^2+bz+c=0$ et $z^n=a$ dans $\C$ ?}{\rmI}
+
+\begin{frame}{Second degré et racines $n$-ièmes}
+\begin{FORM}[\livre{th.~1.24}]
+$az^2+bz+c=0$, $\Delta=b^2-4ac$, $\delta^2=\Delta$ : racines $\dfrac{-b\pm\delta}{2a}$ ;\quad somme $-\frac ba$, produit $\frac ca$.
+\end{FORM}
+\pause
+\begin{METH}{Racine carrée de $\Delta=u+iv$ \livre{méth.~1.9}}
+$\delta=x+iy$ : $x^2-y^2=u$, $x^2+y^2=|\Delta|$, $2xy=v$ (signe de $xy$).
+\end{METH}
+\pause
+\begin{PROP}[Racines $n$-ièmes \livre{th.~1.26, 1.27}]
+$\U_n=\{e^{2ik\pi/n},\ 0\leq k\leq n-1\}$, de somme nulle si $n\geq2$. Si $a=re^{i\alpha}\neq0$, $z^n=a$ a $n$ solutions $r^{1/n}e^{i\alpha/n}\omega$, $\omega\in\U_n$.
+\end{PROP}
+\end{frame}
+
+\begin{frame}{\badgeexo{5}Deux équations}
+\begin{ENONCE}[10 min]
+1. Résoudre dans $\C$ : $z^3=8i$.\\
+2. Soit $\theta\in\R$. Résoudre dans $\C$ : $z^2-2\cos\theta\, z+1=0$.
+\objectif{forme trigonométrique pour $z^n=a$ ; discriminant et somme/produit pour le second degré.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+1. $8i=8e^{i\pi/2}$.\quad 2. $\Delta=-4\sin^2\theta$.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{5}Deux équations}
+\etape{1.} Une solution : $2e^{i\pi/6}=\sqrt3+i$. Les autres : multiplier par $j$ et $j^2$.\\
+$z\in\{\sqrt3+i,\ -\sqrt3+i,\ -2i\}$.\\[4pt]
+\pause
+\etape{2.} $\Delta=4\cos^2\theta-4=(2i\sin\theta)^2$ : $z=\cos\theta\pm i\sin\theta$, soit $z=e^{i\theta}$ ou $z=e^{-i\theta}$.\\
+Contrôle : somme $2\cos\theta$, produit $1$.
+\begin{RAIS}[À retenir]
+Une solution de $z^n=a$ suffit : on obtient les autres en multipliant par les racines $n$-ièmes de l'unité.
+\end{RAIS}
+\end{frame}
+
+% =====================================================================
+\partie{1.6}{Exponentielle complexe et géométrie}{Que dit un quotient $\frac{c-a}{b-a}$ sur une figure ?}{\rmI}
+
+\begin{frame}{Exponentielle complexe, angles, transformations}
+\begin{DEF}[\livre{déf.~1.28, prop.~1.29}]
+$e^{x+iy}=e^xe^{iy}$ ;\quad $|e^z|=e^{\Re z}$, $\arg e^z\equiv\Im z$ ;\quad $e^z=e^{z'}\iff z-z'\in2i\pi\Z$.
+\end{DEF}
+\pause
+\begin{PROP}[\livre{prop.~1.30}]
+$A,B,C$ distincts : $\left|\frac{c-a}{b-a}\right|=\frac{AC}{AB}$ et $\arg\frac{c-a}{b-a}\equiv(\vv{AB},\vv{AC})\ [2\pi]$.\\
+Alignés $\iff\frac{c-a}{b-a}\in\R$ ;\quad $(AB)\perp(AC)\iff\frac{c-a}{b-a}\in i\R$.
+\end{PROP}
+\pause
+\begin{PROP}[\livre{prop.~1.31}]
+$z\mapsto z+b$ : translation ;\quad $z\mapsto\omega+e^{i\theta}(z-\omega)$ : rotation de centre $\omega$ ;\quad $z\mapsto\bar z$ : symétrie par rapport à $(Ox)$.
+\end{PROP}
+\end{frame}
+
+\begin{frame}{\badgeexo{6}Triangle équilatéral et rotation}
+\begin{ENONCE}[10 min]
+1. Trouver $c$ pour que le triangle de sommets $0$, $2$, $c$ soit équilatéral direct.\\
+2. Image de $0$ par la rotation de centre $\Omega(1+i)$ et d'angle $\frac\pi2$.\\
+3. Résoudre $e^z=-1$.
+\objectif{traduire une figure par un produit par $e^{i\theta}$.}
+\end{ENONCE}
+\pause
+\begin{INDICE}
+1. Équilatéral direct $(A,B,C)$ : $c-a=e^{i\pi/3}(b-a)$.
+\end{INDICE}
+\end{frame}
+
+\begin{frame}{\badgecor{6}Triangle équilatéral et rotation}
+\etape{1.} $c=e^{i\pi/3}\cdot2=1+i\sqrt3$.\\[3pt]
+\pause
+\etape{2.} $z'=1+i+i\,(0-1-i)=1+i-i+1=2$.\\[3pt]
+\pause
+\etape{3.} $e^z=e^{i\pi}\iff z\in i\pi+2i\pi\Z$ : $z=(2k+1)i\pi$, $k\in\Z$.
+\begin{RAIS}[À retenir]
+Une rotation de centre $\omega$ : on se ramène à l'origine ($z-\omega$), on tourne, on revient.
+\end{RAIS}
+\end{frame}
+
+% =====================================================================
+\partie{1.7}{Synthèse}{Face à un calcul complexe ou trigonométrique, par quoi commencer ?}{\rmI}
+
+\begin{frame}{Quelle méthode ?}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.42\textwidth}p{0.52\textwidth}@{}}
+\toprule
+\textbf{On veut} & \textbf{Outil}\\\midrule
+un quotient sous forme algébrique & conjugué du dénominateur\\
+une puissance, un produit & forme trigonométrique $re^{i\theta}$\\
+$1\pm e^{i\theta}$, $e^{ip}\pm e^{iq}$ & angle moitié\\
+$\cos^n\theta$ en somme de $\cos k\theta$ & Euler, binôme (linéariser)\\
+$\cos n\theta$ en fonction de $\cos\theta$ & Moivre, binôme (développer)\\
+$\sum\cos k\theta$ & partie réelle d'une somme géométrique\\
+$z^n=a$ & une solution, puis $\U_n$\\
+alignement, orthogonalité & $\frac{c-a}{b-a}$ réel, imaginaire pur\\
+\bottomrule
+\end{tabular}
+\pause
+\begin{RETENIR}
+Module positif dans $re^{i\theta}$ ; argument défini modulo $2\pi$ ; ne pas diviser par une quantité qui peut s'annuler.
+\end{RETENIR}
+\end{frame}
+
+\end{document}

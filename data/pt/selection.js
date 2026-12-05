@@ -1408,6 +1408,142 @@ LC.selection = {
    }
   ]
  },
+ "complexes": {
+  "doc": "selection-complexes",
+  "problemes": [
+   {
+    "id": "cxn-8",
+    "num": 1,
+    "etape": "Mise en application",
+    "titre": "Somme de cosinus en progression",
+    "difficulte": 2,
+    "duree": 20,
+    "origine": "Exercice complémentaire · TD complet, exercice 12",
+    "notions": [
+     "somme trigonométrique",
+     "somme géométrique",
+     "angle moitié"
+    ],
+    "objectifs": "Calculer une somme de cosinus comme partie réelle d'une somme géométrique : la méthode à connaître.",
+    "prerequis": [
+     "Formule d'Euler",
+     "Somme géométrique"
+    ],
+    "indications": [
+     "$\\cos(a+kb)=\\Re\\left(e^{ia}\\left(e^{ib}\\right)^k\\right)$.",
+     "$e^{i\\varphi}-1=2i\\sin\\frac\\varphi2 e^{i\\varphi/2}$."
+    ],
+    "page": 2,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "cxn-7",
+    "num": 2,
+    "etape": "Méthodes classiques",
+    "titre": "$\\cos5\\theta$ et la valeur de $\\cos\\frac\\pi{10}$",
+    "difficulte": 2,
+    "duree": 20,
+    "origine": "Exercice complémentaire · TD complet, exercice 11",
+    "notions": [
+     "formule de Moivre",
+     "binôme",
+     "valeur exacte"
+    ],
+    "objectifs": "Développer $\\cos n\\theta$ par Moivre, puis en tirer une valeur exacte en choisissant la bonne racine.",
+    "prerequis": [
+     "Formule de Moivre",
+     "Binôme de Newton"
+    ],
+    "indications": [
+     "$\\cos5\\theta=\\Re\\big((\\cos\\theta+i\\sin\\theta)^5\\big)$ ; remplacer $\\sin^2\\theta$ par $1-\\cos^2\\theta$.",
+     "$\\cos\\frac\\pi2=0$ ; comparer à $\\cos^2\\frac\\pi4=\\frac12$ pour choisir la racine."
+    ],
+    "page": 3,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "cxn-11",
+    "num": 3,
+    "etape": "Approfondissement",
+    "titre": "La valeur de $\\cos\\frac{2\\pi}5$",
+    "difficulte": 2,
+    "duree": 20,
+    "origine": "Exercice complémentaire · TD complet, exercice 15",
+    "notions": [
+     "racines de l'unité",
+     "somme et produit",
+     "valeur exacte"
+    ],
+    "objectifs": "Exploiter la somme nulle des racines cinquièmes de l'unité pour obtenir une valeur exacte.",
+    "prerequis": [
+     "Racines $n$-ièmes de l'unité",
+     "Relations entre racines et coefficients"
+    ],
+    "indications": [
+     "$\\omega^5=1$ donne $\\omega^6=\\omega$ et $\\omega^7=\\omega^2$.",
+     "$\\omega^4=\\bar\\omega$, donc $a=2\\cos\\frac{2\\pi}5>0$."
+    ],
+    "page": 4,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "cxn-10",
+    "num": 4,
+    "etape": "Problème de synthèse",
+    "titre": "Racines $n$-ièmes",
+    "difficulte": 3,
+    "duree": 30,
+    "origine": "Exercice complémentaire · TD complet, exercice 18",
+    "notions": [
+     "racines $n$-ièmes",
+     "forme trigonométrique",
+     "angle moitié"
+    ],
+    "objectifs": "Résoudre $z^n=a$ et une équation $A^n=B^n$ en se ramenant aux racines de l'unité.",
+    "prerequis": [
+     "Racines $n$-ièmes",
+     "Angle moitié"
+    ],
+    "indications": [
+     "1. $-8+8i\\sqrt3=16e^{2i\\pi/3}$.",
+     "2. Écarter $z=1$, puis poser $\\frac{z+1}{z-1}=\\omega\\in\\U_n$, $\\omega\\neq1$.",
+     "2. $\\frac{\\omega+1}{\\omega-1}$ par l'angle moitié."
+    ],
+    "page": 5,
+    "pageIndication": 7,
+    "pageCorrige": 9
+   },
+   {
+    "id": "cxn-17",
+    "num": 5,
+    "etape": "Niveau DS / concours",
+    "titre": "Les cordes d'un polygone régulier",
+    "difficulte": 3,
+    "duree": 25,
+    "origine": "Exercice complémentaire · TD complet, exercice 23",
+    "notions": [
+     "racines de l'unité",
+     "somme trigonométrique",
+     "angle moitié"
+    ],
+    "objectifs": "Calculer une somme de distances par une somme géométrique : géométrie et trigonométrie réunies.",
+    "prerequis": [
+     "Angle moitié",
+     "Somme géométrique"
+    ],
+    "indications": [
+     "$\\left|e^{2ik\\pi/n}-1\\right|=2\\sin\\frac{k\\pi}n$ pour $0\\leq k\\leq n-1$.",
+     "Partie imaginaire de $\\sum q^k$ avec $q=e^{i\\pi/n}$, $q^n=-1$."
+    ],
+    "page": 6,
+    "pageIndication": 7,
+    "pageCorrige": 9
+   }
+  ]
+ },
  "al": {
   "doc": "selection-al",
   "problemes": [

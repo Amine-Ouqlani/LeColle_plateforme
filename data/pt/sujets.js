@@ -11,7 +11,7 @@
 window.LC = window.LC || {};
 
 LC.themes = [
-  ["calculs", "Calculs algébriques"], ["suites", "Nombres réels et suites"], ["limites", "Limites et continuité"], ["derivabilite", "Dérivabilité"], ["primitives", "Primitives et équations différentielles"], ["dl", "Comparaisons et développements limités"], ["al", "Algèbre linéaire"], ["determinants", "Déterminants"], ["red", "Réduction"],
+  ["calculs", "Calculs algébriques"], ["suites", "Nombres réels et suites"], ["limites", "Limites et continuité"], ["derivabilite", "Dérivabilité"], ["primitives", "Primitives et équations différentielles"], ["dl", "Comparaisons et développements limités"], ["complexes", "Nombres complexes et trigonométrie"], ["al", "Algèbre linéaire"], ["determinants", "Déterminants"], ["red", "Réduction"],
   ["ed", "Équations différentielles"], ["courbes", "Courbes paramétrées"], ["metrique", "Propriétés métriques, enveloppes"],
   ["prehilbert", "Espaces préhilbertiens"], ["isometries", "Isométries"], ["euclidien", "Espaces euclidiens"], ["probas", "Espaces probabilisés"], ["va", "Variables aléatoires"], ["proba", "Probabilités"], ["series", "Séries numériques"], ["se", "Séries entières"],
   ["integrales", "Intégrales généralisées et à paramètre"], ["analyse", "Fonctions, suites, développements limités"],
@@ -45,7 +45,7 @@ LC.epreuves = {
     S(2026, "B", true, [], [
       ["Exercice 1, parties A et D", ["al"], "Un sous-espace $H$ de $\\R_3[X]$ défini par une condition sur les dérivées en 0, un endomorphisme de $H$ et sa matrice dans plusieurs bases."],
       ["Exercice 1, parties B et C", ["euclidien", "prehilbert", "isometries"], "Produit scalaire sur $\\R_3[X]$, base orthonormée, projeté orthogonal ; matrice d'une rotation de $\\R^3$ et ses puissances."],
-      ["Exercice 2, parties A à C", ["coniques", "geometrie"], "Conique définie par foyer, directrice et excentricité, étudiée avec les nombres complexes ; équation réduite, éléments caractéristiques, tangente, tracé."],
+      ["Exercice 2, parties A à C", ["coniques", "geometrie", "complexes"], "Conique définie par foyer, directrice et excentricité, étudiée avec les nombres complexes ; équation réduite, éléments caractéristiques, tangente, tracé."],
       ["Exercice 2, partie D", ["surfaces"], "Le cône $-3x^2+y^2+3z^2=0$ : points réguliers, plan tangent, sections planes, surface de révolution."]]),
     S(2026, "C", true, [], [
       ["Préambule", ["analyse", "dl"], "Dérivées successives et primitives de $t/(t_0-t)$, formule de Taylor-Young, développements limités de $1/(1-t)$ et $\\ln(1-t)$."],
@@ -117,7 +117,7 @@ LC.epreuves = {
       ["Algèbre, parties II et III", ["euclidien", "red"], "Valeur propre de plus grand module d'une matrice symétrique ; quotients de Rayleigh et caractérisation min-max des valeurs propres."]]),
     S(2021, "B", true, [], [
       ["Première partie", ["courbes", "euclidien", "isometries"], "Un manège : courbe paramétrée de l'espace (vitesse, accélération, tangente), matrice orthogonale et changement de repère."],
-      ["Deuxième partie", ["courbes", "metrique", "geometrie"], "Rotations et homothéties avec les complexes ; étude complète d'une courbe plane (la deltoïde) : point singulier, longueur, développée."]]),
+      ["Deuxième partie", ["courbes", "metrique", "geometrie", "complexes"], "Rotations et homothéties avec les complexes ; étude complète d'une courbe plane (la deltoïde) : point singulier, longueur, développée."]]),
     S(2021, "C", true, ["a5a9bd46cc2c7103ae04", "43a055b9bf40640c453d"], [
       ["Préambule", ["ed", "analyse"], "Résolution de $y'+2xy=0$ ; dérivées successives de $e^{-x^2}$ et polynômes associés."],
       ["Partie I", ["integrales", "euclidien", "prehilbert"], "Intégrales $\\int x^ne^{-x^2}\\,\\mathrm dx$ ; produit scalaire sur $\\R[X]$ et Gram-Schmidt."],
@@ -205,7 +205,7 @@ LC.epreuves = {
     S(2015, "B", false, ["337cfe3170d82335f25a"], [
       ["Partie I", ["surfaces"], "Plan tangent à une surface $f(x,y,z)=0$ ; tangente à son intersection avec un plan."],
       ["Partie II", ["courbes", "metrique"], "Courbe paramétrée : normale, développée, cercle de courbure."],
-      ["Partie III", ["geometrie"], "Puissance d'un point par rapport à un cercle, axe radical, points cocycliques avec les complexes."],
+      ["Partie III", ["geometrie", "complexes"], "Puissance d'un point par rapport à un cercle, axe radical, points cocycliques avec les complexes."],
       ["Partie IV", ["red", "al"], "Un endomorphisme de $\\R_n[X]$ défini par des valeurs en $-1$, $0$, $1$ : noyau, image, valeurs propres, diagonalisabilité."]]),
     S(2015, "C", false, [], [
       ["Partie I", ["analyse", "integrales"], "Encadrements de l'exponentielle et convergence de l'intégrale de Gauss."],

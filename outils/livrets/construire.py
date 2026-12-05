@@ -38,6 +38,8 @@ CHAPITRES = [
          livret='livre-primitives', presentation='presentation-primitives', fiche='fiche-primitives'),
     dict(num='0.6', id='dl', titre='Comparaisons et développements limités',
          livret='livre-dl', presentation='presentation-dl', fiche='fiche-dl'),
+    dict(num='0.7', id='complexes', titre='Nombres complexes et trigonométrie',
+         livret='livre-complexes', presentation='presentation-complexes', fiche='fiche-complexes'),
     dict(num=1, id='al', titre='Algèbre linéaire',
          livret='livre-algebre-lineaire', presentation='presentation-algebre-lineaire', fiche='fiche-algebre-lineaire'),
     dict(num=2, id='determinants', titre='Déterminants',
@@ -178,7 +180,7 @@ COULEURS = r'''\definecolor{Ink}{HTML}{1C2533}\definecolor{Bleu}{HTML}{1F3A5F}\d
 
 def couverture_livret(debuts):
     lignes = '\n'.join(
-        r'{\color{BleuClair}\sffamily\bfseries' + (r'\Huge ' if len(CHAPITRES) <= 14 else r'\LARGE ') + str(c['num']) + r'} & {\sffamily\bfseries' + (r'\Large' if len(CHAPITRES) <= 14 else r'\large') + r'\color{Ink}' + c['titre'] +
+        r'\leavevmode{\color{BleuClair}\sffamily\bfseries' + (r'\Huge ' if len(CHAPITRES) <= 14 else r'\LARGE ') + str(c['num']) + r'} & \leavevmode{\sffamily\bfseries' + (r'\Large' if len(CHAPITRES) <= 14 else r'\large') + r'\color{Ink}' + c['titre'] +
         ((r'}\newline{\small\color{Gris}livret du chapitre · ' + str(npages(os.path.join(BUILD, c['livret'] + '.pdf'))) + r' pages}')
          if len(CHAPITRES) <= 16 else
          (r'}\quad{\small\color{Gris}' + str(npages(os.path.join(BUILD, c['livret'] + '.pdf'))) + r' p.}')) +
@@ -227,8 +229,14 @@ chacune de ses parties). Le livret de chaque chapitre se télécharge aussi sép
 
 def couverture_presentations(debuts, statique):
     decks = [c for c in CHAPITRES if c['presentation']]
-    lignes = '\n'.join(r'{\color{BleuClair}\bfseries\Large ' + str(c['num']) + r'} & {\bfseries\large\color{Ink}' + c['titre'] +
-                       r'} & {\large\color{Bleu}' + str(d) + r'}\\[0.25cm]' for c, d in zip(decks, debuts))
+    # sommaire sur deux colonnes : au-delà d'une dizaine de chapitres, une seule colonne déborde de la diapositive
+    lig = [r'\leavevmode{\color{BleuClair}\bfseries ' + str(c['num']) + r'} & \leavevmode{\bfseries\color{Ink}' + c['titre'] +
+           r'} & {\color{Bleu}' + str(d) + r'}\\[0.12cm]' for c, d in zip(decks, debuts)]
+    moitie = (len(lig) + 1) // 2
+    tab = lambda l: (r'\begin{tabular}[t]{@{}p{0.5cm}>{\raggedright\arraybackslash}p{3.6cm}r@{}}' + '\n' +
+                     r'& \leavevmode{\scriptsize\color{Gris}CHAPITRE} & {\scriptsize\color{Gris}DIAPO.}\\[0.1cm]' + '\n' + '\n'.join(l) + '\n' + r'\end{tabular}')
+    lignes = (r'{\footnotesize\begin{minipage}[t]{0.47\linewidth}' + '\n' + tab(lig[:moitie]) + r'\end{minipage}\hfill\begin{minipage}[t]{0.47\linewidth}'
+              + '\n' + tab(lig[moitie:]) + r'\end{minipage}}')
     tex = r'''\documentclass[aspectratio=169,11pt]{beamer}
 \usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage[scaled=0.92]{helvet}\usepackage{tikz,array}
 ''' + COULEURS + r'''
@@ -249,12 +257,9 @@ def couverture_presentations(debuts, statique):
 \end{frame}
 \begin{frame}[plain]
 \vspace*{0.4cm}\hspace*{0.6cm}{\sffamily\bfseries\Large\color{Bleu}Sommaire}\par\vspace{0.1cm}
-\hspace*{0.6cm}{\color{Ocre}\rule{2.6cm}{1.2pt}}\par\vspace{0.6cm}
-\hspace*{0.6cm}\begin{tabular}{@{}p{0.9cm}p{9.6cm}r@{}}
-& {\scriptsize\color{Gris}CHAPITRE} & {\scriptsize\color{Gris}DIAPOSITIVE}\\[0.15cm]
-''' + lignes + r'''
-\end{tabular}
-\par\vspace{0.5cm}\hspace*{0.6cm}{\footnotesize\color{Gris}Numéros de diapositive du fichier PDF ; les signets mènent à chaque chapitre et à chacune de ses parties.}
+\hspace*{0.6cm}{\color{Ocre}\rule{2.6cm}{1.2pt}}\par\vspace{0.3cm}
+\hspace*{0.6cm}\begin{minipage}{0.9\linewidth}''' + lignes + r'''\end{minipage}
+\par\vspace{0.3cm}\hspace*{0.6cm}{\footnotesize\color{Gris}Numéros de diapositive du fichier PDF ; les signets mènent à chaque chapitre et à chacune de ses parties.}
 \end{frame}
 \end{document}
 '''

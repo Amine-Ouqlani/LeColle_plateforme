@@ -1265,6 +1265,221 @@ LC.chapitres = [
     ]
   },
   {
+    "id": "complexes",
+    "num": "0.7",
+    "bilan": {
+      "doc": "bilan-complexes",
+      "corrige": 2,
+      "duree": 20
+    },
+    "titre": "Nombres complexes et trigonométrie",
+    "accroche": "Formules de trigonométrie, module, forme trigonométrique, racines de l'unité. Multiplier par $e^{i\\theta}$, c'est tourner : l'outil des équations différentielles, de la réduction et des séries entières.",
+    "statut": "complet",
+    "td": {
+      "doc": "td-complexes",
+      "corrections": "td-complexes-corrections"
+    },
+    "prerequis": [
+      "Cercle trigonométrique, valeurs remarquables de $\\cos$ et $\\sin$.",
+      "Calculs algébriques (chapitre 0.1) : somme géométrique, binôme de Newton.",
+      "Équation du second degré à coefficients réels."
+    ],
+    "cours": {
+      "doc": "livre-complexes",
+      "debut": 4,
+      "fin": 14,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Trigonométrie",
+          "page": 4
+        },
+        {
+          "num": "1.2",
+          "titre": "Forme algébrique, conjugué, module",
+          "page": 6
+        },
+        {
+          "num": "1.3",
+          "titre": "Exponentielle $e^{i\\theta}$, forme trigonométrique",
+          "page": 8
+        },
+        {
+          "num": "1.4",
+          "titre": "Trigonométrie par les complexes",
+          "page": 9
+        },
+        {
+          "num": "1.5",
+          "titre": "Équations : second degré, racines $n$-ièmes",
+          "page": 11
+        },
+        {
+          "num": "1.6",
+          "titre": "Exponentielle complexe et géométrie",
+          "page": 12
+        },
+        {
+          "num": "1.7",
+          "titre": "Quelle méthode ? Synthèse",
+          "page": 13
+        }
+      ],
+      "corriges": {
+        "debut": 15,
+        "fin": 16
+      }
+    },
+    "fiche": {
+      "doc": "fiche-complexes",
+      "debut": 1,
+      "fin": 2,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Trigonométrie",
+          "page": 1
+        },
+        {
+          "num": "1.2",
+          "titre": "Forme algébrique, conjugué, module",
+          "page": 1
+        },
+        {
+          "num": "1.3",
+          "titre": "Exponentielle $e^{i\\theta}$, forme trigonométrique",
+          "page": 1
+        },
+        {
+          "num": "1.4",
+          "titre": "Trigonométrie par les complexes",
+          "page": 1
+        },
+        {
+          "num": "1.5",
+          "titre": "Équations : second degré, racines $n$-ièmes",
+          "page": 1
+        },
+        {
+          "num": "1.6",
+          "titre": "Exponentielle complexe et géométrie",
+          "page": 2
+        },
+        {
+          "num": "1.7",
+          "titre": "Quelle méthode ? Synthèse",
+          "page": 2
+        }
+      ]
+    },
+    "presentation": {
+      "doc": "presentation-complexes",
+      "debut": 1,
+      "fin": 60,
+      "statique": {
+        "doc": "presentation-complexes-statique",
+        "debut": 1,
+        "fin": 30
+      },
+      "exercices": 6,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Trigonométrie",
+          "page": 6,
+          "pageStatique": 4
+        },
+        {
+          "num": "1.2",
+          "titre": "Forme algébrique, module",
+          "page": 14,
+          "pageStatique": 8
+        },
+        {
+          "num": "1.3",
+          "titre": "Forme trigonométrique",
+          "page": 22,
+          "pageStatique": 12
+        },
+        {
+          "num": "1.4",
+          "titre": "Linéariser, sommer",
+          "page": 33,
+          "pageStatique": 17
+        },
+        {
+          "num": "1.5",
+          "titre": "Équations",
+          "page": 41,
+          "pageStatique": 21
+        },
+        {
+          "num": "1.6",
+          "titre": "Géométrie",
+          "page": 49,
+          "pageStatique": 25
+        },
+        {
+          "num": "1.7",
+          "titre": "Synthèse",
+          "page": 58,
+          "pageStatique": 29
+        }
+      ]
+    },
+    "erreurs": [
+      "Écrire $z=re^{i\\theta}$ avec $r<0$ : le module est toujours positif, le signe passe dans l'argument ($-2e^{i\\alpha}=2e^{i(\\alpha+\\pi)}$).",
+      "Résoudre $\\cos u=\\cos v$ par $u\\equiv v$ seulement : il manque la famille $u\\equiv-v\\ [2\\pi]$.",
+      "Croire que $|z+z'|=|z|+|z'|$ : seule l'inégalité triangulaire est vraie.",
+      "Comparer deux complexes (« $z\\leq z'$ ») ou écrire $\\sqrt z$ pour $z$ complexe : il n'y a pas d'ordre dans $\\C$.",
+      "Diviser par $\\cos x$ ou par $z+1$ sans vérifier qu'ils sont non nuls : on factorise.",
+      "Pour $z^n=a$, ne donner qu'une solution : il y en a $n$, obtenues en multipliant par les racines $n$-ièmes de l'unité.",
+      "Oublier que l'argument n'est défini que modulo $2\\pi$, et qu'en divisant $2x\\equiv\\alpha\\ [2\\pi]$ par $2$ on obtient $x$ modulo $\\pi$."
+    ],
+    "flash": [
+      {
+        "q": "$\\cos(a+b)$ et $\\sin(a+b)$ ?",
+        "r": "$\\cos a\\cos b-\\sin a\\sin b$ et $\\sin a\\cos b+\\cos a\\sin b$."
+      },
+      {
+        "q": "Solutions de $\\cos u=\\cos v$ ?",
+        "r": "$u\\equiv v$ ou $u\\equiv-v\\ [2\\pi]$."
+      },
+      {
+        "q": "Comment écrire $\\frac1{a+ib}$ sous forme algébrique ?",
+        "r": "Multiplier par le conjugué : $\\frac{a-ib}{a^2+b^2}$."
+      },
+      {
+        "q": "Formules d'Euler ?",
+        "r": "$\\cos\\theta=\\frac{e^{i\\theta}+e^{-i\\theta}}2$, $\\sin\\theta=\\frac{e^{i\\theta}-e^{-i\\theta}}{2i}$."
+      },
+      {
+        "q": "Factoriser $1+e^{i\\theta}$ ?",
+        "r": "Angle moitié : $2\\cos\\frac\\theta2\\,e^{i\\theta/2}$."
+      },
+      {
+        "q": "$a\\cos t+b\\sin t$ en un seul cosinus ?",
+        "r": "$R\\cos(t-\\varphi)$ où $a+ib=Re^{i\\varphi}$."
+      },
+      {
+        "q": "Racines $n$-ièmes de l'unité ?",
+        "r": "$e^{2ik\\pi/n}$, $0\\leq k\\leq n-1$ ; leur somme est nulle pour $n\\geq2$."
+      },
+      {
+        "q": "Propriétés de $j=e^{2i\\pi/3}$ ?",
+        "r": "$j^3=1$, $1+j+j^2=0$, $\\bar j=j^2$."
+      },
+      {
+        "q": "Solutions de $e^z=re^{i\\theta}$ ($r>0$) ?",
+        "r": "$z=\\ln r+i(\\theta+2k\\pi)$, $k\\in\\Z$."
+      },
+      {
+        "q": "$A$, $B$, $C$ alignés en termes d'affixes ?",
+        "r": "$\\frac{c-a}{b-a}\\in\\R$ (et imaginaire pur pour $(AB)\\perp(AC)$)."
+      }
+    ]
+  },
+  {
     "id": "al",
     "num": 1,
     "bilan": {

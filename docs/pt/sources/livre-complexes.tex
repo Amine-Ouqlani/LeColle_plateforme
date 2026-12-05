@@ -1,0 +1,899 @@
+\documentclass[a4paper,11pt]{article}
+
+% ============================================================
+%  Le Collé — Nombres complexes et trigonométrie
+%  © 2026 Ahmed Amine Ouqlani
+% ============================================================
+
+% ---------- Polices ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}          % texte et mathématiques : Palatino
+\usepackage[scaled=0.88]{helvet}   % titres et repères : linéale
+\linespread{1.07}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,stmaryrd}
+\usepackage{microtype}
+
+% ---------- Mise en page ----------
+\usepackage[a4paper,top=2.3cm,bottom=2.3cm,left=2.4cm,right=2.4cm,
+            headheight=14pt,headsep=0.8cm,footskip=1.1cm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em plus 0.15em minus 0.1em}
+\raggedbottom
+\emergencystretch=1.5em
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+
+% ---------- Couleurs : un bleu de nuit, un ocre, des gris ----------
+\usepackage{xcolor}
+\definecolor{Ink}{HTML}{1C2533}
+\definecolor{Bleu}{HTML}{1F3A5F}
+\definecolor{BleuMoyen}{HTML}{4A6A8F}
+\definecolor{BleuClair}{HTML}{9DB2C9}
+\definecolor{Fond}{HTML}{F2F4F7}
+\definecolor{Ocre}{HTML}{B07A26}
+\definecolor{Brique}{HTML}{A23B2A}
+\definecolor{Gris}{HTML}{5E6672}
+\definecolor{Filet}{HTML}{C5CCD6}
+
+% ---------- Packages ----------
+\usepackage{enumitem}
+\setlist{itemsep=0.25em,topsep=0.35em,parsep=0pt}
+\setlist[itemize]{label=\textcolor{BleuMoyen}{\small\textbullet},leftmargin=1.4em}
+\setlist[enumerate]{leftmargin=1.8em,label=\textsf{\small\color{Bleu}\arabic*.}}
+\usepackage{booktabs,array,multicol}
+\usepackage{needspace,float}
+\usepackage[font=small,labelfont={sf,color=Bleu},labelsep=period,skip=6pt]{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.markings}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{tkz-tab}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec,titletoc}
+\usepackage{fancyhdr,lastpage,etoolbox}
+\usepackage[colorlinks=true,linkcolor=Bleu,urlcolor=Bleu,citecolor=Bleu,
+            pdftitle={Le Collé — Nombres complexes et trigonométrie},pdfauthor={Ahmed Amine Ouqlani}]{hyperref}
+
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+% ---------- Titres ----------
+% numéro du chapitre dans le parcours PT (affiché), distinct de la numérotation interne
+\newcommand{\grandnum}{\thesection}\newcommand{\ongletcouleur}{Bleu}
+% Chapitres (sections) : grand numéro, titre en linéale, filet ocre
+\titleformat{\section}[display]
+  {\normalfont\sffamily\color{Ink}}
+  {{\small\color{Gris}\textls[200]{\MakeUppercase{Chapitre}}}\\[-0.2em]%
+   {\fontsize{64}{64}\selectfont\color{BleuClair}\grandnum}}
+  {0.4em}
+  {\fontsize{25}{30}\selectfont\bfseries}
+  [\vspace{0.5em}{\color{Ocre}\rule{3.2cm}{1.4pt}}]
+\titlespacing*{\section}{0pt}{0pt}{1.6em}
+\titleformat{name=\section,numberless}[display]
+  {\normalfont\sffamily\color{Ink}}{}{0pt}{\fontsize{25}{30}\selectfont\bfseries}
+  [\vspace{0.5em}{\color{Ocre}\rule{3.2cm}{1.4pt}}]
+\titlespacing*{name=\section,numberless}{0pt}{0pt}{1.6em}
+
+\titleformat{\subsection}
+  {\needspace{5\baselineskip}\normalfont\sffamily\Large\bfseries\color{Ink}}
+  {\color{Bleu}\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{1.8em}{0.5em}
+\titleformat{\subsubsection}
+  {\needspace{5\baselineskip}\normalfont\sffamily\large\bfseries\color{Ink}}
+  {\color{Bleu}\thesubsubsection}{0.7em}{}
+\titlespacing*{\subsubsection}{0pt}{1.6em}{0.4em}
+\titleformat{\paragraph}[runin]{\normalfont\sffamily\bfseries\color{Ink}}{}{0pt}{}[.]
+\titlespacing*{\paragraph}{0pt}{0.9em}{0.6em}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+% ---------- Table des matières ----------
+\titlecontents{section}[0pt]{\addvspace{0.7em}\sffamily\bfseries\color{Ink}}
+  {}{}{\hfill\contentspage}[\addvspace{0.2em}]
+\titlecontents{subsection}[2.2em]{\small\linespread{1}\selectfont}
+  {\makebox[2.6em][l]{\color{Gris}\thecontentslabel}}{}{\titlerule*[0.7pc]{.}\contentspage}
+
+% ---------- En-têtes et pieds de page ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyhead[L]{\footnotesize\sffamily\color{Gris}\leftmark}
+\fancyhead[R]{\footnotesize\sffamily\scshape\color{Gris}Le Collé}
+\fancyfoot[C]{\small\sffamily\color{Ink}\thepage}
+\fancyfoot[L]{\scriptsize\sffamily\hyperlink{toc}{\color{Filet}sommaire}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{Filet}\hrule height\headrulewidth width\headwidth}}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\sffamily\color{Ink}\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- Énoncés ----------
+\newtheoremstyle{enonce}{0pt}{0pt}{}{}{\sffamily\bfseries\color{Bleu}}{.}{0.5em}
+  {\thmname{#1}\thmnumber{~#2}\thmnote{\ \normalfont\sffamily\color{Ink}(#3)}}
+\newtheoremstyle{exemple}{0.9em}{0.9em}{}{}{\sffamily\bfseries\color{BleuMoyen}}{.}{0.5em}
+  {\thmname{#1}\thmnumber{~#2}\thmnote{\ \normalfont\sffamily\color{Ink}(#3)}}
+\newtheoremstyle{remarque}{0.7em}{0.7em}{}{}{\sffamily\itshape}{.}{0.5em}{\thmname{#1}\thmnote{\ (#3)}}
+\theoremstyle{enonce}
+\newtheorem{definition}{Définition}[section]
+\newtheorem{theoreme}[definition]{Théorème}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{corollaire}[definition]{Corollaire}
+\theoremstyle{exemple}
+\newtheorem{exemple}[definition]{Exemple}
+\theoremstyle{remarque}
+\newtheorem*{remarque}{Remarque}
+
+\tcbset{
+  defi/.style={enhanced,breakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+     borderline west={1.2pt}{0pt}{Bleu},left=11pt,right=4pt,top=3pt,bottom=3pt,
+     before skip=1.1em,after skip=1.1em},
+  thm/.style={enhanced,breakable,colback=Fond,colframe=Fond,boxrule=0pt,arc=0pt,
+     borderline west={2.4pt}{0pt}{Bleu},left=11pt,right=8pt,top=6pt,bottom=6pt,
+     before skip=1.2em,after skip=1.2em}}
+\tcolorboxenvironment{definition}{defi}
+\tcolorboxenvironment{theoreme}{thm}
+\tcolorboxenvironment{proposition}{thm}
+\tcolorboxenvironment{corollaire}{thm}
+
+\renewcommand{\proofname}{Démonstration}
+\renewcommand{\qedsymbol}{\textcolor{BleuClair}{$\blacksquare$}}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont
+  \topsep0.5em\relax\trivlist\item[\hskip\labelsep\sffamily\itshape\color{Gris}#1.]\ignorespaces}
+  {\popQED\endtrivlist\@endpefalse}
+\makeatother
+
+% ---------- Méthode : filets haut et bas, titre en bandeau ----------
+\makeatletter\newcommand{\methlabelfix}{\protected@edef\@currentlabel{\thetcbcounter}}\makeatother
+\newtcolorbox[auto counter,number within=section]{methode}[2][]{%
+  enhanced,unbreakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+  borderline north={0.9pt}{0pt}{Bleu},borderline south={0.9pt}{0pt}{Bleu},
+  left=4pt,right=4pt,top=8pt,bottom=8pt,before skip=1.4em,after skip=1.4em,
+  before upper={\methlabelfix\phantomsection\addcontentsline{met}{metentry}{\protect\makebox[2.6em][l]{\thetcbcounter}#2}%
+     {\sffamily\bfseries\small\color{white}\colorbox{Bleu}{\strut\ MÉTHODE~\thetcbcounter\ }}%
+     \ \ {\sffamily\bfseries\color{Bleu}#2}\par\smallskip},#1}
+
+% ---------- Repères pédagogiques : un filet de couleur, un mot-clé ----------
+\newcommand{\definirbloc}[3]{% nom, couleur, libellé
+  \newtcolorbox{#1}[1][]{enhanced,breakable,blanker,
+    borderline west={1.4pt}{0pt}{#2},left=10pt,right=2pt,top=1pt,bottom=1pt,
+    before skip=1em,after skip=1em,
+    before upper={{\sffamily\bfseries\footnotesize\color{#2}\textls[120]{\MakeUppercase{#3}}}\quad},##1}}
+\definirbloc{reflexe}{Bleu}{Réflexe}
+\definirbloc{astuce}{Ocre}{Astuce}
+\definirbloc{attention}{Brique}{Attention}
+\definirbloc{enpratique}{BleuMoyen}{En pratique}
+\definirbloc{plusloin}{Gris}{Pour aller plus loin}
+\definirbloc{strategie}{Bleu}{Stratégie}
+\definirbloc{lecture}{BleuMoyen}{Lire le schéma}
+% compatibilité avec les parties reprises
+\newenvironment{garde}{\begin{attention}}{\end{attention}}
+\newenvironment{complementHP}{\begin{plusloin}}{\end{plusloin}}
+\newenvironment{interpretation}{\begin{enpratique}}{\end{enpratique}}
+
+% ---------- Exercices, corrigés ----------
+\newcounter{exo}[section]
+\renewcommand{\theexo}{\thesection.\arabic{exo}}
+\newcommand{\niveau}[1]{{\color{Ocre}\footnotesize
+  \ifcase#1\or$\bullet\circ\circ\circ\circ$\or$\bullet\bullet\circ\circ\circ$\or$\bullet\bullet\bullet\circ\circ$%
+  \or$\bullet\bullet\bullet\bullet\circ$\or$\bullet\bullet\bullet\bullet\bullet$\fi}}
+\newcommand{\serie}[1]{\par\needspace{8\baselineskip}\vspace{1.5em}%
+  \noindent{\sffamily\bfseries\color{Bleu}#1}\par\nobreak\vspace{-0.4em}%
+  \noindent{\color{Filet}\rule{\linewidth}{0.4pt}}\par\nobreak\vspace{0.1em}}
+\newenvironment{exo}[3]{%
+  \par\needspace{5\baselineskip}\vspace{0.75em}\refstepcounter{exo}\label{e:#1}%
+  \def\exolab{#1}%
+  \noindent{\sffamily\bfseries\color{Bleu}Exercice~\theexo}\quad\niveau{#2}%
+  \hfill{\footnotesize\sffamily\color{Gris}#3}\par\nobreak\vspace{0.15em}}%
+  {\par\nopagebreak\noindent\hfill{\scriptsize\sffamily\hyperref[c:\exolab]{\color{Gris}corrigé p.~\pageref{c:\exolab}}}\par}
+\newenvironment{corrige}[1]{%
+  \par\needspace{6\baselineskip}\vspace{1em}\phantomsection\label{c:#1}%
+  \noindent{\sffamily\bfseries\color{Bleu}Exercice~\ref{e:#1}}\quad
+  {\scriptsize\sffamily\hyperref[e:#1]{\color{Gris}énoncé p.~\pageref{e:#1}}}\par\nobreak\vspace{0.2em}}%
+  {\hfill\textcolor{BleuClair}{$\square$}\par}
+\newcommand{\etape}[1]{\par\smallskip\noindent{\sffamily\bfseries\small\color{BleuMoyen}#1.}\ }
+\newenvironment{solution}{\par\noindent{\sffamily\bfseries\small\color{BleuMoyen}Solution.}\ }{\hfill\textcolor{BleuClair}{$\square$}\par}
+\newcommand{\chercher}{\par\smallskip\noindent{\color{Filet}\rule[0.5ex]{1.2cm}{0.4pt}}\
+  {\footnotesize\sffamily\itshape\color{Gris}laisser chercher l'étudiant avant de poursuivre}\par\smallskip}
+
+% ---------- Guide de séance ----------
+
+\newcommand{\marge}[1]{\leavevmode\marginpar{\raggedleft\scriptsize\sffamily\color{Gris}\textls[100]{\MakeUppercase{#1}}}\ignorespaces}
+\newcommand{\Etape}[4]{%
+  \subsection[Étape #1 --- #3 {\color{Gris}(#2)}]{#3}\label{etape:#1}%
+  \noindent{\small\sffamily\color{Gris}{\color{Ocre}\bfseries Étape #1}\quad·\quad #2\quad·\quad #4}\par\medskip}
+\newcommand{\question}[1]{\par\smallskip\noindent{\sffamily\bfseries\small\color{BleuMoyen}Question.}\ \textit{#1}\par\smallskip}
+\newcommand{\rappel}[1]{\par\smallskip\noindent\phantomsection\addcontentsline{rap}{rapentry}{#1}%
+  {\sffamily\bfseries\scriptsize\colorbox{Fond}{\color{Gris}\strut RAPPEL}}\ {\sffamily\small\color{Gris}#1.}\ }
+\newcommand{\pourquoi}{\par\noindent{\sffamily\bfseries\small\color{Ocre}Pourquoi ?}\ }
+
+% Ouverture de chapitre : \ouverture{objectifs}{prérequis}{durée}
+\newcommand{\ouverture}[3]{%
+  \begin{tcolorbox}[enhanced,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,left=12pt,right=12pt,top=10pt,bottom=10pt,
+     before skip=1.2em,after skip=1.6em]
+  \begin{minipage}[t]{0.56\linewidth}
+  {\sffamily\bfseries\small\color{Bleu}OBJECTIFS}\par\vspace{0.3em}\small #1
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}
+  {\sffamily\bfseries\small\color{Bleu}PRÉREQUIS}\par\vspace{0.3em}\small #2
+  \ifx\relax#3\relax\else\par\vspace{0.6em}{\sffamily\bfseries\small\color{Bleu}DURÉE}\par\vspace{0.2em}\small #3\fi
+  \end{minipage}
+  \end{tcolorbox}}
+% Fin de chapitre
+\newenvironment{essentiel}{\par\needspace{12\baselineskip}\vspace{1.5em}%
+  \begin{tcolorbox}[enhanced,unbreakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+   borderline north={1.4pt}{0pt}{Ocre},left=2pt,right=2pt,top=8pt,bottom=4pt]
+  {\sffamily\bfseries\color{Ocre}L'ESSENTIEL DU CHAPITRE}\par\medskip}{\end{tcolorbox}}
+
+% ---------- Notations ----------
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Mn}[1]{\mathcal{M}_{n}(#1)}
+\newcommand{\GLn}[1]{\mathrm{GL}_n(#1)}
+\newcommand{\LE}{\mathcal{L}(E)}
+\newcommand{\rg}{\operatorname{rg}}
+\newcommand{\vect}{\operatorname{Vect}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\sh}{\operatorname{sh}}
+\newcommand{\ch}{\operatorname{ch}}
+\renewcommand{\th}{\operatorname{th}}
+\DeclareMathOperator{\argsh}{argsh}
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+\newcommand{\ve}[1]{\vec{#1}}
+\newcommand{\ient}[2]{\llbracket #1,#2\rrbracket}
+\newcommand{\dt}[1]{\left|\begin{matrix}#1\end{matrix}\right|}
+\newcommand{\dis}{\displaystyle}
+
+% ---------- Figures ----------
+\pgfplotsset{trig format plots=rad}
+\pgfplotsset{courbe/.style={axis lines=middle,axis equal image,
+  axis line style={Gris,-{Stealth[length=5pt]}},
+  xlabel={$x$},ylabel={$y$},ticklabel style={font=\scriptsize\sffamily,color=Gris},
+  every axis x label/.style={at={(ticklabel* cs:1)},anchor=west,font=\small},
+  every axis y label/.style={at={(ticklabel* cs:1)},anchor=south,font=\small},
+  samples=300,smooth,width=0.6\linewidth}}
+\tikzset{arcetude/.style={Bleu,line width=1.25pt},
+         reste/.style={BleuClair,line width=1pt},
+         tgte/.style={Ocre,line width=0.9pt},
+         asy/.style={Gris,dashed,line width=0.6pt},
+         pt/.style={circle,fill=Ink,inner sep=1.2pt}}
+
+% ---------- Navigation ----------
+\makeatletter
+\newcommand*\l@rapentry{\@dottedtocline{1}{0em}{0em}}
+\newcommand*\l@metentry{\@dottedtocline{1}{0em}{0em}}
+\newcommand{\listemethodes}{\@starttoc{met}}
+\newcommand{\listerappels}{\@starttoc{rap}}
+\makeatother
+% onglets de chapitre sur le bord droit
+\usepackage{eso-pic}
+\newif\ifonglets \ongletsfalse
+\newcommand{\dessineronglet}{%
+  \edef\ongcol{\ongletcouleur}%
+  \edef\ongnum{\grandnum}%
+  \pgfmathsetmacro{\ongy}{3.2+2.3*(\ongnum-1)}%
+  \begin{tikzpicture}[remember picture,overlay]
+  \fill[\ongcol] ([xshift=-0.75cm,yshift=-\ongy cm]current page.north east)
+     rectangle ([yshift=-\ongy cm-1.9cm]current page.north east);
+  \node[text=white,font=\sffamily\bfseries\large] at ([xshift=-0.37cm,yshift=-\ongy cm-0.95cm]current page.north east)
+     {\ongnum};
+  \end{tikzpicture}}
+\AddToShipoutPictureBG{\ifonglets\ifnum\value{section}>0 \dessineronglet\fi\fi}
+% blocs de navigation et d'enseignement
+\definirbloc{commencer}{Gris}{Si vous commencez ici}
+\definirbloc{horsprogramme}{Brique}{Hors programme}
+\newcommand{\HP}{\,{\sffamily\bfseries\scriptsize\textcolor{Brique}{[HP]}}}
+\newcommand{\source}[1]{{\footnotesize\sffamily\color{Gris}\,(#1)}}
+\newcommand{\coupdepouce}[1]{\par\vspace{-0.2em}\noindent{\footnotesize\sffamily\color{Gris}%
+  \textbf{Coup de pouce} (à donner si l'étudiant bloque) : #1}\par}
+\newcommand{\pointarret}[1]{\par\vspace{1em}\noindent{\color{Filet}\rule[0.5ex]{\linewidth}{0.4pt}}\par\nobreak
+  \noindent{\footnotesize\sffamily\color{Ocre}\bfseries POINT D'ARRÊT POSSIBLE}\quad{\footnotesize\sffamily\color{Gris}#1}\par\vspace{0.6em}}
+\newcommand{\demarche}[1]{\noindent{\sffamily\bfseries\small\color{BleuMoyen}Démarche.}\ \textit{#1}\par\smallskip}
+
+% ---------- Corrigés : idées, astuces, pièges, à retenir ----------
+\newcommand{\choix}[1]{\par\noindent{\sffamily\bfseries\small\color{BleuMoyen}Choix de la méthode.}\ #1\par\smallskip}
+\newcommand{\gain}[1]{\par\noindent{\sffamily\bfseries\small\color{Ocre}Astuce.}\ #1\par}
+\newcommand{\piege}[1]{\par\noindent{\sffamily\bfseries\small\color{Brique}Piège.}\ #1\par}
+\newtcolorbox{retenirbox}{enhanced,breakable,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,
+  borderline west={2pt}{0pt}{Ocre},left=8pt,right=6pt,top=4pt,bottom=4pt,before skip=0.7em,after skip=0.5em}
+\newcommand{\retenir}[1]{\begin{retenirbox}{\sffamily\bfseries\footnotesize\color{Ocre}À RETENIR}\quad #1\end{retenirbox}}
+\newcommand{\TD}[1]{{\color{Ocre}\bfseries TD\,#1}\ ·\ }
+\newcommand{\q}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{Bleu}#1}\ }
+\providecommand{\iddots}{\mathinner{\mkern1mu\raise1pt\hbox{.}\mkern2mu\raise4pt\hbox{.}\mkern2mu\raise7pt\hbox{.}\mkern1mu}}
+
+
+
+\begin{document}
+\providecommand{\U}{\mathbb{U}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\renewcommand{\grandnum}{0.7}
+\pagenumbering{roman}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Bleu] (current page.north west) rectangle ([yshift=-15.5cm]current page.north east);
+  \node[anchor=north west,text=white,font=\sffamily\small] at ([xshift=2.6cm,yshift=-3.2cm]current page.north west)
+     {\textls[250]{MATHÉMATIQUES\ \ ·\ \ CPGE PT\ \ ·\ \ RAPPELS DE PREMIÈRE ANNÉE}};
+  \node[anchor=north west,text=white] at ([xshift=2.5cm,yshift=-4.4cm]current page.north west)
+     {\fontsize{62}{66}\selectfont\scshape Le Collé};
+  \draw[Ocre,line width=1.6pt] ([xshift=2.6cm,yshift=-7.3cm]current page.north west) -- ++(4.2cm,0);
+  \node[anchor=north west,text=white,font=\sffamily\Large\bfseries,align=left]
+     at ([xshift=2.6cm,yshift=-8.0cm]current page.north west) {Nombres complexes et trigonométrie};
+  \node[anchor=north west,text=white!90!Bleu,font=\sffamily\large,align=left]
+     at ([xshift=2.6cm,yshift=-9.0cm]current page.north west) {Formules de trigonométrie, module, argument, $e^{i\theta}$\\[0.15cm]Racines $n$-ièmes, exponentielle complexe, géométrie};
+  \node[anchor=north west,text=Ink,font=\sffamily\small,align=left,text width=12cm]
+     at ([xshift=2.6cm,yshift=-17.4cm]current page.north west)
+     {\textcolor{Bleu}{\bfseries Cours, méthodes et exercices corrigés}\\[0.3cm]\textcolor{Gris}{Passer d'une forme à l'autre, linéariser,
+     résoudre une équation dans $\C$, traduire une question de géométrie : les complexes servent dans presque tous les chapitres de PT.}};
+  \node[anchor=south west,text=Ink,font=\sffamily\large] at ([xshift=2.6cm,yshift=3.0cm]current page.south west) {Ahmed Amine Ouqlani};
+  \draw[Filet] ([xshift=2.6cm,yshift=2.6cm]current page.south west) -- ([xshift=-2.4cm,yshift=2.6cm]current page.south east);
+\end{tikzpicture}
+\end{titlepage}
+\thispagestyle{plain}
+\section*{Avant-propos}
+\markboth{Avant-propos}{}
+Ce livret fait partie des \emph{rappels de première année} (chapitre~0.7). Il reprend deux parties du programme de PTSI : la
+trigonométrie (formules d'addition, de duplication, équations) et les nombres complexes (forme algébrique, module, forme
+trigonométrique, exponentielle $e^{i\theta}$, équations du second degré, racines $n$-ièmes, interprétation géométrique).
+
+En PT, on s'en sert partout : racines complexes de l'équation caractéristique d'une équation différentielle, valeurs propres
+complexes en réduction, sommes géométriques complexes dans les séries et les séries entières, rotations du plan dans le chapitre
+sur les isométries. Les erreurs classiques sont signalées par des encadrés \textsf{\color{Brique}ATTENTION}.
+
+Notations : $\U$ désigne l'ensemble des complexes de module $1$, $\U_n$ celui des racines $n$-ièmes de l'unité, et
+$a\equiv b\ [2\pi]$ signifie que $a-b\in2\pi\Z$. Le TD et la fiche suivent la même numérotation (§1.1 à §1.7).
+
+\vfill
+{\footnotesize\sffamily\color{Gris}\textcopyright~2026 Ahmed Amine Ouqlani. Tous droits réservés.\par}
+\clearpage
+\thispagestyle{plain}
+\hypertarget{toc}{}
+\renewcommand{\contentsname}{Sommaire}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\ongletstrue
+% =====================================================================
+\section{Nombres complexes et trigonométrie}\label{sec:cx}
+
+Un nombre complexe se lit de deux façons : par ses coordonnées $a+ib$ (pratique pour additionner) ou par sa longueur et son angle
+$re^{i\theta}$ (pratique pour multiplier). Tout le chapitre consiste à choisir la bonne écriture, et à utiliser $e^{i\theta}$ pour
+transformer la trigonométrie en calcul algébrique.
+
+\ouverture{%
+\begin{itemize}[leftmargin=1.1em,itemsep=1pt]
+\item Connaître les formules de trigonométrie et résoudre une équation trigonométrique.
+\item Calculer avec la forme algébrique : conjugué, module, quotient.
+\item Passer à la forme trigonométrique ; utiliser les formules d'Euler et de Moivre.
+\item Linéariser, développer $\cos(n\theta)$, calculer $\sum\cos(k\theta)$.
+\item Résoudre une équation du second degré dans $\C$ et l'équation $z^n=w$.
+\item Traduire alignement, orthogonalité, rotation avec les affixes.
+\end{itemize}}{%
+Calculs algébriques (chapitre~0.1) : sommes géométriques, binôme de Newton ; trigonométrie du lycée.}{Trois séances}
+
+\begin{commencer}
+\textbf{Ce qui est utilisé.} La somme géométrique $\sum_{k=0}^nq^k=\frac{1-q^{n+1}}{1-q}$ ($q\neq1$) et la formule du binôme (chapitre~0.1), qui
+restent vraies pour des nombres complexes ; le cercle trigonométrique et les valeurs de $\cos$ et $\sin$ vues au lycée.
+\end{commencer}
+
+% =====================================================================
+\subsection{Trigonométrie}\label{ss:trigo}
+
+Sur le cercle de centre $O$ et de rayon $1$, le point d'angle $x$ (mesuré en radians depuis l'axe des abscisses) a pour coordonnées
+$(\cos x,\sin x)$. Deux réels désignent le même point si et seulement s'ils sont congrus modulo $2\pi$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.55,>={Stealth[length=5pt]}]
+\draw[Filet,->] (-1.35,0)--(1.45,0) node[right,font=\scriptsize]{$\cos$};
+\draw[Filet,->] (0,-1.2)--(0,1.35) node[above,font=\scriptsize]{$\sin$};
+\draw[Bleu,thick] (0,0) circle (1);
+\coordinate (M) at (40:1);
+\draw[Ocre,thick] (0,0)--(M);
+\draw[Gris,dashed] (M)--(M|-0,0) node[below,font=\scriptsize,Ink]{$\cos x$};
+\draw[Gris,dashed] (M)--(0,0|-M) node[left,font=\scriptsize,Ink]{$\sin x$};
+\draw[Ocre,->] (0.32,0) arc (0:40:0.32) node[pos=0.55,right,font=\scriptsize]{$x$};
+\fill[Bleu] (M) circle (0.035) node[above right,font=\scriptsize]{$M(x)$};
+\draw[BleuClair,thick] (1,0)--(1,{tan(40)}) node[right,font=\scriptsize,Ink]{$\tan x$};
+\draw[Gris,dotted] (0,0)--(1,{tan(40)});
+\end{tikzpicture}
+\end{center}
+
+\begin{proposition}[valeurs usuelles, symétries]\label{p:valeurs}
+Valeurs à connaître :
+\begin{center}\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{c|ccccc}
+$x$ & $0$ & $\frac\pi6$ & $\frac\pi4$ & $\frac\pi3$ & $\frac\pi2$\\\hline
+$\cos x$ & $1$ & $\frac{\sqrt3}2$ & $\frac{\sqrt2}2$ & $\frac12$ & $0$\\
+$\sin x$ & $0$ & $\frac12$ & $\frac{\sqrt2}2$ & $\frac{\sqrt3}2$ & $1$\\
+$\tan x$ & $0$ & $\frac1{\sqrt3}$ & $1$ & $\sqrt3$ & ---
+\end{tabular}
+\end{center}
+Pour tout réel $x$ :
+\begin{gather*}
+\cos(-x)=\cos x,\quad\sin(-x)=-\sin x,\qquad\cos(\pi-x)=-\cos x,\quad\sin(\pi-x)=\sin x,\\
+\cos(\pi+x)=-\cos x,\quad\sin(\pi+x)=-\sin x,\qquad\cos^2x+\sin^2x=1,\quad|\sin x|\leq|x|,\\
+\cos\left(\tfrac\pi2-x\right)=\sin x,\quad\sin\left(\tfrac\pi2-x\right)=\cos x,\quad\ \cos\left(\tfrac\pi2+x\right)=-\sin x,\quad\sin\left(\tfrac\pi2+x\right)=\cos x.
+\end{gather*}
+\end{proposition}
+
+\begin{astuce}
+Les symétries se lisent sur le cercle : $\pi-x$ est le symétrique de $x$ par rapport à l'axe vertical (même sinus), $-x$ le symétrique
+par rapport à l'axe horizontal (même cosinus), $\frac\pi2-x$ le symétrique par rapport à la première bissectrice (cosinus et sinus échangés).
+Inutile d'apprendre ces formules par c\oe ur : on fait le dessin.
+\end{astuce}
+
+\begin{theoreme}[formules d'addition et de duplication]\label{t:addition}
+Pour tous réels $a$ et $b$ :
+\[\cos(a+b)=\cos a\cos b-\sin a\sin b,\qquad\sin(a+b)=\sin a\cos b+\cos a\sin b,\]
+et, en changeant $b$ en $-b$, $\cos(a-b)=\cos a\cos b+\sin a\sin b$, $\sin(a-b)=\sin a\cos b-\cos a\sin b$. Avec $b=a$ :
+\[\sin(2a)=2\sin a\cos a,\qquad\cos(2a)=\cos^2a-\sin^2a=2\cos^2a-1=1-2\sin^2a,\]
+d'où les formules de \emph{linéarisation} $\cos^2a=\frac{1+\cos(2a)}2$ et $\sin^2a=\frac{1-\cos(2a)}2$.
+\end{theoreme}
+
+\begin{definition}[tangente]\label{d:tan}
+Pour $x\not\equiv\frac\pi2\ [\pi]$, $\tan x=\frac{\sin x}{\cos x}$. La fonction $\tan$ est impaire, $\pi$-périodique, dérivable de dérivée
+$\tan'=1+\tan^2=\frac1{\cos^2}$. Quand les tangentes sont définies :
+\[\tan(a+b)=\frac{\tan a+\tan b}{1-\tan a\tan b},\qquad\tan(2a)=\frac{2\tan a}{1-\tan^2a}.\]
+\end{definition}
+
+\begin{proposition}[équations trigonométriques]\label{p:equations}
+Pour tous réels $x$ et $a$ :
+\begin{itemize}
+\item $\cos x=\cos a\iff x\equiv a\ [2\pi]$ ou $x\equiv-a\ [2\pi]$ ;
+\item $\sin x=\sin a\iff x\equiv a\ [2\pi]$ ou $x\equiv\pi-a\ [2\pi]$ ;
+\item $\tan x=\tan a\iff x\equiv a\ [\pi]$ (quand les tangentes sont définies).
+\end{itemize}
+\end{proposition}
+
+\begin{methode}{Résoudre une équation trigonométrique}\label{m:equation}
+\begin{enumerate}
+\item Se ramener à une égalité $\cos(\cdot)=\cos(\cdot)$ ou $\sin(\cdot)=\sin(\cdot)$ : écrire un sinus comme un cosinus
+($\sin y=\cos\left(\frac\pi2-y\right)$), une valeur comme un cosinus ($\frac12=\cos\frac\pi3$), ou factoriser.
+\item Appliquer la proposition~\ref{p:equations}, puis \emph{diviser la congruence} : $4x\equiv\frac\pi2\ [2\pi]$ donne $x\equiv\frac\pi8\ \left[\frac\pi2\right]$.
+\item Si l'équation est posée sur un intervalle, lister les solutions qui y tombent.
+\end{enumerate}
+\end{methode}
+
+\begin{exemple}\label{x:equation}
+$\sin(2x)=\cos x\iff\cos x\,(2\sin x-1)=0\iff\cos x=0$ ou $\sin x=\frac12$. Les solutions sont $x\equiv\frac\pi2\ [\pi]$, $x\equiv\frac\pi6\ [2\pi]$ et
+$x\equiv\frac{5\pi}6\ [2\pi]$.
+\end{exemple}
+
+\begin{attention}
+On ne divise pas une congruence sans diviser aussi le module : $2x\equiv a\ [2\pi]$ donne $x\equiv\frac a2\ [\pi]$, soit \emph{deux}
+points du cercle. Et on ne simplifie pas par $\cos x$ sans traiter à part le cas $\cos x=0$ (on perdrait les solutions $\frac\pi2+k\pi$).
+\end{attention}
+
+\serie{Exercices}
+
+\begin{exo}{cx-trig}{1}{formules et équations}
+\q{1.} Calculer $\cos\frac\pi{12}$ et $\sin\frac\pi{12}$ en écrivant $\frac\pi{12}=\frac\pi3-\frac\pi4$.
+\q{2.} Montrer que $\tan\frac\pi8=\sqrt2-1$ (utiliser $\tan\frac\pi4=1$ et la formule de $\tan(2a)$).
+\q{3.} Résoudre dans $\R$ l'équation $\cos(3x)=\sin x$.
+\end{exo}
+
+% =====================================================================
+\subsection{Forme algébrique, conjugué, module}\label{ss:algebrique}
+
+\begin{definition}[nombres complexes]\label{d:complexes}
+Un \emph{nombre complexe} s'écrit de manière unique $z=a+ib$ avec $a,b\in\R$ et $i^2=-1$ : $a=\Re(z)$ est sa \emph{partie réelle},
+$b=\Im(z)$ sa \emph{partie imaginaire}. Si $b=0$, $z$ est réel ; si $a=0$, $z$ est \emph{imaginaire pur} ($z\in i\R$). Dans un repère
+orthonormé, le point $M(a,b)$ est l'\emph{image} de $z$, et $z$ est l'\emph{affixe} de $M$ (ou du vecteur $\vv{OM}$).
+\end{definition}
+
+On calcule dans $\C$ comme dans $\R$, en remplaçant $i^2$ par $-1$ : sommes géométriques, binôme de Newton et factorisation de
+$a^n-b^n$ restent vrais pour des complexes. Deux complexes sont égaux si et seulement s'ils ont mêmes parties réelles \emph{et} mêmes
+parties imaginaires.
+
+\begin{definition}[conjugué]\label{d:conjugue}
+Le \emph{conjugué} de $z=a+ib$ est $\bar z=a-ib$. Son image est la symétrique de celle de $z$ par rapport à l'axe des abscisses.
+\end{definition}
+
+\begin{proposition}[propriétés du conjugué]\label{p:conjugue}
+$\overline{z+z'}=\bar z+\bar z'$, $\overline{zz'}=\bar z\,\bar z'$, $\overline{\left(\frac z{z'}\right)}=\frac{\bar z}{\bar z'}$ et $\bar{\bar z}=z$. De plus
+\[\Re(z)=\frac{z+\bar z}2,\qquad\Im(z)=\frac{z-\bar z}{2i},\qquad z\in\R\iff\bar z=z,\qquad z\in i\R\iff\bar z=-z.\]
+\end{proposition}
+
+\begin{definition}[module]\label{d:module}
+Le \emph{module} de $z=a+ib$ est le réel positif $|z|=\sqrt{a^2+b^2}$ : c'est la distance $OM$. On a $|z|^2=z\bar z$.
+\end{definition}
+
+\begin{proposition}[propriétés du module]\label{p:module}
+$|zz'|=|z|\,|z'|$, $\left|\frac z{z'}\right|=\frac{|z|}{|z'|}$, $|\bar z|=|z|$, $|z|=0\iff z=0$, $|\Re z|\leq|z|$ et $|\Im z|\leq|z|$.
+Si $z\neq0$, $\dfrac1z=\dfrac{\bar z}{|z|^2}$.
+\end{proposition}
+
+\begin{theoreme}[inégalité triangulaire]\label{t:triangulaire}
+Pour tous $z,z'\in\C$ : $\big||z|-|z'|\big|\leq|z+z'|\leq|z|+|z'|$. L'inégalité de droite est une égalité si et seulement si $z'=0$ ou
+$z=\lambda z'$ avec $\lambda\in\R_+$ (les images de $z$ et $z'$ sont sur une même demi-droite issue de $O$).
+\end{theoreme}
+
+\begin{proof}
+$|z+z'|^2=(z+z')(\bar z+\bar z')=|z|^2+|z'|^2+2\Re(z\bar z')\leq|z|^2+|z'|^2+2|z\bar z'|=(|z|+|z'|)^2$, et on prend les racines. L'égalité
+a lieu si et seulement si $\Re(z\bar z')=|z\bar z'|$, c'est-à-dire $z\bar z'\in\R_+$, ce qui donne (pour $z'\neq0$) $z=\frac{z\bar z'}{|z'|^2}z'$
+avec $\frac{z\bar z'}{|z'|^2}\geq0$. L'inégalité de gauche s'obtient en appliquant celle de droite à $z=(z+z')+(-z')$ et à $z'=(z+z')+(-z)$.
+\end{proof}
+
+\begin{methode}{Mettre un quotient sous forme algébrique}\label{m:quotient}
+Multiplier numérateur et dénominateur par le \emph{conjugué du dénominateur}, qui devient le réel $|z'|^2$ :
+\[\frac{2+i}{3-4i}=\frac{(2+i)(3+4i)}{(3-4i)(3+4i)}=\frac{2+11i}{25}.\]
+\end{methode}
+
+\begin{proposition}[distances, cercles]\label{p:cercles}
+Si $A$ et $M$ ont pour affixes $a$ et $z$, alors $AM=|z-a|$. L'ensemble des points $M$ tels que $|z-a|=r$ ($r>0$) est le cercle de
+centre $A$ et de rayon $r$ ; $|z-a|\leq r$ décrit le disque fermé. L'ensemble des $M$ tels que $|z-a|=|z-b|$ ($a\neq b$) est la
+médiatrice de $[AB]$.
+\end{proposition}
+
+\begin{methode}{Montrer qu'un complexe est réel ou imaginaire pur}\label{m:reel}
+Plutôt que de calculer parties réelle et imaginaire, calculer le \emph{conjugué} et le comparer : $\bar w=w$ (réel) ou $\bar w=-w$
+(imaginaire pur). Avec des complexes de module $1$, on remplace $\bar z$ par $\frac1z$.
+\end{methode}
+
+\begin{exemple}\label{x:reel}
+Si $|z|=1$ et $z\neq-1$, alors $w=\frac{z-1}{z+1}$ est imaginaire pur : $\bar w=\frac{\bar z-1}{\bar z+1}=\frac{\frac1z-1}{\frac1z+1}=\frac{1-z}{1+z}=-w$.
+\end{exemple}
+
+\serie{Exercices}
+
+\begin{exo}{cx-module}{1}{conjugué et module}
+\q{1.} Déterminer l'ensemble des points d'affixe $z$ tels que $|z-1|=|z+i|$, géométriquement puis par le calcul.
+\q{2.} Soient $z,z'$ deux complexes de module $1$ tels que $zz'\neq-1$. Montrer que $\dfrac{z+z'}{1+zz'}$ est réel.
+\end{exo}
+
+% =====================================================================
+\subsection{Exponentielle \texorpdfstring{$e^{i\theta}$}{e(iθ)}, forme trigonométrique}\label{ss:trigonometrique}
+
+\begin{definition}[$e^{i\theta}$]\label{d:eitheta}
+Pour $\theta\in\R$, on pose $e^{i\theta}=\cos\theta+i\sin\theta$ : c'est l'affixe du point d'angle $\theta$ du cercle trigonométrique.
+\end{definition}
+
+\begin{proposition}[règles de calcul]\label{p:eitheta}
+Pour tous réels $\theta,\theta'$ : $|e^{i\theta}|=1$, $e^{i(\theta+\theta')}=e^{i\theta}e^{i\theta'}$, $\overline{e^{i\theta}}=e^{-i\theta}=\frac1{e^{i\theta}}$, et
+$e^{i\theta}=e^{i\theta'}\iff\theta\equiv\theta'\ [2\pi]$. Tout complexe de module $1$ s'écrit $e^{i\theta}$, avec $\theta$ unique modulo $2\pi$.
+\end{proposition}
+
+La formule $e^{i(\theta+\theta')}=e^{i\theta}e^{i\theta'}$ n'est rien d'autre que les formules d'addition du théorème~\ref{t:addition} : on développe
+$(\cos\theta+i\sin\theta)(\cos\theta'+i\sin\theta')$ et on identifie parties réelle et imaginaire.
+
+\begin{theoreme}[formules d'Euler et de Moivre]\label{t:euler}
+Pour tout réel $\theta$ et tout entier $n\in\Z$ :
+\[\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}2,\qquad\sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i},\]
+\[\big(e^{i\theta}\big)^n=e^{in\theta},\quad\text{soit}\quad(\cos\theta+i\sin\theta)^n=\cos(n\theta)+i\sin(n\theta).\]
+\end{theoreme}
+
+\begin{definition}[forme trigonométrique, argument]\label{d:argument}
+Tout complexe $z\neq0$ s'écrit $z=re^{i\theta}$ avec $r=|z|>0$ et $\theta\in\R$. Un tel $\theta$ est \emph{un argument} de $z$ ; il est unique
+modulo $2\pi$ et on note $\arg z\equiv\theta\ [2\pi]$. Le nombre $0$ n'a pas d'argument.
+\end{definition}
+
+\begin{proposition}[arguments]\label{p:arguments}
+Pour $z,z'$ non nuls : $\arg(zz')\equiv\arg z+\arg z'$, $\arg\frac z{z'}\equiv\arg z-\arg z'$, $\arg\bar z\equiv-\arg z$, $\arg(-z)\equiv\arg z+\pi$
+et $\arg(z^n)\equiv n\arg z$, modulo $2\pi$. En particulier $z\in\R_+^*\iff\arg z\equiv0$, et $z\in\R^*\iff\arg z\equiv0\ [\pi]$.
+\end{proposition}
+
+\begin{methode}{Trouver la forme trigonométrique}\label{m:forme}
+\begin{enumerate}
+\item Calculer $r=|z|$ et factoriser : $z=r\left(\frac ar+i\frac br\right)$.
+\item Reconnaître $\frac ar=\cos\theta$ et $\frac br=\sin\theta$ dans le tableau des valeurs usuelles (proposition~\ref{p:valeurs}).
+\item Pour un produit, un quotient ou une puissance, mettre \emph{chaque facteur} sous forme trigonométrique, puis appliquer la
+proposition~\ref{p:arguments}.
+\end{enumerate}
+Exemples : $1+i=\sqrt2\,e^{i\pi/4}$, $\ -1+i\sqrt3=2e^{2i\pi/3}$, donc $(1+i)^{10}=2^5e^{10i\pi/4}=32\,e^{i\pi/2}=32i$.
+\end{methode}
+
+\begin{methode}{Factoriser par l'angle moitié}\label{m:moitie}
+Pour une somme de deux exponentielles, on met en facteur l'exponentielle de la \emph{demi-somme} des angles :
+\[1+e^{i\theta}=e^{i\theta/2}\big(e^{-i\theta/2}+e^{i\theta/2}\big)=2\cos\tfrac\theta2\,e^{i\theta/2},\qquad1-e^{i\theta}=-2i\sin\tfrac\theta2\,e^{i\theta/2},\]
+et plus généralement $e^{ip}+e^{iq}=2\cos\frac{p-q}2\,e^{i\frac{p+q}2}$ et $e^{ip}-e^{iq}=2i\sin\frac{p-q}2\,e^{i\frac{p+q}2}$.
+\end{methode}
+
+\begin{attention}
+$1+e^{i\theta}=2\cos\frac\theta2\,e^{i\theta/2}$ n'est la forme trigonométrique que si $\cos\frac\theta2>0$. Le module est $2\left|\cos\frac\theta2\right|$ ; si
+$\cos\frac\theta2<0$, on écrit $2\cos\frac\theta2\,e^{i\theta/2}=-2\cos\frac\theta2\,e^{i(\theta/2+\pi)}$.
+\end{attention}
+
+\begin{proposition}[$a\cos t+b\sin t$]\label{p:acosbsin}
+Soient $a,b$ réels non tous deux nuls, $A=\sqrt{a^2+b^2}$ et $\varphi$ un argument de $a+ib$. Pour tout réel $t$ :
+\[a\cos t+b\sin t=A\cos(t-\varphi).\]
+\end{proposition}
+
+\begin{proof}
+$a+ib=Ae^{i\varphi}$ donne $a=A\cos\varphi$, $b=A\sin\varphi$, et $a\cos t+b\sin t=A(\cos\varphi\cos t+\sin\varphi\sin t)=A\cos(t-\varphi)$.
+\end{proof}
+
+\begin{exemple}\label{x:acosbsin}
+$\cos t+\sqrt3\sin t=2\cos\left(t-\frac\pi3\right)$, car $1+i\sqrt3=2e^{i\pi/3}$. Ainsi $\cos t+\sqrt3\sin t=1\iff\cos\left(t-\frac\pi3\right)=\frac12\iff
+t\equiv0$ ou $t\equiv\frac{2\pi}3\ [2\pi]$. En physique, c'est l'écriture d'un signal sinusoïdal avec son amplitude $A$ et sa phase $\varphi$.
+\end{exemple}
+
+\serie{Exercices}
+
+\begin{exo}{cx-forme}{2}{forme trigonométrique}
+\q{1.} Mettre $z=\dfrac{1+i\sqrt3}{1-i}$ sous forme trigonométrique, puis sous forme algébrique. En déduire $\cos\frac{7\pi}{12}$ et $\sin\frac{7\pi}{12}$.
+\q{2.} Calculer $(1+i)^{2026}$.
+\q{3.} Résoudre dans $\R$ l'équation $\cos x+\sin x=1$.
+\end{exo}
+
+% =====================================================================
+\subsection{Trigonométrie par les complexes}\label{ss:lineariser}
+
+\begin{methode}{Linéariser $\cos^p\theta\,\sin^q\theta$}\label{m:lineariser}
+\begin{enumerate}
+\item Remplacer $\cos\theta$ et $\sin\theta$ par les formules d'Euler.
+\item Développer avec le binôme de Newton.
+\item Regrouper les termes $e^{ik\theta}$ et $e^{-ik\theta}$ en $2\cos(k\theta)$ ou $2i\sin(k\theta)$.
+\end{enumerate}
+\[\cos^3\theta=\left(\frac{e^{i\theta}+e^{-i\theta}}2\right)^3=\frac{e^{3i\theta}+3e^{i\theta}+3e^{-i\theta}+e^{-3i\theta}}8=\frac{\cos(3\theta)+3\cos\theta}4.\]
+\end{methode}
+
+\begin{methode}{Développer $\cos(n\theta)$ ou $\sin(n\theta)$}\label{m:developper}
+C'est le sens inverse : $\cos(n\theta)=\Re\big((\cos\theta+i\sin\theta)^n\big)$ par Moivre ; on développe avec le binôme et on garde la partie
+réelle (ou imaginaire). Pour $n=3$ : $(c+is)^3=c^3+3ic^2s-3cs^2-is^3$, donc
+\[\cos(3\theta)=c^3-3cs^2=4\cos^3\theta-3\cos\theta,\qquad\sin(3\theta)=3c^2s-s^3=3\sin\theta-4\sin^3\theta.\]
+\end{methode}
+
+\begin{proposition}[produits et sommes]\label{p:transformation}
+Pour tous réels $a,b,p,q$ (à savoir retrouver avec les formules d'addition) :
+\begin{gather*}
+\cos a\cos b=\tfrac12\big(\cos(a+b)+\cos(a-b)\big),\qquad\sin a\sin b=\tfrac12\big(\cos(a-b)-\cos(a+b)\big),\\
+\sin a\cos b=\tfrac12\big(\sin(a+b)+\sin(a-b)\big),\qquad\cos p+\cos q=2\cos\tfrac{p+q}2\cos\tfrac{p-q}2,\\
+\cos p-\cos q=-2\sin\tfrac{p+q}2\sin\tfrac{p-q}2,\qquad\sin p+\sin q=2\sin\tfrac{p+q}2\cos\tfrac{p-q}2.
+\end{gather*}
+\end{proposition}
+
+\begin{methode}{Calculer $\sum\cos(k\theta)$, $\sum\binom nk\cos(k\theta)$\dots}\label{m:sommes}
+\begin{enumerate}
+\item Écrire la somme comme partie réelle (ou imaginaire) d'une somme de complexes : $\cos(k\theta)=\Re\big(e^{ik\theta}\big)$.
+\item Reconnaître une somme géométrique de raison $e^{i\theta}$ (si $e^{i\theta}\neq1$), ou un binôme.
+\item Simplifier par l'angle moitié (méthode~\ref{m:moitie}) avant de prendre la partie réelle.
+\end{enumerate}
+\end{methode}
+
+\begin{exemple}\label{x:sommecos}
+Pour $\theta\not\equiv0\ [2\pi]$ et $n\in\N$ : $\sum_{k=0}^ne^{ik\theta}=\frac{1-e^{i(n+1)\theta}}{1-e^{i\theta}}=\frac{-2i\sin\frac{(n+1)\theta}2\,e^{i(n+1)\theta/2}}{-2i\sin\frac\theta2\,e^{i\theta/2}}
+=\frac{\sin\frac{(n+1)\theta}2}{\sin\frac\theta2}\,e^{in\theta/2}$, d'où
+\[\sum_{k=0}^n\cos(k\theta)=\frac{\sin\frac{(n+1)\theta}2\,\cos\frac{n\theta}2}{\sin\frac\theta2},\qquad\sum_{k=0}^n\sin(k\theta)=\frac{\sin\frac{(n+1)\theta}2\,\sin\frac{n\theta}2}{\sin\frac\theta2}.\]
+De même, $\sum_{k=0}^n\binom nk\cos(k\theta)=\Re\big((1+e^{i\theta})^n\big)=2^n\cos^n\frac\theta2\,\cos\frac{n\theta}2$.
+\end{exemple}
+
+\serie{Exercices}
+
+\begin{exo}{cx-lin}{2}{linéariser, développer}
+\q{1.} Linéariser $\sin^4\theta$, puis calculer $\displaystyle\int_0^{\pi/2}\sin^4\theta\,d\theta$.
+\q{2.} Exprimer $\cos(4\theta)$ comme un polynôme en $\cos\theta$.
+\end{exo}
+
+% =====================================================================
+\subsection{Équations : second degré, racines \texorpdfstring{$n$}{n}-ièmes}\label{ss:equations}
+
+\begin{proposition}[racines carrées]\label{p:racinescarrees}
+Tout complexe $w\neq0$ a exactement deux racines carrées, opposées : si $w=\rho e^{i\alpha}$, ce sont $\pm\sqrt\rho\,e^{i\alpha/2}$.
+\end{proposition}
+
+\begin{methode}{Racine carrée sous forme algébrique}\label{m:racinecarree}
+Pour résoudre $(x+iy)^2=a+ib$, écrire trois équations réelles : $x^2-y^2=a$ (parties réelles), $x^2+y^2=\sqrt{a^2+b^2}$ (modules) et
+$2xy=b$ (parties imaginaires, qui donne le \emph{signe} de $xy$). Les deux premières donnent $x^2$ et $y^2$.
+Exemple : $\delta^2=3+4i$ donne $x^2-y^2=3$, $x^2+y^2=5$, donc $x^2=4$, $y^2=1$, et $xy>0$ : $\delta=\pm(2+i)$.
+\end{methode}
+
+\begin{attention}
+Le symbole $\sqrt{\ }$ est réservé aux réels positifs : écrire $\sqrt{-3}$ ou $\sqrt{3+4i}$ n'a pas de sens, car rien ne permet de choisir
+une des deux racines carrées. On écrit « soit $\delta$ une racine carrée de $\Delta$ ».
+\end{attention}
+
+\begin{theoreme}[équation du second degré]\label{t:second}
+Soient $a,b,c\in\C$ avec $a\neq0$, $\Delta=b^2-4ac$ et $\delta$ une racine carrée de $\Delta$. Les solutions de $az^2+bz+c=0$ sont
+\[z_1=\frac{-b-\delta}{2a}\qquad\text{et}\qquad z_2=\frac{-b+\delta}{2a},\]
+confondues si $\Delta=0$. Elles vérifient $z_1+z_2=-\frac ba$ et $z_1z_2=\frac ca$ ; réciproquement, deux complexes de somme $s$ et de produit $p$
+sont les solutions de $z^2-sz+p=0$. Si $a,b,c$ sont réels et $\Delta<0$, les solutions sont conjuguées : $\frac{-b\pm i\sqrt{-\Delta}}{2a}$.
+\end{theoreme}
+
+\begin{proposition}[factorisation]\label{p:factorisation}
+Si $P(z)=\sum_{k=0}^na_kz^k$ (coefficients complexes) et $P(\alpha)=0$, alors $P(z)=(z-\alpha)Q(z)$ avec $Q$ polynomiale de degré $n-1$.
+Si les coefficients sont \emph{réels}, $P(\bar\alpha)=\overline{P(\alpha)}$ : les racines non réelles vont par paires conjuguées.
+\end{proposition}
+
+\begin{theoreme}[racines $n$-ièmes de l'unité]\label{t:unite}
+Pour $n\geq1$, l'équation $z^n=1$ a exactement $n$ solutions, les \emph{racines $n$-ièmes de l'unité} :
+\[\U_n=\big\{e^{2ik\pi/n},\ k\in\ient0{n-1}\big\}=\big\{\omega^k,\ k\in\ient0{n-1}\big\}\quad\text{avec}\quad\omega=e^{2i\pi/n}.\]
+Leurs images sont les sommets d'un polygone régulier à $n$ côtés inscrit dans le cercle unité. Si $n\geq2$, leur somme est nulle :
+$\sum_{k=0}^{n-1}\omega^k=\frac{1-\omega^n}{1-\omega}=0$.
+\end{theoreme}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.25]
+\draw[Filet] (-1.4,0)--(1.4,0); \draw[Filet] (0,-1.25)--(0,1.3);
+\draw[Bleu] (0,0) circle (1);
+\draw[Ocre,thick] (0:1)--(120:1)--(240:1)--cycle;
+\foreach \a/\n/\p in {0/1/right,120/j/above left,240/j^2=\bar j/below left}{\fill[Ocre] (\a:1) circle (0.04) node[\p,font=\scriptsize,Ink]{$\n$};}
+\node[font=\scriptsize,Gris] at (0,-1.55) {$\U_3=\{1,j,j^2\}$};
+\begin{scope}[xshift=4.2cm]
+\draw[Filet] (-1.4,0)--(1.4,0); \draw[Filet] (0,-1.25)--(0,1.3);
+\draw[Bleu] (0,0) circle (1);
+\draw[Ocre,thick] (0:1)--(60:1)--(120:1)--(180:1)--(240:1)--(300:1)--cycle;
+\foreach \a in {0,60,...,300}{\fill[Ocre] (\a:1) circle (0.04);}
+\node[font=\scriptsize,right] at (60:1) {$\omega=e^{i\pi/3}$};
+\node[font=\scriptsize,Gris] at (0,-1.55) {$\U_6$ : hexagone régulier};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{remarque}
+Pour $n=3$, on note $j=e^{2i\pi/3}=-\frac12+i\frac{\sqrt3}2$. Alors $j^3=1$, $j^2=\bar j=\frac1j$ et $1+j+j^2=0$.
+\end{remarque}
+
+\begin{theoreme}[racines $n$-ièmes d'un complexe]\label{t:racinesn}
+Soit $w=\rho e^{i\alpha}$ avec $\rho>0$. L'équation $z^n=w$ a exactement $n$ solutions : $\rho^{1/n}e^{i\frac{\alpha+2k\pi}n}$, $k\in\ient0{n-1}$.
+Autrement dit, si $z_0$ est une solution, les solutions sont les $z_0\,\omega^k$, $\omega\in\U_n$.
+\end{theoreme}
+
+\begin{methode}{Résoudre $z^n=w$}\label{m:zn}
+Écrire $w$ sous forme trigonométrique $\rho e^{i\alpha}$, chercher $z=re^{i\theta}$ : $z^n=w\iff r^n=\rho$ et $n\theta\equiv\alpha\ [2\pi]$, soit $r=\rho^{1/n}$
+et $\theta\equiv\frac\alpha n\ \left[\frac{2\pi}n\right]$. Exemple : $z^3=8i=8e^{i\pi/2}$ a pour solutions $2e^{i\pi/6}=\sqrt3+i$, $2e^{5i\pi/6}=-\sqrt3+i$ et $2e^{3i\pi/2}=-2i$.
+\end{methode}
+
+\serie{Exercices}
+
+\begin{exo}{cx-eq}{2}{équations dans $\C$}
+\q{1.} Résoudre dans $\C$ l'équation $z^2-(3+2i)z+5+i=0$.
+\q{2.} Résoudre $z^4=-16$ ; donner les solutions sous forme algébrique.
+\q{3.} Calculer $(1+j)^{2026}$, où $j=e^{2i\pi/3}$.
+\end{exo}
+
+% =====================================================================
+\subsection{Exponentielle complexe et géométrie}\label{ss:geometrie}
+
+\begin{definition}[exponentielle complexe]\label{d:exp}
+Pour $z=x+iy$ ($x,y\in\R$), on pose $e^z=e^xe^{iy}$. Ainsi $|e^z|=e^{\Re z}$ et $\Im z$ est un argument de $e^z$.
+\end{definition}
+
+\begin{proposition}[propriétés]\label{p:exp}
+Pour tous $z,z'\in\C$ : $e^{z+z'}=e^ze^{z'}$, $e^z\neq0$, $\frac1{e^z}=e^{-z}$, et $e^z=e^{z'}\iff z-z'\in2i\pi\Z$. Si $\lambda\in\C$, la fonction
+$t\mapsto e^{\lambda t}$ est dérivable sur $\R$, de dérivée $t\mapsto\lambda e^{\lambda t}$ ; plus généralement, si $\varphi:I\to\C$ est dérivable,
+$(e^\varphi)'=\varphi'e^\varphi$ (une fonction à valeurs complexes se dérive en dérivant sa partie réelle et sa partie imaginaire).
+\end{proposition}
+
+\begin{methode}{Résoudre $e^z=w$}\label{m:expz}
+Si $w=\rho e^{i\alpha}$ avec $\rho>0$ : $e^x e^{iy}=\rho e^{i\alpha}\iff e^x=\rho$ et $y\equiv\alpha\ [2\pi]$. Les solutions sont $z=\ln\rho+i(\alpha+2k\pi)$,
+$k\in\Z$. L'équation $e^z=0$ n'a pas de solution.
+\end{methode}
+
+\begin{proposition}[angles et alignement]\label{p:angles}
+Soient $A,B,C$ distincts d'affixes $a,b,c$. Une mesure de l'angle orienté $(\vv{AB},\vv{AC})$ est $\arg\dfrac{c-a}{b-a}$, et $\dfrac{AC}{AB}=\left|\dfrac{c-a}{b-a}\right|$. Donc
+\[A,B,C\text{ alignés}\iff\frac{c-a}{b-a}\in\R,\qquad(AB)\perp(AC)\iff\frac{c-a}{b-a}\in i\R.\]
+Si $\vec u$ et $\vec v$ ont pour affixes $u$ et $v$ : $\vec u\cdot\vec v=\Re(\bar uv)$ et $\det(\vec u,\vec v)=\Im(\bar uv)$.
+\end{proposition}
+
+\begin{proposition}[transformations du plan]\label{p:transformations}
+\begin{itemize}
+\item $z\mapsto z+b$ est la translation de vecteur d'affixe $b$ ; $z\mapsto\bar z$ est la symétrie par rapport à l'axe des abscisses.
+\item $z\mapsto az$ avec $a=\rho e^{i\theta}$ ($\rho>0$) est la composée de la rotation de centre $O$ et d'angle $\theta$ et de l'homothétie de centre $O$
+et de rapport $\rho$. Si $|a|=1$, c'est une rotation ; si $a\in\R^*$, une homothétie.
+\item La rotation de centre $\Omega$ (affixe $\omega$) et d'angle $\theta$ s'écrit $z'-\omega=e^{i\theta}(z-\omega)$.
+\end{itemize}
+\end{proposition}
+
+\begin{methode}{Traduire une question de géométrie}\label{m:geometrie}
+Distances : modules. Angles : arguments d'un quotient. Alignement ou orthogonalité : le quotient $\frac{c-a}{b-a}$ est réel ou imaginaire pur.
+Triangle équilatéral direct $ABC$ : $C$ est l'image de $B$ par la rotation de centre $A$ et d'angle $\frac\pi3$, soit $c-a=e^{i\pi/3}(b-a)$.
+\end{methode}
+
+\serie{Exercices}
+
+\begin{exo}{cx-geo}{2}{géométrie et exponentielle}
+\q{1.} Déterminer les complexes $z$ tels que les points d'affixes $z$, $z^2$ et $z^3$ soient distincts et alignés.
+\q{2.} Déterminer l'ensemble des points $M$ d'affixe $z\neq-1$ tels que $\dfrac{z-i}{z+1}$ soit imaginaire pur.
+\q{3.} Résoudre dans $\C$ l'équation $e^z=1+i$.
+\end{exo}
+
+% =====================================================================
+\subsection{Quelle méthode ? Synthèse}\label{ss:synthese}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\small
+\begin{tabular}{p{0.4\linewidth}p{0.53\linewidth}}
+\hline
+\textbf{On veut\dots} & \textbf{Outil}\\\hline
+résoudre une équation trigonométrique & se ramener à $\cos=\cos$ ou $\sin=\sin$ (méthode~\ref{m:equation})\\
+un quotient sous forme algébrique & multiplier par le conjugué du dénominateur (méthode~\ref{m:quotient})\\
+montrer qu'un complexe est réel & comparer $w$ et $\bar w$ ; $\bar z=\frac1z$ si $|z|=1$ (méthode~\ref{m:reel})\\
+un produit, une puissance & forme trigonométrique (méthode~\ref{m:forme})\\
+$1\pm e^{i\theta}$, $e^{ip}\pm e^{iq}$ & angle moitié (méthode~\ref{m:moitie})\\
+$a\cos t+b\sin t$ & $A\cos(t-\varphi)$ avec $a+ib=Ae^{i\varphi}$ (proposition~\ref{p:acosbsin})\\
+$\cos^p\theta\sin^q\theta$ en somme & Euler puis binôme (méthode~\ref{m:lineariser})\\
+$\cos(n\theta)$ en fonction de $\cos\theta$ & Moivre puis binôme (méthode~\ref{m:developper})\\
+$\sum\cos(k\theta)$ & partie réelle d'une somme géométrique (méthode~\ref{m:sommes})\\
+$az^2+bz+c=0$ & discriminant et une racine carrée $\delta$ (théorème~\ref{t:second})\\
+$z^n=w$, $e^z=w$ & forme trigonométrique de $w$ (méthodes~\ref{m:zn} et~\ref{m:expz})\\
+alignement, angle, rotation & quotient $\frac{c-a}{b-a}$, $z'-\omega=e^{i\theta}(z-\omega)$ (méthode~\ref{m:geometrie})\\\hline
+\end{tabular}
+\end{center}
+
+\begin{attention}\textbf{Pièges fréquents.}
+\begin{itemize}[leftmargin=1.1em]
+\item Diviser une congruence sans diviser le module : $2x\equiv a\ [2\pi]$ donne $x\equiv\frac a2\ [\pi]$.
+\item Écrire $\sqrt{\Delta}$ pour un discriminant complexe ou négatif.
+\item Prendre $2\cos\frac\theta2$ pour le module de $1+e^{i\theta}$ alors que $\cos\frac\theta2$ peut être négatif.
+\item Écrire $\arg(z+z')=\arg z+\arg z'$ : l'argument se comporte bien avec les produits, pas avec les sommes.
+\item Oublier des solutions de $z^n=w$ : il y en a exactement $n$.
+\item Croire que $|z+z'|=|z|+|z'|$ ; ce n'est vrai que pour des images alignées du même côté de $O$.
+\end{itemize}
+\end{attention}
+
+\begin{essentiel}
+\begin{itemize}[leftmargin=1.1em,itemsep=2pt]
+\item $\cos(a+b)=\cos a\cos b-\sin a\sin b$, $\sin(a+b)=\sin a\cos b+\cos a\sin b$ ; $\cos^2a=\frac{1+\cos2a}2$, $\sin^2a=\frac{1-\cos2a}2$.
+\item $\cos x=\cos a\iff x\equiv\pm a\ [2\pi]$ ; $\sin x=\sin a\iff x\equiv a$ ou $\pi-a\ [2\pi]$.
+\item $|z|^2=z\bar z$, $\frac1z=\frac{\bar z}{|z|^2}$, $|zz'|=|z||z'|$, $|z+z'|\leq|z|+|z'|$.
+\item $e^{i\theta}=\cos\theta+i\sin\theta$ ; Euler : $\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}2$, $\sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}$ ; Moivre : $(e^{i\theta})^n=e^{in\theta}$.
+\item $z=re^{i\theta}$ ; $\arg(zz')\equiv\arg z+\arg z'$ ; $1+e^{i\theta}=2\cos\frac\theta2e^{i\theta/2}$.
+\item $az^2+bz+c=0$ : $z=\frac{-b\pm\delta}{2a}$, $\delta^2=\Delta$ ; $z_1+z_2=-\frac ba$, $z_1z_2=\frac ca$.
+\item $z^n=1\iff z=e^{2ik\pi/n}$, $k\in\ient0{n-1}$ ; somme nulle si $n\geq2$ ; $1+j+j^2=0$.
+\item $e^{x+iy}=e^xe^{iy}$ ; $(e^{\lambda t})'=\lambda e^{\lambda t}$ ; alignés $\iff\frac{c-a}{b-a}\in\R$.
+\end{itemize}
+\end{essentiel}
+
+% =====================================================================
+%                              CORRIGÉS
+% =====================================================================
+\clearpage
+\renewcommand{\ongletcouleur}{Ocre}
+\section{Corrigés}\label{sec:corriges-cx}
+
+\begin{corrige}{cx-trig}
+\q{1.} $\cos\frac\pi{12}=\cos\frac\pi3\cos\frac\pi4+\sin\frac\pi3\sin\frac\pi4=\frac12\cdot\frac{\sqrt2}2+\frac{\sqrt3}2\cdot\frac{\sqrt2}2=\frac{\sqrt6+\sqrt2}4$ et
+$\sin\frac\pi{12}=\sin\frac\pi3\cos\frac\pi4-\cos\frac\pi3\sin\frac\pi4=\frac{\sqrt6-\sqrt2}4$.
+\q{2.} Avec $t=\tan\frac\pi8$ : $1=\tan\frac\pi4=\frac{2t}{1-t^2}$, donc $t^2+2t-1=0$, soit $t=-1\pm\sqrt2$. Comme $\frac\pi8\in\left]0,\frac\pi2\right[$, $t>0$ : $t=\sqrt2-1$.
+\q{3.} $\sin x=\cos\left(\frac\pi2-x\right)$, donc $\cos(3x)=\cos\left(\frac\pi2-x\right)\iff3x\equiv\frac\pi2-x$ ou $3x\equiv x-\frac\pi2\ [2\pi]$, soit
+$4x\equiv\frac\pi2\ [2\pi]$ ou $2x\equiv-\frac\pi2\ [2\pi]$. Solutions : $x\equiv\frac\pi8\ \left[\frac\pi2\right]$ et $x\equiv-\frac\pi4\ [\pi]$.
+\piege{diviser aussi le module : $4x\equiv\frac\pi2\ [2\pi]$ donne quatre points du cercle, $x\equiv\frac\pi8\ \left[\frac\pi2\right]$.}
+\end{corrige}
+
+\begin{corrige}{cx-module}
+\q{1.} $|z-1|=|z+i|$ signifie $MA=MB$ avec $A(1)$ et $B(-i)$ : c'est la médiatrice de $[AB]$. Par le calcul, avec $z=x+iy$ :
+$(x-1)^2+y^2=x^2+(y+1)^2\iff-2x=2y$ : c'est la droite $y=-x$.
+\q{2.} Comme $|z|=|z'|=1$, $\bar z=\frac1z$ et $\bar z'=\frac1{z'}$. Le conjugué de $w=\frac{z+z'}{1+zz'}$ est
+$\bar w=\frac{\frac1z+\frac1{z'}}{1+\frac1{zz'}}=\frac{z'+z}{zz'+1}=w$ (on a multiplié haut et bas par $zz'$) : $w$ est réel.
+\end{corrige}
+
+\begin{corrige}{cx-forme}
+\q{1.} $1+i\sqrt3=2e^{i\pi/3}$ et $1-i=\sqrt2e^{-i\pi/4}$, donc $z=\sqrt2\,e^{i(\pi/3+\pi/4)}=\sqrt2\,e^{7i\pi/12}$. Sous forme algébrique,
+$z=\frac{(1+i\sqrt3)(1+i)}2=\frac{1-\sqrt3}2+i\frac{1+\sqrt3}2$. En identifiant, $\sqrt2\cos\frac{7\pi}{12}=\frac{1-\sqrt3}2$ et $\sqrt2\sin\frac{7\pi}{12}=\frac{1+\sqrt3}2$ :
+\[\cos\tfrac{7\pi}{12}=\tfrac{\sqrt2-\sqrt6}4,\qquad\sin\tfrac{7\pi}{12}=\tfrac{\sqrt2+\sqrt6}4.\]
+\q{2.} $(1+i)^{2026}=\big(\sqrt2\,e^{i\pi/4}\big)^{2026}=2^{1013}e^{2026i\pi/4}$. Or $\frac{2026\pi}4=506\pi+\frac\pi2$ et $506\pi\in2\pi\Z$ : $(1+i)^{2026}=2^{1013}\,i$.
+\q{3.} $\cos x+\sin x=\sqrt2\cos\left(x-\frac\pi4\right)$ (proposition~\ref{p:acosbsin} avec $1+i=\sqrt2e^{i\pi/4}$). L'équation devient
+$\cos\left(x-\frac\pi4\right)=\frac{\sqrt2}2=\cos\frac\pi4$, soit $x-\frac\pi4\equiv\pm\frac\pi4\ [2\pi]$ : $x\equiv0\ [2\pi]$ ou $x\equiv\frac\pi2\ [2\pi]$.
+\end{corrige}
+
+\begin{corrige}{cx-lin}
+\q{1.} $\sin^4\theta=\left(\frac{e^{i\theta}-e^{-i\theta}}{2i}\right)^4=\frac{e^{4i\theta}-4e^{2i\theta}+6-4e^{-2i\theta}+e^{-4i\theta}}{16}=\frac{\cos(4\theta)-4\cos(2\theta)+3}8$.
+Les primitives de $\cos(4\theta)$ et $\cos(2\theta)$ s'annulent en $0$ et en $\frac\pi2$, donc $\int_0^{\pi/2}\sin^4\theta\,d\theta=\frac38\cdot\frac\pi2=\frac{3\pi}{16}$.
+\q{2.} Avec $c=\cos\theta$, $s=\sin\theta$ : $\cos(4\theta)=\Re\big((c+is)^4\big)=c^4-6c^2s^2+s^4$. Avec $s^2=1-c^2$ :
+$\cos(4\theta)=c^4-6c^2(1-c^2)+(1-c^2)^2=8\cos^4\theta-8\cos^2\theta+1$.
+\end{corrige}
+
+\begin{corrige}{cx-eq}
+\q{1.} $\Delta=(3+2i)^2-4(5+i)=5+12i-20-4i=-15+8i$. On cherche $\delta=x+iy$ : $x^2-y^2=-15$, $x^2+y^2=|\Delta|=17$, $2xy=8$ ;
+donc $x^2=1$, $y^2=16$, $xy>0$ : $\delta=1+4i$. Solutions : $z=\frac{3+2i\pm(1+4i)}2$, soit $2+3i$ et $1-i$.
+Contrôle : $(2+3i)(1-i)=5+i$ et $(2+3i)+(1-i)=3+2i$.
+\q{2.} $-16=16e^{i\pi}$ : $z=2e^{i\frac{\pi+2k\pi}4}$, $k\in\ient03$, soit $2e^{i\pi/4}$, $2e^{3i\pi/4}$, $2e^{5i\pi/4}$, $2e^{7i\pi/4}$ :
+$z\in\{\sqrt2+i\sqrt2,\ -\sqrt2+i\sqrt2,\ -\sqrt2-i\sqrt2,\ \sqrt2-i\sqrt2\}$.
+\q{3.} $1+j+j^2=0$ donne $1+j=-j^2$. Donc $(1+j)^{2026}=(-1)^{2026}j^{4052}=j^{4052}$. Comme $j^3=1$ et $4052=3\times1350+2$, $(1+j)^{2026}=j^2=\bar j$.
+\end{corrige}
+
+\begin{corrige}{cx-geo}
+\q{1.} Les points sont distincts si et seulement si $z\notin\{0,1,-1\}$. Alors ils sont alignés si et seulement si
+$\frac{z^3-z}{z^2-z}=\frac{z(z-1)(z+1)}{z(z-1)}=z+1$ est réel, c'est-à-dire $z\in\R$. Réponse : $z\in\R\setminus\{-1,0,1\}$.
+\q{2.} Avec $A(i)$ et $B(-1)$ : pour $z\neq i$, $\frac{z-i}{z+1}\in i\R$ signifie $(\vv{MB},\vv{MA})\equiv\pm\frac\pi2$, donc $M$ est sur le cercle de diamètre $[AB]$ ;
+$z=i$ donne $0\in i\R$. L'ensemble est le cercle de diamètre $[AB]$ (centre d'affixe $\frac{-1+i}2$, rayon $\frac{\sqrt2}2$) privé de $B$.
+\q{3.} $1+i=\sqrt2\,e^{i\pi/4}$ : $e^z=1+i\iff z=\ln\sqrt2+i\left(\frac\pi4+2k\pi\right)=\frac{\ln2}2+i\left(\frac\pi4+2k\pi\right)$, $k\in\Z$.
+\end{corrige}
+
+\end{document}

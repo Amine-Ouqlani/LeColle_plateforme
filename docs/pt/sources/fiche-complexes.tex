@@ -1,0 +1,241 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=0.88]{helvet}
+\usepackage{amsmath,amssymb,mathrsfs,stmaryrd}
+\usepackage{microtype}
+\usepackage[a4paper,top=1.5cm,bottom=1.5cm,left=1.4cm,right=1.4cm,headheight=12pt,headsep=0.4cm,footskip=0.7cm]{geometry}
+\usepackage{xcolor}
+\definecolor{Ink}{HTML}{1C2533}\definecolor{Bleu}{HTML}{1F3A5F}\definecolor{BleuMoyen}{HTML}{4A6A8F}
+\definecolor{BleuClair}{HTML}{9DB2C9}\definecolor{Fond}{HTML}{F2F4F7}\definecolor{Ocre}{HTML}{B07A26}
+\definecolor{Brique}{HTML}{A23B2A}\definecolor{Gris}{HTML}{5E6672}\definecolor{Filet}{HTML}{C5CCD6}
+\usepackage{multicol,enumitem,booktabs,array,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.17,trig format plots=rad}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=Bleu,bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
+
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.25em}
+\setlength{\columnsep}{0.55cm}\setlength{\columnseprule}{0.3pt}\renewcommand{\columnseprulecolor}{\color{Filet}}
+\setlist{itemsep=0.05em,topsep=0.15em,parsep=0pt,leftmargin=1.1em}
+\setlist[itemize]{label=\textcolor{BleuMoyen}{\scriptsize\textbullet}}
+\setlist[enumerate]{label=\textsf{\scriptsize\color{Bleu}\arabic*.},leftmargin=1.3em}
+\linespread{1.02}
+
+\newcommand{\K}{\mathbb{K}}\newcommand{\R}{\mathbb{R}}\newcommand{\C}{\mathbb{C}}\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Mn}[1]{\mathcal{M}_{n}(#1)}\newcommand{\rg}{\operatorname{rg}}\newcommand{\vect}{\operatorname{Vect}}
+\newcommand{\Mat}{\operatorname{Mat}}\newcommand{\Id}{\operatorname{Id}}\newcommand{\com}{\operatorname{com}}
+\newcommand{\vv}[1]{\overrightarrow{#1}}\newcommand{\ve}[1]{\vec{#1}}
+\newcommand{\dt}[1]{\left|\begin{matrix}#1\end{matrix}\right|}
+\newcommand{\HP}{{\sffamily\bfseries\scriptsize\textcolor{Brique}{[HP]}}}
+\newcommand{\livre}[1]{{\sffamily\scriptsize\color{Gris}[#1]}}
+
+% ---------- titres ----------
+\newcommand{\chapitre}[2]{\clearpage\phantomsection\pdfbookmark[0]{#1 --- #2}{chap#1}\markboth{#1 --- #2}{}%
+  \noindent\colorbox{Bleu}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{white}\sffamily\bfseries\Large\strut #1\quad
+  {\normalsize\mdseries #2}}}\par\vspace{0.4em}}
+\newcounter{nnot}\newcommand{\notion}[1]{\par\needspace{4\baselineskip}\vspace{0.5em}\phantomsection\stepcounter{nnot}\pdfbookmark[1]{#1}{nnot\thennot}\noindent{\sffamily\bfseries\color{Bleu}\large #1}\par\nobreak
+  \noindent{\color{Ocre}\rule{\linewidth}{0.8pt}}\par\nobreak\vspace{0.1em}}
+\newcommand{\sous}[1]{\par\needspace{6\baselineskip}\vspace{0.25em}\noindent{\sffamily\bfseries\small\color{BleuMoyen}#1}\par\nobreak}
+
+% ---------- encadrés ----------
+\tcbset{base/.style={enhanced,arc=0pt,boxrule=0pt,left=4pt,right=3pt,top=2pt,bottom=2pt,before skip=0.35em,after skip=0.35em,
+  fontupper=\small}}
+\newtcolorbox{DEF}[1][]{base,colback=white,borderline west={1.4pt}{0pt}{Bleu},
+  before upper={{\sffamily\bfseries\scriptsize\color{Bleu}DÉFINITION\ifx\relax#1\relax\else\ --- #1\fi}\par}}
+\newtcolorbox{PROP}[1][]{base,colback=Fond,borderline west={2pt}{0pt}{Bleu},
+  before upper={{\sffamily\bfseries\scriptsize\color{Bleu}\ifx\relax#1\relax PROPRIÉTÉ\else #1\fi}\par}}
+\newtcolorbox{FORM}[1][]{base,colback=white,colframe=BleuMoyen,boxrule=0.5pt,
+  before upper={{\sffamily\bfseries\scriptsize\color{BleuMoyen}\ifx\relax#1\relax FORMULES\else #1\fi}\par}}
+\newtcolorbox{METH}[1]{base,colback=white,borderline north={0.8pt}{0pt}{Bleu},borderline south={0.8pt}{0pt}{Bleu},
+  before upper={{\sffamily\bfseries\scriptsize\colorbox{Bleu}{\color{white}MÉTHODE}\ \color{Bleu}#1}\par\smallskip}}
+\newtcolorbox{PIEGE}{base,colback=Brique!5,borderline west={1.4pt}{0pt}{Brique},
+  before upper={{\sffamily\bfseries\scriptsize\color{Brique}PIÈGES}\par}}
+\newtcolorbox{ASTU}{base,colback=Ocre!7,borderline west={1.4pt}{0pt}{Ocre},
+  before upper={{\sffamily\bfseries\scriptsize\color{Ocre}ASTUCES}\par}}
+\newtcolorbox{REFL}{base,colback=Bleu!4,borderline west={2pt}{0pt}{BleuMoyen},
+  before upper={{\sffamily\bfseries\scriptsize\color{BleuMoyen}RÉFLEXES AVANT DE RENDRE}\par}}
+\tikzset{q/.style={draw=Bleu,fill=Fond,rounded corners=2pt,font=\scriptsize\sffamily,align=center,inner sep=3pt},
+  oui/.style={draw=Bleu,fill=Bleu,text=white,rounded corners=2pt,font=\scriptsize\sffamily\bfseries,align=center,inner sep=3pt},
+  non/.style={draw=Brique,fill=Brique!8,text=Brique,rounded corners=2pt,font=\scriptsize\sffamily\bfseries,align=center,inner sep=3pt},
+  fl/.style={-{Stealth[length=4pt]},Gris,thin},lab/.style={font=\tiny\sffamily,text=Gris}}
+\newtcolorbox{HPBOX}{base,colback=white,borderline west={1.4pt}{0pt}{Brique},
+  before upper={{\sffamily\bfseries\scriptsize\color{Brique}HORS PROGRAMME}\par}}
+
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\scriptsize\sffamily\color{Gris}\leftmark}
+\fancyhead[R]{\scriptsize\sffamily\scshape\color{Gris}Le Collé PT --- fiche Nombres complexes}
+\fancyfoot[C]{\scriptsize\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\pgfplotsset{mini/.style={axis lines=middle,axis line style={Filet},xtick=\empty,ytick=\empty,width=3.2cm,height=3.2cm,
+  xmin=-1.15,xmax=1.15,ymin=-1.15,ymax=1.15,title style={font=\scriptsize\sffamily,yshift=-0.15cm},samples=80}}
+
+
+\newcommand{\Ker}{\operatorname{Ker}}\renewcommand{\Im}{\operatorname{Im}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GLn}[1]{\mathrm{GL}_n(#1)}
+\hypersetup{pdftitle={Le Collé — fiche de référence : nombres complexes et trigonométrie}}
+\providecommand{\N}{\mathbb{N}}\newcommand{\ient}[2]{\llbracket #1,#2\rrbracket}
+\providecommand{\sh}{\operatorname{sh}}\providecommand{\ch}{\operatorname{ch}}
+\renewcommand{\Re}{\operatorname{Re}}\providecommand{\U}{\mathbb{U}}
+\begin{document}
+\thispagestyle{empty}
+\noindent\colorbox{Bleu}{\parbox{\dimexpr\linewidth-2\fboxsep}{\vspace{0.4em}
+{\color{white}\sffamily\scriptsize\textls[200]{LE COLLÉ\ \ ·\ \ MATHÉMATIQUES PT\ \ ·\ \ CHAPITRE 0.7\ \ ·\ \ RAPPELS DE PREMIÈRE ANNÉE}}\par\smallskip
+{\color{white}\sffamily\bfseries\LARGE Fiche de référence --- Nombres complexes}\par\smallskip
+{\color{white!85!Bleu}\sffamily trigonométrie, module, forme trigonométrique, linéarisation, équations, racines $n$-ièmes, géométrie, quelle méthode ?}\vspace{0.4em}}}
+
+\vspace{0.6em}
+{\small Le livret sert à apprendre, la présentation à comprendre, cette fiche à réviser : mêmes numéros de parties et mêmes notations que le
+livret ; \livre{th.~1.16} y renvoie.}
+
+\vspace{0.4em}
+{\small\sffamily\noindent\begin{tabular}{@{}p{0.6\linewidth}@{}}
+1.1 Trigonométrie \dotfill\pageref{n11}\\
+1.2 Forme algébrique, conjugué, module \dotfill\pageref{n12}\\
+1.3 Exponentielle $e^{i\theta}$, forme trigonométrique \dotfill\pageref{n13}\\
+1.4 Trigonométrie par les complexes \dotfill\pageref{n14}\\
+1.5 Équations : second degré, racines $n$-ièmes \dotfill\pageref{n15}\\
+1.6 Exponentielle complexe et géométrie \dotfill\pageref{n16}\\
+1.7 Quelle méthode ? Synthèse \dotfill\pageref{n17}\\
+\end{tabular}}
+
+\vspace{0.6em}
+\pdfbookmark[0]{Chapitre 0.7 --- Nombres complexes et trigonométrie}{chap07}\markboth{Chapitre 0.7 --- Nombres complexes et trigonométrie}{}
+\begin{multicols}{2}\raggedcolumns
+\notion{1.1 Trigonométrie}\label{n11}
+
+\begin{PROP}[\livre{prop.~1.1}]
+{\renewcommand{\arraystretch}{1.3}\begin{tabular}{@{}c|ccccc@{}}
+$x$ & $0$ & $\frac\pi6$ & $\frac\pi4$ & $\frac\pi3$ & $\frac\pi2$\\\hline
+$\cos x$ & $1$ & $\frac{\sqrt3}2$ & $\frac{\sqrt2}2$ & $\frac12$ & $0$\\
+$\sin x$ & $0$ & $\frac12$ & $\frac{\sqrt2}2$ & $\frac{\sqrt3}2$ & $1$
+\end{tabular}}\\[2pt]
+$\cos(\pi-x)=-\cos x$, $\sin(\pi-x)=\sin x$ ; $\cos(\frac\pi2-x)=\sin x$.
+\end{PROP}
+
+\begin{FORM}[\livre{th.~1.2, déf.~1.3}]
+$\cos(a+b)=\cos a\cos b-\sin a\sin b$ ;\\ $\sin(a+b)=\sin a\cos b+\cos a\sin b$ ;\\
+$\tan(a+b)=\frac{\tan a+\tan b}{1-\tan a\tan b}$ ;\ $\tan'=1+\tan^2=\frac1{\cos^2}$.\\
+$\cos2a=2\cos^2a-1=1-2\sin^2a$ ;\ $\sin2a=2\sin a\cos a$.
+\end{FORM}
+
+\begin{PROP}[\livre{prop.~1.4}]
+$\cos u=\cos v\iff u\equiv\pm v\ [2\pi]$ ;\\
+$\sin u=\sin v\iff u\equiv v$ ou $u\equiv\pi-v\ [2\pi]$ ;\\
+$\tan u=\tan v\iff u\equiv v\ [\pi]$.
+\end{PROP}
+
+\notion{1.2 Forme algébrique, conjugué, module}\label{n12}
+
+\begin{DEF}[\livre{déf.~1.6, 1.7, 1.9}]
+$z=a+ib$ ;\ $\bar z=a-ib$ ;\ $|z|=\sqrt{a^2+b^2}$, $|z|^2=z\bar z$.
+\end{DEF}
+
+\begin{PROP}[\livre{prop.~1.8, 1.10, th.~1.11}]
+$\overline{zz'}=\bar z\,\bar z'$ ;\ $\Re z=\frac{z+\bar z}2$, $\Im z=\frac{z-\bar z}{2i}$.\\
+$z\in\R\iff\bar z=z$ ;\ $z\in i\R\iff\bar z=-z$.\\
+$|zz'|=|z||z'|$ ;\ $\big||z|-|z'|\big|\leq|z+z'|\leq|z|+|z'|$.\\
+$|z-a|=r$ : cercle de centre $a$, de rayon $r$ \livre{prop.~1.12}.
+\end{PROP}
+
+\begin{METH}{Quotient, réel \livre{méth.~1.2, 1.3}}
+Multiplier par le conjugué du dénominateur. Pour montrer $w\in\R$ : $\bar w=w$ (sur $\U$, $\bar z=\frac1z$).
+\end{METH}
+
+\notion{1.3 Exponentielle \texorpdfstring{$e^{i\theta}$}{e(i theta)}, forme trigonométrique}\label{n13}
+
+\begin{FORM}[\livre{déf.~1.14, th.~1.16}]
+$e^{i\theta}=\cos\theta+i\sin\theta$ ;\ $e^{ia}e^{ib}=e^{i(a+b)}$.\\
+Euler : $\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}2$,\ $\sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}$.\\
+Moivre : $(\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta$.
+\end{FORM}
+
+\begin{PROP}[\livre{déf.~1.17, prop.~1.18}]
+$z\neq0$ : $z=re^{i\theta}$, $r=|z|>0$, $\theta=\arg z$ modulo $2\pi$.\\
+$\arg(zz')\equiv\arg z+\arg z'$ ;\ $\arg\frac z{z'}\equiv\arg z-\arg z'$.
+\end{PROP}
+
+\begin{METH}{Angle moitié \livre{méth.~1.5}}
+$1+e^{i\theta}=2\cos\frac\theta2e^{i\theta/2}$ ;\ $1-e^{i\theta}=-2i\sin\frac\theta2e^{i\theta/2}$ ;\\
+$e^{ip}+e^{iq}=2\cos\frac{p-q}2e^{i(p+q)/2}$.
+\end{METH}
+
+\begin{PROP}[\livre{prop.~1.19}]
+$a+ib=Re^{i\varphi}$ : $a\cos t+b\sin t=R\cos(t-\varphi)$.
+\end{PROP}
+
+\notion{1.4 Trigonométrie par les complexes}\label{n14}
+
+\begin{METH}{\livre{méth.~1.6 à 1.8}}
+\textbf{Linéariser} $\cos^n$ : Euler, binôme, regrouper.\\
+\textbf{Développer} $\cos n\theta$ : Moivre, binôme, partie réelle.\\
+\textbf{Sommer} $\sum\cos k\theta$ : $\Re\sum e^{ik\theta}$, somme géométrique, angle moitié.
+\end{METH}
+
+\begin{FORM}[\livre{prop.~1.21}]
+$\cos a\cos b=\frac12\big(\cos(a+b)+\cos(a-b)\big)$ ;\\
+$\sin a\sin b=\frac12\big(\cos(a-b)-\cos(a+b)\big)$ ;\\
+$\cos p+\cos q=2\cos\frac{p+q}2\cos\frac{p-q}2$.\\
+$\cos^2\theta=\frac{1+\cos2\theta}2$ ;\ $\cos^3\theta=\frac{\cos3\theta+3\cos\theta}4$.
+\end{FORM}
+
+\notion{1.5 Équations : second degré, racines \texorpdfstring{$n$}{n}-ièmes}\label{n15}
+
+\begin{FORM}[\livre{th.~1.24, prop.~1.25}]
+$az^2+bz+c=0$ : $\delta^2=\Delta=b^2-4ac$, $z=\frac{-b\pm\delta}{2a}$.\\
+$z_1+z_2=-\frac ba$,\ $z_1z_2=\frac ca$.
+\end{FORM}
+
+\begin{METH}{$\delta^2=u+iv$ \livre{méth.~1.9}}
+$x^2-y^2=u$,\ $x^2+y^2=\sqrt{u^2+v^2}$,\ $xy$ du signe de $v$.
+\end{METH}
+
+\begin{PROP}[\livre{th.~1.26, 1.27}]
+$\U_n=\{e^{2ik\pi/n},\ 0\leq k<n\}$ ;\ $\sum_{\omega\in\U_n}\omega=0$ ($n\geq2$).\\
+$j=e^{2i\pi/3}$ : $1+j+j^2=0$, $j^3=1$.\\
+$z^n=re^{i\alpha}$ : $z=r^{1/n}e^{i\alpha/n}\omega$, $\omega\in\U_n$.
+\end{PROP}
+
+\notion{1.6 Exponentielle complexe et géométrie}\label{n16}
+
+\begin{DEF}[\livre{déf.~1.28, prop.~1.29}]
+$e^{x+iy}=e^xe^{iy}$ ;\ $|e^z|=e^{\Re z}$ ;\ $e^z=e^{z'}\iff z-z'\in2i\pi\Z$.
+\end{DEF}
+
+\begin{PROP}[\livre{prop.~1.30, 1.31}]
+$\frac{c-a}{b-a}$ : module $\frac{AC}{AB}$, argument $(\vv{AB},\vv{AC})$.\\
+Alignés $\iff\frac{c-a}{b-a}\in\R$ ;\ $(AB)\perp(AC)\iff\frac{c-a}{b-a}\in i\R$.\\
+Rotation : $z'=\omega+e^{i\theta}(z-\omega)$ ;\ translation $z+b$ ;\\
+$z\mapsto\bar z$ : symétrie d'axe $(Ox)$.
+\end{PROP}
+
+\begin{PIEGE}
+$re^{i\theta}$ exige $r>0$. Pas d'ordre dans $\C$ : jamais « $z\leq z'$ ». Pas de notation $\sqrt z$ pour $z$ complexe : on dit « une racine carrée de $z$ ». Argument modulo $2\pi$.
+\end{PIEGE}
+
+\notion{1.7 Quelle méthode ? Synthèse}\label{n17}
+
+{\small\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.4\linewidth}>{\raggedright\arraybackslash}p{0.54\linewidth}@{}}
+\toprule
+\textsf{\scriptsize On veut} & \textsf{\scriptsize Outil}\\\midrule
+quotient & conjugué du dénominateur\\
+puissance, produit & forme $re^{i\theta}$\\
+$1\pm e^{i\theta}$ & angle moitié\\
+$\cos^n\theta$ & linéariser (Euler)\\
+$\cos n\theta$ & développer (Moivre)\\
+$\sum\cos k\theta$ & $\Re$ d'une somme géométrique\\
+$z^n=a$ & une solution, puis $\U_n$\\
+alignement & $\frac{c-a}{b-a}\in\R$\\
+\bottomrule
+\end{tabular}}
+
+\begin{REFL}
+Module positif ; argument modulo $2\pi$ ; ne pas diviser par $\cos x$ ou $z+1$ sans vérifier qu'il est non nul.
+\end{REFL}
+\end{multicols}
+\end{document}
