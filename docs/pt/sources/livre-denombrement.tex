@@ -309,6 +309,7 @@
 
 \begin{document}
 \providecommand{\Card}{\operatorname{Card}}
+\newcommand{\PROG}{\,{\sffamily\bfseries\scriptsize\textcolor{BleuMoyen}{[programme]}}}
 \renewcommand{\grandnum}{0.8}
 \pagenumbering{roman}
 \begin{titlepage}
@@ -347,6 +348,12 @@ probabilité uniforme.
 Notations : $\Card E$ (ou $|E|$) est le cardinal de $E$, $\ient pn=\{p,p+1,\dots,n\}$, $\mathcal P(E)$ l'ensemble des parties de $E$, $F^E$
 l'ensemble des applications de $E$ dans $F$. Le TD et la fiche suivent la même numérotation (§1.1 à §1.7).
 
+\textbf{Programme ou hors programme.} Chaque définition et chaque résultat porte une étiquette. {\sffamily\bfseries\scriptsize\textcolor{BleuMoyen}{[programme]}} :
+le résultat figure dans le programme officiel de PTSI et s'utilise directement. {\sffamily\bfseries\scriptsize\textcolor{Brique}{[HP]}} : il n'y figure
+pas (principe des tiroirs, anagrammes, Vandermonde, chemins\dots) ; ce sont des classiques à savoir \emph{redémontrer} en une ou deux lignes
+avant de s'en servir, ou que l'énoncé fait établir. Seule la formule du crible (réunion de trois ensembles ou plus) est explicitement exclue
+par le programme.
+
 \vfill
 {\footnotesize\sffamily\color{Gris}\textcopyright~2026 Ahmed Amine Ouqlani. Tous droits réservés.\par}
 \clearpage
@@ -383,7 +390,7 @@ moins un antécédent, \emph{bijective} si elle est les deux.
 % =====================================================================
 \subsection{Ensembles finis et cardinal}\label{ss:cardinal}
 
-\begin{definition}[cardinal]\label{d:cardinal}
+\begin{definition}[cardinal \PROG]\label{d:cardinal}
 Un ensemble $E$ est \emph{fini} s'il est vide ou s'il existe $n\in\N^*$ et une bijection de $\ient1n$ sur $E$, c'est-à-dire si l'on peut écrire
 $E=\{e_1,\dots,e_n\}$ avec des $e_i$ distincts. L'entier $n$ est alors unique : c'est le \emph{cardinal} de $E$, noté $\Card E$ ou $|E|$. Par convention
 $\Card\varnothing=0$.
@@ -394,11 +401,11 @@ Pour $p\leq n$ entiers, $\Card\ient pn=n-p+1$ (et non $n-p$). Le nombre de terme
 $(i,j)$ avec $i<j$ : pour chaque $j$, il y a $j-1$ valeurs de $i$, d'où $\sum_{j=1}^n(j-1)=\frac{n(n-1)}2$ termes.
 \end{exemple}
 
-\begin{proposition}[cardinal d'une partie]\label{p:partie}
+\begin{proposition}[cardinal d'une partie \PROG]\label{p:partie}
 Si $E$ est fini et $A\subset E$, alors $A$ est fini, $\Card A\leq\Card E$, et $\Card A=\Card E\iff A=E$.
 \end{proposition}
 
-\begin{proposition}[applications entre ensembles finis]\label{p:applications}
+\begin{proposition}[applications entre ensembles finis \HP]\label{p:applications}
 Soient $E$, $F$ finis et $f:E\to F$.
 \begin{itemize}
 \item Si $f$ est injective, $\Card E\leq\Card F$ ; si $f$ est surjective, $\Card E\geq\Card F$ ;
@@ -406,7 +413,7 @@ Soient $E$, $F$ finis et $f:E\to F$.
 \end{itemize}
 \end{proposition}
 
-\begin{theoreme}[même cardinal]\label{t:memecard}
+\begin{theoreme}[même cardinal \PROG]\label{t:memecard}
 Si $\Card E=\Card F$ et $f:E\to F$, alors : $f$ injective $\iff$ $f$ surjective $\iff$ $f$ bijective.
 \end{theoreme}
 
@@ -416,7 +423,7 @@ proposition~\ref{p:partie} donne $f(E)=F$ : $f$ est surjective. Si $f$ est surje
 $f(E)$ a au plus $\Card E-1$ éléments, ce qui contredit $f(E)=F$.
 \end{proof}
 
-\begin{proposition}[principe des tiroirs]\label{p:tiroirs}
+\begin{proposition}[principe des tiroirs \HP]\label{p:tiroirs}
 Si l'on range $m$ objets dans $n$ tiroirs avec $m>n$, un tiroir contient au moins deux objets. (Une application d'un ensemble à $m$ éléments
 dans un ensemble à $n<m$ éléments n'est pas injective.)
 \end{proposition}
@@ -442,7 +449,7 @@ et l'inégalité $m>n$.
 % =====================================================================
 \subsection{Opérations sur les cardinaux}\label{ss:operations}
 
-\begin{proposition}[réunion, complémentaire, différence]\label{p:reunion}
+\begin{proposition}[réunion, complémentaire, différence \PROG]\label{p:reunion}
 Soient $A$ et $B$ deux parties d'un ensemble fini $E$.
 \begin{itemize}
 \item Si $A\cap B=\varnothing$ : $\Card(A\cup B)=\Card A+\Card B$ ; plus généralement, si $A_1,\dots,A_n$ sont deux à deux disjointes,
@@ -456,7 +463,10 @@ $\Card\left(\bigcup_{i=1}^nA_i\right)=\sum_{i=1}^n\Card A_i$.
 $A\cup B$ est la réunion disjointe de $A$ et de $B\setminus A$, et $\Card(B\setminus A)=\Card B-\Card(A\cap B)$.
 \end{proof}
 
-\begin{proposition}[produit cartésien]\label{p:produit}
+\noindent La formule analogue pour trois ensembles ou plus (\emph{formule du crible}) est \emph{explicitement} hors programme\HP : on applique
+plutôt plusieurs fois la formule pour deux ensembles (exercice~\ref{e:dn-ops}).
+
+\begin{proposition}[produit cartésien \PROG]\label{p:produit}
 Si $E_1,\dots,E_p$ sont finis, $\Card(E_1\times\dots\times E_p)=\Card E_1\times\dots\times\Card E_p$. En particulier $\Card(E^p)=(\Card E)^p$.
 \end{proposition}
 
@@ -490,11 +500,11 @@ Combien ne sont divisibles par aucun des trois ?
 % =====================================================================
 \subsection{Applications, parties, listes}\label{ss:listes}
 
-\begin{definition}[$p$-listes]\label{d:listes}
+\begin{definition}[$p$-listes \PROG]\label{d:listes}
 Une \emph{$p$-liste} (ou $p$-uplet) d'éléments de $E$ est un élément $(x_1,\dots,x_p)$ de $E^p$ : l'ordre compte et les répétitions sont permises.
 \end{definition}
 
-\begin{theoreme}[listes et applications]\label{t:listes}
+\begin{theoreme}[listes et applications \PROG]\label{t:listes}
 Si $\Card E=p$ et $\Card F=n$ :
 \begin{itemize}
 \item il y a $n^p$ listes de $p$ éléments de $F$ ;
@@ -507,7 +517,7 @@ Si $E=\{e_1,\dots,e_p\}$, une application $f$ est déterminée par la liste $(f(
 d'où $n^p$ applications.
 \end{proof}
 
-\begin{theoreme}[nombre de parties]\label{t:parties}
+\begin{theoreme}[nombre de parties \PROG]\label{t:parties}
 Si $\Card E=n$, alors $\Card\mathcal P(E)=2^n$.
 \end{theoreme}
 
@@ -539,7 +549,7 @@ Soit $E$ un ensemble à $n$ éléments et $a\in E$.
 % =====================================================================
 \subsection{Listes d'éléments distincts, permutations}\label{ss:permutations}
 
-\begin{theoreme}[listes sans répétition, injections]\label{t:arrangements}
+\begin{theoreme}[listes sans répétition, injections \PROG]\label{t:arrangements}
 Soit $E$ un ensemble à $n$ éléments et $p\in\ient0n$. Le nombre de $p$-listes d'éléments \emph{distincts} de $E$ est
 \[n(n-1)\cdots(n-p+1)=\frac{n!}{(n-p)!}.\]
 C'est aussi le nombre d'applications injectives d'un ensemble à $p$ éléments dans un ensemble à $n$ éléments. Pour $p>n$, il n'y en a aucune.
@@ -549,7 +559,7 @@ C'est aussi le nombre d'applications injectives d'un ensemble à $p$ éléments 
 $n$ choix pour le premier élément, $n-1$ pour le deuxième (il doit être différent du premier), \dots, $n-p+1$ pour le $p$-ième.
 \end{proof}
 
-\begin{definition}[permutations]\label{d:permutations}
+\begin{definition}[permutations \PROG]\label{d:permutations}
 Une \emph{permutation} de $E$ est une liste de tous les éléments de $E$, chacun une fois ; c'est aussi une bijection de $E$ sur $E$. Si $\Card E=n$,
 il y en a $n!$.
 \end{definition}
@@ -566,7 +576,7 @@ $8$ chaises numérotées : $8!=40\,320$ façons ; autour d'une table ronde, si s
 personne et l'on place les $7$ autres : $7!=5040$ façons.
 \end{exemple}
 
-\begin{proposition}[anagrammes]\label{p:anagrammes}
+\begin{proposition}[anagrammes \HP]\label{p:anagrammes}
 Le nombre de façons d'ordonner $n$ objets dont $n_1$ sont identiques entre eux, $n_2$ identiques entre eux, \dots, $n_r$ identiques entre eux
 ($n_1+\dots+n_r=n$) est $\dfrac{n!}{n_1!\,n_2!\cdots n_r!}$.
 \end{proposition}
@@ -595,7 +605,7 @@ On les colle en un \emph{bloc}, on permute les blocs, puis on permute l'intérie
 % =====================================================================
 \subsection{Combinaisons}\label{ss:combinaisons}
 
-\begin{theoreme}[parties à $p$ éléments]\label{t:combinaisons}
+\begin{theoreme}[parties à $p$ éléments \PROG]\label{t:combinaisons}
 Soit $E$ un ensemble à $n$ éléments et $p\in\ient0n$. Le nombre de parties de $E$ à $p$ éléments (les \emph{$p$-combinaisons}) est
 \[\binom np=\frac{n!}{p!\,(n-p)!}=\frac{n(n-1)\cdots(n-p+1)}{p!}.\]
 \end{theoreme}
@@ -610,7 +620,7 @@ Tirer \emph{simultanément} $p$ boules parmi $n$, c'est choisir une partie à $p
 répétition. Même modèle : une main de cartes, un comité, les positions des $p$ « pile » dans $n$ lancers.
 \end{methode}
 
-\begin{proposition}[symétrie, Pascal, binôme : preuves par dénombrement]\label{p:pascal}
+\begin{proposition}[symétrie, Pascal, binôme : preuves par dénombrement \PROG]\label{p:pascal}
 Pour $1\leq p\leq n-1$ et tous $a$, $b$ :
 \[\binom np=\binom n{n-p},\qquad\binom np=\binom{n-1}{p-1}+\binom{n-1}p,\]
 \[(a+b)^n=\sum_{k=0}^n\binom nka^kb^{n-k},\qquad\sum_{k=0}^n\binom nk=2^n.\]
@@ -625,7 +635,7 @@ autant de fois qu'il y a de façons de choisir les $k$ facteurs qui donnent $a$,
 \emph{Somme} : on compte les parties de $E$ selon leur cardinal, ou l'on prend $a=b=1$.
 \end{proof}
 
-\begin{proposition}[deux formules classiques]\label{p:classiques}
+\begin{proposition}[deux formules classiques \HP]\label{p:classiques}
 Pour $1\leq k\leq n$, $k\binom nk=n\binom{n-1}{k-1}$ ; et (formule de Vandermonde) $\displaystyle\binom{n+m}p=\sum_{k=0}^p\binom nk\binom m{p-k}$.
 \end{proposition}
 
@@ -636,7 +646,7 @@ Pour $1\leq k\leq n$, $k\binom nk=n\binom{n-1}{k-1}$ ; et (formule de Vandermond
 unique $k$ ; on additionne selon $k$.
 \end{proof}
 
-\begin{exemple}[chemins]\label{x:chemins}
+\begin{exemple}[chemins \HP]\label{x:chemins}
 Un chemin de $(0,0)$ à $(a,b)$ sur un quadrillage, formé de pas $\to$ et $\uparrow$, compte $a+b$ pas dont $b$ verticaux : il est déterminé par
 les positions des pas verticaux, d'où $\binom{a+b}b$ chemins. De $(0,0)$ à $(5,3)$ : $\binom83=56$ chemins.
 \end{exemple}
@@ -667,7 +677,7 @@ Une urne contient $a$ boules d'un type et $b$ d'un autre ; on tire simultanémen
 ces $k$ boules ($\binom ak$) \emph{puis} les $p-k$ autres parmi les $b$ ($\binom b{p-k}$) : $\binom ak\binom b{p-k}$ tirages.
 \end{methode}
 
-\begin{definition}[probabilité uniforme]\label{d:uniforme}
+\begin{definition}[probabilité uniforme \PROG]\label{d:uniforme}
 Si tous les résultats d'une expérience sont également probables, sur un univers fini $\Omega$ : $P(A)=\dfrac{\Card A}{\Card\Omega}$. On compte alors
 les cas favorables et les cas possibles \emph{avec le même modèle} (voir le chapitre~11).
 \end{definition}
@@ -683,7 +693,7 @@ $201\,376-98\,280=103\,096$ mains. Au moins trois c\oe urs : $\binom83\binom{24}
 contiennent plusieurs dames. On passe par le complémentaire, ou l'on additionne les cas « exactement $k$ dames ».
 \end{attention}
 
-\begin{remarque}[pour aller plus loin]
+\begin{remarque}[pour aller plus loin \HP]
 Le nombre de solutions de $x_1+\dots+x_r=n$ en entiers naturels est $\binom{n+r-1}{r-1}$ : une solution s'écrit comme une suite de $n$ étoiles et de
 $r-1$ barres de séparation. Par exemple $x_1+x_2+x_3=10$ a $\binom{12}2=66$ solutions. Ce résultat n'est pas au programme, mais l'argument
 (choisir les positions des barres) est un bon exercice.

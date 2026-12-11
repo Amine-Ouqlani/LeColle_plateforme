@@ -1516,12 +1516,12 @@ LC.chapitres = [
         {
           "num": "1.3",
           "titre": "Applications, parties, listes",
-          "page": 6
+          "page": 7
         },
         {
           "num": "1.4",
           "titre": "Listes d'éléments distincts, permutations",
-          "page": 7
+          "page": 8
         },
         {
           "num": "1.5",
