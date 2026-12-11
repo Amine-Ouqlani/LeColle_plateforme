@@ -1676,7 +1676,7 @@ LC.chapitres = [
         "r": "$\\binom np$ résultats (l'ordre ne compte pas)."
       },
       {
-        "q": "Anagrammes de \\textsf{BANANE} ?",
+        "q": "Anagrammes de BANANE ?",
         "r": "$\\frac{6!}{2!\\,2!}=180$."
       },
       {
