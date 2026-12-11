@@ -141,6 +141,22 @@ CHAPITRES = {
        "Une alternative sur le cercle unité, les cordes d'un polygone régulier.",
        ['cxn-16', 'cxn-17']),
     ]},
+  'denombrement': {
+    'num': '0.8', 'titre': 'Dénombrement', 'court': 'Dénombrement', 'livre': 'denombrement', 'nouveau': True,
+    'parties': [
+      ('I', "Applications directes du cours",
+       "Nombre de termes, tiroirs, produit cartésien, réunion, anagrammes, listes, parties.",
+       ['dnt-1', 'dn-card', 'dnn-2', 'dnt-2', 'dnt-3', 'dn-ops', 'dnt-7', 'dnn-7', 'dn-parties']),
+      ('II', "Exercices classiques et méthodes incontournables",
+       "Blocs et complémentaire, surjections, Vandermonde, sommes de coefficients binomiaux, chemins, tirages, groupes.",
+       ['dn-perm', 'dnt-4', 'dnn-4', 'dn-comb', 'dnt-5', 'dnt-6', 'dnn-6', 'dnt-10', 'dn-modele', 'dnn-1']),
+      ('III', "Exercices de synthèse et approfondissement",
+       "Une urne à trois couleurs, les mains de poker, compter $3^n$ de deux façons.",
+       ['dnt-8', 'dnt-9', 'dnn-9', 'dnn-5']),
+      ('IV', "Exercices difficiles et type concours",
+       "Une récurrence de dénombrement, un principe des tiroirs subtil.",
+       ['dnn-3', 'dnn-8']),
+    ]},
   'al': {
     'num': 1, 'titre': 'Algèbre linéaire', 'court': 'Algèbre linéaire', 'livre': 'al', 'nouveau': True,
     'parties': [
@@ -333,6 +349,32 @@ EXEMPLES = {
 
 # titre, notions, objectif, indication — pour les exercices absents de data/exercices.js
 META = {
+  # ---- Dénombrement (livret dn-*, TD 18 de la classe dnt-k, compléments dnn-k)
+  'dn-card': ("Compter des termes, des tiroirs", ["cardinal", "principe des tiroirs"], "Compter des couples d'indices ; rédiger un argument de tiroirs.", "Préciser les objets, les tiroirs, et comparer leurs nombres."),
+  'dn-ops': ("Divisible par 2, 3 ou 5", ["réunion", "complémentaire"], "Appliquer deux fois la formule de la réunion de deux ensembles.", "$(A_2\\cup A_3)\\cap A_5=A_{10}\\cup A_{15}$."),
+  'dn-parties': ("Couples de parties", ["parties d'un ensemble", "principe multiplicatif"], "Compter des parties en décidant élément par élément.", "Trois cases possibles pour chaque élément."),
+  'dn-perm': ("Anagrammes, rangements", ["permutations", "anagrammes", "bloc"], "Diviser par les répétitions, coller un bloc, passer au complémentaire.", "Voisins : un bloc et ses deux ordres."),
+  'dn-comb': ("Sommes et chemins", ["combinaisons", "chemins"], "Utiliser $k\\binom nk=n\\binom{n-1}{k-1}$ ; couper un chemin en deux.", "Un chemin est déterminé par les positions de ses pas verticaux."),
+  'dn-modele': ("Codes et mains", ["listes", "combinaisons", "probabilité uniforme"], "Choisir le modèle, puis compter « au moins » et « exactement ».", "Au moins un $0$ : complémentaire."),
+  'dnt-1': ("Nombre de termes d'une somme", ["cardinal", "indices"], "Compter des indices sous contrainte.", "Fixer $j$ et compter les valeurs de $i$."),
+  'dnt-2': ("Plaques d'immatriculation", ["produit cartésien", "principe multiplicatif"], "Compter un produit de trois blocs.", "$23$ lettres utilisables."),
+  'dnt-3': ("Anagrammes", ["permutations", "anagrammes"], "Compter les permutations d'un mot avec lettres répétées.", "$\\frac{n!}{n_1!\\cdots n_r!}$."),
+  'dnt-4': ("Paniers et étagère", ["applications", "surjections", "bloc"], "Compter les répartitions sans panier vide ; ranger avec un bloc.", "Classer selon le nombre de paniers utilisés."),
+  'dnt-5': ("Formule de Vandermonde", ["combinaisons", "preuve combinatoire"], "Démontrer une identité en comptant.", "Classer selon $\\Card(X\\cap A)$."),
+  'dnt-6': ("Somme des carrés des binomiaux", ["combinaisons", "preuve combinatoire"], "Compter des tirages de deux façons.", "Classer selon le nombre de boules noires."),
+  'dnt-7': ("Trois dés", ["listes", "complémentaire"], "Compter des résultats de lancers.", "« Au moins » : passer au contraire."),
+  'dnt-8': ("Urne à trois couleurs", ["avec remise", "sans remise", "preuve combinatoire"], "Compter avec et sans remise ; établir une identité.", "$\\frac{n!}{(n-k)!}=k!\\binom nk$."),
+  'dnt-9': ("Mains de poker", ["combinaisons", "jeux de cartes"], "Construire une main étape par étape.", "Il y a $10$ suites de hauteurs."),
+  'dnt-10': ("Surjections", ["surjections", "applications"], "Décrire puis compter des surjections.", "Une seule valeur a deux antécédents."),
+  'dnn-1': ("Former des groupes", ["combinaisons", "groupes indiscernables"], "Compter des répartitions en groupes.", "Diviser par $3!$ si les groupes ne sont pas numérotés."),
+  'dnn-2': ("Diagonales d'un polygone", ["combinaisons"], "Compter des paires de sommets.", "Retirer les côtés."),
+  'dnn-3': ("Parties sans entiers consécutifs", ["récurrence", "Fibonacci"], "Établir une récurrence par dénombrement.", "Distinguer selon que $n+2$ est dans la partie."),
+  'dnn-4': ("Suites croissantes, mots binaires", ["combinaisons", "bijection"], "Ramener une liste ordonnée à une partie.", "Une suite croissante est déterminée par son ensemble de valeurs."),
+  'dnn-5': ("Compter $3^n$ de deux façons", ["parties", "binôme", "double comptage"], "Démontrer une identité par double comptage.", "Trois cases par élément."),
+  'dnn-6': ("Parties paires et impaires", ["binôme", "bijection"], "Comparer deux familles de parties.", "$(1-1)^n=0$ ; ajouter ou retirer $a$."),
+  'dnn-7': ("Tours sur un échiquier", ["permutations", "combinaisons"], "Reconnaître une permutation.", "Une tour par ligne."),
+  'dnn-8': ("Poignées de main", ["principe des tiroirs"], "Adapter le principe des tiroirs.", "$0$ et $n-1$ ne peuvent pas coexister."),
+  'dnn-9': ("Une paire au poker", ["combinaisons", "jeux de cartes"], "Éviter les comptes multiples.", "Les trois hauteurs isolées se choisissent sans ordre."),
   # ---- Nombres complexes et trigonométrie (livret cx-*, exercices complémentaires cxn-k)
   'cx-trig': ("Formules et équations trigonométriques", ["formules d'addition", "équations trigonométriques"], "Utiliser les formules d'addition et résoudre $\\cos u=\\cos v$.", "$\\frac\\pi{12}=\\frac\\pi3-\\frac\\pi4$ ; $\\sin x=\\cos\\left(\\frac\\pi2-x\\right)$."),
   'cx-module': ("Conjugué et module", ["module", "conjugué"], "Traduire une condition sur le module, montrer qu'un complexe est réel.", "$|z|^2=z\\bar z$ ; sur le cercle unité, $\\bar z=\\frac1z$."),

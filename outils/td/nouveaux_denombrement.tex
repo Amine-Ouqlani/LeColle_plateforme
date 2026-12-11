@@ -1,0 +1,239 @@
+% =====================================================================
+%  TD Dénombrement (chapitre 0.8, rappels de PTSI)
+%  dnt-k : exercice k du TD 18 de la classe (énoncés reformulés, corrigés Le Collé).
+%  dnn-k : exercices complémentaires Le Collé (préfixe n : absents du livret et du TD de la classe).
+%  Tous les dénombrements ont été vérifiés par énumération exhaustive (itertools).
+% =====================================================================
+
+\begin{exo}{dnt-1}{1}{nombre de termes d'une somme}
+Soit $n\in\N$. Combien de termes comptent les sommes suivantes ?
+\q{a)} $\dis\sum_{0\leq2k+1\leq n}a_{2k+1}$\qquad \q{b)} $\dis\sum_{1\leq i\leq j\leq n}b_{i,j}$\qquad \q{c)} $\dis\sum_{1\leq i<j\leq n}c_{i,j}$
+\end{exo}
+
+\begin{corrige}{dnt-1}
+\q{a)} On compte les entiers impairs de $\ient0n$ : $1,3,\dots$, soit $\left\lfloor\frac{n+1}2\right\rfloor$ termes ($\frac n2$ si $n$ est pair, $\frac{n+1}2$ s'il est impair).
+\q{b)} Pour $j$ fixé, $i$ prend les $j$ valeurs $1,\dots,j$ : $\sum_{j=1}^nj=\frac{n(n+1)}2$ termes.
+\q{c)} Pour $j$ fixé, $j-1$ valeurs de $i$ : $\sum_{j=1}^n(j-1)=\frac{n(n-1)}2=\binom n2$ termes (une paire $\{i,j\}$ s'écrit d'une seule façon avec $i<j$).
+\piege{$\Card\ient pn=n-p+1$ : il y a $j$ entiers entre $1$ et $j$, mais $j-1$ entre $1$ et $j-1$.}
+\end{corrige}
+
+\begin{exo}{dnt-2}{1}{plaques d'immatriculation}
+Une plaque comporte deux lettres, trois chiffres, puis deux lettres. On n'utilise pas les lettres I, O et U. À gauche, les paires SS et WW sont
+interdites ; à droite, la paire SS est interdite. Le bloc de chiffres va de $001$ à $999$. Combien de plaques peut-on former ?
+\end{exo}
+
+\begin{corrige}{dnt-2}
+Il reste $26-3=23$ lettres. Bloc de gauche : $23^2-2=527$ paires ; chiffres : $999$ blocs ; bloc de droite : $23^2-1=528$ paires. Les trois blocs se
+choisissent indépendamment (principe multiplicatif) : $527\times999\times528=277\,977\,744$ plaques.
+\retenir{un produit cartésien de trois ensembles ; dans chacun, on retire les cas interdits.}
+\end{corrige}
+
+\begin{exo}{dnt-3}{1}{anagrammes}
+Combien d'anagrammes (mots formés en permutant les lettres, qu'ils aient un sens ou non) ont les mots \textsf{MATHS}, \textsf{MOTO} et \textsf{DODO} ?
+\end{exo}
+
+\begin{corrige}{dnt-3}
+\textsf{MATHS} : $5$ lettres distinctes, $5!=120$ anagrammes. \textsf{MOTO} : $4$ lettres dont deux \textsf{O}, $\frac{4!}{2!}=12$.
+\textsf{DODO} : deux \textsf{D} et deux \textsf{O}, $\frac{4!}{2!\,2!}=6$ (il suffit de choisir les deux places des \textsf{D} : $\binom42=6$).
+\retenir{$\frac{n!}{n_1!\cdots n_r!}$ ; avec deux sortes de lettres, c'est un coefficient binomial.}
+\end{corrige}
+
+\begin{exo}{dnt-4}{2}{paniers et étagère}
+\q{1.} On répartit $n\geq3$ balles numérotées dans trois paniers (chacun peut tout contenir). Combien de répartitions ne laissent aucun panier vide ?
+\q{2.} On range $20$ livres différents sur une étagère ; trois d'entre eux sont du même auteur. Combien de rangements placent ces trois livres côte à côte ?
+\end{exo}
+
+\begin{corrige}{dnt-4}
+\q{1.} Une répartition est une application de l'ensemble des balles dans l'ensemble des paniers : $3^n$ au total. On les classe selon le nombre de paniers
+utilisés. Un seul panier : $3$ répartitions. Exactement deux paniers : on choisit les deux paniers ($3$ façons) puis une répartition dans ces deux paniers
+qui n'en laisse aucun vide ($2^n-2$). Il reste
+\[3^n-3-3(2^n-2)=3^n-3\cdot2^n+3\]
+répartitions sans panier vide (pour $n=3$ : $6=3!$, ce qui est cohérent).
+\q{2.} On colle les trois livres en un bloc : $18$ objets à ranger, $18!$ façons, puis $3!$ ordres dans le bloc : $3!\times18!$ rangements.
+\retenir{« aucun vide » : passer au complémentaire en classant selon le nombre de paniers utilisés ; « côte à côte » : un bloc.}
+\end{corrige}
+
+\begin{exo}{dnt-5}{2}{formule de Vandermonde}
+Soient $n$, $m$, $p$ des entiers naturels avec $p\leq n$ et $p\leq m$. Montrer que $\dis\binom{n+m}p=\sum_{k=0}^p\binom nk\binom m{p-k}$, en comptant
+les parties à $p$ éléments de $A\cup B$, où $A$ et $B$ sont disjoints de cardinaux $n$ et $m$.
+\end{exo}
+
+\begin{corrige}{dnt-5}
+$A\cup B$ a $n+m$ éléments, donc $\binom{n+m}p$ parties à $p$ éléments. Une telle partie $X$ s'écrit de façon unique $X=(X\cap A)\cup(X\cap B)$ ; si
+$X\cap A$ a $k$ éléments ($0\leq k\leq p$), $X\cap B$ en a $p-k$. Les parties pour lesquelles $\Card(X\cap A)=k$ s'obtiennent en choisissant $k$
+éléments de $A$ puis $p-k$ éléments de $B$ : il y en a $\binom nk\binom m{p-k}$. Les cas $k=0,\dots,p$ sont disjoints et couvrent tout : on additionne.
+\retenir{une preuve combinatoire nomme l'ensemble compté et le découpe en cas disjoints.}
+\end{corrige}
+
+\begin{exo}{dnt-6}{2}{somme des carrés des coefficients binomiaux}
+Une urne contient $n$ boules noires et $n$ boules rouges, numérotées de $1$ à $n$ dans chaque couleur. On tire simultanément $n$ boules.
+\q{1.} Combien y a-t-il de tirages ? \q{2.} Combien de tirages contiennent exactement $k$ boules noires ($0\leq k\leq n$) ?
+\q{3.} En déduire $\dis\sum_{k=0}^n\binom nk^2$.
+\end{exo}
+
+\begin{corrige}{dnt-6}
+\q{1.} $\binom{2n}n$ tirages (parties à $n$ éléments d'un ensemble à $2n$ éléments).
+\q{2.} $k$ noires parmi $n$, puis $n-k$ rouges parmi $n$ : $\binom nk\binom n{n-k}=\binom nk^2$.
+\q{3.} Les ensembles $A_k$ des tirages à $k$ noires sont disjoints et leur réunion est l'ensemble de tous les tirages, donc
+$\sum_{k=0}^n\binom nk^2=\binom{2n}n$. (C'est la formule de Vandermonde avec $m=p=n$.)
+\end{corrige}
+
+\begin{exo}{dnt-7}{1}{trois dés}
+On lance trois dés à six faces de couleurs différentes. Combien de résultats au total ? Avec trois numéros distincts ? Avec au moins deux numéros égaux ?
+Avec au moins un six ? Dont la somme est paire ?
+\end{exo}
+
+\begin{corrige}{dnt-7}
+Un résultat est une liste de $\ient16^3$ : $6^3=216$. Numéros distincts : $6\times5\times4=120$. Au moins deux égaux (contraire) : $216-120=96$.
+Au moins un six : $216-5^3=91$. Somme paire : les deux premiers dés sont quelconques ($36$ façons) et le troisième doit avoir la parité qui convient,
+soit $3$ choix : $36\times3=108$.
+\retenir{« au moins » : complémentaire. Pour la parité, le dernier dé « corrige » la somme : exactement la moitié des cas.}
+\end{corrige}
+
+\begin{exo}{dnt-8}{3}{urne à trois couleurs}
+Une urne contient $n$ boules rouges, $n$ bleues et $n$ vertes, numérotées de $1$ à $n$ dans chaque couleur. On effectue $p$ tirages, $1\leq p\leq n$.
+\q{1.} Avec remise. (a) Combien de résultats ? (b) Combien de résultats ne contiennent jamais deux boules de la même couleur à la suite ?
+\q{2.} Sans remise. (a) Combien de résultats ? (b) Combien contiennent exactement $k$ boules rouges ($0\leq k\leq p$) ?
+(c) En comptant de deux façons les résultats contenant au moins une boule rouge, montrer que $\dis\sum_{k=1}^p\binom nk\binom{2n}{p-k}=\binom{3n}p-\binom{2n}p$.
+\end{exo}
+
+\begin{corrige}{dnt-8}
+\q{1.} (a) $(3n)^p$ listes. (b) $3n$ choix pour la première boule, puis pour chaque tirage suivant une boule d'une des deux autres couleurs :
+$2n$ choix. Total $3n\,(2n)^{p-1}$.
+\q{2.} (a) $\frac{(3n)!}{(3n-p)!}$ listes sans répétition.
+(b) On choisit les $k$ rangs des rouges ($\binom pk$), on remplit ces rangs avec des rouges distinctes ($\frac{n!}{(n-k)!}$) et les autres avec des boules non
+rouges distinctes ($\frac{(2n)!}{(2n-p+k)!}$) : $\binom pk\frac{n!}{(n-k)!}\frac{(2n)!}{(2n-p+k)!}$.
+(c) Au moins une rouge : total moins « aucune rouge », soit $\frac{(3n)!}{(3n-p)!}-\frac{(2n)!}{(2n-p)!}$ ; c'est aussi la somme des cas $k=1,\dots,p$.
+On divise par $p!$ : $\frac1{p!}\binom pk\frac{n!}{(n-k)!}\frac{(2n)!}{(2n-p+k)!}=\frac{k!\,(p-k)!}{p!}\binom pk\binom nk\binom{2n}{p-k}=\binom nk\binom{2n}{p-k}$
+et $\frac1{p!}\frac{(3n)!}{(3n-p)!}=\binom{3n}p$, d'où la formule.
+\retenir{$\frac{n!}{(n-k)!}=k!\binom nk$ : listes sans répétition $=$ parties $\times$ ordres.}
+\end{corrige}
+
+\begin{exo}{dnt-9}{3}{mains de poker}
+Avec un jeu de $52$ cartes ($13$ hauteurs, $4$ couleurs), on appelle \emph{suite} cinq cartes de hauteurs consécutives (l'as compte avant le deux ou
+après le roi), \emph{couleur} cinq cartes de la même couleur, \emph{full} trois cartes d'une hauteur et deux d'une autre, \emph{quinte flush} une suite
+dans une seule couleur. Combien de mains de $5$ cartes sont exactement : une suite (pas quinte flush) ? une couleur (pas quinte flush) ? un full ? une quinte flush ?
+\end{exo}
+
+\begin{corrige}{dnt-9}
+Il y a $10$ suites de hauteurs (de as--5 à 10--as). Quinte flush : $10\times4=40$. Suite : $10\times4^5$ choix de couleurs, moins les quintes flush :
+$10\,240-40=10\,200$. Couleur : $4\binom{13}5=5148$, moins les quintes flush : $5108$. Full : hauteur du brelan ($13$), ses trois couleurs ($\binom43$),
+hauteur de la paire ($12$), ses deux couleurs ($\binom42$) : $13\times4\times12\times6=3744$.
+\piege{l'ordre des étapes compte pour le full : « hauteur du brelan » puis « hauteur de la paire » sont deux rôles différents, d'où $13\times12$ et non $\binom{13}2$.}
+\end{corrige}
+
+\begin{exo}{dnt-10}{2}{surjections}
+\q{1.} Combien y a-t-il de surjections de $\ient13$ sur $\ient12$ ?
+\q{2.} Soit $n\in\N^*$. Combien y a-t-il de surjections de $\ient1{n+1}$ sur $\ient1n$ ?
+\end{exo}
+
+\begin{corrige}{dnt-10}
+\q{1.} $2^3$ applications, dont $2$ constantes : $8-2=6$ surjections.
+\q{2.} Une surjection de $\ient1{n+1}$ sur $\ient1n$ atteint chaque valeur au moins une fois ; comme il y a $n+1$ éléments au départ, une seule valeur $y$
+a deux antécédents, les autres en ont un. On choisit $y$ ($n$ façons), ses deux antécédents ($\binom{n+1}2$), puis une bijection des $n-1$ éléments
+restants sur les $n-1$ valeurs restantes ($(n-1)!$) :
+\[n\binom{n+1}2(n-1)!=\frac{n\,(n+1)!}2\ \text{surjections}.\]
+Pour $n=2$ on retrouve $6$.
+\retenir{décrire la forme d'une surjection avant de compter : ici, exactement une valeur atteinte deux fois.}
+\end{corrige}
+
+% ---------------------------------------------------------------- compléments
+
+\begin{exo}{dnn-1}{2}{former des groupes}
+On répartit $12$ élèves en trois groupes de $4$. Combien de répartitions si les groupes sont numérotés (salle 1, 2, 3) ? Et s'ils ne le sont pas ?
+\end{exo}
+
+\begin{corrige}{dnn-1}
+Groupes numérotés : $\binom{12}4$ pour la salle 1, $\binom84$ pour la salle 2, le reste pour la salle 3 : $495\times70=34\,650$. Sans numéros, chaque
+répartition a été comptée $3!=6$ fois (une par numérotation des groupes) : $\frac{34\,650}6=5775$.
+\piege{ne pas oublier de diviser par $3!$ quand les groupes sont indiscernables.}
+\end{corrige}
+
+\begin{exo}{dnn-2}{1}{diagonales d'un polygone}
+Combien de diagonales a un polygone convexe à $n\geq3$ sommets ?
+\end{exo}
+
+\begin{corrige}{dnn-2}
+Un segment joignant deux sommets est une paire de sommets : $\binom n2$. On retire les $n$ côtés : $\binom n2-n=\frac{n(n-3)}2$ diagonales ($0$ pour un
+triangle, $2$ pour un carré, $5$ pour un pentagone).
+\end{corrige}
+
+\begin{exo}{dnn-3}{4}{parties sans entiers consécutifs}
+Pour $n\in\N$, on note $u_n$ le nombre de parties de $\ient1n$ ne contenant pas deux entiers consécutifs ($u_0=1$ : la partie vide).
+\q{1.} Calculer $u_1$, $u_2$, $u_3$.
+\q{2.} Montrer que $u_{n+2}=u_{n+1}+u_n$ en distinguant si $n+2$ appartient ou non à la partie.
+\end{exo}
+
+\begin{corrige}{dnn-3}
+\q{1.} $u_1=2$ ($\varnothing$, $\{1\}$) ; $u_2=3$ ($\varnothing$, $\{1\}$, $\{2\}$) ; $u_3=5$ (en plus $\{3\}$ et $\{1,3\}$).
+\q{2.} Soit $X$ une partie convenable de $\ient1{n+2}$. Si $n+2\notin X$, $X$ est une partie convenable de $\ient1{n+1}$ : $u_{n+1}$ cas. Si $n+2\in X$, alors
+$n+1\notin X$ et $X\setminus\{n+2\}$ est une partie convenable de $\ient1n$ ; réciproquement, ajouter $n+2$ à une telle partie en donne une convenable :
+$u_n$ cas. Les deux cas sont disjoints, d'où $u_{n+2}=u_{n+1}+u_n$ : c'est la suite de Fibonacci décalée ($u_n=F_{n+2}$).
+\retenir{une récurrence de dénombrement se trouve en regardant le dernier élément, comme pour la formule de Pascal.}
+\end{corrige}
+
+\begin{exo}{dnn-4}{2}{suites croissantes, mots binaires}
+\q{1.} Combien y a-t-il de suites strictement croissantes $(x_1<x_2<\dots<x_p)$ d'éléments de $\ient1n$ ?
+\q{2.} Combien de mots de $n$ lettres écrits avec $a$ et $b$ contiennent exactement $k$ lettres $a$ ?
+\end{exo}
+
+\begin{corrige}{dnn-4}
+\q{1.} Une telle suite est déterminée par l'ensemble $\{x_1,\dots,x_p\}$ (on le range dans l'ordre croissant) et réciproquement : $\binom np$ suites.
+\q{2.} Un mot est déterminé par l'ensemble des positions des $a$, une partie à $k$ éléments de $\ient1n$ : $\binom nk$ mots.
+\retenir{quand l'ordre est imposé (croissant), une liste n'est plus qu'une partie.}
+\end{corrige}
+
+\begin{exo}{dnn-5}{3}{compter $3^n$ de deux façons}
+Soit $E$ un ensemble à $n$ éléments.
+\q{1.} Combien y a-t-il de couples $(A,B)$ de parties de $E$ tels que $A\cup B=E$ ?
+\q{2.} Montrer que $\dis\sum_{A\subset E}2^{\Card A}=3^n$, en comptant les couples $(B,A)$ avec $B\subset A\subset E$ de deux façons ; retrouver ce résultat avec le binôme.
+\end{exo}
+
+\begin{corrige}{dnn-5}
+\q{1.} Chaque élément est dans $A$ seulement, dans $B$ seulement, ou dans les deux : $3^n$ couples.
+\q{2.} Pour $A$ fixé, il y a $2^{\Card A}$ parties $B\subset A$ : le nombre de couples est $\sum_{A\subset E}2^{\Card A}$. Élément par élément : dans $B$, dans
+$A\setminus B$, ou hors de $A$, soit $3^n$ couples. Avec le binôme : $\sum_{A}2^{\Card A}=\sum_{k=0}^n\binom nk2^k=(1+2)^n=3^n$.
+\end{corrige}
+
+\begin{exo}{dnn-6}{2}{autant de parties paires qu'impaires}
+Soit $E$ un ensemble à $n\geq1$ éléments. Montrer que $E$ a autant de parties de cardinal pair que de cardinal impair, de deux façons : avec le binôme,
+puis en fixant $a\in E$ et en associant à $A$ la partie $A\,\triangle\,\{a\}$ (on ajoute $a$ s'il n'y est pas, on l'enlève sinon). Combien y en a-t-il ?
+\end{exo}
+
+\begin{corrige}{dnn-6}
+Binôme : $0=(1-1)^n=\sum_k(-1)^k\binom nk$, donc la somme des $\binom nk$ pour $k$ pair égale celle pour $k$ impair. Bijection : $A\mapsto A\triangle\{a\}$
+change le cardinal de $\pm1$, donc échange parité paire et impaire, et elle est sa propre réciproque. Les deux ensembles ont le même cardinal, de somme
+$2^n$ : chacun a $2^{n-1}$ éléments.
+\end{corrige}
+
+\begin{exo}{dnn-7}{1}{tours sur un échiquier}
+De combien de façons peut-on placer $8$ tours identiques sur un échiquier $8\times8$ sans que deux soient sur une même ligne ou une même colonne ?
+Combien de placements de $8$ tours identiques sans contrainte ?
+\end{exo}
+
+\begin{corrige}{dnn-7}
+Une tour par ligne ; la colonne de la tour de la ligne $i$ est $\sigma(i)$, et $\sigma$ doit être injective, donc une permutation de $\ient18$ : $8!=40\,320$.
+Sans contrainte, on choisit $8$ cases parmi $64$ : $\binom{64}8=4\,426\,165\,368$.
+\end{corrige}
+
+\begin{exo}{dnn-8}{4}{poignées de main}
+Dans une réunion de $n\geq2$ personnes, certaines se serrent la main (au plus une fois par paire). Montrer que deux personnes ont serré le même nombre de mains.
+\end{exo}
+
+\begin{corrige}{dnn-8}
+Chaque personne a serré entre $0$ et $n-1$ mains : $n$ valeurs possibles pour $n$ personnes, le principe des tiroirs ne suffit pas tel quel. Mais $0$ et
+$n-1$ ne peuvent pas être atteints tous les deux : si quelqu'un a serré $n-1$ mains, il a serré celle de tout le monde, et personne n'en a serré $0$.
+Les $n$ personnes ont donc leur nombre dans un ensemble de $n-1$ valeurs ($\ient0{n-2}$ ou $\ient1{n-1}$) : deux ont le même (proposition des tiroirs).
+\retenir{quand les tiroirs sont aussi nombreux que les objets, chercher deux tiroirs incompatibles.}
+\end{corrige}
+
+\begin{exo}{dnn-9}{3}{une paire au poker}
+Avec un jeu de $52$ cartes, combien de mains de $5$ cartes contiennent exactement une paire (deux cartes de même hauteur, les trois autres de hauteurs
+différentes entre elles et de celle de la paire) ? Probabilité ?
+\end{exo}
+
+\begin{corrige}{dnn-9}
+Hauteur de la paire ($13$), ses couleurs ($\binom42=6$), les trois autres hauteurs, \emph{sans ordre}, parmi les $12$ restantes ($\binom{12}3=220$), une
+couleur pour chacune ($4^3$) : $13\times6\times220\times64=1\,098\,240$ mains. Probabilité $\frac{1\,098\,240}{2\,598\,960}\approx42{,}3\,\%$.
+\piege{choisir les trois hauteurs isolées avec $12\times11\times10$ les compterait $3!$ fois chacune.}
+\end{corrige}

@@ -40,6 +40,8 @@ CHAPITRES = [
          livret='livre-dl', presentation='presentation-dl', fiche='fiche-dl'),
     dict(num='0.7', id='complexes', titre='Nombres complexes et trigonométrie',
          livret='livre-complexes', presentation='presentation-complexes', fiche='fiche-complexes'),
+    dict(num='0.8', id='denombrement', titre='Dénombrement',
+         livret='livre-denombrement', presentation='presentation-denombrement', fiche='fiche-denombrement'),
     dict(num=1, id='al', titre='Algèbre linéaire',
          livret='livre-algebre-lineaire', presentation='presentation-algebre-lineaire', fiche='fiche-algebre-lineaire'),
     dict(num=2, id='determinants', titre='Déterminants',
@@ -231,9 +233,9 @@ def couverture_presentations(debuts, statique):
     decks = [c for c in CHAPITRES if c['presentation']]
     # sommaire sur deux colonnes : au-delà d'une dizaine de chapitres, une seule colonne déborde de la diapositive
     lig = [r'\leavevmode{\color{BleuClair}\bfseries ' + str(c['num']) + r'} & \leavevmode{\bfseries\color{Ink}' + c['titre'] +
-           r'} & {\color{Bleu}' + str(d) + r'}\\[0.12cm]' for c, d in zip(decks, debuts)]
+           r'} & {\color{Bleu}' + str(d) + r'}\\[0.05cm]' for c, d in zip(decks, debuts)]
     moitie = (len(lig) + 1) // 2
-    tab = lambda l: (r'\begin{tabular}[t]{@{}p{0.5cm}>{\raggedright\arraybackslash}p{3.6cm}r@{}}' + '\n' +
+    tab = lambda l: (r'\begin{tabular}[t]{@{}p{0.5cm}>{\raggedright\arraybackslash}p{4.3cm}r@{}}' + '\n' +
                      r'& \leavevmode{\scriptsize\color{Gris}CHAPITRE} & {\scriptsize\color{Gris}DIAPO.}\\[0.1cm]' + '\n' + '\n'.join(l) + '\n' + r'\end{tabular}')
     lignes = (r'{\footnotesize\begin{minipage}[t]{0.47\linewidth}' + '\n' + tab(lig[:moitie]) + r'\end{minipage}\hfill\begin{minipage}[t]{0.47\linewidth}'
               + '\n' + tab(lig[moitie:]) + r'\end{minipage}}')
@@ -259,7 +261,7 @@ def couverture_presentations(debuts, statique):
 \vspace*{0.4cm}\hspace*{0.6cm}{\sffamily\bfseries\Large\color{Bleu}Sommaire}\par\vspace{0.1cm}
 \hspace*{0.6cm}{\color{Ocre}\rule{2.6cm}{1.2pt}}\par\vspace{0.3cm}
 \hspace*{0.6cm}\begin{minipage}{0.9\linewidth}''' + lignes + r'''\end{minipage}
-\par\vspace{0.3cm}\hspace*{0.6cm}{\footnotesize\color{Gris}Numéros de diapositive du fichier PDF ; les signets mènent à chaque chapitre et à chacune de ses parties.}
+\par\vspace{0.2cm}\hspace*{0.6cm}{\footnotesize\color{Gris}Numéros de diapositive du fichier PDF ; les signets mènent à chaque chapitre et à chacune de ses parties.}
 \end{frame}
 \end{document}
 '''

@@ -11,7 +11,7 @@
 window.LC = window.LC || {};
 
 LC.themes = [
-  ["calculs", "Calculs algébriques"], ["suites", "Nombres réels et suites"], ["limites", "Limites et continuité"], ["derivabilite", "Dérivabilité"], ["primitives", "Primitives et équations différentielles"], ["dl", "Comparaisons et développements limités"], ["complexes", "Nombres complexes et trigonométrie"], ["al", "Algèbre linéaire"], ["determinants", "Déterminants"], ["red", "Réduction"],
+  ["calculs", "Calculs algébriques"], ["suites", "Nombres réels et suites"], ["limites", "Limites et continuité"], ["derivabilite", "Dérivabilité"], ["primitives", "Primitives et équations différentielles"], ["dl", "Comparaisons et développements limités"], ["complexes", "Nombres complexes et trigonométrie"], ["denombrement", "Dénombrement"], ["al", "Algèbre linéaire"], ["determinants", "Déterminants"], ["red", "Réduction"],
   ["ed", "Équations différentielles"], ["courbes", "Courbes paramétrées"], ["metrique", "Propriétés métriques, enveloppes"],
   ["prehilbert", "Espaces préhilbertiens"], ["isometries", "Isométries"], ["euclidien", "Espaces euclidiens"], ["probas", "Espaces probabilisés"], ["va", "Variables aléatoires"], ["proba", "Probabilités"], ["series", "Séries numériques"], ["se", "Séries entières"],
   ["integrales", "Intégrales généralisées et à paramètre"], ["analyse", "Fonctions, suites, développements limités"],
@@ -68,7 +68,7 @@ LC.epreuves = {
       ["Partie III", ["integrales"], "Intégrales de Fresnel : convergence par intégration par parties, intégrale à paramètre, calcul."]]),
     /* ------------------------------ 2024 ------------------------------ */
     S(2024, "A", true, [], [
-      ["Problème I", ["proba", "se", "va"], "Dons et tirages de bonbons : lois, covariance, indépendance, fonctions génératrices, un protocole de tirage alterné."],
+      ["Problème I", ["proba", "se", "va", "denombrement"], "Dons et tirages de bonbons : lois, covariance, indépendance, fonctions génératrices, un protocole de tirage alterné."],
       ["Problème II", ["euclidien", "al", "prehilbert"], "Produit scalaire sur $\\R_3[X]$ défini par les polynômes de Lagrange, Gram-Schmidt, moindres carrés et ajustement d'une droite."]]),
     S(2024, "B", true, [], [
       ["Exercice 1", ["surfaces"], "Surface paramétrée : plan tangent en un point."],

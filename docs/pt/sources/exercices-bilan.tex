@@ -25,7 +25,7 @@
 % version « site » : énoncé + corrigé + grille, sans page de garde ; \CHAP = numéro du chapitre (0 = tous)
 \newif\ifsite\def\tmpsite{site}\ifx\VERSION\tmpsite\proftrue\sitetrue\fi
 \providecommand{\CHAP}{0}
-\providecommand{\GLn}[1]{\mathrm{GL}_n(#1)}\providecommand{\LE}{\mathcal{L}(E)}\providecommand{\Mat}{\operatorname{Mat}}\providecommand{\Id}{\operatorname{Id}}\providecommand{\Mn}[1]{\mathcal{M}_{n}(#1)}\providecommand{\Im}{\operatorname{Im}}\renewcommand{\Im}{\operatorname{Im}}\providecommand{\U}{\mathbb{U}}\renewcommand{\Re}{\operatorname{Re}}
+\providecommand{\GLn}[1]{\mathrm{GL}_n(#1)}\providecommand{\LE}{\mathcal{L}(E)}\providecommand{\Mat}{\operatorname{Mat}}\providecommand{\Id}{\operatorname{Id}}\providecommand{\Mn}[1]{\mathcal{M}_{n}(#1)}\providecommand{\Im}{\operatorname{Im}}\renewcommand{\Im}{\operatorname{Im}}\providecommand{\U}{\mathbb{U}}\renewcommand{\Re}{\operatorname{Re}}\providecommand{\Card}{\operatorname{Card}}
 
 \setlength{\parindent}{0pt}\setlength{\parskip}{0.35em}
 \setlist{itemsep=0.25em,topsep=0.2em,parsep=0pt}
@@ -110,6 +110,7 @@ qui est acquis et ce qu'il faut revoir. Justifier chaque réponse en citant la p
 0.5 & Primitives et équations différentielles & 20 min\\
 0.6 & Relations de comparaison et DL & 20 min\\
 0.7 & Nombres complexes et trigonométrie & 20 min\\
+0.8 & Dénombrement & 20 min\\
 1 & Algèbre linéaire & 13 min\\
 2 & Déterminants & 13 min\\
 3 & Réduction & 15 min\\
@@ -758,6 +759,95 @@ Partie A & Erreurs sur les V/F : relire les §1.1 à 1.3 (proposition~1.4, théo
 Questions 2 et 4 & Formes algébrique et trigonométrique : méthodes~1.2 et~1.4, proposition~1.19 ; TD, exercices 4 à 8.\\
 Question 3 & Linéarisation : méthode~1.6 ; TD, exercices 9 et 10.\\
 Partie C & Équations : §1.5 (méthode~1.9, théorème~1.27), TD, exercices 13, 14 et 18 ; géométrie : §1.6, TD, exercices 16, 19 et 21.\\
+\end{tabularx}
+\fi
+\fi
+\ifnum\numexpr\CHAP*(\CHAP-20)\relax=0
+% ======================================================================
+%  CHAPITRE 0.8 — DÉNOMBREMENT (rappels de première année ; \CHAP = 20)
+% ======================================================================
+\bilan{0.8}{Dénombrement}{20 min}
+
+\partie{Partie A --- Cours}
+\begin{enumerate}
+\item \emph{Vrai ou faux ?} Justifier par une preuve courte ou un contre-exemple. $E$ et $F$ sont des ensembles finis.
+  \begin{enumerate}
+  \item Si $\Card E=\Card F$, toute surjection de $E$ sur $F$ est bijective.
+  \item Pour toutes parties $A$, $B$ de $E$ : $\Card(A\cup B)=\Card A+\Card B$.
+  \item Un ensemble à $n$ éléments a $n^2$ parties.
+  \item Il y a $n^p$ applications d'un ensemble à $n$ éléments dans un ensemble à $p$ éléments.
+  \item Pour $0\leq p\leq n$, il y a autant de parties à $p$ éléments que de parties à $n-p$ éléments dans un ensemble à $n$ éléments.
+  \item Avec un jeu de $32$ cartes, il y a $4\binom{31}4$ mains de $5$ cartes contenant au moins un as.
+  \end{enumerate}
+\end{enumerate}
+
+\partie{Partie B --- Compter}
+\begin{enumerate}\setcounter{enumi}{1}
+\item Combien de mots de $4$ lettres (alphabet de $26$ lettres) ? Combien ont leurs $4$ lettres distinctes ?
+\item Combien le mot \textsf{ELLIPSE} a-t-il d'anagrammes ?
+\item Combien l'entier $2^3\cdot3^4\cdot7$ a-t-il de diviseurs positifs ?
+\end{enumerate}
+
+\partie{Partie C --- Modéliser, démontrer}
+\begin{enumerate}\setcounter{enumi}{4}
+\item Une urne contient $5$ boules blanches et $3$ noires. On en tire $4$ simultanément. Combien de tirages contiennent exactement $2$ noires ?
+Au moins une noire ? Probabilité d'avoir exactement $2$ noires ?
+\item Même urne, $3$ tirages successifs avec remise. Combien de résultats contiennent exactement une boule noire ?
+\item Démontrer, en comptant des parties, que $\binom np=\binom{n-1}{p-1}+\binom{n-1}p$ pour $1\leq p\leq n-1$.
+\end{enumerate}
+
+\ifprof
+\corrige
+\q{1.a)} \emph{Vrai.} Entre deux ensembles finis de même cardinal, injective, surjective et bijective sont équivalentes \prop{th.~1.5}.
+
+\q{1.b)} \emph{Faux.} $A=B=\{1\}$ : $1\neq2$. Il faut retrancher $\Card(A\cap B)$ \prop{prop.~1.8}.
+
+\q{1.c)} \emph{Faux.} Il en a $2^n$ (dedans ou dehors pour chaque élément) ; pour $n=3$, $8\neq9$ \prop{th.~1.13}.
+
+\q{1.d)} \emph{Faux.} Chacun des $n$ éléments de départ a $p$ images possibles : $p^n$ applications ; pour $n=1$, $p=2$, il y en a $2$, pas $1$ \prop{th.~1.12}.
+
+\q{1.e)} \emph{Vrai.} Le passage au complémentaire $A\mapsto E\setminus A$ est une bijection \prop{prop.~1.21}.
+
+\q{1.f)} \emph{Faux.} Ce calcul compte plusieurs fois les mains à plusieurs as ($125\,860$ au lieu de $\binom{32}5-\binom{28}5=103\,096$) \prop{ex.~1.25}.
+
+\q{2.} $26^4=456\,976$ mots (listes) ; lettres distinctes : $26\times25\times24\times23=358\,800$ \prop{th.~1.15}.
+
+\q{3.} $7$ lettres dont deux \textsf{E} et deux \textsf{L} : $\frac{7!}{2!\,2!}=1260$ \prop{prop.~1.18}.
+
+\q{4.} $2^a3^b7^c$ avec $0\leq a\leq3$, $0\leq b\leq4$, $0\leq c\leq1$ : $4\times5\times2=40$ diviseurs \prop{méth.~1.1}.
+
+\q{5.} $\binom32\binom52=30$ tirages à deux noires ; au moins une noire : $\binom84-\binom54=70-5=65$ ; probabilité $\frac{30}{70}=\frac37$ \prop{méth.~1.6}.
+
+\q{6.} Rang de la noire ($3$), la noire ($3$), deux blanches dans l'ordre ($5^2$) : $3\times3\times25=225$ résultats (sur $8^3=512$) \prop{méth.~1.2}.
+
+\q{7.} On fixe $a\in E$, $\Card E=n$. Une partie à $p$ éléments contient $a$ (on choisit les $p-1$ autres parmi $n-1$ : $\binom{n-1}{p-1}$) ou ne le
+contient pas ($p$ éléments parmi $n-1$ : $\binom{n-1}p$). Les deux cas sont disjoints \prop{prop.~1.21}.
+
+\begin{GRILLE}
+\begin{tabularx}{\linewidth}{QNN}
+\entete
+1.a & Même cardinal. & Pas de référence au théorème ; confusion avec le cas $\Card E<\Card F$.\\
+1.b & Réunion. & « Vrai » : l'intersection est oubliée.\\
+1.c & Nombre de parties. & Confusion entre $2^n$ et $n^2$.\\
+1.d & Nombre d'applications. & Exposant et base échangés.\\
+1.e & Symétrie des binomiaux. & Vrai sans justification combinatoire.\\
+1.f & Au moins un. & « Vrai » : le compte multiple n'est pas vu.\\\midrule
+2 & Listes, listes sans répétition. & $\binom{26}4$ au lieu d'une liste.\\
+3 & Anagrammes. & Oubli de diviser par les répétitions.\\
+4 & Principe multiplicatif. & Exposants pris comme nombre de choix ($3\times4\times1$).\\\midrule
+5 & Tirage simultané. & Modèles différents en haut et en bas ; « au moins » sans complémentaire.\\
+6 & Tirage avec remise. & Oubli du rang de la boule noire (facteur $3$).\\
+7 & Preuve combinatoire. & Calcul avec les factorielles au lieu d'un argument de comptage.\\
+\bottomrule
+\end{tabularx}
+\end{GRILLE}
+
+\partie{Lecture du diagnostic : quoi reprendre}
+\begin{tabularx}{\linewidth}{>{\leavevmode\sffamily\bfseries\footnotesize\color{Bleu}}p{2.2cm}>{\raggedright\arraybackslash\footnotesize}X}
+Partie A & Relire les §1.1 à 1.3 (théorème~1.5, proposition~1.8, théorèmes~1.12 et~1.13) et l'attention de l'exemple~1.25.\\
+Questions 2 à 4 & Listes et permutations : §1.4 (théorème~1.15, proposition~1.18) ; TD, exercices 4, 5, 10 et 11.\\
+Questions 5 et 6 & Modèles de tirage : §1.6 (méthode~1.6) ; TD, exercices 7, 18 et 20.\\
+Question 7 & Preuves combinatoires : §1.5 (proposition~1.21) ; TD, exercices 14, 15 et 23.\\
 \end{tabularx}
 \fi
 \fi

@@ -1,0 +1,802 @@
+\documentclass[a4paper,11pt]{article}
+
+% ============================================================
+%  Le Collé — Dénombrement
+%  © 2026 Ahmed Amine Ouqlani
+% ============================================================
+
+% ---------- Polices ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}          % texte et mathématiques : Palatino
+\usepackage[scaled=0.88]{helvet}   % titres et repères : linéale
+\linespread{1.07}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,stmaryrd}
+\usepackage{microtype}
+
+% ---------- Mise en page ----------
+\usepackage[a4paper,top=2.3cm,bottom=2.3cm,left=2.4cm,right=2.4cm,
+            headheight=14pt,headsep=0.8cm,footskip=1.1cm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em plus 0.15em minus 0.1em}
+\raggedbottom
+\emergencystretch=1.5em
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+
+% ---------- Couleurs : un bleu de nuit, un ocre, des gris ----------
+\usepackage{xcolor}
+\definecolor{Ink}{HTML}{1C2533}
+\definecolor{Bleu}{HTML}{1F3A5F}
+\definecolor{BleuMoyen}{HTML}{4A6A8F}
+\definecolor{BleuClair}{HTML}{9DB2C9}
+\definecolor{Fond}{HTML}{F2F4F7}
+\definecolor{Ocre}{HTML}{B07A26}
+\definecolor{Brique}{HTML}{A23B2A}
+\definecolor{Gris}{HTML}{5E6672}
+\definecolor{Filet}{HTML}{C5CCD6}
+
+% ---------- Packages ----------
+\usepackage{enumitem}
+\setlist{itemsep=0.25em,topsep=0.35em,parsep=0pt}
+\setlist[itemize]{label=\textcolor{BleuMoyen}{\small\textbullet},leftmargin=1.4em}
+\setlist[enumerate]{leftmargin=1.8em,label=\textsf{\small\color{Bleu}\arabic*.}}
+\usepackage{booktabs,array,multicol}
+\usepackage{needspace,float}
+\usepackage[font=small,labelfont={sf,color=Bleu},labelsep=period,skip=6pt]{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.markings}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{tkz-tab}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec,titletoc}
+\usepackage{fancyhdr,lastpage,etoolbox}
+\usepackage[colorlinks=true,linkcolor=Bleu,urlcolor=Bleu,citecolor=Bleu,
+            pdftitle={Le Collé — Dénombrement},pdfauthor={Ahmed Amine Ouqlani}]{hyperref}
+
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+% ---------- Titres ----------
+% numéro du chapitre dans le parcours PT (affiché), distinct de la numérotation interne
+\newcommand{\grandnum}{\thesection}\newcommand{\ongletcouleur}{Bleu}
+% Chapitres (sections) : grand numéro, titre en linéale, filet ocre
+\titleformat{\section}[display]
+  {\normalfont\sffamily\color{Ink}}
+  {{\small\color{Gris}\textls[200]{\MakeUppercase{Chapitre}}}\\[-0.2em]%
+   {\fontsize{64}{64}\selectfont\color{BleuClair}\grandnum}}
+  {0.4em}
+  {\fontsize{25}{30}\selectfont\bfseries}
+  [\vspace{0.5em}{\color{Ocre}\rule{3.2cm}{1.4pt}}]
+\titlespacing*{\section}{0pt}{0pt}{1.6em}
+\titleformat{name=\section,numberless}[display]
+  {\normalfont\sffamily\color{Ink}}{}{0pt}{\fontsize{25}{30}\selectfont\bfseries}
+  [\vspace{0.5em}{\color{Ocre}\rule{3.2cm}{1.4pt}}]
+\titlespacing*{name=\section,numberless}{0pt}{0pt}{1.6em}
+
+\titleformat{\subsection}
+  {\needspace{5\baselineskip}\normalfont\sffamily\Large\bfseries\color{Ink}}
+  {\color{Bleu}\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{1.8em}{0.5em}
+\titleformat{\subsubsection}
+  {\needspace{5\baselineskip}\normalfont\sffamily\large\bfseries\color{Ink}}
+  {\color{Bleu}\thesubsubsection}{0.7em}{}
+\titlespacing*{\subsubsection}{0pt}{1.6em}{0.4em}
+\titleformat{\paragraph}[runin]{\normalfont\sffamily\bfseries\color{Ink}}{}{0pt}{}[.]
+\titlespacing*{\paragraph}{0pt}{0.9em}{0.6em}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+% ---------- Table des matières ----------
+\titlecontents{section}[0pt]{\addvspace{0.7em}\sffamily\bfseries\color{Ink}}
+  {}{}{\hfill\contentspage}[\addvspace{0.2em}]
+\titlecontents{subsection}[2.2em]{\small\linespread{1}\selectfont}
+  {\makebox[2.6em][l]{\color{Gris}\thecontentslabel}}{}{\titlerule*[0.7pc]{.}\contentspage}
+
+% ---------- En-têtes et pieds de page ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyhead[L]{\footnotesize\sffamily\color{Gris}\leftmark}
+\fancyhead[R]{\footnotesize\sffamily\scshape\color{Gris}Le Collé}
+\fancyfoot[C]{\small\sffamily\color{Ink}\thepage}
+\fancyfoot[L]{\scriptsize\sffamily\hyperlink{toc}{\color{Filet}sommaire}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{Filet}\hrule height\headrulewidth width\headwidth}}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\sffamily\color{Ink}\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- Énoncés ----------
+\newtheoremstyle{enonce}{0pt}{0pt}{}{}{\sffamily\bfseries\color{Bleu}}{.}{0.5em}
+  {\thmname{#1}\thmnumber{~#2}\thmnote{\ \normalfont\sffamily\color{Ink}(#3)}}
+\newtheoremstyle{exemple}{0.9em}{0.9em}{}{}{\sffamily\bfseries\color{BleuMoyen}}{.}{0.5em}
+  {\thmname{#1}\thmnumber{~#2}\thmnote{\ \normalfont\sffamily\color{Ink}(#3)}}
+\newtheoremstyle{remarque}{0.7em}{0.7em}{}{}{\sffamily\itshape}{.}{0.5em}{\thmname{#1}\thmnote{\ (#3)}}
+\theoremstyle{enonce}
+\newtheorem{definition}{Définition}[section]
+\newtheorem{theoreme}[definition]{Théorème}
+\newtheorem{proposition}[definition]{Proposition}
+\newtheorem{corollaire}[definition]{Corollaire}
+\theoremstyle{exemple}
+\newtheorem{exemple}[definition]{Exemple}
+\theoremstyle{remarque}
+\newtheorem*{remarque}{Remarque}
+
+\tcbset{
+  defi/.style={enhanced,breakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+     borderline west={1.2pt}{0pt}{Bleu},left=11pt,right=4pt,top=3pt,bottom=3pt,
+     before skip=1.1em,after skip=1.1em},
+  thm/.style={enhanced,breakable,colback=Fond,colframe=Fond,boxrule=0pt,arc=0pt,
+     borderline west={2.4pt}{0pt}{Bleu},left=11pt,right=8pt,top=6pt,bottom=6pt,
+     before skip=1.2em,after skip=1.2em}}
+\tcolorboxenvironment{definition}{defi}
+\tcolorboxenvironment{theoreme}{thm}
+\tcolorboxenvironment{proposition}{thm}
+\tcolorboxenvironment{corollaire}{thm}
+
+\renewcommand{\proofname}{Démonstration}
+\renewcommand{\qedsymbol}{\textcolor{BleuClair}{$\blacksquare$}}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont
+  \topsep0.5em\relax\trivlist\item[\hskip\labelsep\sffamily\itshape\color{Gris}#1.]\ignorespaces}
+  {\popQED\endtrivlist\@endpefalse}
+\makeatother
+
+% ---------- Méthode : filets haut et bas, titre en bandeau ----------
+\makeatletter\newcommand{\methlabelfix}{\protected@edef\@currentlabel{\thetcbcounter}}\makeatother
+\newtcolorbox[auto counter,number within=section]{methode}[2][]{%
+  enhanced,unbreakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+  borderline north={0.9pt}{0pt}{Bleu},borderline south={0.9pt}{0pt}{Bleu},
+  left=4pt,right=4pt,top=8pt,bottom=8pt,before skip=1.4em,after skip=1.4em,
+  before upper={\methlabelfix\phantomsection\addcontentsline{met}{metentry}{\protect\makebox[2.6em][l]{\thetcbcounter}#2}%
+     {\sffamily\bfseries\small\color{white}\colorbox{Bleu}{\strut\ MÉTHODE~\thetcbcounter\ }}%
+     \ \ {\sffamily\bfseries\color{Bleu}#2}\par\smallskip},#1}
+
+% ---------- Repères pédagogiques : un filet de couleur, un mot-clé ----------
+\newcommand{\definirbloc}[3]{% nom, couleur, libellé
+  \newtcolorbox{#1}[1][]{enhanced,breakable,blanker,
+    borderline west={1.4pt}{0pt}{#2},left=10pt,right=2pt,top=1pt,bottom=1pt,
+    before skip=1em,after skip=1em,
+    before upper={{\sffamily\bfseries\footnotesize\color{#2}\textls[120]{\MakeUppercase{#3}}}\quad},##1}}
+\definirbloc{reflexe}{Bleu}{Réflexe}
+\definirbloc{astuce}{Ocre}{Astuce}
+\definirbloc{attention}{Brique}{Attention}
+\definirbloc{enpratique}{BleuMoyen}{En pratique}
+\definirbloc{plusloin}{Gris}{Pour aller plus loin}
+\definirbloc{strategie}{Bleu}{Stratégie}
+\definirbloc{lecture}{BleuMoyen}{Lire le schéma}
+% compatibilité avec les parties reprises
+\newenvironment{garde}{\begin{attention}}{\end{attention}}
+\newenvironment{complementHP}{\begin{plusloin}}{\end{plusloin}}
+\newenvironment{interpretation}{\begin{enpratique}}{\end{enpratique}}
+
+% ---------- Exercices, corrigés ----------
+\newcounter{exo}[section]
+\renewcommand{\theexo}{\thesection.\arabic{exo}}
+\newcommand{\niveau}[1]{{\color{Ocre}\footnotesize
+  \ifcase#1\or$\bullet\circ\circ\circ\circ$\or$\bullet\bullet\circ\circ\circ$\or$\bullet\bullet\bullet\circ\circ$%
+  \or$\bullet\bullet\bullet\bullet\circ$\or$\bullet\bullet\bullet\bullet\bullet$\fi}}
+\newcommand{\serie}[1]{\par\needspace{8\baselineskip}\vspace{1.5em}%
+  \noindent{\sffamily\bfseries\color{Bleu}#1}\par\nobreak\vspace{-0.4em}%
+  \noindent{\color{Filet}\rule{\linewidth}{0.4pt}}\par\nobreak\vspace{0.1em}}
+\newenvironment{exo}[3]{%
+  \par\needspace{5\baselineskip}\vspace{0.75em}\refstepcounter{exo}\label{e:#1}%
+  \def\exolab{#1}%
+  \noindent{\sffamily\bfseries\color{Bleu}Exercice~\theexo}\quad\niveau{#2}%
+  \hfill{\footnotesize\sffamily\color{Gris}#3}\par\nobreak\vspace{0.15em}}%
+  {\par\nopagebreak\noindent\hfill{\scriptsize\sffamily\hyperref[c:\exolab]{\color{Gris}corrigé p.~\pageref{c:\exolab}}}\par}
+\newenvironment{corrige}[1]{%
+  \par\needspace{6\baselineskip}\vspace{1em}\phantomsection\label{c:#1}%
+  \noindent{\sffamily\bfseries\color{Bleu}Exercice~\ref{e:#1}}\quad
+  {\scriptsize\sffamily\hyperref[e:#1]{\color{Gris}énoncé p.~\pageref{e:#1}}}\par\nobreak\vspace{0.2em}}%
+  {\hfill\textcolor{BleuClair}{$\square$}\par}
+\newcommand{\etape}[1]{\par\smallskip\noindent{\sffamily\bfseries\small\color{BleuMoyen}#1.}\ }
+\newenvironment{solution}{\par\noindent{\sffamily\bfseries\small\color{BleuMoyen}Solution.}\ }{\hfill\textcolor{BleuClair}{$\square$}\par}
+\newcommand{\chercher}{\par\smallskip\noindent{\color{Filet}\rule[0.5ex]{1.2cm}{0.4pt}}\
+  {\footnotesize\sffamily\itshape\color{Gris}laisser chercher l'étudiant avant de poursuivre}\par\smallskip}
+
+% ---------- Guide de séance ----------
+
+\newcommand{\marge}[1]{\leavevmode\marginpar{\raggedleft\scriptsize\sffamily\color{Gris}\textls[100]{\MakeUppercase{#1}}}\ignorespaces}
+\newcommand{\Etape}[4]{%
+  \subsection[Étape #1 --- #3 {\color{Gris}(#2)}]{#3}\label{etape:#1}%
+  \noindent{\small\sffamily\color{Gris}{\color{Ocre}\bfseries Étape #1}\quad·\quad #2\quad·\quad #4}\par\medskip}
+\newcommand{\question}[1]{\par\smallskip\noindent{\sffamily\bfseries\small\color{BleuMoyen}Question.}\ \textit{#1}\par\smallskip}
+\newcommand{\rappel}[1]{\par\smallskip\noindent\phantomsection\addcontentsline{rap}{rapentry}{#1}%
+  {\sffamily\bfseries\scriptsize\colorbox{Fond}{\color{Gris}\strut RAPPEL}}\ {\sffamily\small\color{Gris}#1.}\ }
+\newcommand{\pourquoi}{\par\noindent{\sffamily\bfseries\small\color{Ocre}Pourquoi ?}\ }
+
+% Ouverture de chapitre : \ouverture{objectifs}{prérequis}{durée}
+\newcommand{\ouverture}[3]{%
+  \begin{tcolorbox}[enhanced,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,left=12pt,right=12pt,top=10pt,bottom=10pt,
+     before skip=1.2em,after skip=1.6em]
+  \begin{minipage}[t]{0.56\linewidth}
+  {\sffamily\bfseries\small\color{Bleu}OBJECTIFS}\par\vspace{0.3em}\small #1
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.38\linewidth}
+  {\sffamily\bfseries\small\color{Bleu}PRÉREQUIS}\par\vspace{0.3em}\small #2
+  \ifx\relax#3\relax\else\par\vspace{0.6em}{\sffamily\bfseries\small\color{Bleu}DURÉE}\par\vspace{0.2em}\small #3\fi
+  \end{minipage}
+  \end{tcolorbox}}
+% Fin de chapitre
+\newenvironment{essentiel}{\par\needspace{12\baselineskip}\vspace{1.5em}%
+  \begin{tcolorbox}[enhanced,unbreakable,colback=white,colframe=white,boxrule=0pt,arc=0pt,
+   borderline north={1.4pt}{0pt}{Ocre},left=2pt,right=2pt,top=8pt,bottom=4pt]
+  {\sffamily\bfseries\color{Ocre}L'ESSENTIEL DU CHAPITRE}\par\medskip}{\end{tcolorbox}}
+
+% ---------- Notations ----------
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Mn}[1]{\mathcal{M}_{n}(#1)}
+\newcommand{\GLn}[1]{\mathrm{GL}_n(#1)}
+\newcommand{\LE}{\mathcal{L}(E)}
+\newcommand{\rg}{\operatorname{rg}}
+\newcommand{\vect}{\operatorname{Vect}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\sh}{\operatorname{sh}}
+\newcommand{\ch}{\operatorname{ch}}
+\renewcommand{\th}{\operatorname{th}}
+\DeclareMathOperator{\argsh}{argsh}
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+\newcommand{\ve}[1]{\vec{#1}}
+\newcommand{\ient}[2]{\llbracket #1,#2\rrbracket}
+\newcommand{\dt}[1]{\left|\begin{matrix}#1\end{matrix}\right|}
+\newcommand{\dis}{\displaystyle}
+
+% ---------- Figures ----------
+\pgfplotsset{trig format plots=rad}
+\pgfplotsset{courbe/.style={axis lines=middle,axis equal image,
+  axis line style={Gris,-{Stealth[length=5pt]}},
+  xlabel={$x$},ylabel={$y$},ticklabel style={font=\scriptsize\sffamily,color=Gris},
+  every axis x label/.style={at={(ticklabel* cs:1)},anchor=west,font=\small},
+  every axis y label/.style={at={(ticklabel* cs:1)},anchor=south,font=\small},
+  samples=300,smooth,width=0.6\linewidth}}
+\tikzset{arcetude/.style={Bleu,line width=1.25pt},
+         reste/.style={BleuClair,line width=1pt},
+         tgte/.style={Ocre,line width=0.9pt},
+         asy/.style={Gris,dashed,line width=0.6pt},
+         pt/.style={circle,fill=Ink,inner sep=1.2pt}}
+
+% ---------- Navigation ----------
+\makeatletter
+\newcommand*\l@rapentry{\@dottedtocline{1}{0em}{0em}}
+\newcommand*\l@metentry{\@dottedtocline{1}{0em}{0em}}
+\newcommand{\listemethodes}{\@starttoc{met}}
+\newcommand{\listerappels}{\@starttoc{rap}}
+\makeatother
+% onglets de chapitre sur le bord droit
+\usepackage{eso-pic}
+\newif\ifonglets \ongletsfalse
+\newcommand{\dessineronglet}{%
+  \edef\ongcol{\ongletcouleur}%
+  \edef\ongnum{\grandnum}%
+  \pgfmathsetmacro{\ongy}{3.2+2.3*(\ongnum-1)}%
+  \begin{tikzpicture}[remember picture,overlay]
+  \fill[\ongcol] ([xshift=-0.75cm,yshift=-\ongy cm]current page.north east)
+     rectangle ([yshift=-\ongy cm-1.9cm]current page.north east);
+  \node[text=white,font=\sffamily\bfseries\large] at ([xshift=-0.37cm,yshift=-\ongy cm-0.95cm]current page.north east)
+     {\ongnum};
+  \end{tikzpicture}}
+\AddToShipoutPictureBG{\ifonglets\ifnum\value{section}>0 \dessineronglet\fi\fi}
+% blocs de navigation et d'enseignement
+\definirbloc{commencer}{Gris}{Si vous commencez ici}
+\definirbloc{horsprogramme}{Brique}{Hors programme}
+\newcommand{\HP}{\,{\sffamily\bfseries\scriptsize\textcolor{Brique}{[HP]}}}
+\newcommand{\source}[1]{{\footnotesize\sffamily\color{Gris}\,(#1)}}
+\newcommand{\coupdepouce}[1]{\par\vspace{-0.2em}\noindent{\footnotesize\sffamily\color{Gris}%
+  \textbf{Coup de pouce} (à donner si l'étudiant bloque) : #1}\par}
+\newcommand{\pointarret}[1]{\par\vspace{1em}\noindent{\color{Filet}\rule[0.5ex]{\linewidth}{0.4pt}}\par\nobreak
+  \noindent{\footnotesize\sffamily\color{Ocre}\bfseries POINT D'ARRÊT POSSIBLE}\quad{\footnotesize\sffamily\color{Gris}#1}\par\vspace{0.6em}}
+\newcommand{\demarche}[1]{\noindent{\sffamily\bfseries\small\color{BleuMoyen}Démarche.}\ \textit{#1}\par\smallskip}
+
+% ---------- Corrigés : idées, astuces, pièges, à retenir ----------
+\newcommand{\choix}[1]{\par\noindent{\sffamily\bfseries\small\color{BleuMoyen}Choix de la méthode.}\ #1\par\smallskip}
+\newcommand{\gain}[1]{\par\noindent{\sffamily\bfseries\small\color{Ocre}Astuce.}\ #1\par}
+\newcommand{\piege}[1]{\par\noindent{\sffamily\bfseries\small\color{Brique}Piège.}\ #1\par}
+\newtcolorbox{retenirbox}{enhanced,breakable,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,
+  borderline west={2pt}{0pt}{Ocre},left=8pt,right=6pt,top=4pt,bottom=4pt,before skip=0.7em,after skip=0.5em}
+\newcommand{\retenir}[1]{\begin{retenirbox}{\sffamily\bfseries\footnotesize\color{Ocre}À RETENIR}\quad #1\end{retenirbox}}
+\newcommand{\TD}[1]{{\color{Ocre}\bfseries TD\,#1}\ ·\ }
+\newcommand{\q}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{Bleu}#1}\ }
+\providecommand{\iddots}{\mathinner{\mkern1mu\raise1pt\hbox{.}\mkern2mu\raise4pt\hbox{.}\mkern2mu\raise7pt\hbox{.}\mkern1mu}}
+
+
+
+\begin{document}
+\providecommand{\Card}{\operatorname{Card}}
+\renewcommand{\grandnum}{0.8}
+\pagenumbering{roman}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Bleu] (current page.north west) rectangle ([yshift=-15.5cm]current page.north east);
+  \node[anchor=north west,text=white,font=\sffamily\small] at ([xshift=2.6cm,yshift=-3.2cm]current page.north west)
+     {\textls[250]{MATHÉMATIQUES\ \ ·\ \ CPGE PT\ \ ·\ \ RAPPELS DE PREMIÈRE ANNÉE}};
+  \node[anchor=north west,text=white] at ([xshift=2.5cm,yshift=-4.4cm]current page.north west)
+     {\fontsize{62}{66}\selectfont\scshape Le Collé};
+  \draw[Ocre,line width=1.6pt] ([xshift=2.6cm,yshift=-7.3cm]current page.north west) -- ++(4.2cm,0);
+  \node[anchor=north west,text=white,font=\sffamily\Large\bfseries,align=left]
+     at ([xshift=2.6cm,yshift=-8.0cm]current page.north west) {Dénombrement};
+  \node[anchor=north west,text=white!90!Bleu,font=\sffamily\large,align=left]
+     at ([xshift=2.6cm,yshift=-9.0cm]current page.north west) {Cardinaux, listes, permutations, combinaisons\\[0.15cm]Le bon modèle pour compter, avant les probabilités};
+  \node[anchor=north west,text=Ink,font=\sffamily\small,align=left,text width=12cm]
+     at ([xshift=2.6cm,yshift=-17.4cm]current page.north west)
+     {\textcolor{Bleu}{\bfseries Cours, méthodes et exercices corrigés}\\[0.3cm]\textcolor{Gris}{Décrire un résultat, choisir entre liste et partie,
+     additionner les cas disjoints, multiplier les choix successifs : quatre réflexes pour compter sans se tromper.}};
+  \node[anchor=south west,text=Ink,font=\sffamily\large] at ([xshift=2.6cm,yshift=3.0cm]current page.south west) {Ahmed Amine Ouqlani};
+  \draw[Filet] ([xshift=2.6cm,yshift=2.6cm]current page.south west) -- ([xshift=-2.4cm,yshift=2.6cm]current page.south east);
+\end{tikzpicture}
+\end{titlepage}
+\thispagestyle{plain}
+\section*{Avant-propos}
+\markboth{Avant-propos}{}
+Ce livret fait partie des \emph{rappels de première année} (chapitre~0.8). Il reprend en entier la partie « Dénombrement » du programme de
+PTSI : cardinal d'un ensemble fini, opérations sur les cardinaux, applications et parties, listes d'éléments distincts, permutations et
+combinaisons, avec les démonstrations combinatoires des formules de Pascal et du binôme. On y ajoute les résultats classiques qui
+reviennent dans tous les exercices (principe des tiroirs, nombre de parties, anagrammes, chemins, sommes de coefficients binomiaux).
+
+Le dénombrement est séparé du chapitre~11, \emph{Espaces probabilisés}, pour être travaillé pour lui-même : c'est souvent la partie la plus
+délicate d'un exercice de probabilités. Le §1.6 fait le lien : choisir le modèle (liste ou partie, avec ou sans répétition) puis calculer une
+probabilité uniforme.
+
+Notations : $\Card E$ (ou $|E|$) est le cardinal de $E$, $\ient pn=\{p,p+1,\dots,n\}$, $\mathcal P(E)$ l'ensemble des parties de $E$, $F^E$
+l'ensemble des applications de $E$ dans $F$. Le TD et la fiche suivent la même numérotation (§1.1 à §1.7).
+
+\vfill
+{\footnotesize\sffamily\color{Gris}\textcopyright~2026 Ahmed Amine Ouqlani. Tous droits réservés.\par}
+\clearpage
+\thispagestyle{plain}
+\hypertarget{toc}{}
+\renewcommand{\contentsname}{Sommaire}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\ongletstrue
+% =====================================================================
+\section{Dénombrement}\label{sec:dn}
+
+Dénombrer, c'est compter les éléments d'un ensemble fini sans les écrire tous. On n'utilise que deux opérations : on \emph{additionne} quand on
+découpe l'ensemble en morceaux disjoints, on \emph{multiplie} quand on construit un objet par choix successifs. Tout le travail consiste à
+décrire précisément l'objet compté.
+
+\ouverture{%
+\begin{itemize}[leftmargin=1.1em,itemsep=1pt]
+\item Utiliser le cardinal d'une partie, d'une réunion, d'un complémentaire, d'un produit cartésien.
+\item Compter les applications, les parties, les listes d'un ensemble fini.
+\item Compter les listes d'éléments distincts, les permutations, les injections.
+\item Compter les parties à $p$ éléments ; démontrer Pascal et le binôme par dénombrement.
+\item Reconnaître le modèle d'un tirage et l'utiliser pour une probabilité uniforme.
+\end{itemize}}{%
+Calculs algébriques (chapitre~0.1) : symbole somme, factorielle, coefficients binomiaux, binôme de Newton ; injections et surjections.}{Deux séances}
+
+\begin{commencer}
+\textbf{Ce qui est utilisé.} $n!=1\times2\times\dots\times n$ (et $0!=1$), $\binom np=\frac{n!}{p!(n-p)!}$ pour $0\leq p\leq n$ (et $0$ sinon) ; une
+application $f:E\to F$ est \emph{injective} si deux éléments distincts ont des images distinctes, \emph{surjective} si tout élément de $F$ a au
+moins un antécédent, \emph{bijective} si elle est les deux.
+\end{commencer}
+
+% =====================================================================
+\subsection{Ensembles finis et cardinal}\label{ss:cardinal}
+
+\begin{definition}[cardinal]\label{d:cardinal}
+Un ensemble $E$ est \emph{fini} s'il est vide ou s'il existe $n\in\N^*$ et une bijection de $\ient1n$ sur $E$, c'est-à-dire si l'on peut écrire
+$E=\{e_1,\dots,e_n\}$ avec des $e_i$ distincts. L'entier $n$ est alors unique : c'est le \emph{cardinal} de $E$, noté $\Card E$ ou $|E|$. Par convention
+$\Card\varnothing=0$.
+\end{definition}
+
+\begin{exemple}\label{x:intervalle}
+Pour $p\leq n$ entiers, $\Card\ient pn=n-p+1$ (et non $n-p$). Le nombre de termes de $\sum_{1\leq i<j\leq n}a_{i,j}$ est le nombre de couples
+$(i,j)$ avec $i<j$ : pour chaque $j$, il y a $j-1$ valeurs de $i$, d'où $\sum_{j=1}^n(j-1)=\frac{n(n-1)}2$ termes.
+\end{exemple}
+
+\begin{proposition}[cardinal d'une partie]\label{p:partie}
+Si $E$ est fini et $A\subset E$, alors $A$ est fini, $\Card A\leq\Card E$, et $\Card A=\Card E\iff A=E$.
+\end{proposition}
+
+\begin{proposition}[applications entre ensembles finis]\label{p:applications}
+Soient $E$, $F$ finis et $f:E\to F$.
+\begin{itemize}
+\item Si $f$ est injective, $\Card E\leq\Card F$ ; si $f$ est surjective, $\Card E\geq\Card F$ ;
+\item si $f$ est bijective, $\Card E=\Card F$.
+\end{itemize}
+\end{proposition}
+
+\begin{theoreme}[même cardinal]\label{t:memecard}
+Si $\Card E=\Card F$ et $f:E\to F$, alors : $f$ injective $\iff$ $f$ surjective $\iff$ $f$ bijective.
+\end{theoreme}
+
+\begin{proof}
+Si $f$ est injective, $f$ est une bijection de $E$ sur $f(E)$, donc $\Card f(E)=\Card E=\Card F$ ; comme $f(E)\subset F$, la
+proposition~\ref{p:partie} donne $f(E)=F$ : $f$ est surjective. Si $f$ est surjective et non injective, deux éléments ont la même image, donc
+$f(E)$ a au plus $\Card E-1$ éléments, ce qui contredit $f(E)=F$.
+\end{proof}
+
+\begin{proposition}[principe des tiroirs]\label{p:tiroirs}
+Si l'on range $m$ objets dans $n$ tiroirs avec $m>n$, un tiroir contient au moins deux objets. (Une application d'un ensemble à $m$ éléments
+dans un ensemble à $n<m$ éléments n'est pas injective.)
+\end{proposition}
+
+\begin{exemple}\label{x:tiroirs}
+Dans un groupe de $13$ personnes, deux sont nées le même mois. Parmi $n+1$ entiers, deux ont le même reste dans la division par $n$, donc leur
+différence est divisible par $n$.
+\end{exemple}
+
+\begin{attention}
+Le principe des tiroirs garantit l'\emph{existence} d'un tiroir commun sans dire lequel. La rédaction précise toujours les objets, les tiroirs
+et l'inégalité $m>n$.
+\end{attention}
+
+\serie{Exercices}
+
+\begin{exo}{dn-card}{1}{compter des termes, des tiroirs}
+\q{1.} Combien de termes compte la somme $\sum_{1\leq i,j\leq n,\ i\neq j}a_{i,j}$ ? Et $\sum_{1\leq i\leq j\leq n}a_{i,j}$ ?
+\q{2.} Dans un groupe de $400$ personnes, montrer que deux ont le même jour d'anniversaire.
+\q{3.} On place $5$ points dans un carré de côté $2$. Montrer que deux d'entre eux sont à une distance au plus $\sqrt2$.
+\end{exo}
+
+% =====================================================================
+\subsection{Opérations sur les cardinaux}\label{ss:operations}
+
+\begin{proposition}[réunion, complémentaire, différence]\label{p:reunion}
+Soient $A$ et $B$ deux parties d'un ensemble fini $E$.
+\begin{itemize}
+\item Si $A\cap B=\varnothing$ : $\Card(A\cup B)=\Card A+\Card B$ ; plus généralement, si $A_1,\dots,A_n$ sont deux à deux disjointes,
+$\Card\left(\bigcup_{i=1}^nA_i\right)=\sum_{i=1}^n\Card A_i$.
+\item $\Card(E\setminus A)=\Card E-\Card A$ et $\Card(A\setminus B)=\Card A-\Card(A\cap B)$.
+\item Dans tous les cas : $\Card(A\cup B)=\Card A+\Card B-\Card(A\cap B)$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+$A\cup B$ est la réunion disjointe de $A$ et de $B\setminus A$, et $\Card(B\setminus A)=\Card B-\Card(A\cap B)$.
+\end{proof}
+
+\begin{proposition}[produit cartésien]\label{p:produit}
+Si $E_1,\dots,E_p$ sont finis, $\Card(E_1\times\dots\times E_p)=\Card E_1\times\dots\times\Card E_p$. En particulier $\Card(E^p)=(\Card E)^p$.
+\end{proposition}
+
+\begin{methode}{Additionner ou multiplier}\label{m:principes}
+\begin{enumerate}
+\item \textbf{Principe additif} : si les objets se répartissent en cas \emph{disjoints} (« ou bien\dots{} ou bien\dots »), on additionne les nombres de cas.
+\item \textbf{Principe multiplicatif} : si un objet se construit par étapes successives, le nombre de choix à chaque étape ne dépendant pas des choix
+précédents, on multiplie les nombres de choix.
+\item \textbf{Complémentaire} : pour « au moins un », compter le contraire (« aucun ») et le retrancher du total.
+\end{enumerate}
+\end{methode}
+
+\begin{exemple}\label{x:operations}
+Dans $\ient1{100}$ : $50$ multiples de $2$, $33$ de $3$, $16$ de $6$ (multiples de $2$ \emph{et} de $3$). Il y a donc $50+33-16=67$ multiples de $2$
+ou de $3$, et $100-67=33$ entiers qui ne sont divisibles ni par $2$ ni par $3$.
+Les diviseurs positifs de $360=2^3\cdot3^2\cdot5$ s'écrivent $2^a3^b5^c$ avec $a\in\ient03$, $b\in\ient02$, $c\in\ient01$ : il y en a $4\times3\times2=24$.
+\end{exemple}
+
+\begin{attention}
+Le principe multiplicatif exige que le \emph{nombre} de choix à une étape ne dépende pas des choix faits avant (les choix eux-mêmes peuvent en
+dépendre). Et le principe additif exige des cas \emph{disjoints} : sinon, on compte deux fois les éléments communs.
+\end{attention}
+
+\serie{Exercices}
+
+\begin{exo}{dn-ops}{2}{divisible par 2, 3 ou 5}
+Combien d'entiers de $\ient1{1000}$ sont divisibles par $2$, par $3$ ou par $5$ ? On appliquera deux fois la formule de la réunion de deux ensembles.
+Combien ne sont divisibles par aucun des trois ?
+\end{exo}
+
+% =====================================================================
+\subsection{Applications, parties, listes}\label{ss:listes}
+
+\begin{definition}[$p$-listes]\label{d:listes}
+Une \emph{$p$-liste} (ou $p$-uplet) d'éléments de $E$ est un élément $(x_1,\dots,x_p)$ de $E^p$ : l'ordre compte et les répétitions sont permises.
+\end{definition}
+
+\begin{theoreme}[listes et applications]\label{t:listes}
+Si $\Card E=p$ et $\Card F=n$ :
+\begin{itemize}
+\item il y a $n^p$ listes de $p$ éléments de $F$ ;
+\item l'ensemble $F^E$ des applications de $E$ dans $F$ a pour cardinal $n^p=(\Card F)^{\Card E}$.
+\end{itemize}
+\end{theoreme}
+
+\begin{proof}
+Si $E=\{e_1,\dots,e_p\}$, une application $f$ est déterminée par la liste $(f(e_1),\dots,f(e_p))$ ; il y a $n$ choix pour chaque image,
+d'où $n^p$ applications.
+\end{proof}
+
+\begin{theoreme}[nombre de parties]\label{t:parties}
+Si $\Card E=n$, alors $\Card\mathcal P(E)=2^n$.
+\end{theoreme}
+
+\begin{proof}
+On construit une partie $A$ en décidant, pour chacun des $n$ éléments de $E$, s'il est dans $A$ ou non : deux choix par élément, d'où $2^n$
+parties (principe multiplicatif). Autrement dit, $A\mapsto\mathbb 1_A$ est une bijection de $\mathcal P(E)$ sur $\{0,1\}^E$, qui a $2^n$ éléments.
+\end{proof}
+
+\begin{methode}{Modèle : tirages successifs avec remise}\label{m:avecremise}
+Tirer successivement \emph{avec remise} $p$ boules dans une urne de $n$ boules, c'est choisir une $p$-liste : $n^p$ résultats. L'ordre compte, les
+répétitions sont possibles. Même modèle : un code de $p$ chiffres ($10^p$), $p$ lancers d'un dé ($6^p$), ranger $p$ objets \emph{distincts} dans
+$n$ tiroirs ($n^p$ : chaque objet choisit son tiroir).
+\end{methode}
+
+\begin{exemple}\label{x:paniers}
+On lance $5$ balles de couleurs différentes dans $2$ paniers. Il y a $2^5=32$ répartitions, dont $2$ laissent un panier vide : $30$ répartitions
+n'en laissent aucun vide (ce sont les surjections de l'ensemble des balles sur l'ensemble des paniers).
+\end{exemple}
+
+\serie{Exercices}
+
+\begin{exo}{dn-parties}{2}{couples de parties}
+Soit $E$ un ensemble à $n$ éléments et $a\in E$.
+\q{1.} Combien de parties de $E$ contiennent $a$ ?
+\q{2.} Combien y a-t-il de couples $(A,B)$ de parties de $E$ tels que $A\subset B$ ?
+\q{3.} Combien y a-t-il de couples $(A,B)$ de parties de $E$ tels que $A\cap B=\varnothing$ ?
+\end{exo}
+
+% =====================================================================
+\subsection{Listes d'éléments distincts, permutations}\label{ss:permutations}
+
+\begin{theoreme}[listes sans répétition, injections]\label{t:arrangements}
+Soit $E$ un ensemble à $n$ éléments et $p\in\ient0n$. Le nombre de $p$-listes d'éléments \emph{distincts} de $E$ est
+\[n(n-1)\cdots(n-p+1)=\frac{n!}{(n-p)!}.\]
+C'est aussi le nombre d'applications injectives d'un ensemble à $p$ éléments dans un ensemble à $n$ éléments. Pour $p>n$, il n'y en a aucune.
+\end{theoreme}
+
+\begin{proof}
+$n$ choix pour le premier élément, $n-1$ pour le deuxième (il doit être différent du premier), \dots, $n-p+1$ pour le $p$-ième.
+\end{proof}
+
+\begin{definition}[permutations]\label{d:permutations}
+Une \emph{permutation} de $E$ est une liste de tous les éléments de $E$, chacun une fois ; c'est aussi une bijection de $E$ sur $E$. Si $\Card E=n$,
+il y en a $n!$.
+\end{definition}
+
+\begin{methode}{Modèle : tirages successifs sans remise}\label{m:sansremise}
+Tirer successivement \emph{sans remise} $p$ boules dans une urne de $n$ boules, c'est choisir une $p$-liste d'éléments distincts :
+$\frac{n!}{(n-p)!}$ résultats. L'ordre compte, pas de répétition. Même modèle : un podium, un classement, attribuer $p$ postes différents à $p$
+personnes choisies parmi $n$.
+\end{methode}
+
+\begin{exemple}\label{x:tierce}
+Au tiercé, on parie sur les trois premiers chevaux dans l'ordre : avec $15$ chevaux, $15\times14\times13=2730$ paris. Pour asseoir $8$ personnes sur
+$8$ chaises numérotées : $8!=40\,320$ façons ; autour d'une table ronde, si seules comptent les positions relatives, on fixe la place d'une
+personne et l'on place les $7$ autres : $7!=5040$ façons.
+\end{exemple}
+
+\begin{proposition}[anagrammes]\label{p:anagrammes}
+Le nombre de façons d'ordonner $n$ objets dont $n_1$ sont identiques entre eux, $n_2$ identiques entre eux, \dots, $n_r$ identiques entre eux
+($n_1+\dots+n_r=n$) est $\dfrac{n!}{n_1!\,n_2!\cdots n_r!}$.
+\end{proposition}
+
+\begin{proof}
+Si l'on numérote les objets identiques, on obtient $n!$ listes ; chaque mot est obtenu $n_1!\cdots n_r!$ fois (on permute les objets d'un même
+type sans changer le mot).
+\end{proof}
+
+\begin{exemple}\label{x:anagrammes}
+\textsf{MATHS} a $5!=120$ anagrammes ; \textsf{BANANE} ($6$ lettres, dont deux \textsf{A} et deux \textsf{N}) en a $\frac{6!}{2!\,2!}=180$.
+\end{exemple}
+
+\begin{methode}{Objets qui doivent rester ensemble}\label{m:bloc}
+On les colle en un \emph{bloc}, on permute les blocs, puis on permute l'intérieur du bloc. Pour « jamais côte à côte », on passe au complémentaire.
+\end{methode}
+
+\serie{Exercices}
+
+\begin{exo}{dn-perm}{2}{anagrammes, rangements}
+\q{1.} Combien le mot \textsf{PROBABILITE} a-t-il d'anagrammes ?
+\q{2.} On range $10$ livres distincts sur une étagère, dont $4$ du même auteur. Combien de rangements laissent ces $4$ livres côte à côte ?
+\q{3.} De combien de façons peut-on asseoir $6$ personnes sur un banc de $6$ places si deux d'entre elles refusent d'être voisines ?
+\end{exo}
+
+% =====================================================================
+\subsection{Combinaisons}\label{ss:combinaisons}
+
+\begin{theoreme}[parties à $p$ éléments]\label{t:combinaisons}
+Soit $E$ un ensemble à $n$ éléments et $p\in\ient0n$. Le nombre de parties de $E$ à $p$ éléments (les \emph{$p$-combinaisons}) est
+\[\binom np=\frac{n!}{p!\,(n-p)!}=\frac{n(n-1)\cdots(n-p+1)}{p!}.\]
+\end{theoreme}
+
+\begin{proof}
+Une $p$-liste d'éléments distincts s'obtient en choisissant une partie à $p$ éléments, puis en l'ordonnant ($p!$ façons). Donc
+$\frac{n!}{(n-p)!}=c\times p!$, où $c$ est le nombre de parties à $p$ éléments.
+\end{proof}
+
+\begin{methode}{Modèle : tirage simultané}\label{m:simultane}
+Tirer \emph{simultanément} $p$ boules parmi $n$, c'est choisir une partie à $p$ éléments : $\binom np$ résultats. L'ordre ne compte pas, pas de
+répétition. Même modèle : une main de cartes, un comité, les positions des $p$ « pile » dans $n$ lancers.
+\end{methode}
+
+\begin{proposition}[symétrie, Pascal, binôme : preuves par dénombrement]\label{p:pascal}
+Pour $1\leq p\leq n-1$ et tous $a$, $b$ :
+\[\binom np=\binom n{n-p},\qquad\binom np=\binom{n-1}{p-1}+\binom{n-1}p,\]
+\[(a+b)^n=\sum_{k=0}^n\binom nka^kb^{n-k},\qquad\sum_{k=0}^n\binom nk=2^n.\]
+\end{proposition}
+
+\begin{proof}
+\emph{Symétrie} : $A\mapsto E\setminus A$ échange les parties à $p$ éléments et celles à $n-p$ éléments.
+\emph{Pascal} : on fixe $a\in E$ ; une partie à $p$ éléments contient $a$ (il reste à choisir $p-1$ éléments parmi $n-1$ : $\binom{n-1}{p-1}$
+parties) ou ne le contient pas ($p$ éléments parmi $n-1$ : $\binom{n-1}p$). Les deux cas sont disjoints.
+\emph{Binôme} : en développant $(a+b)(a+b)\cdots(a+b)$, on choisit dans chacun des $n$ facteurs $a$ ou $b$ ; le terme $a^kb^{n-k}$ apparaît
+autant de fois qu'il y a de façons de choisir les $k$ facteurs qui donnent $a$, soit $\binom nk$.
+\emph{Somme} : on compte les parties de $E$ selon leur cardinal, ou l'on prend $a=b=1$.
+\end{proof}
+
+\begin{proposition}[deux formules classiques]\label{p:classiques}
+Pour $1\leq k\leq n$, $k\binom nk=n\binom{n-1}{k-1}$ ; et (formule de Vandermonde) $\displaystyle\binom{n+m}p=\sum_{k=0}^p\binom nk\binom m{p-k}$.
+\end{proposition}
+
+\begin{proof}
+\emph{Comité et président} : choisir un comité de $k$ personnes parmi $n$, puis son président ($k\binom nk$), revient à choisir le président
+($n$ façons) puis les $k-1$ autres membres parmi $n-1$.
+\emph{Vandermonde} : dans un groupe de $n$ femmes et $m$ hommes, une partie à $p$ éléments contient $k$ femmes et $p-k$ hommes pour un
+unique $k$ ; on additionne selon $k$.
+\end{proof}
+
+\begin{exemple}[chemins]\label{x:chemins}
+Un chemin de $(0,0)$ à $(a,b)$ sur un quadrillage, formé de pas $\to$ et $\uparrow$, compte $a+b$ pas dont $b$ verticaux : il est déterminé par
+les positions des pas verticaux, d'où $\binom{a+b}b$ chemins. De $(0,0)$ à $(5,3)$ : $\binom83=56$ chemins.
+\end{exemple}
+
+\serie{Exercices}
+
+\begin{exo}{dn-comb}{2}{sommes et chemins}
+\q{1.} Déduire de $k\binom nk=n\binom{n-1}{k-1}$ la valeur de $\sum_{k=0}^nk\binom nk$. Interpréter : $\sum_{A\subset E}\Card A$.
+\q{2.} Combien de chemins de $(0,0)$ à $(5,3)$ passent par le point $(2,1)$ ?
+\end{exo}
+
+% =====================================================================
+\subsection{Modéliser un tirage, probabilité uniforme}\label{ss:modeles}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}\small
+\begin{tabular}{p{0.3\linewidth}cc>{\centering\arraybackslash}p{0.2\linewidth}}
+\hline
+\textbf{Tirage de $p$ objets parmi $n$} & \textbf{ordre} & \textbf{répétition} & \textbf{nombre}\\\hline
+successif avec remise & oui & oui & $n^p$\\
+successif sans remise & oui & non & $\frac{n!}{(n-p)!}$\\
+simultané & non & non & $\binom np$\\\hline
+\end{tabular}
+\end{center}
+
+\begin{methode}{Compter « exactement $k$ objets d'un type »}\label{m:exactement}
+Une urne contient $a$ boules d'un type et $b$ d'un autre ; on tire simultanément $p$ boules. Pour en avoir exactement $k$ du premier type, on choisit
+ces $k$ boules ($\binom ak$) \emph{puis} les $p-k$ autres parmi les $b$ ($\binom b{p-k}$) : $\binom ak\binom b{p-k}$ tirages.
+\end{methode}
+
+\begin{definition}[probabilité uniforme]\label{d:uniforme}
+Si tous les résultats d'une expérience sont également probables, sur un univers fini $\Omega$ : $P(A)=\dfrac{\Card A}{\Card\Omega}$. On compte alors
+les cas favorables et les cas possibles \emph{avec le même modèle} (voir le chapitre~11).
+\end{definition}
+
+\begin{exemple}[mains de cartes]\label{x:cartes}
+Avec un jeu de $32$ cartes ($8$ hauteurs, $4$ couleurs), il y a $\binom{32}5=201\,376$ mains de $5$ cartes.
+Exactement deux c\oe urs : $\binom82\binom{24}3=56\,672$. Au moins une dame : on compte les mains sans dame, $\binom{28}5=98\,280$, d'où
+$201\,376-98\,280=103\,096$ mains. Au moins trois c\oe urs : $\binom83\binom{24}2+\binom84\binom{24}1+\binom85=17\,192$.
+\end{exemple}
+
+\begin{attention}
+« Au moins une dame » ne se compte pas en choisissant \emph{une} dame puis $4$ cartes quelconques : $4\binom{31}4$ compte plusieurs fois les mains qui
+contiennent plusieurs dames. On passe par le complémentaire, ou l'on additionne les cas « exactement $k$ dames ».
+\end{attention}
+
+\begin{remarque}[pour aller plus loin]
+Le nombre de solutions de $x_1+\dots+x_r=n$ en entiers naturels est $\binom{n+r-1}{r-1}$ : une solution s'écrit comme une suite de $n$ étoiles et de
+$r-1$ barres de séparation. Par exemple $x_1+x_2+x_3=10$ a $\binom{12}2=66$ solutions. Ce résultat n'est pas au programme, mais l'argument
+(choisir les positions des barres) est un bon exercice.
+\end{remarque}
+
+\serie{Exercices}
+
+\begin{exo}{dn-modele}{2}{codes et mains}
+\q{1.} Combien y a-t-il de codes à $4$ chiffres ? Combien ont leurs chiffres distincts ? Combien contiennent au moins un $0$ ?
+\q{2.} Avec un jeu de $32$ cartes, combien de mains de $5$ cartes contiennent exactement deux as et un roi ? En déduire la probabilité de cet
+événement si la main est tirée au hasard.
+\end{exo}
+
+% =====================================================================
+\subsection{Quelle méthode ? Synthèse}\label{ss:synthese}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\small
+\begin{tabular}{p{0.4\linewidth}p{0.53\linewidth}}
+\hline
+\textbf{On veut compter\dots} & \textbf{Outil}\\\hline
+des cas qui s'excluent & addition (principe additif, méthode~\ref{m:principes})\\
+des objets construits par étapes & produit (principe multiplicatif)\\
+« au moins un » & complémentaire, ou somme des cas « exactement $k$ »\\
+une réunion qui n'est pas disjointe & $\Card(A\cup B)=\Card A+\Card B-\Card(A\cap B)$\\
+des listes, des applications & $n^p$ (théorème~\ref{t:listes})\\
+des parties quelconques & $2^n$ (théorème~\ref{t:parties})\\
+des listes d'éléments distincts, des injections & $\frac{n!}{(n-p)!}$ (théorème~\ref{t:arrangements})\\
+des ordres, des permutations & $n!$ ; avec répétitions, $\frac{n!}{n_1!\cdots n_r!}$\\
+des parties à $p$ éléments & $\binom np$ (théorème~\ref{t:combinaisons})\\
+une identité entre coefficients binomiaux & compter un même ensemble de deux façons\\
+l'existence de deux objets « pareils » & principe des tiroirs\\\hline
+\end{tabular}
+\end{center}
+
+\begin{attention}\textbf{Pièges fréquents.}
+\begin{itemize}[leftmargin=1.1em]
+\item Compter les cas favorables avec des listes et les cas possibles avec des parties (ou l'inverse).
+\item Additionner des cas qui ne sont pas disjoints ; « choisir un élément puis compléter » pour « au moins un » compte plusieurs fois.
+\item Oublier que $\Card\ient pn=n-p+1$.
+\item Multiplier quand le nombre de choix à une étape dépend des étapes précédentes.
+\item Confondre $n^p$ (avec répétition) et $\frac{n!}{(n-p)!}$ (sans répétition).
+\end{itemize}
+\end{attention}
+
+\begin{essentiel}
+\begin{itemize}[leftmargin=1.1em,itemsep=2pt]
+\item $A\subset E$ : $\Card A\leq\Card E$, égalité ssi $A=E$. Même cardinal : injective $\iff$ surjective $\iff$ bijective.
+\item $\Card(A\cup B)=\Card A+\Card B-\Card(A\cap B)$ ; $\Card(E\setminus A)=\Card E-\Card A$ ; $\Card(E\times F)=\Card E\Card F$.
+\item $\Card(F^E)=(\Card F)^{\Card E}$ ; $\Card\mathcal P(E)=2^{\Card E}$.
+\item $p$-listes : $n^p$ ; $p$-listes d'éléments distincts (injections) : $\frac{n!}{(n-p)!}$ ; permutations : $n!$.
+\item Parties à $p$ éléments : $\binom np$ ; Pascal et binôme se démontrent en comptant ; $\sum_k\binom nk=2^n$.
+\item Avec remise : $n^p$ ; sans remise : $\frac{n!}{(n-p)!}$ ; simultané : $\binom np$ ; exactement $k$ : $\binom ak\binom b{p-k}$.
+\end{itemize}
+\end{essentiel}
+
+% =====================================================================
+%                              CORRIGÉS
+% =====================================================================
+\clearpage
+\renewcommand{\ongletcouleur}{Ocre}
+\section{Corrigés}\label{sec:corriges-dn}
+
+\begin{corrige}{dn-card}
+\q{1.} Couples $(i,j)$ de $\ient1n^2$ avec $i\neq j$ : $n^2$ couples, moins les $n$ couples $(i,i)$, soit $n(n-1)$ termes. Couples avec $i\leq j$ : les
+$\frac{n(n-1)}2$ couples avec $i<j$ (exemple~\ref{x:intervalle}) et les $n$ couples $(i,i)$, soit $\frac{n(n+1)}2$ termes.
+\q{2.} Les objets sont les $400$ personnes, les tiroirs les $366$ jours possibles. Comme $400>366$, deux personnes ont le même jour d'anniversaire
+(proposition~\ref{p:tiroirs}).
+\q{3.} On découpe le carré en $4$ carrés de côté $1$ (les tiroirs). Les $5$ points (les objets) ne peuvent pas être dans $4$ tiroirs différents :
+deux sont dans un même petit carré, donc à une distance au plus égale à sa diagonale, $\sqrt2$.
+\retenir{nommer les objets, les tiroirs, et vérifier qu'il y a plus d'objets que de tiroirs.}
+\end{corrige}
+
+\begin{corrige}{dn-ops}
+Notons $A_d$ l'ensemble des multiples de $d$ dans $\ient1{1000}$ : $\Card A_d=\lfloor\frac{1000}d\rfloor$. Un entier est multiple de $2$ et de $3$
+si et seulement s'il est multiple de $6$, etc. Avec deux fois la formule de la réunion :
+\[\Card(A_2\cup A_3\cup A_5)=\Card(A_2\cup A_3)+\Card A_5-\Card\big((A_2\cup A_3)\cap A_5\big),\]
+où $\Card(A_2\cup A_3)=500+333-166=667$ et $(A_2\cup A_3)\cap A_5=A_{10}\cup A_{15}$, de cardinal $100+66-33=133$. D'où $667+200-133=734$
+entiers divisibles par $2$, $3$ ou $5$, et $1000-734=266$ qui ne le sont par aucun des trois.
+\retenir{la formule de la réunion de deux ensembles suffit, appliquée deux fois ; la formule générale (crible) n'est pas au programme.}
+\end{corrige}
+
+\begin{corrige}{dn-parties}
+\q{1.} Une partie qui contient $a$ s'écrit $\{a\}\cup B$ avec $B\subset E\setminus\{a\}$ quelconque : $2^{n-1}$ parties.
+\q{2.} Pour chaque élément $x$ de $E$, trois cas s'excluent : $x\in A$ (donc $x\in B$), $x\in B\setminus A$, $x\notin B$. Choisir le couple $(A,B)$,
+c'est choisir un cas pour chaque élément : $3^n$ couples.
+\q{3.} Même raisonnement : $x\in A$, $x\in B$ ou $x$ dans aucun des deux (pas dans les deux, puisque $A\cap B=\varnothing$) : $3^n$ couples.
+\retenir{décider, élément par élément, où il va : c'est la preuve de $\Card\mathcal P(E)=2^n$, avec plus de cases.}
+\end{corrige}
+
+\begin{corrige}{dn-perm}
+\q{1.} $11$ lettres dont deux \textsf{B} et deux \textsf{I}, les autres distinctes : $\frac{11!}{2!\,2!}=9\,979\,200$ anagrammes.
+\q{2.} On colle les $4$ livres en un bloc : $7$ objets à ranger ($6$ livres et le bloc), soit $7!$ façons, puis $4!$ ordres dans le bloc :
+$7!\times4!=120\,960$ rangements.
+\q{3.} Au total $6!=720$ placements. Les deux personnes voisines forment un bloc : $5!\times2=240$ placements. Il en reste $720-240=480$.
+\retenir{un bloc pour « ensemble », le complémentaire pour « jamais ensemble ».}
+\end{corrige}
+
+\begin{corrige}{dn-comb}
+\q{1.} Le terme $k=0$ est nul, donc $\sum_{k=0}^nk\binom nk=\sum_{k=1}^nn\binom{n-1}{k-1}=n\sum_{j=0}^{n-1}\binom{n-1}j=n2^{n-1}$. En regroupant les
+parties de $E$ selon leur cardinal, $\sum_{A\subset E}\Card A=\sum_kk\binom nk=n2^{n-1}$ : chaque élément est dans la moitié des $2^n$ parties.
+\q{2.} Un tel chemin va de $(0,0)$ à $(2,1)$ ($\binom31=3$ chemins), puis de $(2,1)$ à $(5,3)$, soit $3$ pas horizontaux et $2$ verticaux
+($\binom52=10$ chemins) : $3\times10=30$ chemins.
+\retenir{un chemin imposé par un point : produit des deux morceaux.}
+\end{corrige}
+
+\begin{corrige}{dn-modele}
+\q{1.} $10^4=10\,000$ codes (listes) ; $10\times9\times8\times7=5040$ à chiffres distincts ; sans $0$ : $9^4=6561$, donc $10\,000-6561=3439$ avec
+au moins un $0$.
+\q{2.} Choisir les deux as ($\binom42=6$), le roi ($4$), puis les deux autres cartes parmi les $24$ qui ne sont ni des as ni des rois ($\binom{24}2=276$) :
+$6\times4\times276=6624$ mains. La probabilité vaut $\frac{6624}{201\,376}\approx3{,}3\,\%$.
+\piege{les deux cartes restantes ne doivent être ni des as ni des rois, sinon on n'a plus « exactement ».}
+\end{corrige}
+
+\end{document}

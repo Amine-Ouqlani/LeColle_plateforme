@@ -12,19 +12,19 @@ LC.documents = {
     "sousTitre": "Tous les cours : rappels de première année (chapitres 0.x), puis chapitres 1 à 12",
     "type": "complet",
     "fichier": "docs/pt/livres/livret-complet-PT.pdf",
-    "pages": 317,
+    "pages": 330,
     "version": "v1",
-    "maj": "2026-12-05",
-    "description": "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (calculs algébriques ; nombres réels et suites ; limites et continuité ; dérivabilité ; primitives et équations différentielles ; relations de comparaison et développements limités ; nombres complexes et trigonométrie), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières, espaces préhilbertiens, isométries d'un espace euclidien, espaces probabilisés, variables aléatoires discrètes. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py)."
+    "maj": "2026-12-11",
+    "description": "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (calculs algébriques ; nombres réels et suites ; limites et continuité ; dérivabilité ; primitives et équations différentielles ; relations de comparaison et développements limités ; nombres complexes et trigonométrie ; dénombrement), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières, espaces préhilbertiens, isométries d'un espace euclidien, espaces probabilisés, variables aléatoires discrètes. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py)."
   },
   "presentations-pt": {
     "titre": "Présentations complètes PT",
     "sousTitre": "Toutes les présentations (rappels de première année, chapitres 1 à 5 et 7 à 12)",
     "type": "complet",
     "fichier": "docs/pt/presentations/presentations-completes-PT.pdf",
-    "pages": 1278,
+    "pages": 1336,
     "version": "v1",
-    "maj": "2026-12-05",
+    "maj": "2026-12-11",
     "description": "Les présentations de tous les chapitres réunies en un seul PDF, avec un sommaire et des signets. En séance, on utilise la présentation du chapitre."
   },
   "presentations-pt-statique": {
@@ -32,9 +32,9 @@ LC.documents = {
     "sousTitre": "Une page par diapositive, pour réviser ou imprimer",
     "type": "complet",
     "fichier": "docs/pt/presentations/presentations-completes-PT-sans-animations.pdf",
-    "pages": 610,
+    "pages": 639,
     "version": "v1",
-    "maj": "2026-12-05",
+    "maj": "2026-12-11",
     "description": "La même présentation complète, chaque diapositive dans son état final."
   },
   /* ---- Chapitre 0.1 — Calculs algébriques ---- */
@@ -428,6 +428,62 @@ LC.documents = {
     "version": "v1",
     "maj": "2026-12-05",
     "description": "Vrai ou faux sur les pièges du chapitre (inégalité triangulaire, module positif, cos u = cos v, racines de l'unité), une forme algébrique et une forme trigonométrique, une linéarisation, une équation trigonométrique, deux équations dans C, un alignement ; corrigé et grille de diagnostic."
+  },
+  /* ---- Chapitre 0.8 — Dénombrement ---- */
+  "livre-denombrement": {
+    "titre": "Dénombrement",
+    "sousTitre": "Chapitre 0.8 · rappels de première année · livret : cours, méthodes, exercices corrigés",
+    "type": "cours",
+    "fichier": "docs/pt/livres/livre-denombrement.pdf",
+    "source": "docs/pt/sources/livre-denombrement.tex",
+    "pages": 14,
+    "version": "v1",
+    "maj": "2026-12-11",
+    "description": "Rappels de PTSI : cardinal d'un ensemble fini, applications entre ensembles de même cardinal, principe des tiroirs, réunion, complémentaire et produit cartésien, listes et applications, nombre de parties 2^n, listes d'éléments distincts, permutations et anagrammes, combinaisons, preuves combinatoires (Pascal, binôme, Vandermonde), chemins, modèles de tirage et probabilité uniforme. Exercices corrigés à la fin."
+  },
+  "presentation-denombrement": {
+    "titre": "Présentation — Dénombrement",
+    "sousTitre": "Chapitre 0.8 · Support de deux séances · 6 exercices intégrés",
+    "type": "presentation",
+    "fichier": "docs/pt/presentations/presentation-denombrement.pdf",
+    "source": "docs/pt/sources/presentation-denombrement.tex",
+    "pages": 58,
+    "version": "v1",
+    "maj": "2026-12-11",
+    "description": "Les sept parties du livret (§1.1 à §1.7) avec animations, et six exercices à chercher en séance : nombre de termes et tiroirs, diviseurs et chiffres, applications et parties, anagrammes et files d'attente, comités et chemins, une urne."
+  },
+  "presentation-denombrement-statique": {
+    "titre": "Présentation — Dénombrement (sans animations)",
+    "sousTitre": "Une page par diapositive",
+    "type": "presentation",
+    "fichier": "docs/pt/presentations/presentation-denombrement-sans-animations.pdf",
+    "source": "docs/pt/sources/presentation-denombrement.tex",
+    "pages": 29,
+    "version": "v1",
+    "maj": "2026-12-11",
+    "description": "La même présentation, une page par diapositive : pour relire ou imprimer."
+  },
+  "fiche-denombrement": {
+    "titre": "Fiche de référence — Dénombrement",
+    "sousTitre": "Chapitre 0.8 · imprimable",
+    "type": "fiche",
+    "fichier": "docs/pt/fiches/fiche-denombrement.pdf",
+    "source": "docs/pt/sources/fiche-denombrement.tex",
+    "pages": 2,
+    "version": "v1",
+    "maj": "2026-12-11",
+    "description": "Cardinal, réunion et produit, applications et parties, listes sans répétition, permutations et anagrammes, combinaisons et identités, modèles de tirage, choix de la méthode, pièges."
+  },
+  "bilan-denombrement": {
+    "titre": "Exercice bilan — Dénombrement",
+    "sousTitre": "Chapitre 0.8 · 20 min · énoncé, corrigé détaillé, notions évaluées",
+    "type": "bilan",
+    "fichier": "docs/pt/bilans/bilan-denombrement.pdf",
+    "source": "docs/pt/sources/exercices-bilan.tex",
+    "pages": 3,
+    "version": "v1",
+    "maj": "2026-12-11",
+    "description": "Vrai ou faux sur les pièges du chapitre (réunion, nombre de parties, nombre d'applications, « au moins un »), mots, anagrammes et diviseurs, deux tirages dans une urne, une preuve combinatoire de la formule de Pascal ; corrigé et grille de diagnostic."
   },
   /* ---- Chapitre 1 — Algèbre linéaire ---- */
   "livre-al": {
@@ -974,10 +1030,10 @@ LC.documents = {
     "type": "cours",
     "fichier": "docs/pt/livres/livre-probas.pdf",
     "source": "docs/pt/sources/livre-probas.tex",
-    "pages": 13,
+    "pages": 12,
     "version": "v1",
-    "maj": "2026-12-05",
-    "description": "Dénombrement et probabilité uniforme, probabilités conditionnelles, composées, totales, formule de Bayes, univers dénombrable et σ-additivité, systèmes complets, continuité monotone, indépendance mutuelle et loi binomiale. Exercices corrigés à la fin."
+    "maj": "2026-12-11",
+    "description": "Probabilité uniforme (le dénombrement est au chapitre 0.8), probabilités conditionnelles, composées, totales, formule de Bayes, univers dénombrable et σ-additivité, systèmes complets, continuité monotone, indépendance mutuelle et loi binomiale. Exercices corrigés à la fin."
   },
   "presentation-probas": {
     "titre": "Présentation — Espaces probabilisés",
@@ -1301,6 +1357,17 @@ LC.documents = {
     "maj": "2026-12-05",
     "description": "Les cinq problèmes à travailler en séance après le cours, de la mise en application au niveau DS et concours, avec indications et corrections détaillées."
   },
+  "selection-denombrement": {
+    "titre": "Sélection — Dénombrement",
+    "sousTitre": "5 problèmes après le cours : énoncés, indications, corrections",
+    "type": "selection",
+    "fichier": "docs/pt/selection/Selection_denombrement.pdf",
+    "source": "docs/pt/sources/selection/Selection_denombrement.tex",
+    "pages": 9,
+    "version": "v1",
+    "maj": "2026-12-11",
+    "description": "Les cinq problèmes à travailler en séance après le cours, de la mise en application au niveau DS et concours, avec indications et corrections détaillées."
+  },
   "selection-al": {
     "titre": "Sélection — Algèbre linéaire",
     "sousTitre": "5 problèmes après le cours : énoncés, indications, corrections",
@@ -1587,6 +1654,28 @@ LC.documents = {
     "version": "v1",
     "maj": "2026-12-05",
     "description": "Les corrections détaillées des 23 exercices du TD, dans le même ordre et avec les mêmes numéros."
+  },
+  "td-denombrement": {
+    "titre": "TD — Dénombrement",
+    "sousTitre": "Chapitre 0.8 · 25 exercices · énoncés",
+    "type": "td",
+    "fichier": "docs/pt/td/TD_denombrement.pdf",
+    "source": "docs/pt/sources/td/TD_denombrement.tex",
+    "pages": 10,
+    "version": "v1",
+    "maj": "2026-12-11",
+    "description": "Tous les exercices du livret (fin de chaque partie du cours) et tous les exercices du TD de la classe, en quatre parties de difficulté croissante. Sans les corrections."
+  },
+  "td-denombrement-corrections": {
+    "titre": "TD — Dénombrement : corrections",
+    "sousTitre": "Chapitre 0.8 · corrections détaillées",
+    "type": "td",
+    "fichier": "docs/pt/td/TD_denombrement_corrections.pdf",
+    "source": "docs/pt/sources/td/TD_denombrement_corrections.tex",
+    "pages": 7,
+    "version": "v1",
+    "maj": "2026-12-11",
+    "description": "Les corrections détaillées des 25 exercices du TD, dans le même ordre et avec les mêmes numéros."
   },
   "td-al": {
     "titre": "TD — Algèbre linéaire",

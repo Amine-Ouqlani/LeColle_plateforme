@@ -107,7 +107,7 @@ nouveau('bilan-isometries', { titre: "Exercice bilan — Isométries d'un espace
   description: "Vrai ou faux (déterminant et orthogonalité, projection, angle d'une rotation, composée de réflexions), deux isométries du plan, une réflexion et une rotation de l'espace, écrire une rotation ; corrigé et grille de diagnostic." });
 nouveau('livre-probas', { titre: 'Espaces probabilisés', sousTitre: 'Chapitre 11 · livret : cours, méthodes, exercices corrigés', type: 'cours',
   fichier: 'docs/pt/livres/livre-probas.pdf', source: 'docs/pt/sources/livre-probas.tex',
-  description: "Dénombrement et probabilité uniforme, probabilités conditionnelles, composées, totales, formule de Bayes, univers dénombrable et σ-additivité, systèmes complets, continuité monotone, indépendance mutuelle et loi binomiale. Exercices corrigés à la fin." });
+  description: "Probabilité uniforme (le dénombrement est au chapitre 0.8), probabilités conditionnelles, composées, totales, formule de Bayes, univers dénombrable et σ-additivité, systèmes complets, continuité monotone, indépendance mutuelle et loi binomiale. Exercices corrigés à la fin." });
 nouveau('presentation-probas', { titre: 'Présentation — Espaces probabilisés', sousTitre: 'Chapitre 11 · Support de deux séances · 5 exercices intégrés', type: 'presentation',
   fichier: 'docs/pt/presentations/presentation-probas.pdf', source: 'docs/pt/sources/presentation-probas.tex',
   description: "Les sept parties du livret avec animations, et cinq exercices : un code à quatre chiffres, deux machines (Bayes), une suite de probabilités, un premier pile de rang pair, au moins un succès." });
@@ -187,6 +187,23 @@ nouveau('bilan-complexes', { titre: 'Exercice bilan — Nombres complexes et tri
   fichier: 'docs/pt/bilans/bilan-complexes.pdf', source: 'docs/pt/sources/exercices-bilan.tex',
   description: "Vrai ou faux sur les pièges du chapitre (inégalité triangulaire, module positif, cos u = cos v, racines de l'unité), une forme algébrique et une forme trigonométrique, une linéarisation, une équation trigonométrique, deux équations dans C, un alignement ; corrigé et grille de diagnostic." });
 ['livre-complexes', 'presentation-complexes', 'presentation-complexes-statique', 'fiche-complexes', 'bilan-complexes', 'selection-complexes', 'td-complexes', 'td-complexes-corrections'].forEach(i => { if (D[i]) D[i].maj = '2026-12-05'; });
+nouveau('livre-denombrement', { titre: 'Dénombrement', sousTitre: 'Chapitre 0.8 · rappels de première année · livret : cours, méthodes, exercices corrigés', type: 'cours',
+  fichier: 'docs/pt/livres/livre-denombrement.pdf', source: 'docs/pt/sources/livre-denombrement.tex',
+  description: "Rappels de PTSI : cardinal d'un ensemble fini, applications entre ensembles de même cardinal, principe des tiroirs, réunion, complémentaire et produit cartésien, listes et applications, nombre de parties 2^n, listes d'éléments distincts, permutations et anagrammes, combinaisons, preuves combinatoires (Pascal, binôme, Vandermonde), chemins, modèles de tirage et probabilité uniforme. Exercices corrigés à la fin." });
+nouveau('presentation-denombrement', { titre: 'Présentation — Dénombrement', sousTitre: 'Chapitre 0.8 · Support de deux séances · 6 exercices intégrés', type: 'presentation',
+  fichier: 'docs/pt/presentations/presentation-denombrement.pdf', source: 'docs/pt/sources/presentation-denombrement.tex',
+  description: "Les sept parties du livret (§1.1 à §1.7) avec animations, et six exercices à chercher en séance : nombre de termes et tiroirs, diviseurs et chiffres, applications et parties, anagrammes et files d'attente, comités et chemins, une urne." });
+nouveau('presentation-denombrement-statique', { titre: 'Présentation — Dénombrement (sans animations)', sousTitre: 'Une page par diapositive', type: 'presentation',
+  fichier: 'docs/pt/presentations/presentation-denombrement-sans-animations.pdf', source: 'docs/pt/sources/presentation-denombrement.tex',
+  description: "La même présentation, une page par diapositive : pour relire ou imprimer." });
+nouveau('fiche-denombrement', { titre: 'Fiche de référence — Dénombrement', sousTitre: 'Chapitre 0.8 · imprimable', type: 'fiche',
+  fichier: 'docs/pt/fiches/fiche-denombrement.pdf', source: 'docs/pt/sources/fiche-denombrement.tex',
+  description: "Cardinal, réunion et produit, applications et parties, listes sans répétition, permutations et anagrammes, combinaisons et identités, modèles de tirage, choix de la méthode, pièges." });
+nouveau('bilan-denombrement', { titre: 'Exercice bilan — Dénombrement', sousTitre: 'Chapitre 0.8 · 20 min · énoncé, corrigé détaillé, notions évaluées', type: 'bilan',
+  fichier: 'docs/pt/bilans/bilan-denombrement.pdf', source: 'docs/pt/sources/exercices-bilan.tex',
+  description: "Vrai ou faux sur les pièges du chapitre (réunion, nombre de parties, nombre d'applications, « au moins un »), mots, anagrammes et diviseurs, deux tirages dans une urne, une preuve combinatoire de la formule de Pascal ; corrigé et grille de diagnostic." });
+['livre-denombrement', 'presentation-denombrement', 'presentation-denombrement-statique', 'fiche-denombrement', 'bilan-denombrement', 'selection-denombrement', 'td-denombrement', 'td-denombrement-corrections', 'livre-probas'].forEach(i => { if (D[i]) D[i].maj = '2026-12-11'; });
+D['livre-probas'].description = "Probabilité uniforme (le dénombrement est au chapitre 0.8), probabilités conditionnelles, composées, totales, formule de Bayes, univers dénombrable et σ-additivité, systèmes complets, continuité monotone, indépendance mutuelle et loi binomiale. Exercices corrigés à la fin.";
 nouveau('livre-al', { titre: 'Algèbre linéaire', sousTitre: 'Chapitre 1 · livret : cours, méthodes, exercices corrigés', type: 'cours',
   fichier: 'docs/pt/livres/livre-algebre-lineaire.pdf', source: 'docs/pt/sources/livre-algebre-lineaire.tex',
   description: "Rappels de première année (rang, changement de base), produit et somme de sous-espaces, somme directe et base adaptée, projecteurs et symétries, hyperplans et systèmes linéaires, trace, sous-espaces stables et matrices par blocs. Exercices corrigés à la fin." });
@@ -285,9 +302,9 @@ D['presentation-red-statique'].titre = 'Présentation — Réduction (sans anima
 D['fiche-red'].titre = 'Fiche de référence — Réduction';
 D['fiche-red'].description = "Éléments propres, polynôme caractéristique, critères de diagonalisation, applications, trigonalisation, pièges ; synthèse « quelle méthode ? ».";
 D['livret-pt'].sousTitre = "Tous les cours : rappels de première année (chapitres 0.x), puis chapitres 1 à 12";
-D['livret-pt'].description = "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (calculs algébriques ; nombres réels et suites ; limites et continuité ; dérivabilité ; primitives et équations différentielles ; relations de comparaison et développements limités ; nombres complexes et trigonométrie), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières, espaces préhilbertiens, isométries d'un espace euclidien, espaces probabilisés, variables aléatoires discrètes. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py).";
+D['livret-pt'].description = "Les livrets de tous les chapitres réunis en un seul PDF, avec un sommaire et des signets : rappels de première année (calculs algébriques ; nombres réels et suites ; limites et continuité ; dérivabilité ; primitives et équations différentielles ; relations de comparaison et développements limités ; nombres complexes et trigonométrie ; dénombrement), algèbre linéaire, déterminants, réduction, équations différentielles, courbes paramétrées, propriétés métriques, séries numériques, séries entières, espaces préhilbertiens, isométries d'un espace euclidien, espaces probabilisés, variables aléatoires discrètes. Assemblé automatiquement à partir des livrets individuels (outils/livrets/construire.py).";
 D['presentations-pt'].sousTitre = 'Toutes les présentations (rappels de première année, chapitres 1 à 5 et 7 à 12)';
-['livret-pt', 'presentations-pt', 'presentations-pt-statique'].forEach(i => { D[i].maj = '2026-12-05'; });
+['livret-pt', 'presentations-pt', 'presentations-pt-statique'].forEach(i => { D[i].maj = '2026-12-11'; });
 D['volume2'].sousTitre = D['volume2'].sousTitre.replace(/Chapitre \d/, 'Chapitre ' + num.metrique);
 const doc2chap = {};
 CH.forEach(c => {

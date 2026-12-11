@@ -1544,6 +1544,140 @@ LC.selection = {
    }
   ]
  },
+ "denombrement": {
+  "doc": "selection-denombrement",
+  "problemes": [
+   {
+    "id": "dnt-4",
+    "num": 1,
+    "etape": "Mise en application",
+    "titre": "Paniers et étagère",
+    "difficulte": 2,
+    "duree": 20,
+    "origine": "TD de la classe, exercice 4 · TD complet, exercice 11",
+    "notions": [
+     "applications",
+     "surjections",
+     "bloc"
+    ],
+    "objectifs": "Compter les répartitions sans panier vide en classant selon le nombre de paniers utilisés ; ranger avec un bloc.",
+    "prerequis": [
+     "Nombre d'applications",
+     "Permutations"
+    ],
+    "indications": [
+     "1. Une répartition est une application des balles vers les paniers : $3^n$ au total.",
+     "1. Compter celles qui utilisent un seul panier, puis exactement deux.",
+     "2. Coller les trois livres en un bloc."
+    ],
+    "page": 2,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "dnt-10",
+    "num": 2,
+    "etape": "Méthodes classiques",
+    "titre": "Surjections",
+    "difficulte": 2,
+    "duree": 15,
+    "origine": "TD de la classe, exercice 10 · TD complet, exercice 17",
+    "notions": [
+     "surjections",
+     "applications"
+    ],
+    "objectifs": "Décrire la forme d'une surjection avant de la compter.",
+    "prerequis": [
+     "Nombre d'applications",
+     "Combinaisons"
+    ],
+    "indications": [
+     "1. Retirer les applications constantes.",
+     "2. Une seule valeur a exactement deux antécédents."
+    ],
+    "page": 3,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "dnt-8",
+    "num": 3,
+    "etape": "Approfondissement",
+    "titre": "Urne à trois couleurs",
+    "difficulte": 3,
+    "duree": 30,
+    "origine": "TD de la classe, exercice 8 · TD complet, exercice 20",
+    "notions": [
+     "avec remise",
+     "sans remise",
+     "preuve combinatoire"
+    ],
+    "objectifs": "Compter avec et sans remise, puis établir une identité en comptant « au moins une rouge » de deux façons.",
+    "prerequis": [
+     "Listes",
+     "Listes sans répétition",
+     "Combinaisons"
+    ],
+    "indications": [
+     "1.(b) Après la première boule, $2n$ choix à chaque tirage.",
+     "2.(b) Choisir d'abord les rangs des boules rouges.",
+     "2.(c) Diviser par $p!$ en utilisant $\\frac{n!}{(n-k)!}=k!\\binom nk$."
+    ],
+    "page": 4,
+    "pageIndication": 7,
+    "pageCorrige": 8
+   },
+   {
+    "id": "dnt-9",
+    "num": 4,
+    "etape": "Problème de synthèse",
+    "titre": "Mains de poker",
+    "difficulte": 3,
+    "duree": 20,
+    "origine": "TD de la classe, exercice 9 · TD complet, exercice 21",
+    "notions": [
+     "combinaisons",
+     "jeux de cartes"
+    ],
+    "objectifs": "Construire une main étape par étape sans compter deux fois.",
+    "prerequis": [
+     "Combinaisons",
+     "Principe multiplicatif"
+    ],
+    "indications": [
+     "Il y a $10$ suites de hauteurs ; retirer les quintes flush.",
+     "Full : la hauteur du brelan et celle de la paire jouent des rôles différents."
+    ],
+    "page": 5,
+    "pageIndication": 7,
+    "pageCorrige": 9
+   },
+   {
+    "id": "dnn-3",
+    "num": 5,
+    "etape": "Niveau DS / concours",
+    "titre": "Parties sans entiers consécutifs",
+    "difficulte": 4,
+    "duree": 20,
+    "origine": "Exercice complémentaire · TD complet, exercice 24",
+    "notions": [
+     "récurrence",
+     "Fibonacci"
+    ],
+    "objectifs": "Trouver une relation de récurrence par un argument de dénombrement.",
+    "prerequis": [
+     "Réunion disjointe"
+    ],
+    "indications": [
+     "Distinguer selon que $n+2$ appartient ou non à la partie.",
+     "Si $n+2$ est dans la partie, $n+1$ n'y est pas."
+    ],
+    "page": 6,
+    "pageIndication": 7,
+    "pageCorrige": 9
+   }
+  ]
+ },
  "al": {
   "doc": "selection-al",
   "problemes": [

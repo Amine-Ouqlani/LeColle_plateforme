@@ -338,12 +338,13 @@
 \section*{Avant-propos}
 \markboth{Avant-propos}{}
 Ce livret accompagne les séances sur les espaces probabilisés (chapitre~9 du cours de la classe). Il suit le même ordre : les probabilités
-sur un univers fini (dénombrement, conditionnement, probabilités composées et totales, formule de Bayes), puis sur un univers dénombrable
+sur un univers fini (probabilité uniforme, conditionnement, probabilités composées et totales, formule de Bayes), puis sur un univers dénombrable
 (tribu, $\sigma$-additivité, systèmes complets, continuité monotone), et enfin l'indépendance mutuelle et la loi binomiale.
 
 Presque tout exercice de probabilités se ramène à une poignée de réflexes : nommer les événements, choisir entre dénombrer et
 conditionner, repérer un système complet. La synthèse du §1.7 les rassemble. Le chapitre~12, \emph{Variables aléatoires discrètes}, s'appuie
-directement sur celui-ci.
+directement sur celui-ci. Le dénombrement lui-même (cardinaux, listes, permutations, combinaisons) fait l'objet d'un livret séparé,
+le chapitre~0.8 des rappels : on le suppose acquis ici et le §1.1 n'en garde qu'un résumé.
 
 Notations : $(\Omega,\mathscr A,P)$ est un espace probabilisé ; $\ev A$ est l'événement contraire de $A$ ; $P_B(A)=P(A\mid B)$. La fiche, la
 présentation et le TD suivent la même numérotation (§1.1 à §1.7).
@@ -367,45 +368,38 @@ dénombrement ; dès que l'expérience se déroule en étapes, on conditionne ; 
 
 \ouverture{%
 \begin{itemize}[leftmargin=1.1em,itemsep=1pt]
-\item Dénombrer avec les listes, arrangements et combinaisons ; utiliser la probabilité uniforme.
+\item Utiliser la probabilité uniforme avec les dénombrements du chapitre~0.8.
 \item Calculer une probabilité conditionnelle ; utiliser les probabilités composées, totales et la formule de Bayes.
 \item Écrire un événement à l'aide de réunions et d'intersections dénombrables.
 \item Utiliser un système complet dénombrable, la $\sigma$-additivité et la continuité monotone.
 \item Distinguer indépendance deux à deux et indépendance mutuelle ; reconnaître une loi binomiale.
 \end{itemize}}{%
-Calculs algébriques (chapitre~0.1 : coefficients binomiaux, sommes géométriques). Séries numériques (chapitre~7). Suites
+Dénombrement (chapitre~0.8). Calculs algébriques (chapitre~0.1 : coefficients binomiaux, sommes géométriques). Séries numériques (chapitre~7). Suites
 arithmético-géométriques.}{Deux séances}
 
 \begin{commencer}
-\textbf{Ce qui est utilisé.} $\binom np=\frac{n!}{p!(n-p)!}$ et le binôme de Newton (chapitre~0.1) ; la somme géométrique
+\textbf{Ce qui est utilisé.} Les dénombrements du chapitre~0.8 (listes, listes sans répétition, parties à $p$ éléments) et le binôme de Newton ; la somme géométrique
 $\sum_{k\geq0}q^k=\frac1{1-q}$ pour $|q|<1$ (chapitre~7) ; les suites arithmético-géométriques $u_{n+1}=au_n+b$ (point fixe $\ell$, puis
 $u_n-\ell=a^{n}(u_0-\ell)$).
 \end{commencer}
 
 % =====================================================================
-\subsection{Dénombrement et probabilité uniforme}\label{ss:denombrement}
+\subsection{Probabilité uniforme et dénombrement}\label{ss:denombrement}
 
 \begin{definition}[probabilité uniforme]\label{d:uniforme}
 Sur un univers fini $\Omega$, la \emph{probabilité uniforme} donne la même probabilité à chaque résultat. Alors
 \[P(A)=\frac{\Card A}{\Card\Omega}=\frac{\text{nombre de cas favorables}}{\text{nombre de cas possibles}}.\]
 \end{definition}
 
-\begin{theoreme}[dénombrements de référence]\label{t:denombrement}
-Soit $E$ un ensemble à $n$ éléments.
-\begin{itemize}
-\item \textbf{Listes} : il y a $n^p$ listes de $p$ éléments de $E$ (tirages successifs \emph{avec remise} ; l'ordre compte).
-\item \textbf{Arrangements} : il y a $\frac{n!}{(n-p)!}$ listes de $p$ éléments distincts (tirages successifs \emph{sans remise} ; l'ordre compte) ;
-pour $p=n$, $n!$ permutations.
-\item \textbf{Combinaisons} : il y a $\binom np$ parties à $p$ éléments (tirage \emph{simultané} ; l'ordre ne compte pas).
-\item \textbf{Parties} : $E$ a $2^n$ parties ; il y a $n^p$ applications d'un ensemble à $p$ éléments dans $E$, dont $\frac{n!}{(n-p)!}$ injectives.
-\item \textbf{Opérations} : pour $A$, $B$ parties finies, $\Card(A\cup B)=\Card A+\Card B-\Card(A\cap B)$ (et $\Card A+\Card B$ si $A\cap B=\varnothing$) ;
-$\Card(E\setminus A)=n-\Card A$ ; $\Card(A\times B)=\Card A\times\Card B$ ; si $A\subset E$, $\Card A\leq n$, avec égalité si et seulement si $A=E$.
-\end{itemize}
+\begin{theoreme}[rappel : dénombrements de référence, chapitre~0.8]\label{t:denombrement}
+Soit $E$ un ensemble à $n$ éléments. Il y a $n^p$ listes de $p$ éléments de $E$ (tirage \emph{avec remise}), $\frac{n!}{(n-p)!}$ listes de $p$ éléments
+distincts (tirage successif \emph{sans remise}), $n!$ permutations, $\binom np$ parties à $p$ éléments (tirage \emph{simultané}) et $2^n$ parties.
+Enfin $\Card(A\cup B)=\Card A+\Card B-\Card(A\cap B)$, $\Card(E\setminus A)=n-\Card A$ et $\Card(A\times B)=\Card A\times\Card B$.
 \end{theoreme}
 
 \begin{remarque}
-Entre deux ensembles finis \emph{de même cardinal}, une application est bijective si et seulement si elle est injective, si et seulement si elle est
-surjective. Et $\sum_{p=0}^n\binom np=2^n$ se lit en comptant les parties de $E$ selon leur nombre d'éléments.
+Les démonstrations, les preuves combinatoires (Pascal, binôme, Vandermonde), les anagrammes, le principe des tiroirs et les exercices de
+dénombrement « pur » sont dans le livret du chapitre~0.8. Ici, on ne s'en sert que pour calculer des probabilités.
 \end{remarque}
 
 \begin{methode}{Dénombrer : choisir le bon modèle}\label{m:denombrer}

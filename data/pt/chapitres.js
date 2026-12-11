@@ -1480,6 +1480,220 @@ LC.chapitres = [
     ]
   },
   {
+    "id": "denombrement",
+    "num": "0.8",
+    "bilan": {
+      "doc": "bilan-denombrement",
+      "corrige": 2,
+      "duree": 20
+    },
+    "titre": "Dénombrement",
+    "accroche": "Cardinal, réunion, produit, listes, parties, permutations, combinaisons. Décrire un résultat, puis additionner les cas disjoints et multiplier les choix successifs : la base de tout calcul de probabilité.",
+    "statut": "complet",
+    "td": {
+      "doc": "td-denombrement",
+      "corrections": "td-denombrement-corrections"
+    },
+    "prerequis": [
+      "Calculs algébriques (chapitre 0.1) : symbole somme, factorielle, coefficients binomiaux, binôme de Newton.",
+      "Applications injectives, surjectives, bijectives."
+    ],
+    "cours": {
+      "doc": "livre-denombrement",
+      "debut": 4,
+      "fin": 12,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Ensembles finis et cardinal",
+          "page": 4
+        },
+        {
+          "num": "1.2",
+          "titre": "Opérations sur les cardinaux",
+          "page": 5
+        },
+        {
+          "num": "1.3",
+          "titre": "Applications, parties, listes",
+          "page": 6
+        },
+        {
+          "num": "1.4",
+          "titre": "Listes d'éléments distincts, permutations",
+          "page": 7
+        },
+        {
+          "num": "1.5",
+          "titre": "Combinaisons",
+          "page": 9
+        },
+        {
+          "num": "1.6",
+          "titre": "Modéliser un tirage, probabilité uniforme",
+          "page": 10
+        },
+        {
+          "num": "1.7",
+          "titre": "Quelle méthode ? Synthèse",
+          "page": 11
+        }
+      ],
+      "corriges": {
+        "debut": 13,
+        "fin": 14
+      }
+    },
+    "fiche": {
+      "doc": "fiche-denombrement",
+      "debut": 1,
+      "fin": 2,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Ensembles finis et cardinal",
+          "page": 1
+        },
+        {
+          "num": "1.2",
+          "titre": "Opérations sur les cardinaux",
+          "page": 1
+        },
+        {
+          "num": "1.3",
+          "titre": "Applications, parties, listes",
+          "page": 1
+        },
+        {
+          "num": "1.4",
+          "titre": "Listes d'éléments distincts, permutations",
+          "page": 1
+        },
+        {
+          "num": "1.5",
+          "titre": "Combinaisons",
+          "page": 1
+        },
+        {
+          "num": "1.6",
+          "titre": "Modéliser un tirage, probabilité uniforme",
+          "page": 1
+        },
+        {
+          "num": "1.7",
+          "titre": "Quelle méthode ? Synthèse",
+          "page": 2
+        }
+      ]
+    },
+    "presentation": {
+      "doc": "presentation-denombrement",
+      "debut": 1,
+      "fin": 58,
+      "statique": {
+        "doc": "presentation-denombrement-statique",
+        "debut": 1,
+        "fin": 29
+      },
+      "exercices": 6,
+      "sections": [
+        {
+          "num": "1.1",
+          "titre": "Cardinal",
+          "page": 6,
+          "pageStatique": 4
+        },
+        {
+          "num": "1.2",
+          "titre": "Additionner, multiplier",
+          "page": 14,
+          "pageStatique": 8
+        },
+        {
+          "num": "1.3",
+          "titre": "Listes, parties",
+          "page": 23,
+          "pageStatique": 12
+        },
+        {
+          "num": "1.4",
+          "titre": "Permutations",
+          "page": 32,
+          "pageStatique": 16
+        },
+        {
+          "num": "1.5",
+          "titre": "Combinaisons",
+          "page": 41,
+          "pageStatique": 20
+        },
+        {
+          "num": "1.6",
+          "titre": "Tirages",
+          "page": 49,
+          "pageStatique": 24
+        },
+        {
+          "num": "1.7",
+          "titre": "Synthèse",
+          "page": 56,
+          "pageStatique": 28
+        }
+      ]
+    },
+    "erreurs": [
+      "Compter les cas favorables avec des listes et les cas possibles avec des parties : il faut le même modèle en haut et en bas.",
+      "Compter « au moins un as » en choisissant un as puis $4$ cartes quelconques : les mains à plusieurs as sont comptées plusieurs fois ; passer au complémentaire.",
+      "Additionner des cas qui ne sont pas disjoints : $\\Card(A\\cup B)=\\Card A+\\Card B-\\Card(A\\cap B)$.",
+      "Confondre $n^p$ (avec répétition) et $\\frac{n!}{(n-p)!}$ (sans répétition), ou $n^p$ et $p^n$ pour les applications.",
+      "Oublier de diviser par les répétitions (anagrammes) ou par le nombre d'ordres (groupes non numérotés).",
+      "Écrire $\\Card\\ient pn=n-p$ au lieu de $n-p+1$.",
+      "Multiplier alors que le nombre de choix à une étape dépend des choix précédents."
+    ],
+    "flash": [
+      {
+        "q": "Nombre de parties d'un ensemble à $n$ éléments ?",
+        "r": "$2^n$ : pour chaque élément, dedans ou dehors."
+      },
+      {
+        "q": "Nombre d'applications de $E$ ($p$ éléments) dans $F$ ($n$ éléments) ?",
+        "r": "$n^p$ ; dont $\\frac{n!}{(n-p)!}$ injectives."
+      },
+      {
+        "q": "$\\Card(A\\cup B)$ ?",
+        "r": "$\\Card A+\\Card B-\\Card(A\\cap B)$."
+      },
+      {
+        "q": "Si $\\Card E=\\Card F$ et $f:E\\to F$ injective ?",
+        "r": "Alors $f$ est bijective (et de même si $f$ est surjective)."
+      },
+      {
+        "q": "Tirage successif sans remise de $p$ objets parmi $n$ ?",
+        "r": "$\\frac{n!}{(n-p)!}$ résultats (l'ordre compte)."
+      },
+      {
+        "q": "Tirage simultané de $p$ objets parmi $n$ ?",
+        "r": "$\\binom np$ résultats (l'ordre ne compte pas)."
+      },
+      {
+        "q": "Anagrammes de \\textsf{BANANE} ?",
+        "r": "$\\frac{6!}{2!\\,2!}=180$."
+      },
+      {
+        "q": "Preuve combinatoire de Pascal ?",
+        "r": "Fixer $a$ : les parties à $p$ éléments qui contiennent $a$ ($\\binom{n-1}{p-1}$) ou non ($\\binom{n-1}p$)."
+      },
+      {
+        "q": "Exactement $k$ boules d'un type ($a$ boules) parmi $p$ tirées dans $a+b$ ?",
+        "r": "$\\binom ak\\binom b{p-k}$."
+      },
+      {
+        "q": "Principe des tiroirs ?",
+        "r": "$m$ objets dans $n<m$ tiroirs : un tiroir en contient au moins deux."
+      }
+    ]
+  },
+  {
     "id": "al",
     "num": 1,
     "bilan": {
@@ -3373,7 +3587,7 @@ LC.chapitres = [
       "sections": [
         {
           "num": "1.1",
-          "titre": "Dénombrement et probabilité uniforme",
+          "titre": "Probabilité uniforme et dénombrement",
           "page": 4
         },
         {
@@ -3408,7 +3622,7 @@ LC.chapitres = [
         }
       ],
       "corriges": {
-        "debut": 12,
+        "debut": 11,
         "fin": 12
       }
     },
