@@ -291,9 +291,18 @@ nouveau('ds3-2025-corrige', { titre: "Sujet de l'année dernière — DS 3 : cor
   fichier: 'docs/pt/examens/ds3-2025-corrige.pdf', source: 'docs/pt/sources/ds3-2025-corrige.tex',
   description: "Corrigé complet du DS 3 du 1er décembre 2025, rédigé par Le Collé (non officiel) : Exercice 1 page 1, Exercice 2 page 5. Rédaction de copie, sans commentaires de méthode." });
 
+nouveau('rev-noel-analyse', { titre: 'Sujet de révision 1 — Analyse', sousTitre: "Vacances de Noël 2026 · d'après la Banque PT · énoncé · 4 h", type: 'devoir',
+  fichier: 'docs/pt/examens/revision-noel-analyse-sujet.pdf', source: 'docs/pt/sources/revision-noel-analyse-sujet.tex',
+  description: "Sujet d'analyse en un seul document, composé d'extraits reformulés de la Banque PT (2022 C, 2024 C, 2023 B) : tangente et arctangente, série entière de la tangente par le produit de Cauchy, nombres de Bernoulli, équation y''+y=cos x/sin x, étude d'une courbe paramétrée et de deux séries. Aucune intégrale généralisée." });
+nouveau('rev-noel-algebre', { titre: 'Sujet de révision 2 — Algèbre et probabilités', sousTitre: "Vacances de Noël 2026 · d'après la Banque PT · énoncé · 4 h", type: 'devoir',
+  fichier: 'docs/pt/examens/revision-noel-algebre-sujet.pdf', source: 'docs/pt/sources/revision-noel-algebre-sujet.tex',
+  description: "Sujet d'algèbre et de probabilités en un seul document, composé d'extraits reformulés de la Banque PT (2019 B, 2024 B, 2018 A, 2025 A) : inverses et comatrice, équation M²−2M=A, polynômes annulateurs et diagonalisabilité, paris entre amis (loi binomiale, lois conditionnelles, dénombrement, covariance)." });
+['rev-noel-analyse', 'rev-noel-algebre'].forEach(i => { D[i].maj = '2026-12-13'; });
+D['rev-noel-analyse'].pages = 3;
+D['rev-noel-algebre'].pages = 5;
 nouveau('vac-noel-corrige', { titre: 'Vacances de Noël — sujets de révision : corrigé Le Collé', sousTitre: 'Parties de la Banque PT sans corrigé publié (2019 B, 2024 B, 2023 B) · non officiel', type: 'devoir',
   fichier: 'docs/pt/examens/vacances-noel-corrige.pdf', source: 'docs/pt/sources/vacances-noel-corrige.tex',
-  description: "Corrigé rédigé par Le Collé (non officiel) des trois parties des deux sujets de révision de Noël qui n'ont pas de corrigé sur prepas.org : 2019 B, deuxième partie (inverses, comatrice), page 1 ; 2024 B, troisième exercice (équation M²−2M=A), page 2 ; 2023 B, quatrième partie (étude de courbe, séries), page 4. Calculs vérifiés par calcul formel." });
+  description: "Corrigé rédigé par Le Collé (non officiel) des parties des deux sujets de révision de Noël qui n'ont pas de corrigé sur prepas.org : sujet 2, exercice 1 (inverses, comatrice), page 1 ; sujet 2, exercice 2 (équation M²−2M=A), page 2 ; sujet 1, partie IV (étude de courbe, séries), page 4. La numérotation des questions est celle des sujets. Calculs vérifiés par calcul formel." });
 D['vac-noel-corrige'].maj = '2026-12-13';
 D['vac-noel-corrige'].pages = 5;
 
@@ -331,7 +340,7 @@ CH.forEach(c => {
   ids.forEach(i => vu.add(i));
   groupes.push([`Chapitre ${c.num} — ${c.titre}`, ids]);
 });
-const autres = ['revision', 'dl3', 'eb-al-det-sujet', 'eb-al-det-corrige', 'ent-red-corrige', 'ds3-2025-sujet', 'ds3-2025-corrige', 'ent-ser-sujet', 'ent-ser-corrige', 'dsb-sujet', 'dsb-corrige', 'remed-1128', 'vac-noel-corrige', 'archive']; autres.forEach(i => vu.add(i)); groupes.push(['Autres documents', autres]);
+const autres = ['revision', 'dl3', 'eb-al-det-sujet', 'eb-al-det-corrige', 'ent-red-corrige', 'ds3-2025-sujet', 'ds3-2025-corrige', 'ent-ser-sujet', 'ent-ser-corrige', 'dsb-sujet', 'dsb-corrige', 'remed-1128', 'rev-noel-analyse', 'rev-noel-algebre', 'vac-noel-corrige', 'archive']; autres.forEach(i => vu.add(i)); groupes.push(['Autres documents', autres]);
 const sel = Object.keys(D).filter(k => k.startsWith('selection-'));
 sel.forEach(i => vu.add(i)); groupes.push(['Sélections de 5 problèmes (générées par td/integrer_selection.py)', CH.map(c => 'selection-' + c.id).filter(k => D[k])]);
 const td = Object.keys(D).filter(k => !vu.has(k));

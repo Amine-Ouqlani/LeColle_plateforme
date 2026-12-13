@@ -22,52 +22,50 @@ LC.entrainement = [
   {
     id: "noel-analyse", groupe: "vacances", type: "examen", typeTexte: "Sujet de révision", theme: "Analyse",
     titre: "Sujet de révision 1 — Analyse (format Maths C)",
-    objectif: "Refaire en 4 h, sans document ni calculatrice, un sujet d'analyse complet : de la tangente aux séries entières, puis équations différentielles, étude de courbe et séries.",
+    objectif: "Faire le sujet en 4 h, sans document ni calculatrice, puis le corriger le lendemain : de la tangente aux séries entières, puis équations différentielles, étude de courbe et séries.",
     chapitres: ["derivabilite", "dl", "ed", "series", "se", "courbes"], duree: 240, niveau: 4,
-    origine: "Composé par Le Collé à partir de la Banque PT (2022 C, 2024 C, 2023 B) ; parties relues sur les énoncés officiels",
-    description: "Faire les parties dans l'ordre ci-dessous, en ouvrant l'énoncé officiel de chaque année. Deux adaptations : dans 2022 C, partie IV, question 4(b), « la partie II » désigne ici la partie I ; dans 2023 B, supprimer la question 7(c) (aire d'un domaine non borné, donc intégrale généralisée). Prévoir une feuille de papier millimétré.",
+    origine: "Composé par Le Collé à partir d'extraits reformulés de la Banque PT (2022 C, 2024 C, 2023 B)",
+    description: "Tout l'énoncé est dans un seul document. Préambule sur la tangente et l'arctangente, partie I : série entière de la tangente (produit de Cauchy, $f'=1+f^2$), partie II : nombres de Bernoulli, partie III : $y''+y=\\frac{\\cos x}{\\sin x}$ sur $]0,\\pi[$, partie IV : étude d'une courbe paramétrée et de deux séries. Aucune intégrale généralisée. Prévoir une feuille de papier millimétré.",
     liens: [
-      { label: "Énoncé 2022 C", url: "https://wikiprepa.fr/concours/data/banque-pt_maths-c_pt_2022.pdf" },
-      { label: "Énoncé 2024 C", url: "https://wikiprepa.fr/concours/data/banque-pt_maths-c_pt_2024.pdf" },
-      { label: "Énoncé 2023 B", url: "https://wikiprepa.fr/concours/data/banque-pt_maths-b_pt_2023.pdf" }
+      { label: "Sujet", doc: "rev-noel-analyse", page: 1 },
+      { label: "Corrigé de la partie IV", doc: "vac-noel-corrige", page: 4 }
     ],
     bareme: [
-      { titre: "Préambule — 2022 C, Préambule, Q1 à Q5 : tangente, bijection, arctangente", points: 2, detail: "30 min" },
-      { titre: "Partie I — 2022 C, Partie II, Q1 à Q2(d) : produit de Cauchy, série entière solution de $f'=1+f^2$, DL de $\\tan$", points: 4, detail: "45 min" },
-      { titre: "Partie II — 2022 C, Partie IV : série entière de $\\frac{x}{e^x-1}$, nombres de Bernoulli", points: 4, detail: "40 min" },
-      { titre: "Partie III — 2024 C, Préambule et Partie II : $y''+y=\\frac{\\cos x}{\\sin x}$ sur $]0,\\pi[$", points: 5, detail: "1 h" },
-      { titre: "Partie IV — 2023 B, Quatrième partie, Q1 à Q7(b) : étude de courbe, asymptote, deux séries", points: 5, detail: "1 h" }
+      { titre: "Préambule — tangente, arctangente, $\\tan\\frac x2$ et $\\ln\\tan\\frac x2$", points: 3, detail: "45 min" },
+      { titre: "Partie I — série entière de la tangente", points: 4, detail: "45 min" },
+      { titre: "Partie II — nombres de Bernoulli", points: 3, detail: "35 min" },
+      { titre: "Partie III — une équation différentielle du second ordre", points: 5, detail: "50 min" },
+      { titre: "Partie IV — courbe paramétrée et deux séries", points: 5, detail: "45 min" }
     ],
     ressources: [
-      { label: "Corrigé 2022 C (prepas.org)", url: "https://prepas.org/index.php?module=Sujets&voir=get&file=doc-d3408b56c306888e8a50", detail: "préambule, parties I et II" },
-      { label: "Corrigé 2024 C (prepas.org)", url: "https://prepas.org/index.php?module=Sujets&voir=get&file=doc-4db0a32503b60e706315", detail: "partie III" },
-      { label: "Corrigé Le Collé de 2023 B, quatrième partie", doc: "vac-noel-corrige", page: 4, detail: "partie IV" }
+      { label: "Corrigé Le Collé de la partie IV", doc: "vac-noel-corrige", page: 4, detail: "étude de courbe, séries" },
+      { label: "Corrigé officieux de 2022 C (prepas.org)", url: "https://prepas.org/index.php?module=Sujets&voir=get&file=doc-d3408b56c306888e8a50", detail: "préambule Q1–3, parties I et II (numérotation d'origine : parties II et IV)" },
+      { label: "Corrigé officieux de 2024 C (prepas.org)", url: "https://prepas.org/index.php?module=Sujets&voir=get&file=doc-4db0a32503b60e706315", detail: "préambule Q4–5 et partie III (numérotation d'origine : préambule et partie II)" },
+      { label: "Énoncés d'origine sur WikiPrépa", url: "https://wikiprepa.fr/concours/data/banque-pt_maths-c_pt_2022.pdf", detail: "2022 C ; aussi 2024 C et 2023 B" }
     ]
   },
   {
     id: "noel-algebre", groupe: "vacances", type: "examen", typeTexte: "Sujet de révision", theme: "Algèbre · probabilités · dénombrement",
     titre: "Sujet de révision 2 — Algèbre, probabilités et dénombrement (format Maths A)",
-    objectif: "Refaire en 4 h un sujet d'algèbre et de probabilités : calculs de déterminants, équation matricielle, théorie de la réduction, puis un problème de probabilités avec du dénombrement.",
+    objectif: "Faire le sujet en 4 h, sans document ni calculatrice, puis le corriger le lendemain : calculs de déterminants, équation matricielle, théorie de la réduction, puis un problème de probabilités avec du dénombrement.",
     chapitres: ["al", "determinants", "red", "denombrement", "probas", "va"], duree: 240, niveau: 4,
-    origine: "Composé par Le Collé à partir de la Banque PT (2019 B, 2024 B, 2018 A, 2025 A) ; parties relues sur les énoncés officiels",
-    description: "Faire les exercices dans l'ordre ci-dessous, en ouvrant l'énoncé officiel de chaque année. Dans 2024 B, la question 3 parle de « la matrice P de la question 1 » : il s'agit de la matrice construite en 2(c). Si tu finis en avance, la partie 4 de l'exercice 2 de 2025 A sert de bonus.",
+    origine: "Composé par Le Collé à partir d'extraits reformulés de la Banque PT (2019 B, 2024 B, 2018 A, 2025 A)",
+    description: "Tout l'énoncé est dans un seul document. Exercice 1 : inverses de matrices et comatrice ; exercice 2 : l'équation $M^2-2M=A$ ; exercice 3 : polynômes annulateurs et diagonalisabilité ; exercice 4 : paris entre amis (loi binomiale, lois conditionnelles, dénombrement, covariance), avec une partie D en bonus.",
     liens: [
-      { label: "Énoncé 2019 B", url: "https://wikiprepa.fr/concours/data/banque-pt_maths-b_pt_2019.pdf" },
-      { label: "Énoncé 2024 B", url: "https://wikiprepa.fr/concours/data/banque-pt_maths-b_pt_2024.pdf" },
-      { label: "Énoncé 2018 A", url: "https://wikiprepa.fr/concours/data/banque-pt_maths-a_pt_2018.pdf" },
-      { label: "Énoncé 2025 A", url: "https://wikiprepa.fr/concours/data/banque-pt_maths-a_pt_2025.pdf" }
+      { label: "Sujet", doc: "rev-noel-algebre", page: 1 },
+      { label: "Corrigé des exercices 1 et 2", doc: "vac-noel-corrige", page: 1 }
     ],
     bareme: [
-      { titre: "Exercice 1 — 2019 B, Deuxième partie, Q1 à Q4 : inverses, comatrice, matrice à deux paramètres", points: 4, detail: "45 min" },
-      { titre: "Exercice 2 — 2024 B, Troisième exercice, parties A et B : diagonalisation, $M^2-2M=A$", points: 5, detail: "1 h" },
-      { titre: "Exercice 3 — 2018 A, Partie III : polynôme annulateur, somme directe, carré diagonalisable", points: 5, detail: "1 h" },
-      { titre: "Exercice 4 — 2025 A, Exercice 2, parties 1 à 3 : loi binomiale, loi conditionnelle, dénombrement, covariance", points: 6, detail: "1 h 15" }
+      { titre: "Exercice 1 — inverses de matrices et comatrice", points: 4, detail: "45 min" },
+      { titre: "Exercice 2 — l'équation $M^2-2M=A$", points: 5, detail: "1 h" },
+      { titre: "Exercice 3 — polynômes annulateurs et diagonalisabilité", points: 5, detail: "1 h" },
+      { titre: "Exercice 4 — paris entre amis (parties A à C ; D en bonus)", points: 6, detail: "1 h 15" }
     ],
     ressources: [
-      { label: "Corrigé Le Collé de 2019 B, deuxième partie", doc: "vac-noel-corrige", page: 1, detail: "exercice 1" },
-      { label: "Corrigé Le Collé de 2024 B, troisième exercice", doc: "vac-noel-corrige", page: 2, detail: "exercice 2" },
-      { label: "Corrigé 2018 A (prepas.org)", url: "https://prepas.org/index.php?module=Sujets&voir=get&file=doc-53cf8c812f0f7a14afb7", detail: "exercice 3" },
-      { label: "Corrigé 2025 A (prepas.org)", url: "https://prepas.org/index.php?module=Sujets&voir=get&file=doc-9c263925382794fcc9f0", detail: "exercice 4" }
+      { label: "Corrigé Le Collé de l'exercice 1", doc: "vac-noel-corrige", page: 1, detail: "inverses, comatrice" },
+      { label: "Corrigé Le Collé de l'exercice 2", doc: "vac-noel-corrige", page: 2, detail: "équation matricielle" },
+      { label: "Corrigé officieux de 2018 A (prepas.org)", url: "https://prepas.org/index.php?module=Sujets&voir=get&file=doc-53cf8c812f0f7a14afb7", detail: "exercice 3 (partie III d'origine)" },
+      { label: "Corrigé officieux de 2025 A (prepas.org)", url: "https://prepas.org/index.php?module=Sujets&voir=get&file=doc-9c263925382794fcc9f0", detail: "exercice 4 (exercice 2 d'origine)" }
     ]
   },
   {
