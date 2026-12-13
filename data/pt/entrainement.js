@@ -13,7 +13,7 @@
    (sources ds3-2026-sujet.tex et ds3-2026-corrige.tex).
    Vacances de Noël 2026 : deux sujets de révision composés par Le Collé à partir
    de la Banque PT (énoncés sur WikiPrépa, corrigés sur prepas.org) ; corrigé Le
-   Collé des parties sans corrigé publié : docs/pt/examens/vacances-noel-corrige.pdf.
+   Collé complet : docs/pt/examens/revision-noel-*-corrige.pdf.
    Champ « liens » : liste de liens (url externe ou doc/page du lecteur).
    ===================================================================== */
 window.LC = window.LC || {};
@@ -28,7 +28,7 @@ LC.entrainement = [
     description: "Tout l'énoncé est dans un seul document. Préambule sur la tangente et l'arctangente, partie I : série entière de la tangente (produit de Cauchy, $f'=1+f^2$), partie II : nombres de Bernoulli, partie III : $y''+y=\\frac{\\cos x}{\\sin x}$ sur $]0,\\pi[$, partie IV : étude d'une courbe paramétrée et de deux séries. Aucune intégrale généralisée. Prévoir une feuille de papier millimétré.",
     liens: [
       { label: "Sujet", doc: "rev-noel-analyse", page: 1 },
-      { label: "Corrigé de la partie IV", doc: "vac-noel-corrige", page: 4 }
+      { label: "Corrigé", doc: "rev-noel-analyse-corrige", page: 1 }
     ],
     bareme: [
       { titre: "Préambule — tangente, arctangente, $\\tan\\frac x2$ et $\\ln\\tan\\frac x2$", points: 3, detail: "45 min" },
@@ -38,10 +38,9 @@ LC.entrainement = [
       { titre: "Partie IV — courbe paramétrée et deux séries", points: 5, detail: "45 min" }
     ],
     ressources: [
-      { label: "Corrigé Le Collé de la partie IV", doc: "vac-noel-corrige", page: 4, detail: "étude de courbe, séries" },
-      { label: "Corrigé officieux de 2022 C (prepas.org)", url: "https://prepas.org/index.php?module=Sujets&voir=get&file=doc-d3408b56c306888e8a50", detail: "préambule Q1–3, parties I et II (numérotation d'origine : parties II et IV)" },
-      { label: "Corrigé officieux de 2024 C (prepas.org)", url: "https://prepas.org/index.php?module=Sujets&voir=get&file=doc-4db0a32503b60e706315", detail: "préambule Q4–5 et partie III (numérotation d'origine : préambule et partie II)" },
-      { label: "Énoncés d'origine sur WikiPrépa", url: "https://wikiprepa.fr/concours/data/banque-pt_maths-c_pt_2022.pdf", detail: "2022 C ; aussi 2024 C et 2023 B" }
+      { label: "Corrigé du préambule", doc: "rev-noel-analyse-corrige", page: 1, detail: "tangente, arctangente" },
+      { label: "Corrigé de la partie III", doc: "rev-noel-analyse-corrige", page: 4, detail: "équation différentielle" },
+      { label: "Énoncés d'origine (WikiPrépa)", url: "https://wikiprepa.fr/concours/data/banque-pt_maths-c_pt_2022.pdf", detail: "Banque PT 2022 C ; aussi 2024 C et 2023 B" }
     ]
   },
   {
@@ -53,7 +52,7 @@ LC.entrainement = [
     description: "Tout l'énoncé est dans un seul document. Exercice 1 : inverses de matrices et comatrice ; exercice 2 : l'équation $M^2-2M=A$ ; exercice 3 : polynômes annulateurs et diagonalisabilité ; exercice 4 : paris entre amis (loi binomiale, lois conditionnelles, dénombrement, covariance), avec une partie D en bonus.",
     liens: [
       { label: "Sujet", doc: "rev-noel-algebre", page: 1 },
-      { label: "Corrigé des exercices 1 et 2", doc: "vac-noel-corrige", page: 1 }
+      { label: "Corrigé", doc: "rev-noel-algebre-corrige", page: 1 }
     ],
     bareme: [
       { titre: "Exercice 1 — inverses de matrices et comatrice", points: 4, detail: "45 min" },
@@ -62,10 +61,9 @@ LC.entrainement = [
       { titre: "Exercice 4 — paris entre amis (parties A à C ; D en bonus)", points: 6, detail: "1 h 15" }
     ],
     ressources: [
-      { label: "Corrigé Le Collé de l'exercice 1", doc: "vac-noel-corrige", page: 1, detail: "inverses, comatrice" },
-      { label: "Corrigé Le Collé de l'exercice 2", doc: "vac-noel-corrige", page: 2, detail: "équation matricielle" },
-      { label: "Corrigé officieux de 2018 A (prepas.org)", url: "https://prepas.org/index.php?module=Sujets&voir=get&file=doc-53cf8c812f0f7a14afb7", detail: "exercice 3 (partie III d'origine)" },
-      { label: "Corrigé officieux de 2025 A (prepas.org)", url: "https://prepas.org/index.php?module=Sujets&voir=get&file=doc-9c263925382794fcc9f0", detail: "exercice 4 (exercice 2 d'origine)" }
+      { label: "Corrigé de l'exercice 3", doc: "rev-noel-algebre-corrige", page: 4, detail: "polynômes annulateurs" },
+      { label: "Corrigé de l'exercice 4", doc: "rev-noel-algebre-corrige", page: 4, detail: "probabilités, dénombrement" },
+      { label: "Énoncés d'origine (WikiPrépa)", url: "https://wikiprepa.fr/concours/data/banque-pt_maths-a_pt_2025.pdf", detail: "Banque PT 2025 A ; aussi 2019 B, 2024 B, 2018 A" }
     ]
   },
   {

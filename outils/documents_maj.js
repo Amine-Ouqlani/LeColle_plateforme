@@ -300,11 +300,16 @@ nouveau('rev-noel-algebre', { titre: 'Sujet de révision 2 — Algèbre et proba
 ['rev-noel-analyse', 'rev-noel-algebre'].forEach(i => { D[i].maj = '2026-12-13'; });
 D['rev-noel-analyse'].pages = 3;
 D['rev-noel-algebre'].pages = 5;
-nouveau('vac-noel-corrige', { titre: 'Vacances de Noël — sujets de révision : corrigé Le Collé', sousTitre: 'Parties de la Banque PT sans corrigé publié (2019 B, 2024 B, 2023 B) · non officiel', type: 'devoir',
-  fichier: 'docs/pt/examens/vacances-noel-corrige.pdf', source: 'docs/pt/sources/vacances-noel-corrige.tex',
-  description: "Corrigé rédigé par Le Collé (non officiel) des parties des deux sujets de révision de Noël qui n'ont pas de corrigé sur prepas.org : sujet 2, exercice 1 (inverses, comatrice), page 1 ; sujet 2, exercice 2 (équation M²−2M=A), page 2 ; sujet 1, partie IV (étude de courbe, séries), page 4. La numérotation des questions est celle des sujets. Calculs vérifiés par calcul formel." });
-D['vac-noel-corrige'].maj = '2026-12-13';
-D['vac-noel-corrige'].pages = 5;
+nouveau('rev-noel-analyse-corrige', { titre: 'Sujet de révision 1 — Analyse : corrigé Le Collé', sousTitre: 'Corrigé complet · non officiel', type: 'devoir',
+  fichier: 'docs/pt/examens/revision-noel-analyse-corrige.pdf', source: 'docs/pt/sources/revision-noel-analyse-corrige.tex',
+  description: "Corrigé complet du sujet de révision d'analyse, dans la numérotation du sujet : préambule page 1, partie I page 2, partie II page 3, partie III page 4, partie IV page 5. Résultats vérifiés par calcul formel." });
+nouveau('rev-noel-algebre-corrige', { titre: 'Sujet de révision 2 — Algèbre et probabilités : corrigé Le Collé', sousTitre: 'Corrigé complet · non officiel', type: 'devoir',
+  fichier: 'docs/pt/examens/revision-noel-algebre-corrige.pdf', source: 'docs/pt/sources/revision-noel-algebre-corrige.tex',
+  description: "Corrigé complet du sujet de révision d'algèbre et de probabilités, dans la numérotation du sujet : exercice 1 page 1, exercice 2 page 2, exercices 3 et 4 page 4. Calculs vérifiés par calcul formel, résultats de l'exercice 4 vérifiés par dénombrement exact." });
+['rev-noel-analyse-corrige', 'rev-noel-algebre-corrige'].forEach(i => { D[i].maj = '2026-12-13'; });
+D['rev-noel-analyse-corrige'].pages = 5;
+D['rev-noel-algebre-corrige'].pages = 6;
+delete D['vac-noel-corrige']; // remplacé par les deux corrigés complets
 
 // titres et sous-titres : numéros de chapitre du nouvel ordre
 const num = Object.fromEntries(CH.map(c => [c.id, c.num]));
@@ -340,7 +345,7 @@ CH.forEach(c => {
   ids.forEach(i => vu.add(i));
   groupes.push([`Chapitre ${c.num} — ${c.titre}`, ids]);
 });
-const autres = ['revision', 'dl3', 'eb-al-det-sujet', 'eb-al-det-corrige', 'ent-red-corrige', 'ds3-2025-sujet', 'ds3-2025-corrige', 'ent-ser-sujet', 'ent-ser-corrige', 'dsb-sujet', 'dsb-corrige', 'remed-1128', 'rev-noel-analyse', 'rev-noel-algebre', 'vac-noel-corrige', 'archive']; autres.forEach(i => vu.add(i)); groupes.push(['Autres documents', autres]);
+const autres = ['revision', 'dl3', 'eb-al-det-sujet', 'eb-al-det-corrige', 'ent-red-corrige', 'ds3-2025-sujet', 'ds3-2025-corrige', 'ent-ser-sujet', 'ent-ser-corrige', 'dsb-sujet', 'dsb-corrige', 'remed-1128', 'rev-noel-analyse', 'rev-noel-analyse-corrige', 'rev-noel-algebre', 'rev-noel-algebre-corrige', 'archive']; autres.forEach(i => vu.add(i)); groupes.push(['Autres documents', autres]);
 const sel = Object.keys(D).filter(k => k.startsWith('selection-'));
 sel.forEach(i => vu.add(i)); groupes.push(['Sélections de 5 problèmes (générées par td/integrer_selection.py)', CH.map(c => 'selection-' + c.id).filter(k => D[k])]);
 const td = Object.keys(D).filter(k => !vu.has(k));

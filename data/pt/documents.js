@@ -1279,6 +1279,17 @@ LC.documents = {
     "maj": "2026-12-13",
     "description": "Sujet d'analyse en un seul document, composé d'extraits reformulés de la Banque PT (2022 C, 2024 C, 2023 B) : tangente et arctangente, série entière de la tangente par le produit de Cauchy, nombres de Bernoulli, équation y''+y=cos x/sin x, étude d'une courbe paramétrée et de deux séries. Aucune intégrale généralisée."
   },
+  "rev-noel-analyse-corrige": {
+    "titre": "Sujet de révision 1 — Analyse : corrigé Le Collé",
+    "sousTitre": "Corrigé complet · non officiel",
+    "type": "devoir",
+    "fichier": "docs/pt/examens/revision-noel-analyse-corrige.pdf",
+    "source": "docs/pt/sources/revision-noel-analyse-corrige.tex",
+    "pages": 5,
+    "version": "v1",
+    "maj": "2026-12-13",
+    "description": "Corrigé complet du sujet de révision d'analyse, dans la numérotation du sujet : préambule page 1, partie I page 2, partie II page 3, partie III page 4, partie IV page 5. Résultats vérifiés par calcul formel."
+  },
   "rev-noel-algebre": {
     "titre": "Sujet de révision 2 — Algèbre et probabilités",
     "sousTitre": "Vacances de Noël 2026 · d'après la Banque PT · énoncé · 4 h",
@@ -1290,16 +1301,16 @@ LC.documents = {
     "maj": "2026-12-13",
     "description": "Sujet d'algèbre et de probabilités en un seul document, composé d'extraits reformulés de la Banque PT (2019 B, 2024 B, 2018 A, 2025 A) : inverses et comatrice, équation M²−2M=A, polynômes annulateurs et diagonalisabilité, paris entre amis (loi binomiale, lois conditionnelles, dénombrement, covariance)."
   },
-  "vac-noel-corrige": {
-    "titre": "Vacances de Noël — sujets de révision : corrigé Le Collé",
-    "sousTitre": "Parties de la Banque PT sans corrigé publié (2019 B, 2024 B, 2023 B) · non officiel",
+  "rev-noel-algebre-corrige": {
+    "titre": "Sujet de révision 2 — Algèbre et probabilités : corrigé Le Collé",
+    "sousTitre": "Corrigé complet · non officiel",
     "type": "devoir",
-    "fichier": "docs/pt/examens/vacances-noel-corrige.pdf",
-    "source": "docs/pt/sources/vacances-noel-corrige.tex",
-    "pages": 5,
+    "fichier": "docs/pt/examens/revision-noel-algebre-corrige.pdf",
+    "source": "docs/pt/sources/revision-noel-algebre-corrige.tex",
+    "pages": 6,
     "version": "v1",
     "maj": "2026-12-13",
-    "description": "Corrigé rédigé par Le Collé (non officiel) des trois parties des deux sujets de révision de Noël qui n'ont pas de corrigé sur prepas.org : 2019 B, deuxième partie (inverses, comatrice), page 1 ; 2024 B, troisième exercice (équation M²−2M=A), page 2 ; 2023 B, quatrième partie (étude de courbe, séries), page 4. Calculs vérifiés par calcul formel."
+    "description": "Corrigé complet du sujet de révision d'algèbre et de probabilités, dans la numérotation du sujet : exercice 1 page 1, exercice 2 page 2, exercices 3 et 4 page 4. Calculs vérifiés par calcul formel, résultats de l'exercice 4 vérifiés par dénombrement exact."
   },
   "archive": {
     "titre": "Livre de la séance 1 (première version)",
