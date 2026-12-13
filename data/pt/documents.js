@@ -1268,6 +1268,17 @@ LC.documents = {
     "maj": "2026-11-28",
     "description": "Fiche Le Collé ciblée sur les difficultés de la séance du 28 novembre : croissances comparées (p. 1), petits o et équivalents (p. 2), convergence de l'intégrale de la question 3.(a) du DS 3 (p. 3), méthode pour la nature d'une série (p. 4), séries alternées et critère spécial (p. 5), limite de (1+1/n)^n (p. 5), changement d'indice, sommes géométriques et télescopage (p. 6), rayon de convergence et fonctions DSE (p. 7), équations différentielles : théorème de Cauchy linéaire et raccordement (p. 8). Exercices courts dans chaque partie, réponses page 9."
   },
+  "vac-noel-corrige": {
+    "titre": "Vacances de Noël — sujets de révision : corrigé Le Collé",
+    "sousTitre": "Parties de la Banque PT sans corrigé publié (2019 B, 2024 B, 2023 B) · non officiel",
+    "type": "devoir",
+    "fichier": "docs/pt/examens/vacances-noel-corrige.pdf",
+    "source": "docs/pt/sources/vacances-noel-corrige.tex",
+    "pages": 5,
+    "version": "v1",
+    "maj": "2026-12-13",
+    "description": "Corrigé rédigé par Le Collé (non officiel) des trois parties des deux sujets de révision de Noël qui n'ont pas de corrigé sur prepas.org : 2019 B, deuxième partie (inverses, comatrice), page 1 ; 2024 B, troisième exercice (équation M²−2M=A), page 2 ; 2023 B, quatrième partie (étude de courbe, séries), page 4. Calculs vérifiés par calcul formel."
+  },
   "archive": {
     "titre": "Livre de la séance 1 (première version)",
     "sousTitre": "Archive — déroulé minuté de la première séance",
