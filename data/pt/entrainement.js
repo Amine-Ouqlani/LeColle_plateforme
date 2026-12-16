@@ -22,47 +22,51 @@ LC.entrainement = [
   {
     id: "noel-analyse", groupe: "vacances", type: "examen", typeTexte: "Sujet de révision", theme: "Analyse",
     titre: "Sujet de révision 1 — Analyse (format Maths C)",
-    objectif: "Faire le sujet en 4 h, sans document ni calculatrice, puis le corriger le lendemain : intégrales généralisées, série entière de la tangente, nombres de Bernoulli, équation différentielle, étude de courbe et séries.",
-    chapitres: ["primitives", "derivabilite", "dl", "ed", "series", "se", "courbes"], duree: 240, niveau: 4,
-    origine: "Composé par Le Collé : une partie sur les intégrales généralisées rédigée par Le Collé, puis des extraits reformulés de la Banque PT (2022 C, 2024 C, 2023 B)",
-    description: "Tout l'énoncé est dans un seul document. Partie I : intégrales généralisées (intégrales $I_n=\\int_0^{+\\infty}\\frac{\\mathrm dt}{(1+t^2)^n}$, intégrale de $\\frac{\\sin t}t$, convergence absolue), partie II : série entière de la tangente (produit de Cauchy, $f'=1+f^2$), partie III : nombres de Bernoulli, partie IV : $y''+y=\\frac{\\cos x}{\\sin x}$ sur $]0,\\pi[$, partie V : étude d'une courbe paramétrée et de deux séries.",
+    objectif: "Faire le sujet en 4 h 30, sans document ni calculatrice, puis le corriger le lendemain : intégrales généralisées, série entière de la tangente, nombres de Bernoulli, équation différentielle, étude de courbe, critères de convergence et rayons de convergence.",
+    chapitres: ["primitives", "derivabilite", "dl", "ed", "series", "se", "courbes"], duree: 270, niveau: 4,
+    origine: "Composé par Le Collé : deux parties rédigées par Le Collé (intégrales généralisées ; critères de convergence et rayons), puis des extraits reformulés de la Banque PT (2022 C, 2024 C, 2023 B)",
+    description: "Tout l'énoncé est dans un seul document. Partie I : intégrales généralisées (intégrales $I_n=\\int_0^{+\\infty}\\frac{\\mathrm dt}{(1+t^2)^n}$, intégrale de $\\frac{\\sin t}t$, convergence absolue), partie II : série entière de la tangente (produit de Cauchy, $f'=1+f^2$), partie III : nombres de Bernoulli, partie IV : $y''+y=\\frac{\\cos x}{\\sin x}$ sur $]0,\\pi[$, partie V : étude d'une courbe paramétrée et de deux séries, partie VI : séries de Riemann, comparaisons, séries alternées et rayons de convergence (règle de d'Alembert, étude aux bornes).",
     liens: [
       { label: "Sujet", doc: "rev-noel-analyse", page: 1 },
       { label: "Corrigé", doc: "rev-noel-analyse-corrige", page: 1 }
     ],
     bareme: [
       { titre: "Partie I — intégrales généralisées", points: 4, detail: "50 min" },
-      { titre: "Partie II — série entière de la tangente", points: 4, detail: "40 min" },
-      { titre: "Partie III — nombres de Bernoulli", points: 3, detail: "30 min" },
+      { titre: "Partie II — série entière de la tangente", points: 3, detail: "35 min" },
+      { titre: "Partie III — nombres de Bernoulli", points: 2, detail: "25 min" },
       { titre: "Partie IV — une équation différentielle du second ordre", points: 4, detail: "45 min" },
-      { titre: "Partie V — courbe paramétrée et deux séries", points: 5, detail: "45 min" }
+      { titre: "Partie V — courbe paramétrée et deux séries", points: 3, detail: "40 min" },
+      { titre: "Partie VI — critères de convergence et rayons de convergence", points: 4, detail: "45 min" }
     ],
     ressources: [
       { label: "Corrigé de la partie I", doc: "rev-noel-analyse-corrige", page: 1, detail: "intégrales généralisées" },
       { label: "Corrigé de la partie IV", doc: "rev-noel-analyse-corrige", page: 4, detail: "équation différentielle" },
+      { label: "Corrigé de la partie VI", doc: "rev-noel-analyse-corrige", page: 6, detail: "séries, rayons de convergence" },
       { label: "Énoncés d'origine (WikiPrépa)", url: "https://wikiprepa.fr/concours/data/banque-pt_maths-c_pt_2022.pdf", detail: "Banque PT 2022 C ; aussi 2024 C et 2023 B" }
     ]
   },
   {
     id: "noel-algebre", groupe: "vacances", type: "examen", typeTexte: "Sujet de révision", theme: "Algèbre · probabilités · dénombrement",
     titre: "Sujet de révision 2 — Algèbre, probabilités et dénombrement (format Maths A)",
-    objectif: "Faire le sujet en 4 h, sans document ni calculatrice, puis le corriger le lendemain : calculs de déterminants, équation matricielle, endomorphismes nilpotents, puis un problème de probabilités avec du dénombrement.",
-    chapitres: ["al", "determinants", "red", "denombrement", "probas", "va"], duree: 240, niveau: 4,
-    origine: "Composé par Le Collé à partir d'extraits reformulés de la Banque PT (2019 B, 2024 B, 2025 A) et d'un exercice rédigé par Le Collé",
-    description: "Tout l'énoncé est dans un seul document. Exercice 1 : inverses de matrices et comatrice ; exercice 2 : l'équation $M^2-2M=A$ ; exercice 3 : endomorphismes nilpotents (indice, commutant, absence de racine carrée, un exemple 3×3) ; exercice 4 : paris entre amis (loi binomiale, lois conditionnelles, dénombrement, covariance), avec une partie D en bonus.",
+    objectif: "Faire le sujet en 4 h 30, sans document ni calculatrice, puis le corriger le lendemain : calculs de déterminants, équation matricielle, endomorphismes nilpotents, un problème de probabilités avec du dénombrement, puis les lois géométrique et de Poisson.",
+    chapitres: ["al", "determinants", "red", "denombrement", "probas", "va"], duree: 270, niveau: 4,
+    origine: "Composé par Le Collé à partir d'extraits reformulés de la Banque PT (2019 B, 2024 B, 2025 A) et de deux exercices rédigés par Le Collé",
+    description: "Tout l'énoncé est dans un seul document. Exercice 1 : inverses de matrices et comatrice ; exercice 2 : l'équation $M^2-2M=A$ ; exercice 3 : endomorphismes nilpotents (indice, commutant, absence de racine carrée, un exemple 3×3) ; exercice 4 : paris entre amis (loi binomiale, lois conditionnelles, dénombrement, covariance), avec une partie D en bonus ; exercice 5 : lois géométrique et de Poisson, fonctions génératrices.",
     liens: [
       { label: "Sujet", doc: "rev-noel-algebre", page: 1 },
       { label: "Corrigé", doc: "rev-noel-algebre-corrige", page: 1 }
     ],
     bareme: [
-      { titre: "Exercice 1 — inverses de matrices et comatrice", points: 4, detail: "45 min" },
-      { titre: "Exercice 2 — l'équation $M^2-2M=A$", points: 5, detail: "1 h" },
-      { titre: "Exercice 3 — endomorphismes nilpotents", points: 5, detail: "1 h" },
-      { titre: "Exercice 4 — paris entre amis (parties A à C ; D en bonus)", points: 6, detail: "1 h 15" }
+      { titre: "Exercice 1 — inverses de matrices et comatrice", points: 3, detail: "35 min" },
+      { titre: "Exercice 2 — l'équation $M^2-2M=A$", points: 4, detail: "50 min" },
+      { titre: "Exercice 3 — endomorphismes nilpotents", points: 4, detail: "50 min" },
+      { titre: "Exercice 4 — paris entre amis (parties A à C ; D en bonus)", points: 5, detail: "1 h" },
+      { titre: "Exercice 5 — lois géométrique et de Poisson, fonctions génératrices", points: 4, detail: "45 min" }
     ],
     ressources: [
       { label: "Corrigé de l'exercice 3", doc: "rev-noel-algebre-corrige", page: 3, detail: "endomorphismes nilpotents" },
       { label: "Corrigé de l'exercice 4", doc: "rev-noel-algebre-corrige", page: 5, detail: "probabilités, dénombrement" },
+      { label: "Corrigé de l'exercice 5", doc: "rev-noel-algebre-corrige", page: 7, detail: "lois géométrique et de Poisson" },
       { label: "Énoncés d'origine (WikiPrépa)", url: "https://wikiprepa.fr/concours/data/banque-pt_maths-a_pt_2025.pdf", detail: "Banque PT 2025 A ; aussi 2019 B et 2024 B" }
     ]
   },

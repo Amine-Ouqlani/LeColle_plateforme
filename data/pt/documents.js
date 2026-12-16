@@ -1270,14 +1270,14 @@ LC.documents = {
   },
   "rev-noel-analyse": {
     "titre": "Sujet de révision 1 — Analyse",
-    "sousTitre": "Vacances de Noël 2026 · d'après la Banque PT · énoncé · 4 h",
+    "sousTitre": "Vacances de Noël 2026 · d'après la Banque PT · énoncé · 4 h 30",
     "type": "devoir",
     "fichier": "docs/pt/examens/revision-noel-analyse-sujet.pdf",
     "source": "docs/pt/sources/revision-noel-analyse-sujet.tex",
     "pages": 4,
     "version": "v1",
     "maj": "2026-12-16",
-    "description": "Sujet d'analyse en un seul document : une partie sur les intégrales généralisées rédigée par Le Collé, puis des extraits reformulés de la Banque PT (2022 C, 2024 C, 2023 B) : série entière de la tangente par le produit de Cauchy, nombres de Bernoulli, équation y''+y=cos x/sin x, étude d'une courbe paramétrée et de deux séries."
+    "description": "Sujet d'analyse en un seul document : deux parties rédigées par Le Collé (intégrales généralisées ; critères de convergence et rayons de convergence), puis des extraits reformulés de la Banque PT (2022 C, 2024 C, 2023 B) : série entière de la tangente par le produit de Cauchy, nombres de Bernoulli, équation y''+y=cos x/sin x, étude d'une courbe paramétrée et de deux séries."
   },
   "rev-noel-analyse-corrige": {
     "titre": "Sujet de révision 1 — Analyse : corrigé Le Collé",
@@ -1285,21 +1285,21 @@ LC.documents = {
     "type": "devoir",
     "fichier": "docs/pt/examens/revision-noel-analyse-corrige.pdf",
     "source": "docs/pt/sources/revision-noel-analyse-corrige.tex",
-    "pages": 5,
+    "pages": 6,
     "version": "v1",
     "maj": "2026-12-16",
-    "description": "Corrigé complet du sujet de révision d'analyse, dans la numérotation du sujet : partie I page 1, partie II page 2, partie III page 3, partie IV page 4, partie V page 5. Résultats vérifiés par calcul formel."
+    "description": "Corrigé complet du sujet de révision d'analyse, dans la numérotation du sujet : partie I page 1, partie II page 2, partie III page 3, partie IV page 4, partie V page 5, partie VI page 6. Résultats vérifiés par calcul formel."
   },
   "rev-noel-algebre": {
     "titre": "Sujet de révision 2 — Algèbre et probabilités",
-    "sousTitre": "Vacances de Noël 2026 · d'après la Banque PT · énoncé · 4 h",
+    "sousTitre": "Vacances de Noël 2026 · d'après la Banque PT · énoncé · 4 h 30",
     "type": "devoir",
     "fichier": "docs/pt/examens/revision-noel-algebre-sujet.pdf",
     "source": "docs/pt/sources/revision-noel-algebre-sujet.tex",
-    "pages": 5,
+    "pages": 6,
     "version": "v1",
     "maj": "2026-12-16",
-    "description": "Sujet d'algèbre et de probabilités en un seul document, composé d'extraits reformulés de la Banque PT (2019 B, 2024 B, 2025 A) et d'un exercice rédigé par Le Collé : inverses et comatrice, équation M²−2M=A, endomorphismes nilpotents, paris entre amis (loi binomiale, lois conditionnelles, dénombrement, covariance)."
+    "description": "Sujet d'algèbre et de probabilités en un seul document, composé d'extraits reformulés de la Banque PT (2019 B, 2024 B, 2025 A) et de deux exercices rédigés par Le Collé : inverses et comatrice, équation M²−2M=A, endomorphismes nilpotents, paris entre amis (loi binomiale, lois conditionnelles, dénombrement, covariance), lois géométrique et de Poisson et fonctions génératrices."
   },
   "rev-noel-algebre-corrige": {
     "titre": "Sujet de révision 2 — Algèbre et probabilités : corrigé Le Collé",
@@ -1310,7 +1310,7 @@ LC.documents = {
     "pages": 7,
     "version": "v1",
     "maj": "2026-12-16",
-    "description": "Corrigé complet du sujet de révision d'algèbre et de probabilités, dans la numérotation du sujet : exercice 1 page 1, exercice 2 page 2, exercice 3 page 3, exercice 4 page 5. Calculs vérifiés par calcul formel, résultats de l'exercice 4 vérifiés par dénombrement exact."
+    "description": "Corrigé complet du sujet de révision d'algèbre et de probabilités, dans la numérotation du sujet : exercice 1 page 1, exercice 2 page 2, exercice 3 page 3, exercice 4 page 5, exercice 5 page 7. Calculs vérifiés par calcul formel, résultats de l'exercice 4 vérifiés par dénombrement exact."
   },
   "archive": {
     "titre": "Livre de la séance 1 (première version)",

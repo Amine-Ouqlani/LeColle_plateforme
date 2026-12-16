@@ -574,6 +574,45 @@ et $\mathbf P(U=0)=1-\sum_{j=1}^n\mathbf P(U=j)$. Avec $\sum_jj\binom njx^j=nx(1
 $\frac12$, et son gain moyen $\frac12-\frac13\left(\frac34\right)^n$ est plus petit. Le second pari est donc légèrement défavorable.
 L'écart, $\frac13\left(\frac34\right)^n$, est la mise moyenne perdue au profit du club ; il tend vers $0$ quand $n$ grandit.
 
+%=====================================================================
+\Partie{Exercice 5 --- Lois géométrique et de Poisson, fonctions génératrices}
+
+\paragraph{Partie A}
+\q{1.} Les $pq^{k-1}$ sont positifs et $\sum_{k\geq1}pq^{k-1}=\frac p{1-q}=1$ (série géométrique, $0<q<1$). Puis
+$\mathbf P(X>k)=\sum_{j\geq k+1}pq^{j-1}=pq^k\cdot\frac1{1-q}=q^k$.
+
+\q{2.} $(X>m+k)\subset(X>m)$, donc $\mathbf P_{(X>m)}(X>m+k)=\dfrac{\mathbf P(X>m+k)}{\mathbf P(X>m)}=\dfrac{q^{m+k}}{q^m}=q^k=\mathbf P(X>k)$.
+Interprétation : sachant que les $m$ premières épreuves ont échoué, l'attente du premier succès repart de zéro. La loi géométrique est
+« sans mémoire ».
+
+\q{3.} $G_X(t)=\sum_{k\geq1}pq^{k-1}t^k=pt\sum_{j\geq0}(qt)^j$ : série géométrique, qui converge si et seulement si $|qt|<1$. Le rayon est
+$R=\frac1q>1$, et $G_X(t)=\dfrac{pt}{1-qt}$ pour $|t|<\frac1q$. Comme $R>1$, $G_X$ est de classe $\mathcal C^\infty$ au voisinage de $1$, et
+$\mathbf E(X)=G_X'(1)$, $\mathbf E\big(X(X-1)\big)=G_X''(1)$. Or
+\[G_X'(t)=\frac{p(1-qt)+pqt}{(1-qt)^2}=\frac p{(1-qt)^2},\qquad G_X''(t)=\frac{2pq}{(1-qt)^3}.\]
+Donc $\mathbf E(X)=\frac p{p^2}=\frac1p$, et $\mathbf V(X)=G_X''(1)+G_X'(1)-G_X'(1)^2=\frac{2q}{p^2}+\frac1p-\frac1{p^2}=\frac{2q+p-1}{p^2}=\frac q{p^2}$.
+\retenir{$\mathbf E(X)=G_X'(1)$ et $\mathbf V(X)=G_X''(1)+G_X'(1)-G_X'(1)^2$.}
+
+\paragraph{Partie B}
+\q{4.} $G_X(t)=\sum_{k\geq0}e^{-\lambda}\frac{\lambda^k}{k!}t^k=e^{-\lambda}e^{\lambda t}=e^{\lambda(t-1)}$, pour tout $t\in\R$ (rayon infini).
+$G_X'(t)=\lambda e^{\lambda(t-1)}$ et $G_X''(t)=\lambda^2e^{\lambda(t-1)}$, donc $\mathbf E(X)=\lambda$ et
+$\mathbf V(X)=\lambda^2+\lambda-\lambda^2=\lambda$.
+
+\q{5.} Par indépendance, $G_{X+Y}(t)=e^{\lambda(t-1)}e^{\mu(t-1)}=e^{(\lambda+\mu)(t-1)}$ : c'est la fonction génératrice de la loi
+$\mathcal P(\lambda+\mu)$. Comme la fonction génératrice détermine la loi, $X+Y$ suit la loi $\mathcal P(\lambda+\mu)$.
+
+\q{6.} $G_X(1)+G_X(-1)=\sum_k\mathbf P(X=k)\big(1+(-1)^k\big)=2\,\mathbf P(X\text{ pair})$. Donc
+$\mathbf P(X\text{ pair})=\dfrac{1+e^{-2\lambda}}2$.
+
+\paragraph{Partie C}
+\q{7.} Sachant $N=n$, $K$ compte les succès de $n$ épreuves de Bernoulli indépendantes de paramètre $p$ : $K$ suit la loi
+$\mathcal B(n,p)$, c'est-à-dire $\mathbf P_{(N=n)}(K=k)=\binom nkp^kq^{n-k}$ pour $0\leq k\leq n$, et $0$ pour $k>n$.
+
+\q{8.} Par la formule des probabilités totales (système complet $(N=n)_{n\in\N}$), pour $k\in\N$ :
+\[\mathbf P(K=k)=\sum_{n\geq k}e^{-\lambda}\frac{\lambda^n}{n!}\cdot\frac{n!}{k!\,(n-k)!}p^kq^{n-k}
+=e^{-\lambda}\frac{(\lambda p)^k}{k!}\sum_{j\geq0}\frac{(\lambda q)^j}{j!}=e^{-\lambda}e^{\lambda q}\frac{(\lambda p)^k}{k!}=e^{-\lambda p}\frac{(\lambda p)^k}{k!}.\]
+Donc $K$ suit la loi de Poisson $\mathcal P(\lambda p)$.
+
+
 \vspace{1.5em}
 \begin{center}\sffamily\color{Gris}Fin du corrigé\end{center}
 \end{document}

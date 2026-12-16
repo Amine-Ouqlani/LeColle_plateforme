@@ -532,6 +532,47 @@ $\Gamma$ est au-dessus de $\mathcal D$ car $e^{-t}>0$.
 $\displaystyle\sum_{n=0}^{+\infty}e^{-n}=\frac1{1-e^{-1}}=\frac e{e-1}$. En revanche $d(\ln n)=\frac1n$ : $\sum_{n\geq1}d(\ln n)$ est la
 série harmonique, qui diverge.
 
+%=====================================================================
+\Partie{Partie VI --- Critères de convergence et rayons de convergence}
+
+\q{1.(a)} $\sum\frac1{n^\alpha}$ converge si et seulement si $\alpha>1$.
+
+\q{(b)} $\sin y=y-\frac{y^3}6+o(y^3)$, donc avec $y=\frac1n\to0$ : $\frac1n-\sin\frac1n\sim\frac1{6n^3}$. Les termes sont positifs
+et $\sum\frac1{n^3}$ converge (Riemann, $3>1$) : la première série converge.
+
+$\ln\left(1+\frac1n\right)\sim\frac1n>0$ et $\sum\frac1n$ diverge : la deuxième série diverge. Avec les sommes partielles :
+$\sum_{k=1}^n\ln\frac{k+1}k=\sum_{k=1}^n\big(\ln(k+1)-\ln k\big)=\ln(n+1)\to+\infty$ (somme télescopique).
+
+$n^2\cdot n^2e^{-\sqrt n}=n^4e^{-\sqrt n}=\big(\sqrt n\big)^8e^{-\sqrt n}\to0$ (croissances comparées), donc
+$n^2e^{-\sqrt n}=o\left(\frac1{n^2}\right)$. Les termes sont positifs et $\sum\frac1{n^2}$ converge : la troisième série converge.
+\retenir{Pour une série à termes positifs : on cherche un équivalent ou un $o$ de la forme $\frac1{n^\alpha}$, puis on compare à une série de Riemann.}
+
+\q{2.(a)} $u_n=(-1)^na_n$ avec $a_n=\frac1{\sqrt n}$ positive, décroissante, de limite nulle. Par le critère spécial des séries
+alternées, $\sum u_n$ converge, et $|R_n|\leq a_{n+1}=\dfrac1{\sqrt{n+1}}$.
+
+\q{(b)} $|u_n|=\frac1{n^{1/2}}$ et $\frac12\leq1$ : $\sum|u_n|$ diverge. La série ne converge pas absolument.
+
+\q{(c)} $\frac{v_n}{u_n}=1+\frac{(-1)^n}{\sqrt n}\to1$, donc $v_n\sim u_n$. Si $\sum v_n$ convergeait, $\sum\frac1n=\sum(v_n-u_n)$
+convergerait, comme différence de deux séries convergentes : c'est faux. Donc $\sum v_n$ diverge.
+
+Conclusion : deux séries de termes généraux équivalents peuvent être de natures différentes quand les termes ne sont pas de signe
+constant. Le critère des équivalents ne vaut que pour des séries à termes de signe constant (à partir d'un certain rang).
+
+\q{3.(a)} Pour $x\neq0$, avec $w_n=\frac{n!}{n^n}|x|^n>0$ :
+$\dfrac{w_{n+1}}{w_n}=\dfrac{(n+1)\,n^n}{(n+1)^{n+1}}|x|=\left(\dfrac n{n+1}\right)^n|x|$. Or
+$n\ln\frac n{n+1}=-n\ln\left(1+\frac1n\right)\to-1$, donc $\frac{w_{n+1}}{w_n}\to\frac{|x|}e$. Par la règle de d'Alembert, la série
+converge absolument si $|x|<e$ et diverge grossièrement si $|x|>e$ : $R=e$.
+
+\q{(b)} La série est lacunaire (pas de puissances impaires) : on applique la règle de d'Alembert à la série numérique. Pour
+$x\neq0$, avec $w_n=\frac{|x|^{2n}}{4^n(2n+1)}$ : $\frac{w_{n+1}}{w_n}=\frac{|x|^2}4\cdot\frac{2n+1}{2n+3}\to\frac{|x|^2}4$. Convergence
+si $|x|<2$, divergence si $|x|>2$ : $R=2$.
+
+\q{(c)} $\left|\frac{a_{n+1}}{a_n}\right|=\sqrt{\frac n{n+1}}\to1$ : $R=1$. En $x=1$, on obtient $\sum u_n$, qui converge (question 2(a)).
+En $x=-1$, on obtient $\sum\frac{(-1)^n(-1)^n}{\sqrt n}=\sum\frac1{\sqrt n}$, qui diverge. La série converge si et seulement si
+$x\in\,]-1,1]$.
+\retenir{Aux bornes de l'intervalle de convergence, tout peut arriver : on étudie chaque borne à part, avec les critères sur les séries numériques.}
+
+
 \vspace{1.5em}
 \begin{center}\sffamily\color{Gris}Fin du corrigé\end{center}
 \end{document}

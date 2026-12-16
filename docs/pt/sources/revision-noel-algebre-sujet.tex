@@ -333,12 +333,12 @@
 \newcommand{\titresujet}{Sujet de révision 2 --- Algèbre et probabilités}
 \begin{document}
 \pagestyle{fancy}\thispagestyle{plain}
-\bandeau{Vacances de Noël 2026 · d'après la Banque PT}{Énoncé · 4 h}
+\bandeau{Vacances de Noël 2026 · d'après la Banque PT}{Énoncé · 4 h 30}
 
 \begin{tcolorbox}[enhanced,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,left=10pt,right=10pt,top=8pt,bottom=8pt]
 \small Sujet composé d'extraits de la Banque PT (Mathématiques B 2019 et 2024, Mathématiques A 2025), reformulés et
-légèrement adaptés, et d'un exercice sur les endomorphismes nilpotents rédigé par Le Collé. Il couvre l'algèbre linéaire, les déterminants, la réduction, le dénombrement, les probabilités et les
-variables aléatoires. Les quatre exercices sont indépendants ; on conseille de les traiter dans l'ordre, du calcul vers la
+légèrement adaptés, et de deux exercices rédigés par Le Collé (endomorphismes nilpotents ; lois géométrique et de Poisson, fonctions génératrices). Il couvre l'algèbre linéaire, les déterminants, la réduction, le dénombrement, les probabilités et les
+variables aléatoires. Les cinq exercices sont indépendants ; on conseille de les traiter dans l'ordre, du calcul vers la
 théorie. La partie D de l'exercice 4 est un bonus, à aborder seulement s'il reste du temps.
 \end{tcolorbox}
 
@@ -562,6 +562,39 @@ distinguer les cas $i=j$ et $i\neq j$.
 \end{enumerate}
 \item En déduire $\mathbf E(W_k)$.
 \item Le joueur $k$ a-t-il intérêt à participer à ce second pari ?
+\end{enumerate}
+
+%=====================================================================
+\Partie{Exercice 5 --- Lois géométrique et de Poisson, fonctions génératrices}
+\Source{Exercice rédigé par Le Collé.}
+
+Pour une variable aléatoire $X$ à valeurs dans $\N$, on note $G_X(t)=\mathbf E\big(t^X\big)=\sum_{k=0}^{+\infty}\mathbf P(X=k)\,t^k$ sa
+fonction génératrice. On admet que la loi de $X$ est déterminée par $G_X$, et que si $X$ et $Y$ sont indépendantes, alors
+$G_{X+Y}=G_XG_Y$ là où ces fonctions sont définies.
+
+\paragraph{Partie A --- Loi géométrique} Soit $p\in\,]0,1[$, $q=1-p$, et $X$ de loi géométrique $\mathcal G(p)$ :
+$\mathbf P(X=k)=pq^{k-1}$ pour $k\in\N^*$.
+\begin{enumerate}
+\item Vérifier que l'on définit bien une loi de probabilité, puis calculer $\mathbf P(X>k)$ pour $k\in\N$.
+\item Montrer que, pour tous $m,k\in\N$, $\mathbf P_{(X>m)}(X>m+k)=\mathbf P(X>k)$. Interpréter ce résultat lorsque $X$ est le rang du
+premier succès dans une suite d'épreuves de Bernoulli indépendantes.
+\item Déterminer le rayon de convergence de la série entière définissant $G_X$, et montrer que $G_X(t)=\dfrac{pt}{1-qt}$.
+En déduire $\mathbf E(X)$ et $\mathbf V(X)$.
+\end{enumerate}
+
+\paragraph{Partie B --- Loi de Poisson} Soit $\lambda>0$ et $X$ de loi de Poisson $\mathcal P(\lambda)$.
+\begin{enumerate}\setcounter{enumi}{3}
+\item Calculer $G_X(t)$ pour tout réel $t$. En déduire $\mathbf E(X)$ et $\mathbf V(X)$.
+\item Soit $Y$ une variable de loi $\mathcal P(\mu)$, indépendante de $X$. Déterminer la loi de $X+Y$.
+\item Calculer la probabilité que $X$ prenne une valeur paire. (On pourra utiliser $G_X(1)$ et $G_X(-1)$.)
+\end{enumerate}
+
+\paragraph{Partie C --- Un tri aléatoire} Le nombre $N$ de clients qui entrent dans un magasin en une journée suit la loi
+$\mathcal P(\lambda)$. Chaque client fait un achat avec probabilité $p\in\,]0,1[$, indépendamment des autres et de $N$. On note $K$ le
+nombre de clients qui font un achat.
+\begin{enumerate}\setcounter{enumi}{6}
+\item Pour $n\in\N$, donner la loi de $K$ conditionnellement à l'événement $(N=n)$.
+\item En déduire que $K$ suit une loi de Poisson dont on précisera le paramètre.
 \end{enumerate}
 
 \vspace{1.5em}

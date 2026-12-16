@@ -333,13 +333,13 @@
 \newcommand{\titresujet}{Sujet de révision 1 --- Analyse}
 \begin{document}
 \pagestyle{fancy}\thispagestyle{plain}
-\bandeau{Vacances de Noël 2026 · d'après la Banque PT}{Énoncé · 4 h}
+\bandeau{Vacances de Noël 2026 · d'après la Banque PT}{Énoncé · 4 h 30}
 
 \begin{tcolorbox}[enhanced,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,left=10pt,right=10pt,top=8pt,bottom=8pt]
-\small Sujet composé d'une partie sur les intégrales généralisées rédigée par Le Collé et d'extraits de la Banque PT
+\small Sujet composé de deux parties rédigées par Le Collé (intégrales généralisées ; critères de convergence et rayons de convergence) et d'extraits de la Banque PT
 (Mathématiques C 2022 et 2024, Mathématiques B 2023), reformulés et légèrement adaptés. Il couvre les intégrales
 généralisées, les séries entières, les développements limités, les équations différentielles, les courbes paramétrées et les
-séries. Les parties II et III s'enchaînent ; les parties I, IV et V sont indépendantes.
+séries. Les parties II et III s'enchaînent ; les parties I, IV, V et VI sont indépendantes.
 \end{tcolorbox}
 
 %=====================================================================
@@ -464,6 +464,32 @@ position de $\Gamma$ par rapport à $\mathcal D$.
 \item Calculer la distance $d(t)=A(t)B(t)$.
 \item Les séries $\sum_{n\geq0}d(n)$ et $\sum_{n\geq1}d(\ln n)$ convergent-elles ? Si oui, calculer leur somme.
 \end{enumerate}
+\end{enumerate}
+
+%=====================================================================
+\Partie{Partie VI --- Critères de convergence et rayons de convergence}
+\Source{Partie rédigée par Le Collé.}
+
+\begin{enumerate}
+\item Séries à termes positifs.
+\begin{enumerate}[label=(\alph*)]
+\item Rappeler, selon le réel $\alpha$, la nature de la série de Riemann $\sum_{n\geq1}\frac1{n^\alpha}$.
+\item À l'aide d'équivalents ou de comparaisons, déterminer la nature des séries
+\[\sum_{n\geq1}\left(\frac1n-\sin\frac1n\right),\qquad\sum_{n\geq1}\ln\left(1+\frac1n\right),\qquad\sum_{n\geq1}n^2e^{-\sqrt n}.\]
+Pour la deuxième, retrouver le résultat en calculant les sommes partielles.
+\end{enumerate}
+\item Séries alternées. Pour $n\geq1$, on pose $u_n=\dfrac{(-1)^n}{\sqrt n}$ et $v_n=\dfrac{(-1)^n}{\sqrt n}+\dfrac1n$.
+\begin{enumerate}[label=(\alph*)]
+\item Montrer que $\sum u_n$ converge, et majorer la valeur absolue de son reste $R_n=\sum_{k=n+1}^{+\infty}u_k$.
+\item La série $\sum u_n$ converge-t-elle absolument ?
+\item Montrer que $v_n\sim u_n$ quand $n\to+\infty$, mais que $\sum v_n$ diverge. Que peut-on en conclure sur l'utilisation
+des équivalents pour des séries dont le terme général n'est pas de signe constant ?
+\end{enumerate}
+\item Rayons de convergence. Déterminer le rayon de convergence des séries entières suivantes :
+\[\text{(a)}\ \sum_{n\geq1}\frac{n!}{n^n}x^n,\qquad\text{(b)}\ \sum_{n\geq0}\frac{x^{2n}}{4^n(2n+1)},\qquad
+\text{(c)}\ \sum_{n\geq1}\frac{(-1)^n}{\sqrt n}x^n.\]
+Pour la série (c), étudier aussi la convergence aux bornes de l'intervalle ouvert de convergence, puis donner l'ensemble des réels
+$x$ pour lesquels elle converge.
 \end{enumerate}
 
 \vspace{1.5em}

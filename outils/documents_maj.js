@@ -291,15 +291,15 @@ nouveau('ds3-2025-corrige', { titre: "Sujet de l'année dernière — DS 3 : cor
   fichier: 'docs/pt/examens/ds3-2025-corrige.pdf', source: 'docs/pt/sources/ds3-2025-corrige.tex',
   description: "Corrigé complet du DS 3 du 1er décembre 2025, rédigé par Le Collé (non officiel) : Exercice 1 page 1, Exercice 2 page 5. Rédaction de copie, sans commentaires de méthode." });
 
-nouveau('rev-noel-analyse', { titre: 'Sujet de révision 1 — Analyse', sousTitre: "Vacances de Noël 2026 · d'après la Banque PT · énoncé · 4 h", type: 'devoir',
+nouveau('rev-noel-analyse', { titre: 'Sujet de révision 1 — Analyse', sousTitre: "Vacances de Noël 2026 · d'après la Banque PT · énoncé · 4 h 30", type: 'devoir',
   fichier: 'docs/pt/examens/revision-noel-analyse-sujet.pdf', source: 'docs/pt/sources/revision-noel-analyse-sujet.tex',
   description: "Sujet d'analyse en un seul document, composé d'extraits reformulés de la Banque PT (2022 C, 2024 C, 2023 B) : tangente et arctangente, série entière de la tangente par le produit de Cauchy, nombres de Bernoulli, équation y''+y=cos x/sin x, étude d'une courbe paramétrée et de deux séries. Aucune intégrale généralisée." });
-nouveau('rev-noel-algebre', { titre: 'Sujet de révision 2 — Algèbre et probabilités', sousTitre: "Vacances de Noël 2026 · d'après la Banque PT · énoncé · 4 h", type: 'devoir',
+nouveau('rev-noel-algebre', { titre: 'Sujet de révision 2 — Algèbre et probabilités', sousTitre: "Vacances de Noël 2026 · d'après la Banque PT · énoncé · 4 h 30", type: 'devoir',
   fichier: 'docs/pt/examens/revision-noel-algebre-sujet.pdf', source: 'docs/pt/sources/revision-noel-algebre-sujet.tex',
   description: "Sujet d'algèbre et de probabilités en un seul document, composé d'extraits reformulés de la Banque PT (2019 B, 2024 B, 2018 A, 2025 A) : inverses et comatrice, équation M²−2M=A, polynômes annulateurs et diagonalisabilité, paris entre amis (loi binomiale, lois conditionnelles, dénombrement, covariance)." });
 ['rev-noel-analyse', 'rev-noel-algebre'].forEach(i => { D[i].maj = '2026-12-13'; });
 D['rev-noel-analyse'].pages = 4;
-D['rev-noel-algebre'].pages = 5;
+D['rev-noel-algebre'].pages = 6;
 nouveau('rev-noel-analyse-corrige', { titre: 'Sujet de révision 1 — Analyse : corrigé Le Collé', sousTitre: 'Corrigé complet · non officiel', type: 'devoir',
   fichier: 'docs/pt/examens/revision-noel-analyse-corrige.pdf', source: 'docs/pt/sources/revision-noel-analyse-corrige.tex',
   description: "Corrigé complet du sujet de révision d'analyse, dans la numérotation du sujet : préambule page 1, partie I page 2, partie II page 3, partie III page 4, partie IV page 5. Résultats vérifiés par calcul formel." });
@@ -307,13 +307,14 @@ nouveau('rev-noel-algebre-corrige', { titre: 'Sujet de révision 2 — Algèbre 
   fichier: 'docs/pt/examens/revision-noel-algebre-corrige.pdf', source: 'docs/pt/sources/revision-noel-algebre-corrige.tex',
   description: "Corrigé complet du sujet de révision d'algèbre et de probabilités, dans la numérotation du sujet : exercice 1 page 1, exercice 2 page 2, exercices 3 et 4 page 4. Calculs vérifiés par calcul formel, résultats de l'exercice 4 vérifiés par dénombrement exact." });
 ['rev-noel-analyse-corrige', 'rev-noel-algebre-corrige'].forEach(i => { D[i].maj = '2026-12-13'; });
-D['rev-noel-analyse-corrige'].pages = 5;
+D['rev-noel-analyse-corrige'].pages = 6;
 D['rev-noel-algebre-corrige'].pages = 7;
-D['rev-noel-analyse'].description = "Sujet d'analyse en un seul document : une partie sur les intégrales généralisées rédigée par Le Collé, puis des extraits reformulés de la Banque PT (2022 C, 2024 C, 2023 B) : série entière de la tangente par le produit de Cauchy, nombres de Bernoulli, équation y''+y=cos x/sin x, étude d'une courbe paramétrée et de deux séries.";
-D['rev-noel-algebre'].description = "Sujet d'algèbre et de probabilités en un seul document, composé d'extraits reformulés de la Banque PT (2019 B, 2024 B, 2025 A) et d'un exercice rédigé par Le Collé : inverses et comatrice, équation M²−2M=A, endomorphismes nilpotents, paris entre amis (loi binomiale, lois conditionnelles, dénombrement, covariance).";
-D['rev-noel-analyse-corrige'].description = "Corrigé complet du sujet de révision d'analyse, dans la numérotation du sujet : partie I page 1, partie II page 2, partie III page 3, partie IV page 4, partie V page 5. Résultats vérifiés par calcul formel.";
-D['rev-noel-algebre-corrige'].description = "Corrigé complet du sujet de révision d'algèbre et de probabilités, dans la numérotation du sujet : exercice 1 page 1, exercice 2 page 2, exercice 3 page 3, exercice 4 page 5. Calculs vérifiés par calcul formel, résultats de l'exercice 4 vérifiés par dénombrement exact.";
+D['rev-noel-analyse'].description = "Sujet d'analyse en un seul document : deux parties rédigées par Le Collé (intégrales généralisées ; critères de convergence et rayons de convergence), puis des extraits reformulés de la Banque PT (2022 C, 2024 C, 2023 B) : série entière de la tangente par le produit de Cauchy, nombres de Bernoulli, équation y''+y=cos x/sin x, étude d'une courbe paramétrée et de deux séries.";
+D['rev-noel-algebre'].description = "Sujet d'algèbre et de probabilités en un seul document, composé d'extraits reformulés de la Banque PT (2019 B, 2024 B, 2025 A) et de deux exercices rédigés par Le Collé : inverses et comatrice, équation M²−2M=A, endomorphismes nilpotents, paris entre amis (loi binomiale, lois conditionnelles, dénombrement, covariance), lois géométrique et de Poisson et fonctions génératrices.";
+D['rev-noel-analyse-corrige'].description = "Corrigé complet du sujet de révision d'analyse, dans la numérotation du sujet : partie I page 1, partie II page 2, partie III page 3, partie IV page 4, partie V page 5, partie VI page 6. Résultats vérifiés par calcul formel.";
+D['rev-noel-algebre-corrige'].description = "Corrigé complet du sujet de révision d'algèbre et de probabilités, dans la numérotation du sujet : exercice 1 page 1, exercice 2 page 2, exercice 3 page 3, exercice 4 page 5, exercice 5 page 7. Calculs vérifiés par calcul formel, résultats de l'exercice 4 vérifiés par dénombrement exact.";
 ['rev-noel-analyse', 'rev-noel-algebre', 'rev-noel-analyse-corrige', 'rev-noel-algebre-corrige'].forEach(i => { D[i].maj = '2026-12-16'; });
+['rev-noel-analyse', 'rev-noel-algebre'].forEach(i => { D[i].sousTitre = "Vacances de Noël 2026 · d'après la Banque PT · énoncé · 4 h 30"; });
 delete D['vac-noel-corrige']; // remplacé par les deux corrigés complets
 
 // titres et sous-titres : numéros de chapitre du nouvel ordre
