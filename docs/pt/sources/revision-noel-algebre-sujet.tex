@@ -336,13 +336,10 @@
 \bandeau{Vacances de Noël 2026 · d'après la Banque PT}{Énoncé · 4 h}
 
 \begin{tcolorbox}[enhanced,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,left=10pt,right=10pt,top=8pt,bottom=8pt]
-\small Sujet composé d'extraits de la Banque PT (Mathématiques B 2019 et 2024, Mathématiques A 2018 et 2025), reformulés et
-légèrement adaptés. Il couvre l'algèbre linéaire, les déterminants, la réduction, le dénombrement, les probabilités et les
+\small Sujet composé d'extraits de la Banque PT (Mathématiques B 2019 et 2024, Mathématiques A 2025), reformulés et
+légèrement adaptés, et d'un exercice sur les endomorphismes nilpotents rédigé par Le Collé. Il couvre l'algèbre linéaire, les déterminants, la réduction, le dénombrement, les probabilités et les
 variables aléatoires. Les quatre exercices sont indépendants ; on conseille de les traiter dans l'ordre, du calcul vers la
 théorie. La partie D de l'exercice 4 est un bonus, à aborder seulement s'il reste du temps.
-
-Calculatrice interdite. Le détail des calculs doit figurer sur la copie. La qualité de la rédaction et la précision des
-justifications seront prises en compte.
 \end{tcolorbox}
 
 %=====================================================================
@@ -440,40 +437,55 @@ solution de $(\mathcal E_2)$.
 \end{enumerate}
 
 %=====================================================================
-\Partie{Exercice 3 --- Polynômes annulateurs et diagonalisabilité}
-\Source{D'après Banque PT 2018, Mathématiques A, problème d'algèbre linéaire, partie III.}
+\Partie{Exercice 3 --- Endomorphismes nilpotents}
+\Source{Exercice rédigé par Le Collé.}
 
-Dans cet exercice, $E$ est un $\R$-espace vectoriel de dimension finie. Pour $f\in\mathcal L(E)$, on note $f^2=f\circ f$, et
-$\Id_E$ est l'identité de $E$.
+Soit $n\geq2$ et $E$ un $\R$-espace vectoriel de dimension $n$. Pour $f\in\mathcal L(E)$, on pose $f^0=\Id_E$ et
+$f^{k+1}=f\circ f^k$. On dit que $f$ est \emph{nilpotent} s'il existe $p\in\N^*$ tel que $f^p=0$ ; le plus petit tel entier
+est appelé l'\emph{indice} de $f$. Dans tout l'exercice, $f$ est un endomorphisme nilpotent non nul de $E$, d'indice $p$.
+
+\paragraph{Partie A --- Premières propriétés}
 \begin{enumerate}
-\item Soient $f,g\in\mathcal L(E)$ tels que $f\circ g=0$. Montrer que $\operatorname{Im}g\subset\ker f$.
-\item On suppose ici que $f$ est diagonalisable, et on note $\lambda_1,\dots,\lambda_p$ ses valeurs propres distinctes.
-\begin{enumerate}[label=(\alph*)]
-\item Montrer que, pour tous réels $\alpha$ et $\beta$, $(f-\alpha\Id_E)\circ(f-\beta\Id_E)=(f-\beta\Id_E)\circ(f-\alpha\Id_E)$.
-\item Montrer que, pour tout vecteur propre $v$ de $f$, $(f-\lambda_1\Id_E)\circ\cdots\circ(f-\lambda_p\Id_E)(v)=0$.
-\item En décomposant un vecteur quelconque $x\in E$ dans une base bien choisie, montrer que
-$(f-\lambda_1\Id_E)\circ\cdots\circ(f-\lambda_p\Id_E)(x)=0$.
+\item Montrer que $p\geq2$, que $f$ n'est pas injectif, et que $0$ est la seule valeur propre de $f$.
+\item Montrer que $f$ n'est pas diagonalisable.
+\item Soit $A$ la matrice de $f$ dans une base de $E$. On rappelle que toute matrice de $\mathcal M_n(\C)$ est trigonalisable.
+Montrer que les valeurs propres complexes de $A$ sont toutes nulles. En déduire $\chi_A$, puis $\operatorname{tr}A$ et $\det A$.
 \end{enumerate}
-\item On suppose ici qu'il existe deux réels distincts $\lambda$ et $\mu$ tels que
-\[(f-\lambda\Id_E)\circ(f-\mu\Id_E)=0.\qquad(\ast)\]
-\begin{enumerate}[label=(\alph*)]
-\item Trouver deux réels $a$ et $b$ tels que $a(f-\lambda\Id_E)+b(f-\mu\Id_E)=\Id_E$.
-\item En déduire que $E=\operatorname{Im}(f-\lambda\Id_E)+\operatorname{Im}(f-\mu\Id_E)$.
-\item Déduire de $(\ast)$ que $\operatorname{Im}(f-\mu\Id_E)\subset\ker(f-\lambda\Id_E)$ et que
-$\operatorname{Im}(f-\lambda\Id_E)\subset\ker(f-\mu\Id_E)$.
-\item Montrer que $E=\ker(f-\lambda\Id_E)+\ker(f-\mu\Id_E)$.
-\item Montrer que cette somme est directe.
-\item En déduire que $f$ est diagonalisable.
+
+\paragraph{Partie B --- L'indice d'un endomorphisme nilpotent}
+\begin{enumerate}\setcounter{enumi}{3}
+\item Justifier l'existence d'un vecteur $x_0\in E$ tel que $f^{p-1}(x_0)\neq0$, puis montrer que la famille
+$\big(x_0,f(x_0),\dots,f^{p-1}(x_0)\big)$ est libre.
+\item En déduire que $p\leq n$, puis que $f^n=0$.
+\item On suppose dans cette question et dans la partie C que $p=n$. Montrer que
+$\mathcal B=\big(f^{n-1}(x_0),\dots,f(x_0),x_0\big)$ est une base de $E$, et écrire la matrice $J$ de $f$ dans $\mathcal B$.
 \end{enumerate}
-\item On suppose ici que $f^2$ est diagonalisable et que toutes ses valeurs propres sont strictement positives.
-On les note $\lambda_1,\dots,\lambda_p$ (distinctes), et on pose $\mu_k=\sqrt{\lambda_k}$.
+
+\paragraph{Partie C --- Commutant et racines carrées (cas $p=n$)}
+\begin{enumerate}\setcounter{enumi}{6}
+\item Soit $g\in\mathcal L(E)$ tel que $g\circ f=f\circ g$.
 \begin{enumerate}[label=(\alph*)]
-\item Pour $k\in\ient1p$, on note $F_k$ le sous-espace propre de $f^2$ associé à $\lambda_k$. Montrer que $F_k$ est stable par $f$.
-\item On note $f_k$ l'endomorphisme de $F_k$ induit par $f$. Montrer que $(f_k+\mu_k\Id_{F_k})\circ(f_k-\mu_k\Id_{F_k})=0$.
-\item En déduire que $f_k$ est diagonalisable.
-\item On pose $F_k^+=\ker(f_k+\mu_k\Id_{F_k})$ et $F_k^-=\ker(f_k-\mu_k\Id_{F_k})$. Montrer que
-\[E=F_1^+\oplus F_1^-\oplus\cdots\oplus F_p^+\oplus F_p^-,\]
-et en déduire que $f$ est diagonalisable.
+\item Justifier l'existence de réels $a_0,\dots,a_{n-1}$ tels que $g(x_0)=\sum_{k=0}^{n-1}a_kf^k(x_0)$.
+\item Montrer que $g=\sum_{k=0}^{n-1}a_kf^k$.
+\item En déduire que l'ensemble des endomorphismes qui commutent avec $f$ est un sous-espace vectoriel de $\mathcal L(E)$ de
+dimension $n$, dont on donnera une base.
+\end{enumerate}
+\item On suppose qu'il existe $g\in\mathcal L(E)$ tel que $g\circ g=f$.
+\begin{enumerate}[label=(\alph*)]
+\item Montrer que $g$ est nilpotent, puis que $g^n=0$.
+\item Soit $m$ le plus petit entier tel que $2m\geq n$. En calculant $f^m$, aboutir à une contradiction. Conclure.
+\end{enumerate}
+\item Montrer que $\Id_E+f$ est inversible et exprimer son inverse comme un polynôme en $f$.
+\end{enumerate}
+
+\filbreak
+\paragraph{Partie D --- Un exemple}
+\begin{enumerate}\setcounter{enumi}{9}
+\item On considère $A=\begin{pmatrix}-1&2&-1\\-1&2&-1\\-2&3&-1\end{pmatrix}$.
+\begin{enumerate}[label=(\alph*)]
+\item Calculer $A^2$ et $A^3$. Quel est l'indice de $A$ ?
+\item Déterminer une matrice inversible $P$ telle que $P^{-1}AP=J$, où $J$ est la matrice obtenue à la question 6 pour $n=3$.
+\item Calculer $(I_3+A)^{-1}$.
 \end{enumerate}
 \end{enumerate}
 

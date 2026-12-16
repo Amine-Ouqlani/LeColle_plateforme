@@ -441,37 +441,68 @@ par la question 1, toute matrice semblable à $D$ est solution.
 $M^2=\begin{pmatrix}0&4\\0&4\end{pmatrix}=2M$.
 
 %=====================================================================
-\Partie{Exercice 3 --- Polynômes annulateurs et diagonalisabilité}
+\Partie{Exercice 3 --- Endomorphismes nilpotents}
 
-\q{1.} Si $y\in\operatorname{Im}g$, il existe $x$ tel que $y=g(x)$, et $f(y)=(f\circ g)(x)=0$ : $y\in\ker f$.
+\paragraph{Partie A}
+\q{1.} Si $p=1$, $f=f^1=0$, ce qui est exclu : $p\geq2$. Si $f$ était injectif, $f^p$ le serait aussi (composée d'injections),
+or $f^p=0$ et $E\neq\{0\}$ : $f$ n'est pas injectif, donc $\ker f\neq\{0\}$ et $0$ est valeur propre. Si $f(x)=\lambda x$ avec $x\neq0$,
+alors par récurrence $f^p(x)=\lambda^px$, donc $\lambda^px=0$, $\lambda^p=0$ et $\lambda=0$ : $0$ est la seule valeur propre.
 
-\q{2.(a)} Par linéarité de $f$ :
-$(f-\alpha\Id_E)\circ(f-\beta\Id_E)=f^2-(\alpha+\beta)f+\alpha\beta\Id_E$, expression symétrique en $\alpha$ et $\beta$.
-\q{(b)} Soit $v$ un vecteur propre, associé à $\lambda_i$. D'après (a), les facteurs commutent : on peut écrire la composée sous la forme
-$Q\circ(f-\lambda_i\Id_E)$, où $Q$ est la composée des autres facteurs. Comme $(f-\lambda_i\Id_E)(v)=0$, on obtient
-$Q(0)=0$.
-\q{(c)} $f$ étant diagonalisable, il existe une base $(e_1,\dots,e_n)$ de vecteurs propres. Si $x=\sum x_je_j$, la composée, qui est
-linéaire, envoie $x$ sur $\sum x_j\cdot0=0$.
+\q{2.} Si $f$ était diagonalisable, sa matrice dans une base de vecteurs propres serait diagonale avec pour coefficients diagonaux
+ses valeurs propres, toutes nulles : ce serait la matrice nulle, et $f=0$, ce qui est exclu.
 
-\q{3.(a)} $(f-\lambda\Id_E)-(f-\mu\Id_E)=(\mu-\lambda)\Id_E$, donc $a=\dfrac1{\mu-\lambda}$ et $b=\dfrac1{\lambda-\mu}$ conviennent.
-\q{(b)} Pour $x\in E$ : $x=(f-\lambda\Id_E)(ax)+(f-\mu\Id_E)(bx)\in\operatorname{Im}(f-\lambda\Id_E)+\operatorname{Im}(f-\mu\Id_E)$.
-\q{(c)} Par la question 1 appliquée à $(\ast)$ : $\operatorname{Im}(f-\mu\Id_E)\subset\ker(f-\lambda\Id_E)$. Par 2(a), on a aussi
-$(f-\mu\Id_E)\circ(f-\lambda\Id_E)=0$, d'où $\operatorname{Im}(f-\lambda\Id_E)\subset\ker(f-\mu\Id_E)$.
-\q{(d)} D'après (b) et (c), $E\subset\ker(f-\mu\Id_E)+\ker(f-\lambda\Id_E)\subset E$.
-\q{(e)} Si $x\in\ker(f-\lambda\Id_E)\cap\ker(f-\mu\Id_E)$, alors $\lambda x=f(x)=\mu x$, donc $(\lambda-\mu)x=0$ et $x=0$.
-\q{(f)} $E=\ker(f-\lambda\Id_E)\oplus\ker(f-\mu\Id_E)$ : en juxtaposant une base de chacun de ces sous-espaces (l'un peut être
-réduit à $\{0\}$), on obtient une base de $E$ formée de vecteurs propres de $f$. Donc $f$ est diagonalisable.
-\retenir{Un endomorphisme annulé par un polynôme scindé à racines simples est diagonalisable. Cet exercice le démontre pour deux racines.}
+\q{3.} $A^p=0$. Si $\lambda\in\C$ et $X\in\C^n$ non nul vérifient $AX=\lambda X$, alors $0=A^pX=\lambda^pX$, donc $\lambda=0$ : la même
+démonstration qu'en 1 marche dans $\C$. $A$ est semblable à une matrice triangulaire $T$ dont les coefficients diagonaux sont les
+valeurs propres de $A$, toutes nulles. Donc $\chi_A=\chi_T=X^n$, $\operatorname{tr}A=\operatorname{tr}T=0$ et $\det A=\det T=0$.
 
-\q{4.(a)} Si $x\in F_k$, alors $f^2\big(f(x)\big)=f\big(f^2(x)\big)=f(\lambda_kx)=\lambda_kf(x)$, donc $f(x)\in F_k$.
-\q{(b)} $f_k^2$ est l'endomorphisme induit par $f^2$ sur $F_k$, c'est-à-dire $\lambda_k\Id_{F_k}$. Donc
-$(f_k+\mu_k\Id_{F_k})\circ(f_k-\mu_k\Id_{F_k})=f_k^2-\mu_k^2\Id_{F_k}=0$.
-\q{(c)} On applique la question 3 à $f_k$, dans l'espace $F_k$, avec les réels $-\mu_k$ et $\mu_k$, distincts car $\mu_k>0$ :
-$f_k$ est diagonalisable, et $F_k=F_k^+\oplus F_k^-$ d'après 3(e).
-\q{(d)} $f^2$ est diagonalisable, donc $E=F_1\oplus\cdots\oplus F_p$. Avec $F_k=F_k^+\oplus F_k^-$ :
-$E=F_1^+\oplus F_1^-\oplus\cdots\oplus F_p^+\oplus F_p^-$. Les vecteurs non nuls de $F_k^+$ (resp. $F_k^-$) sont des vecteurs propres
-de $f$, associés à $-\mu_k$ (resp. $\mu_k$). En juxtaposant des bases de ces sous-espaces, on obtient une base de vecteurs propres de
-$f$ : $f$ est diagonalisable.
+\paragraph{Partie B}
+\q{4.} Par définition de l'indice, $f^{p-1}\neq0$ : il existe $x_0$ tel que $f^{p-1}(x_0)\neq0$. Supposons
+$\sum_{k=0}^{p-1}c_kf^k(x_0)=0$ avec des $c_k$ non tous nuls, et soit $j$ le plus petit indice tel que $c_j\neq0$. En appliquant
+$f^{p-1-j}$, tous les termes d'indice $k>j$ donnent $f^{p-1-j+k}(x_0)=0$ (exposant $\geq p$), et il reste $c_jf^{p-1}(x_0)=0$,
+d'où $c_j=0$ : contradiction. La famille est libre.
+\retenir{Pour montrer qu'une famille $(x_0,f(x_0),\dots)$ est libre, on applique une puissance de $f$ bien choisie pour isoler le premier coefficient non nul.}
+
+\q{5.} Une famille libre de $E$ a au plus $n$ éléments : $p\leq n$. Donc $f^n=f^{n-p}\circ f^p=0$.
+
+\q{6.} Si $p=n$, la famille de la question 4 est libre et a $n=\dim E$ éléments : c'est une base, et $\mathcal B$ aussi (même famille,
+dans l'autre ordre). Notons $e_1=f^{n-1}(x_0),\dots,e_n=x_0$, c'est-à-dire $e_i=f^{n-i}(x_0)$. Alors $f(e_1)=f^n(x_0)=0$ et
+$f(e_i)=e_{i-1}$ pour $i\geq2$ :
+\[J=\begin{pmatrix}0&1&&(0)\\&\ddots&\ddots&\\&&\ddots&1\\(0)&&&0\end{pmatrix}\quad\text{(des 1 juste au-dessus de la diagonale, des 0 ailleurs).}\]
+
+\paragraph{Partie C}
+\q{7.(a)} $\big(x_0,f(x_0),\dots,f^{n-1}(x_0)\big)$ est une base de $E$ : on décompose $g(x_0)$ dans cette base.
+
+\q{(b)} Posons $h=\sum_{k=0}^{n-1}a_kf^k$. $h$ commute avec $f$, donc avec toutes les puissances $f^j$ ; $g$ aussi. Pour tout $j$ :
+$g\big(f^j(x_0)\big)=f^j\big(g(x_0)\big)=f^j\big(h(x_0)\big)=h\big(f^j(x_0)\big)$. Les endomorphismes $g$ et $h$ coïncident sur une base,
+donc $g=h$.
+
+\q{(c)} Notons $\mathcal C(f)$ l'ensemble des endomorphismes qui commutent avec $f$. Réciproquement, tout polynôme en $f$ commute avec
+$f$. Donc $\mathcal C(f)=\vect\big(\Id_E,f,\dots,f^{n-1}\big)$ : c'est un sous-espace vectoriel. Cette famille est libre : si
+$\sum c_kf^k=0$, on l'applique à $x_0$ et on utilise la liberté de la question 4. C'est une base de $\mathcal C(f)$, qui est de
+dimension $n$.
+
+\q{8.(a)} $g^{2n}=(g^2)^n=f^n=0$ : $g$ est nilpotent, et non nul (sinon $f=g^2=0$). Par la question 5 appliquée à $g$, $g^n=0$.
+
+\q{(b)} Comme $2m\geq n$, $f^m=g^{2m}=g^{2m-n}\circ g^n=0$. Or $m<n$ : si $n$ est pair, $m=\frac n2<n$ ; si $n$ est impair,
+$m=\frac{n+1}2<n$ car $n\geq3$. Cela contredit le fait que $f$ est d'indice $n$. Donc $f$ n'a pas de racine carrée : il n'existe
+aucun $g\in\mathcal L(E)$ tel que $g\circ g=f$.
+
+\q{9.} Les endomorphismes $\Id_E$ et $f$ commutent, donc
+$(\Id_E+f)\circ\sum_{k=0}^{n-1}(-1)^kf^k=\Id_E-(-1)^nf^n=\Id_E$ (somme télescopique), et de même dans l'autre sens. Donc $\Id_E+f$
+est inversible, d'inverse $\sum_{k=0}^{n-1}(-1)^kf^k=\Id_E-f+f^2-\cdots+(-1)^{n-1}f^{n-1}$.
+\retenir{C'est l'analogue de $\frac1{1+x}=1-x+x^2-\cdots$ : ici la série s'arrête, car $f^n=0$.}
+
+\paragraph{Partie D}
+\q{10.(a)} $A^2=\begin{pmatrix}1&-1&0\\1&-1&0\\1&-1&0\end{pmatrix}\neq0$ et $A^3=0$ : $A$ est nilpotente d'indice $3$.
+(Contrôle : $\operatorname{tr}A=0$, conformément à la question 3.)
+
+\q{(b)} On suit la question 6. Avec $X_0=e_1=(1,0,0)^\top$ : $A^2X_0=(1,1,1)^\top\neq0$ et $AX_0=(-1,-1,-2)^\top$. La matrice $P$
+dont les colonnes sont $A^2X_0$, $AX_0$, $X_0$ convient :
+\[P=\begin{pmatrix}1&-1&1\\1&-1&0\\1&-2&0\end{pmatrix},\qquad\det P=-1,\qquad P^{-1}=\begin{pmatrix}0&2&-1\\0&1&-1\\1&-1&0\end{pmatrix},
+\qquad P^{-1}AP=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}.\]
+
+\q{(c)} D'après la question 9, $(I_3+A)^{-1}=I_3-A+A^2=\begin{pmatrix}3&-3&1\\2&-2&1\\3&-4&2\end{pmatrix}$, et on vérifie que le
+produit avec $I_3+A$ vaut $I_3$.
 
 %=====================================================================
 \Partie{Exercice 4 --- Paris entre amis}

@@ -336,51 +336,47 @@
 \bandeau{Vacances de Noël 2026 · d'après la Banque PT}{Énoncé · 4 h}
 
 \begin{tcolorbox}[enhanced,colback=Fond,colframe=Fond,arc=0pt,boxrule=0pt,left=10pt,right=10pt,top=8pt,bottom=8pt]
-\small Sujet composé d'extraits de la Banque PT (Mathématiques C 2022 et 2024, Mathématiques B 2023), reformulés et
-légèrement adaptés pour ne porter que sur des chapitres déjà vus : aucune question ne demande d'intégrale généralisée.
-Le fil conducteur : la fonction tangente, ses séries entières, une équation différentielle où elle intervient, puis l'étude
-d'une courbe et de deux séries. Le préambule et les parties I et II s'enchaînent ; les parties III et IV peuvent être
-traitées indépendamment, mais la partie III utilise la question 4 du préambule.
-
-Calculatrice interdite. Prévoir une feuille de papier millimétré pour les tracés. La qualité de la rédaction et la précision
-des justifications seront prises en compte.
+\small Sujet composé d'une partie sur les intégrales généralisées rédigée par Le Collé et d'extraits de la Banque PT
+(Mathématiques C 2022 et 2024, Mathématiques B 2023), reformulés et légèrement adaptés. Il couvre les intégrales
+généralisées, les séries entières, les développements limités, les équations différentielles, les courbes paramétrées et les
+séries. Les parties II et III s'enchaînent ; les parties I, IV et V sont indépendantes.
 \end{tcolorbox}
 
 %=====================================================================
-\Partie{Préambule --- Les fonctions tangente et arctangente}
-\Source{D'après Banque PT 2022, Mathématiques C, préambule (questions 1 à 3), et Banque PT 2024, Mathématiques C, préambule (questions 4 et 5).}
+\Partie{Partie I --- Intégrales généralisées}
+\Source{Partie rédigée par Le Collé.}
 
 \begin{enumerate}
-\item Donner l'ensemble de définition de la fonction $\tan$, sa parité et sa période. Pour tout $x\in\left]-\frac\pi2,\frac\pi2\right[$,
-écrire la dérivée $\tan'(x)$ de deux façons : l'une à l'aide de $\cos$, l'autre à l'aide de $\tan$. Dresser le tableau de variations
-de $\tan$ sur $\left]-\frac\pi2,\frac\pi2\right[$, avec les limites aux bornes.
-\item Énoncer le théorème de la bijection, puis l'appliquer pour montrer que $\tan$ réalise une bijection de
-$\left]-\frac\pi2,\frac\pi2\right[$ sur $\R$. On note $\operatorname{Arctan}$ sa bijection réciproque.
-Donner sans démonstration la dérivée de $\operatorname{Arctan}$, puis retrouver de deux façons le sens de variation de
-$\operatorname{Arctan}$ : à partir des variations de $\tan$, puis à partir de sa dérivée.
-\item Tracer sur un même dessin (unité : 2 cm) la courbe de $\tan$ sur $\left]-\frac\pi2,\frac\pi2\right[$ et celle de
-$\operatorname{Arctan}$ sur $\R$. Expliquer comment on obtient la seconde à partir de la première.
-\item
+\item Questions de cours.
 \begin{enumerate}[label=(\alph*)]
-\item Pour $x\in\,]0,\pi[\,\setminus\{\frac\pi2\}$, on pose $g(x)=\dfrac1{\tan x}$. Montrer que $g$ se prolonge en une fonction
-$\tilde g$ continue sur $]0,\pi[$, puis que $\tilde g$ est dérivable sur $]0,\pi[$.
-\item En déduire une primitive sur $]0,\pi[$ de $x\mapsto\dfrac1{\sin^2x}$.
+\item Rappeler, selon la valeur du réel $\alpha>0$, la nature des intégrales $\displaystyle\int_1^{+\infty}\frac{\mathrm dt}{t^\alpha}$ et
+$\displaystyle\int_0^1\frac{\mathrm dt}{t^\alpha}$.
+\item Montrer que $\displaystyle\int_0^1\ln t\,\mathrm dt$ converge et calculer sa valeur.
 \end{enumerate}
-\item On considère $f_1:x\mapsto\tan\left(\dfrac x2\right)$ et $f_2:x\mapsto\ln\left(\tan\left(\dfrac x2\right)\right)$.
+\item Pour $n\in\N^*$, on pose $\displaystyle I_n=\int_0^{+\infty}\frac{\mathrm dt}{(1+t^2)^n}$.
 \begin{enumerate}[label=(\alph*)]
-\item Déterminer les ensembles de définition $\mathcal D_{f_1}$ et $\mathcal D_{f_2}$.
-\item Montrer que $f_1$ et $f_2$ sont périodiques et préciser leurs périodes $T_1$ et $T_2$.
-\item Sur quels ensembles $f_1$ et $f_2$ sont-elles dérivables ?
-\item Calculer $f_1'(x)$.
-\item Montrer que, pour tout $x$ où $f_2$ est dérivable, $f_2'(x)=\dfrac1{2\sin\left(\frac x2\right)\cos\left(\frac x2\right)}$,
-puis simplifier cette expression.
-\item Dresser les tableaux de variations de $f_1$ et de $f_2$ sur une période, avec les limites aux bornes.
-Calculer $f_1\left(\frac\pi2\right)$ et $f_2\left(\frac\pi2\right)$.
+\item Montrer que $I_n$ est une intégrale convergente.
+\item Calculer $I_1$.
+\item À l'aide d'une intégration par parties sur un segment $[0,X]$, montrer que $I_n=2n\,(I_n-I_{n+1})$, puis que
+\[I_{n+1}=\frac{2n-1}{2n}\,I_n.\]
+\item En déduire que, pour tout $n\in\N$, $\displaystyle I_{n+1}=\binom{2n}{n}\frac{\pi}{2^{2n+1}}$.
+\item À l'aide du changement de variable $t=\tan\theta$, montrer que $\displaystyle I_n=\int_0^{\pi/2}\cos^{2n-2}\theta\,\mathrm d\theta$.
+\end{enumerate}
+\item On étudie l'intégrale $\displaystyle\int_0^{+\infty}\frac{\sin t}t\,\mathrm dt$.
+\begin{enumerate}[label=(\alph*)]
+\item Montrer que $t\mapsto\frac{\sin t}t$ se prolonge par continuité en $0$. Que peut-on en déduire pour
+$\displaystyle\int_0^1\frac{\sin t}t\,\mathrm dt$ ?
+\item Soit $X>1$. À l'aide d'une intégration par parties, montrer que
+\[\int_1^X\frac{\sin t}t\,\mathrm dt=\cos1-\frac{\cos X}X-\int_1^X\frac{\cos t}{t^2}\,\mathrm dt.\]
+En déduire que $\displaystyle\int_1^{+\infty}\frac{\sin t}t\,\mathrm dt$ converge.
+\item Montrer que, pour tout $k\in\N$, $\displaystyle\int_{k\pi}^{(k+1)\pi}\frac{|\sin t|}t\,\mathrm dt\geq\frac2{(k+1)\pi}$.
+En déduire que $\displaystyle\int_0^{+\infty}\frac{|\sin t|}t\,\mathrm dt$ diverge. Conclure sur la nature de
+$\displaystyle\int_0^{+\infty}\frac{\sin t}t\,\mathrm dt$ : converge-t-elle ? converge-t-elle absolument ?
 \end{enumerate}
 \end{enumerate}
 
 %=====================================================================
-\Partie{Partie I --- Le développement en série entière de la tangente}
+\Partie{Partie II --- Le développement en série entière de la tangente}
 \Source{D'après Banque PT 2022, Mathématiques C, partie II.}
 
 \begin{enumerate}
@@ -403,7 +399,7 @@ qui précède, écrire le développement limité de $f$ à l'ordre $7$ en $0$, p
 \end{enumerate}
 
 %=====================================================================
-\Partie{Partie II --- Les nombres de Bernoulli}
+\Partie{Partie III --- Les nombres de Bernoulli}
 \Source{D'après Banque PT 2022, Mathématiques C, partie IV.}
 
 \begin{enumerate}
@@ -420,19 +416,19 @@ il existe des réels $B_n$ tels que, pour tout $x\in\,]-2\pi,2\pi[$, $\displayst
 \item Montrer que, pour tout entier $n\geq1$, $\displaystyle\sum_{k=0}^{n}\binom{n+1}kB_k=0$, puis que
 $\displaystyle(n+1)B_n=-\sum_{k=0}^{n-1}\binom{n+1}kB_k$.
 \item Calculer $B_1$, $B_2$, $B_3$, $B_4$, puis $2B_2$ et $4B_4$. Que remarque-t-on en comparant avec les coefficients $a_3$ et
-$a_5$ obtenus dans la partie I ?
+$a_5$ obtenus dans la partie II ?
 \end{enumerate}
 \end{enumerate}
 
 %=====================================================================
-\Partie{Partie III --- Une équation différentielle du second ordre}
+\Partie{Partie IV --- Une équation différentielle du second ordre}
 \Source{D'après Banque PT 2024, Mathématiques C, partie II.}
 
 On considère l'équation différentielle, sur l'intervalle $]0,\pi[$ :
 \[y''(x)+y(x)=\frac{\cos x}{\sin x}.\qquad(\mathcal E)\]
 \begin{enumerate}
 \item Pour $x\in\,]0,\pi[$, on pose $f_4(x)=\sin(x)\,\ln\left(\tan\left(\dfrac x2\right)\right)$.
-Montrer que, pour tout $x\in\,]0,\pi[$, $f_4''(x)=-f_4(x)+\dfrac{\cos x}{\sin x}$. (On pourra utiliser la question 5 du préambule.)
+Montrer que, pour tout $x\in\,]0,\pi[$, $f_4''(x)=-f_4(x)+\dfrac{\cos x}{\sin x}$. (On vérifiera d'abord que $x\mapsto\ln\left(\tan\frac x2\right)$ est dérivable sur $]0,\pi[$, de dérivée $x\mapsto\frac1{\sin x}$.)
 \item Résoudre l'équation homogène associée à $(\mathcal E)$.
 \item Montrer que les solutions de $(\mathcal E)$ sur $]0,\pi[$ sont exactement les fonctions $y_0+f_4$, où $y_0$ est une solution
 de l'équation homogène.
@@ -443,12 +439,12 @@ $y(x)=z(x)\sin x$, où $z$ est deux fois dérivable sur $]0,\pi[$.
 linéaire du premier ordre, que l'on notera $(\mathcal E')$.
 \item Résoudre l'équation homogène associée à $(\mathcal E')$, puis utiliser la méthode de variation de la constante pour
 résoudre $(\mathcal E')$. Donner l'expression de $z'(x)$ pour $x\in\,]0,\pi[$.
-\item À l'aide des questions 4 et 5 du préambule, exprimer $z(x)$ en fonction de $x$, et conclure.
+\item En dérivant $x\mapsto\dfrac{\cos x}{\sin x}$ et à l'aide de la question 1, exprimer $z(x)$ en fonction de $x$, et conclure.
 \end{enumerate}
 \end{enumerate}
 
 %=====================================================================
-\Partie{Partie IV --- Étude d'une courbe paramétrée et de deux séries}
+\Partie{Partie V --- Étude d'une courbe paramétrée et de deux séries}
 \Source{D'après Banque PT 2023, Mathématiques B, quatrième partie (la question sur l'aire d'un domaine non borné est retirée).}
 
 Le plan est rapporté à un repère orthonormé $(O;\vec\imath,\vec\jmath)$. On considère la courbe $\Gamma$ paramétrée par

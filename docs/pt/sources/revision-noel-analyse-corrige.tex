@@ -343,72 +343,65 @@ vérifiés par calcul formel. Pour chaque question, la rédaction est celle qu'o
 \end{tcolorbox}
 
 %=====================================================================
-\Partie{Préambule --- Les fonctions tangente et arctangente}
+\Partie{Partie I --- Intégrales généralisées}
 
-\q{1.} $\tan=\frac{\sin}{\cos}$ est définie là où $\cos$ ne s'annule pas : sur $\R\setminus\{\frac\pi2+k\pi,\ k\in\Z\}$.
-Elle est impaire (quotient d'une fonction impaire par une fonction paire) et $\pi$-périodique, car $\sin(x+\pi)=-\sin x$ et
-$\cos(x+\pi)=-\cos x$. Sur $\left]-\frac\pi2,\frac\pi2\right[$ :
-\[\tan'(x)=\frac{\cos^2x+\sin^2x}{\cos^2x}=\frac1{\cos^2x}=1+\tan^2x>0.\]
-Donc $\tan$ est strictement croissante sur $\left]-\frac\pi2,\frac\pi2\right[$. En $\frac\pi2^-$, $\sin x\to1$ et $\cos x\to0^+$,
-donc $\tan x\to+\infty$ ; par imparité, $\tan x\to-\infty$ en $-\frac\pi2^+$. Le tableau va de $-\infty$ à $+\infty$, en passant par
-$\tan0=0$.
+\q{1.(a)} $\displaystyle\int_1^{+\infty}\frac{\mathrm dt}{t^\alpha}$ converge si et seulement si $\alpha>1$ ;
+$\displaystyle\int_0^1\frac{\mathrm dt}{t^\alpha}$ converge si et seulement si $\alpha<1$ (intégrales de Riemann).
 
-\q{2.} \emph{Théorème de la bijection.} Si $f$ est continue et strictement monotone sur un intervalle $I$, alors $f$ réalise une
-bijection de $I$ sur l'intervalle $f(I)$, dont les bornes sont les limites de $f$ aux bornes de $I$ ; sa réciproque est continue,
-strictement monotone, de même sens que $f$.
+\q{(b)} $t\mapsto\ln t$ est continue sur $]0,1]$. Pour $\varepsilon\in\,]0,1]$, une primitive de $\ln$ est $t\ln t-t$, donc
+$\int_\varepsilon^1\ln t\,\mathrm dt=-1-\varepsilon\ln\varepsilon+\varepsilon\xrightarrow[\varepsilon\to0]{}-1$, car
+$\varepsilon\ln\varepsilon\to0$ (croissances comparées). L'intégrale converge et vaut $-1$.
+(Autre argument pour la convergence : $\sqrt t\,|\ln t|\to0$, donc $|\ln t|\leq\frac1{\sqrt t}$ au voisinage de $0$, et
+$\frac12<1$.)
 
-$\tan$ est continue et strictement croissante sur $\left]-\frac\pi2,\frac\pi2\right[$, avec pour limites $-\infty$ et $+\infty$ aux bornes :
-elle réalise une bijection de $\left]-\frac\pi2,\frac\pi2\right[$ sur $\R$. Sa réciproque $\operatorname{Arctan}$ vérifie
-$\operatorname{Arctan}'(x)=\dfrac1{1+x^2}$.
+\q{2.(a)} $t\mapsto\frac1{(1+t^2)^n}$ est continue et positive sur $[0,+\infty[$, et $0\leq\frac1{(1+t^2)^n}\leq\frac1{1+t^2}\leq\frac1{t^2}$
+pour $t\geq1$. Comme $\int_1^{+\infty}\frac{\mathrm dt}{t^2}$ converge (Riemann, $2>1$), $I_n$ converge par comparaison.
 
-Sens de variation : d'après le théorème, $\operatorname{Arctan}$ a le même sens de variation que $\tan$, donc elle est strictement
-croissante ; on le retrouve avec $\operatorname{Arctan}'(x)=\frac1{1+x^2}>0$. Ses limites sont $\mp\frac\pi2$ en $\mp\infty$.
+\q{(b)} $I_1=\lim\limits_{X\to+\infty}\operatorname{Arctan}X=\dfrac\pi2$.
 
-\q{3.} Les deux courbes sont symétriques par rapport à la droite $y=x$ : le point $(a,b)$ est sur la courbe de $\tan$ si et seulement
-si $(b,a)$ est sur celle de $\operatorname{Arctan}$.
-\begin{center}
-\begin{tikzpicture}[scale=0.75]
-\draw[->,Gris] (-4.2,0)--(4.4,0) node[right]{$x$};
-\draw[->,Gris] (0,-3.4)--(0,3.6) node[above]{$y$};
-\draw[asy] (-3.3,-3.3)--(3.4,3.4) node[above right,font=\scriptsize]{$y=x$};
-\draw[asy] (1.5708,-3.3)--(1.5708,3.4); \draw[asy] (-1.5708,-3.3)--(-1.5708,3.4);
-\draw[asy] (-4.1,1.5708)--(4.2,1.5708); \draw[asy] (-4.1,-1.5708)--(4.2,-1.5708);
-\draw[arcetude,domain=-1.27:1.27,samples=80,smooth] plot (\x,{tan(\x r)}) node[right,font=\scriptsize]{$\tan$};
-\draw[tgte,domain=-4:4,samples=80,smooth] plot (\x,{rad(atan(\x))}) node[below right,font=\scriptsize]{$\operatorname{Arctan}$};
-\end{tikzpicture}
-\end{center}
+\q{(c)} Sur $[0,X]$, avec $u(t)=\frac1{(1+t^2)^n}$, $u'(t)=\frac{-2nt}{(1+t^2)^{n+1}}$ et $v(t)=t$ (fonctions de classe $\mathcal C^1$) :
+\[\int_0^X\frac{\mathrm dt}{(1+t^2)^n}=\frac X{(1+X^2)^n}+2n\int_0^X\frac{t^2}{(1+t^2)^{n+1}}\,\mathrm dt.\]
+Or $\frac{t^2}{(1+t^2)^{n+1}}=\frac{(1+t^2)-1}{(1+t^2)^{n+1}}=\frac1{(1+t^2)^n}-\frac1{(1+t^2)^{n+1}}$, et $\frac X{(1+X^2)^n}\to0$
+car $n\geq1$. Les intégrales $I_n$ et $I_{n+1}$ convergent (question (a)), donc on peut passer à la limite :
+$I_n=2n\,(I_n-I_{n+1})$. D'où $2nI_{n+1}=(2n-1)I_n$, soit $I_{n+1}=\frac{2n-1}{2n}I_n$.
+\retenir{On fait l'intégration par parties sur un segment, puis on passe à la limite : on vérifie que le crochet a une limite finie et que les intégrales obtenues convergent.}
 
-\q{4.(a)} Pour $x\in\,]0,\pi[\,\setminus\{\frac\pi2\}$, $g(x)=\dfrac{\cos x}{\sin x}$. Quand $x\to\frac\pi2$, $\cos x\to0$ et $\sin x\to1$,
-donc $g(x)\to0$ : on prolonge $g$ en posant $\tilde g(\frac\pi2)=0$. On a alors $\tilde g(x)=\dfrac{\cos x}{\sin x}$ pour tout
-$x\in\,]0,\pi[$ (y compris en $\frac\pi2$), quotient de deux fonctions dérivables dont le dénominateur ne s'annule pas sur $]0,\pi[$.
-Donc $\tilde g$ est continue et dérivable sur $]0,\pi[$, et
-\[\tilde g'(x)=\frac{-\sin^2x-\cos^2x}{\sin^2x}=-\frac1{\sin^2x}.\]
-\q{(b)} Une primitive de $x\mapsto\frac1{\sin^2x}$ sur $]0,\pi[$ est donc $-\tilde g:x\mapsto-\dfrac{\cos x}{\sin x}$.
+\q{(d)} Par récurrence sur $n$. Pour $n=0$ : $\binom00\frac\pi2=\frac\pi2=I_1$. Si la formule vaut au rang $n-1$ ($n\geq1$) :
+\[I_{n+1}=\frac{2n-1}{2n}\binom{2n-2}{n-1}\frac\pi{2^{2n-1}}.\]
+Or
+\[\frac{2n-1}{2n}\binom{2n-2}{n-1}=\frac{(2n-1)!}{2n\,\big((n-1)!\big)^2}\qquad\text{et}\qquad
+\frac14\binom{2n}n=\frac{2n\,(2n-1)!}{4n^2\big((n-1)!\big)^2}=\frac{(2n-1)!}{2n\,\big((n-1)!\big)^2}.\]
+D'où $I_{n+1}=\frac14\binom{2n}n\frac\pi{2^{2n-1}}=\binom{2n}n\frac\pi{2^{2n+1}}$. (Contrôle : $I_2=\frac\pi4$, $I_3=\frac{3\pi}{16}$.)
 
-\q{5.(a)} $f_1(x)$ existe si et seulement si $\frac x2\neq\frac\pi2+k\pi$, soit $x\neq\pi+2k\pi$ :
-$\mathcal D_{f_1}=\R\setminus\{\pi+2k\pi,\ k\in\Z\}$. $f_2(x)$ existe si et seulement si $\tan\frac x2>0$, soit
-$\frac x2\in\left]k\pi,k\pi+\frac\pi2\right[$ : $\mathcal D_{f_2}=\bigcup_{k\in\Z}\,]2k\pi,(2k+1)\pi[$.
+\q{(e)} $\theta\mapsto\tan\theta$ est une bijection de classe $\mathcal C^1$, strictement croissante, de $\left[0,\frac\pi2\right[$
+sur $[0,+\infty[$, avec $\mathrm dt=(1+\tan^2\theta)\,\mathrm d\theta$. Le changement de variable est donc licite dans
+l'intégrale généralisée, et comme $1+\tan^2\theta=\frac1{\cos^2\theta}$ :
+\[I_n=\int_0^{\pi/2}\frac{1+\tan^2\theta}{(1+\tan^2\theta)^n}\,\mathrm d\theta=\int_0^{\pi/2}(\cos^2\theta)^{n-1}\,\mathrm d\theta
+=\int_0^{\pi/2}\cos^{2n-2}\theta\,\mathrm d\theta.\]
+On retrouve les intégrales de Wallis.
 
-\q{(b)} Comme $\tan$ est $\pi$-périodique, $f_1(x+2\pi)=\tan(\frac x2+\pi)=f_1(x)$, et de même pour $f_2$ ; les ensembles de définition
-sont stables par $x\mapsto x\pm2\pi$. Donc $T_1=T_2=2\pi$ conviennent (et ce sont les plus petites périodes, car la plus petite période de
-$\tan$ est $\pi$).
+\q{3.(a)} $\frac{\sin t}t\to1$ quand $t\to0$ ($\sin t\sim t$) : on prolonge par $1$ en $0$. Sur $[0,1]$, la fonction prolongée est
+continue, donc $\int_0^1\frac{\sin t}t\,\mathrm dt$ est une intégrale « faussement impropre » : elle converge.
 
-\q{(c)} Par composition, $f_1$ est dérivable sur $\mathcal D_{f_1}$ ; $f_2=\ln\circ f_1$ est dérivable sur $\mathcal D_{f_2}$, où $f_1>0$.
+\q{(b)} Sur $[1,X]$, avec $u(t)=\frac1t$ et $v(t)=-\cos t$ :
+\[\int_1^X\frac{\sin t}t\,\mathrm dt=\left[-\frac{\cos t}t\right]_1^X-\int_1^X\frac{\cos t}{t^2}\,\mathrm dt
+=\cos1-\frac{\cos X}X-\int_1^X\frac{\cos t}{t^2}\,\mathrm dt.\]
+$\left|\frac{\cos X}X\right|\leq\frac1X\to0$, et $\left|\frac{\cos t}{t^2}\right|\leq\frac1{t^2}$ : $\int_1^{+\infty}\frac{\cos t}{t^2}\,\mathrm dt$
+converge absolument, donc converge. Le membre de droite a une limite finie quand $X\to+\infty$ : $\int_1^{+\infty}\frac{\sin t}t\,\mathrm dt$
+converge.
 
-\q{(d)} $f_1'(x)=\dfrac12\left(1+\tan^2\dfrac x2\right)=\dfrac1{2\cos^2\frac x2}$.
+\q{(c)} Pour $t\in[k\pi,(k+1)\pi]$, $\frac1t\geq\frac1{(k+1)\pi}$, donc
+$\displaystyle\int_{k\pi}^{(k+1)\pi}\frac{|\sin t|}t\,\mathrm dt\geq\frac1{(k+1)\pi}\int_{k\pi}^{(k+1)\pi}|\sin t|\,\mathrm dt=\frac2{(k+1)\pi}$,
+car $|\sin|$ est $\pi$-périodique et $\int_0^\pi\sin t\,\mathrm dt=2$. En sommant pour $k=0,\dots,N-1$ :
+\[\int_0^{N\pi}\frac{|\sin t|}t\,\mathrm dt\geq\frac2\pi\sum_{k=1}^{N}\frac1k\xrightarrow[N\to+\infty]{}+\infty,\]
+car la série harmonique diverge. La fonction intégrée est positive, donc $\int_0^{+\infty}\frac{|\sin t|}t\,\mathrm dt$ diverge.
 
-\q{(e)} $f_2'(x)=\dfrac{f_1'(x)}{f_1(x)}=\dfrac1{2\cos^2\frac x2}\cdot\dfrac{\cos\frac x2}{\sin\frac x2}
-=\dfrac1{2\sin\frac x2\cos\frac x2}=\dfrac1{\sin x}$.
-
-\q{(f)} Sur la période $]-\pi,\pi[$, $f_1'>0$ : $f_1$ croît strictement de $-\infty$ (en $-\pi^+$) à $+\infty$ (en $\pi^-$), avec
-$f_1(0)=0$. Sur la période $]0,\pi[$ de $\mathcal D_{f_2}$, $f_2'(x)=\frac1{\sin x}>0$ : $f_2$ croît strictement de $-\infty$ (quand
-$x\to0^+$, $\tan\frac x2\to0^+$) à $+\infty$ (quand $x\to\pi^-$, $\tan\frac x2\to+\infty$). Enfin $f_1(\frac\pi2)=\tan\frac\pi4=1$ et
-$f_2(\frac\pi2)=\ln1=0$, et ces valeurs sont les mêmes en tout point $\frac\pi2+2k\pi$.
-
-\retenir{$f_2'(x)=\frac1{\sin x}$ : $x\mapsto\ln\left(\tan\frac x2\right)$ est une primitive de $\frac1{\sin x}$ sur $]0,\pi[$. On s'en sert dans la partie III.}
+Conclusion : d'après (a) et (b), $\int_0^{+\infty}\frac{\sin t}t\,\mathrm dt$ converge, mais elle ne converge pas absolument.
+(On peut montrer qu'elle vaut $\frac\pi2$.)
+\retenir{Une intégrale peut converger sans converger absolument. L'intégration par parties sert à le montrer : elle remplace $\frac1t$ par $\frac1{t^2}$, qui est intégrable en $+\infty$.}
 
 %=====================================================================
-\Partie{Partie I --- Le développement en série entière de la tangente}
+\Partie{Partie II --- Le développement en série entière de la tangente}
 
 \q{1.(a)} Le produit de Cauchy des deux séries est la série $\sum c_nx^n$ avec $c_n=\sum_{k=0}^na_kb_{n-k}$. Son rayon de convergence est
 au moins égal au plus petit des deux rayons, et pour $|x|<R$, $f(x)g(x)=\sum_{n=0}^{+\infty}c_nx^n$.
@@ -436,7 +429,7 @@ les coefficients, ce sont les mêmes. Donc
 \retenir{Une équation différentielle $f'=\Phi(f)$ et la valeur $f(0)$ donnent une relation de récurrence sur les coefficients : c'est la méthode standard pour obtenir un développement en série entière.}
 
 %=====================================================================
-\Partie{Partie II --- Les nombres de Bernoulli}
+\Partie{Partie III --- Les nombres de Bernoulli}
 
 \q{1.} Quand $x\to0$, $e^x-1\sim x$, donc $\varphi(x)\to1$ : on prolonge $\varphi$ par continuité en posant $\varphi(0)=1$.
 \q{2.} $B_0=\varphi(0)=1$.
@@ -459,9 +452,12 @@ Ainsi $2B_2=\frac13=a_3$ et $4B_4=-\frac2{15}=-a_5$ : au signe près, on retrouv
 C'est un fait général : les coefficients de $\tan$ s'expriment avec les nombres de Bernoulli.
 
 %=====================================================================
-\Partie{Partie III --- Une équation différentielle du second ordre}
+\Partie{Partie IV --- Une équation différentielle du second ordre}
 
-\q{1.} D'après la question 5(e) du préambule, $\big(\ln\tan\frac x2\big)'=\frac1{\sin x}$ sur $]0,\pi[$. Donc
+\q{1.} Sur $]0,\pi[$, $\frac x2\in\left]0,\frac\pi2\right[$, donc $\tan\frac x2>0$ et $x\mapsto\ln\tan\frac x2$ est dérivable :
+\[\Big(\ln\tan\frac x2\Big)'=\frac{\frac12\left(1+\tan^2\frac x2\right)}{\tan\frac x2}=\frac1{2\cos^2\frac x2}\cdot\frac{\cos\frac x2}{\sin\frac x2}
+=\frac1{2\sin\frac x2\cos\frac x2}=\frac1{\sin x}.\]
+Donc
 \[f_4'(x)=\cos x\,\ln\left(\tan\frac x2\right)+\sin x\cdot\frac1{\sin x}=\cos x\,\ln\left(\tan\frac x2\right)+1,\]
 \[f_4''(x)=-\sin x\,\ln\left(\tan\frac x2\right)+\frac{\cos x}{\sin x}=-f_4(x)+\frac{\cos x}{\sin x}.\]
 \q{2.} L'équation caractéristique $r^2+1=0$ a pour racines $\pm i$ : les solutions de $y''+y=0$ sont les
@@ -479,15 +475,15 @@ l'équation homogène sont donc les $x\mapsto Ce^{-2\ln\sin x}=\frac C{\sin^2x}$
 Variation de la constante : on cherche $w=\frac{C(x)}{\sin^2x}$ ; en reportant, $\frac{C'(x)}{\sin^2x}=\frac{\cos x}{\sin^2x}$, soit
 $C'(x)=\cos x$, et $C(x)=\sin x+K$. Donc
 \[z'(x)=\frac1{\sin x}+\frac K{\sin^2x},\qquad K\in\R.\]
-\q{(c)} D'après le préambule, $\ln\left(\tan\frac x2\right)$ est une primitive de $\frac1{\sin x}$ (question 5(e)) et
-$-\frac{\cos x}{\sin x}$ une primitive de $\frac1{\sin^2x}$ (question 4(b)). Donc $z(x)=\ln\left(\tan\frac x2\right)-K\frac{\cos x}{\sin x}+L$,
+\q{(c)} $\left(\frac{\cos x}{\sin x}\right)'=\frac{-\sin^2x-\cos^2x}{\sin^2x}=-\frac1{\sin^2x}$ : $-\frac{\cos x}{\sin x}$ est une primitive
+de $\frac1{\sin^2x}$, et $\ln\left(\tan\frac x2\right)$ est une primitive de $\frac1{\sin x}$ (question 1). Donc $z(x)=\ln\left(\tan\frac x2\right)-K\frac{\cos x}{\sin x}+L$,
 et
 \[y(x)=z(x)\sin x=\sin x\,\ln\left(\tan\frac x2\right)-K\cos x+L\sin x,\qquad(K,L)\in\R^2.\]
 Comme toutes les étapes sont des équivalences, on retrouve exactement les solutions de la question 3.
 \retenir{Le changement de fonction $y=z\,y_1$, où $y_1$ est une solution de l'équation homogène, ramène une équation d'ordre 2 à une équation d'ordre 1 en $z'$.}
 
 %=====================================================================
-\Partie{Partie IV --- Étude d'une courbe paramétrée et de deux séries}
+\Partie{Partie V --- Étude d'une courbe paramétrée et de deux séries}
 
 On a $x(t)=e^t+e^{-t}=2\ch t$ et $y(t)=2-e^t$.
 

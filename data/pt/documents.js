@@ -1274,10 +1274,10 @@ LC.documents = {
     "type": "devoir",
     "fichier": "docs/pt/examens/revision-noel-analyse-sujet.pdf",
     "source": "docs/pt/sources/revision-noel-analyse-sujet.tex",
-    "pages": 3,
+    "pages": 4,
     "version": "v1",
-    "maj": "2026-12-13",
-    "description": "Sujet d'analyse en un seul document, composé d'extraits reformulés de la Banque PT (2022 C, 2024 C, 2023 B) : tangente et arctangente, série entière de la tangente par le produit de Cauchy, nombres de Bernoulli, équation y''+y=cos x/sin x, étude d'une courbe paramétrée et de deux séries. Aucune intégrale généralisée."
+    "maj": "2026-12-16",
+    "description": "Sujet d'analyse en un seul document : une partie sur les intégrales généralisées rédigée par Le Collé, puis des extraits reformulés de la Banque PT (2022 C, 2024 C, 2023 B) : série entière de la tangente par le produit de Cauchy, nombres de Bernoulli, équation y''+y=cos x/sin x, étude d'une courbe paramétrée et de deux séries."
   },
   "rev-noel-analyse-corrige": {
     "titre": "Sujet de révision 1 — Analyse : corrigé Le Collé",
@@ -1287,8 +1287,8 @@ LC.documents = {
     "source": "docs/pt/sources/revision-noel-analyse-corrige.tex",
     "pages": 5,
     "version": "v1",
-    "maj": "2026-12-13",
-    "description": "Corrigé complet du sujet de révision d'analyse, dans la numérotation du sujet : préambule page 1, partie I page 2, partie II page 3, partie III page 4, partie IV page 5. Résultats vérifiés par calcul formel."
+    "maj": "2026-12-16",
+    "description": "Corrigé complet du sujet de révision d'analyse, dans la numérotation du sujet : partie I page 1, partie II page 2, partie III page 3, partie IV page 4, partie V page 5. Résultats vérifiés par calcul formel."
   },
   "rev-noel-algebre": {
     "titre": "Sujet de révision 2 — Algèbre et probabilités",
@@ -1298,8 +1298,8 @@ LC.documents = {
     "source": "docs/pt/sources/revision-noel-algebre-sujet.tex",
     "pages": 5,
     "version": "v1",
-    "maj": "2026-12-13",
-    "description": "Sujet d'algèbre et de probabilités en un seul document, composé d'extraits reformulés de la Banque PT (2019 B, 2024 B, 2018 A, 2025 A) : inverses et comatrice, équation M²−2M=A, polynômes annulateurs et diagonalisabilité, paris entre amis (loi binomiale, lois conditionnelles, dénombrement, covariance)."
+    "maj": "2026-12-16",
+    "description": "Sujet d'algèbre et de probabilités en un seul document, composé d'extraits reformulés de la Banque PT (2019 B, 2024 B, 2025 A) et d'un exercice rédigé par Le Collé : inverses et comatrice, équation M²−2M=A, endomorphismes nilpotents, paris entre amis (loi binomiale, lois conditionnelles, dénombrement, covariance)."
   },
   "rev-noel-algebre-corrige": {
     "titre": "Sujet de révision 2 — Algèbre et probabilités : corrigé Le Collé",
@@ -1307,10 +1307,10 @@ LC.documents = {
     "type": "devoir",
     "fichier": "docs/pt/examens/revision-noel-algebre-corrige.pdf",
     "source": "docs/pt/sources/revision-noel-algebre-corrige.tex",
-    "pages": 6,
+    "pages": 7,
     "version": "v1",
-    "maj": "2026-12-13",
-    "description": "Corrigé complet du sujet de révision d'algèbre et de probabilités, dans la numérotation du sujet : exercice 1 page 1, exercice 2 page 2, exercices 3 et 4 page 4. Calculs vérifiés par calcul formel, résultats de l'exercice 4 vérifiés par dénombrement exact."
+    "maj": "2026-12-16",
+    "description": "Corrigé complet du sujet de révision d'algèbre et de probabilités, dans la numérotation du sujet : exercice 1 page 1, exercice 2 page 2, exercice 3 page 3, exercice 4 page 5. Calculs vérifiés par calcul formel, résultats de l'exercice 4 vérifiés par dénombrement exact."
   },
   "archive": {
     "titre": "Livre de la séance 1 (première version)",
